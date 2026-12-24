@@ -1,0 +1,30 @@
+# Birth summaries. The published sample is of version 8.1; the 9.0 stylesheet is the same file, with another lab CSS.
+page	8.1/synniepikriis.xsl	cases/8.1/CDA_Synniepikriis.xml
+page	9.0/synniepikriis.xsl	cases/8.1/CDA_Synniepikriis.xml
+unreached	8.1/synniepikriis.xsl	R1d71104bdd38	expandable details, hidden until opened on screen
+unreached	8.1/synniepikriis.xsl	R7eda254bbb76	content the screen view shows only in print or on click
+unreached	8.1/synniepikriis.xsl	Rbf95310cb8a3	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/synniepikriis.xsl	Rdbb9567dbe8a	content the screen view shows only in print or on click
+unreached	9.0/synniepikriis.xsl	Red24a8366d25	expandable details, hidden until opened on screen
+unreached	9.0/synniepikriis.xsl	Rfdeefbfc8148	print-only cell or row: codes, translations or details not shown on screen
+# Synthetic: a document of a template version below 4, whose lab results the page draws by its older template.
+page	8.1/synniepikriis.xsl	cases/synthetic/birth_old.xml
+page	9.0/synniepikriis.xsl	cases/synthetic/birth_old.xml
+missing	8.1/synniepikriis.xsl	Digiloo haigusjuhtumi nr 30 000. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.1/synniepikriis.xsl	Kuva osakondades viibimine	link that opens content the strict page shows
+missing	8.1/synniepikriis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/synniepikriis.xsl	Digiloo haigusjuhtumi nr 30 000. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	9.0/synniepikriis.xsl	Kuva osakondades viibimine	link that opens content the strict page shows
+missing	9.0/synniepikriis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.1/synniepikriis.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	9.0/synniepikriis.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+spaced	8.1/synniepikriis.xsl	3200g	3200 g
+spaced	8.1/synniepikriis.xsl	51cm	51 cm
+spaced	8.1/synniepikriis.xsl	35cm	35 cm
+spaced	8.1/synniepikriis.xsl	45cm	45 cm
+missing	8.1/synniepikriis.xsl	4.0 - 10.0 referentsväärtuse tõlgendus	the unit of the reference stands after its number, since the result has it in another spelling
+spaced	9.0/synniepikriis.xsl	3200g	3200 g
+spaced	9.0/synniepikriis.xsl	51cm	51 cm
+spaced	9.0/synniepikriis.xsl	35cm	35 cm
+spaced	9.0/synniepikriis.xsl	45cm	45 cm
+missing	9.0/synniepikriis.xsl	4.0 - 10.0 referentsväärtuse tõlgendus	the unit of the reference stands after its number, since the result has it in another spelling

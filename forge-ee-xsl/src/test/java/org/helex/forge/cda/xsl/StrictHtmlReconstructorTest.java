@@ -36,6 +36,8 @@ class StrictHtmlReconstructorTest {
                             "record\tR00000000000b\tt/e.xsl\t" + SHA + "\t/a[11]\ttd\tKEEP\tfinding cell",
                             "record\tR00000000000c\tt/e.xsl\t" + SHA + "\t/a[12]\tspan\tKEEP\tlab result",
                             "record\tR00000000000d\tt/e.xsl\t" + SHA + "\t/a[13]\ttable\tKEEP\tsecond table",
+                            "record\tR00000000000e\tt/e.xsl\t" + SHA
+                                    + "\t/a[14]\tspan\tKEEP\ta module's words\twidth:15px",
                             "heading\tR00000000000d\tTäiendvaade",
                             "")
                     .getBytes(StandardCharsets.UTF_8))
@@ -690,6 +692,17 @@ class StrictHtmlReconstructorTest {
     }
 
     /** The body of the strict output as a browser parses it, without pretty-printing. */
+    /** The words that a module writes in a reviewed place of its own, which has a style: only they, and no more, stand. */
+    @Test
+    void theWordsOfAModuleStandInAPlaceWithAStyle() {
+        String place = "<span" + mark(StrictParts.PLACE) + "></span>";
+        String cell = "<table><tr><td>Otsus: <span" + mark("R00000000000e") + " style='%s'>" + place
+                + "</span></td></tr></table>";
+        assertTrue(reconstructText(cell.formatted("width:15px")).endsWith("Otsus: [ei saa töödelda]"));
+        // Another style is not the reviewed one: then the cell gives way.
+        assertFalse(reconstructText(cell.formatted("width:16px")).contains("Otsus"));
+    }
+
     private static String body(String input) {
         return body(Jsoup.parse(reconstruct(input)));
     }

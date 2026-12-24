@@ -132,7 +132,7 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:td>Põhidiagnoos</ns:td>
 									<ns:td>Arsti sõnaline diagnoos</ns:td>
 									<ns:td>korduvhaigestumine</ns:td>
-									<ns:td>Heldur Loogus, peremeditsiin</ns:td>
+									<ns:td>Jaan Kuusk, peremeditsiin</ns:td>
 									<ns:td>Ambulatoorne epikriis</ns:td>
 								</ns:tr>
 								<ns:tr>
@@ -141,7 +141,7 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:td>Põhidiagnoos</ns:td>
 									<ns:td>Arsti sõnaline diagnoos</ns:td>
 									<ns:td>korduvhaigestumine</ns:td>
-									<ns:td>Kaja Kivimäe, üldkirurgia</ns:td>
+									<ns:td>Sirje Sarapuu, üldkirurgia</ns:td>
 									<ns:td>Statsionaarne epikriis</ns:td>
 								</ns:tr>
 							</ns:tbody>
@@ -358,8 +358,8 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -418,8 +418,8 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Kaja</ns:given>
-											<ns:family>Kivimäe</ns:family>
+											<ns:given>Sirje</ns:given>
+											<ns:family>Sarapuu</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -1135,8 +1135,8 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:assignedPerson>
 										<!-- dokumendi koostaja nimi-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<!-- dokumendi koostaja TTO asutus-->
@@ -2456,8 +2456,8 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -3093,8 +3093,8 @@ osteoporootiline murd.</ns:text>
 							<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 								<!--ees - ja perekonnanimi [1] -->
 								<ns:name>
-									<ns:given>Kaja</ns:given>
-									<ns:family>Kivimäe</ns:family>
+									<ns:given>Sirje</ns:given>
+									<ns:family>Sarapuu</ns:family>
 								</ns:name>
 							</ns:assignedPerson>
 							<!-- MALL: Tervishoiuasutus_autor [1]-->
@@ -4070,8 +4070,8 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 							<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 								<!--ees - ja perekonnanimi [1] -->
 								<ns:name>
-									<ns:given>Heldur</ns:given>
-									<ns:family>Loogus</ns:family>
+									<ns:given>Jaan</ns:given>
+									<ns:family>Kuusk</ns:family>
 								</ns:name>
 							</ns:assignedPerson>
 							<!-- MALL: Tervishoiuasutus_autor [1]-->
@@ -6069,8 +6069,8 @@ vasak käsi	Entire left hand (body structure) 	368456002-->
 							<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 								<!--ees - ja perekonnanimi [1] -->
 								<ns:name>
-									<ns:given>Heldur</ns:given>
-									<ns:family>Loogus</ns:family>
+									<ns:given>Jaan</ns:given>
+									<ns:family>Kuusk</ns:family>
 								</ns:name>
 							</ns:assignedPerson>
 							<!-- MALL: Tervishoiuasutus_autor [1]-->
@@ -6547,8 +6547,8 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -6602,8 +6602,8 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -6841,8 +6841,8 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -6941,7 +6941,7 @@ tel:+3725000010
 mailto:asutus@example.org</ns:td>
 								</ns:tr>
 								<ns:tr>
-									<ns:td>Heldur Loogus, D90002</ns:td>
+									<ns:td>Jaan Kuusk, D90002</ns:td>
 									<ns:td>E300 - peremeditsiin</ns:td>
 									<ns:td>OÜ Järveotsa Perearstikeskus</ns:td>
 									<ns:td>
@@ -6951,7 +6951,7 @@ fax:+3725000001
 </ns:td>
 								</ns:tr>
 								<ns:tr>
-									<ns:td>Kaja Kivimäe, D90003</ns:td>
+									<ns:td>Sirje Sarapuu, D90003</ns:td>
 									<ns:td>E420 - üldkirurgia</ns:td>
 									<ns:td>Tartu Ülikooli Kliinikum</ns:td>
 									<ns:td>
@@ -7053,8 +7053,8 @@ fax:+3725000001</ns:td>
 									<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 										<!--ees - ja perekonnanimi [1] -->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<!-- MALL: Tervishoiuasutus_autor [1]-->
@@ -7125,8 +7125,8 @@ fax:+3725000001</ns:td>
 									<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 										<!--ees - ja perekonnanimi [1] -->
 										<ns:name>
-											<ns:given>Kaja</ns:given>
-											<ns:family>Kivimäe</ns:family>
+											<ns:given>Sirje</ns:given>
+											<ns:family>Sarapuu</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<!-- MALL: Tervishoiuasutus_autor [1]-->

@@ -17,8 +17,9 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * HTML policy rule 26: a lab result without the time that its table has a column for is refused. The published page
- * leaves it out, and comparing with it cannot find this.
+ * HTML policy rule 26: a lab result without the time that its table has a column for has a line after the table, or in
+ * the oldest tables the date of the document or no page. The published page leaves it out, and comparing with it cannot
+ * find this.
  */
 class StrictDatedTest {
     private static final String SAMPLE = "sample";
@@ -40,13 +41,13 @@ class StrictDatedTest {
         for (String entry :
                 StrictRunTogetherTest.entries(StrictCatalogue.Action.DATED).toList()) {
             boolean answer = entry.contains("vastusSaatekirjale"), five = entry.startsWith("5.");
-            // The day care epicrisis has such a table for its oldest documents alone.
-            if (entry.contains("paevaravi")) {
+            // The day care epicrisis and the birth summary have such a table for their oldest documents alone.
+            if (entry.contains("paevaravi") || entry.contains("synniepikriis")) {
                 tables.add(new Table(entry, 2, RESULT));
                 continue;
             }
             // Others of 8.1 and 9.0 share its file and never draw that table.
-            if (entry.matches("[89].*")) continue;
+            if (entry.matches("[89].*") && !answer) continue;
             // The answers of later versions are drawn in tables without times.
             if (answer) tables.add(new Table(entry, 2, five ? RESULT : ANALYSIS));
             else tables.add(new Table(entry, 5, five ? SAMPLE : ANALYSIS));
@@ -56,21 +57,58 @@ class StrictDatedTest {
         return tables.stream();
     }
 
-    /** Two results of one analysis, 777 of 3 April and 888 of 5 April, with the second entry changed. */
+    /**
+     * What the page shows of two results of one analysis, 777 of 3 April and 888 of 5 April, with the second entry
+     * changed, and whether it has the words for a part it cannot show.
+     */
     static String outcome(Table table, Consumer<Element> change) throws Exception {
-        // The answers of 6.0 and 7.0 show the result of the analysis itself.
-        return outcome(
+        try {
+            return shown(page(table, change));
+        } catch (CdaXmlException refusal) {
+            return refusal.getMessage();
+        }
+    }
+
+    static org.jsoup.nodes.Document page(Table table, Consumer<Element> change) throws Exception {
+        // The answers of 6.0 to 9.0 show the result of the analysis itself.
+        return page(
                 table.entry(),
                 table.version(),
                 table.time().equals(RESULT) ? Form.TEXT : Form.NUMBER,
-                table.entry().matches("[67].*vastus.*"),
+                table.entry().matches("[6-9].*vastus.*"),
                 change);
     }
 
     private static String outcome(String entry, int version, Form form, boolean own, Consumer<Element> change)
             throws Exception {
+        try {
+            return shown(page(entry, version, form, own, change));
+        } catch (CdaXmlException refusal) {
+            return refusal.getMessage();
+        }
+    }
+
+    /** Which of the two results stand in a cell, and whether something has given way to the words. */
+    private static String shown(org.jsoup.nodes.Document page) {
+        var cells = page.select("td").eachText();
+        var shown = new ArrayList<String>();
+        for (String result : List.of("777", "888"))
+            if (cells.stream().anyMatch(cell -> cell.replace(" (!)", "").matches(result + "( \\S+/\\S+)?")))
+                shown.add(result);
+        if (page.text().contains("[ei saa töödelda]")) shown.add("words");
+        return String.join(" ", shown);
+    }
+
+    private static org.jsoup.nodes.Document page(
+            String entry, int version, Form form, boolean own, Consumer<Element> change) throws Exception {
+        boolean birth = entry.contains("synniepikriis");
         Consumer<Element> two = value -> {
             Element first = value.closest("entry");
+            // The sample has results of the mother too, some of them deeper than the oldest table reads.
+            if (birth)
+                for (Element other :
+                        List.copyOf(value.ownerDocument().select("section:has(> code[code~=^[MB]ANA$]) > entry")))
+                    if (other != first) other.remove();
             first.siblingElements()
                     .select("> procedure")
                     .forEach(p -> p.parent().remove());
@@ -85,7 +123,7 @@ class StrictDatedTest {
             if (form != Form.TEXT) value.attr("value", "777");
             else value.removeAttr("value");
             if (form != Form.NUMBER) value.text("777");
-            value.closest("section").selectFirst("> code").attr("code", "ANA");
+            value.closest("section").selectFirst("> code").attr("code", birth ? "BANA" : "ANA");
             analysis.selectFirst("> code").attr("code", "ANA");
             for (Element time : List.copyOf(times(first))) time.remove();
             Element procedure = first.selectFirst("> procedure");
@@ -111,20 +149,11 @@ class StrictDatedTest {
         };
         String results = entry.contains("vastusSaatekirjale")
                 ? StrictRunTogetherTest.LAB + " > value[value]"
-                : StrictRunTogetherTest.GRID;
+                : birth ? StrictRunTogetherTest.GRID.replace("=ANA]", "=BANA]") : StrictRunTogetherTest.GRID;
         byte[] cda = StrictRunTogetherTest.at(entry, version, results, two);
         assertTrue(new String(cda, StandardCharsets.UTF_8).contains("777"));
-        try {
-            var page = Jsoup.parse(
-                    CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html());
-            var cells = page.select("td").eachText();
-            var shown = new ArrayList<String>();
-            for (String result : List.of("777", "888"))
-                if (cells.stream().anyMatch(cell -> cell.replace(" (!)", "").equals(result))) shown.add(result);
-            return String.join(" ", shown);
-        } catch (CdaXmlException refusal) {
-            return refusal.getMessage();
-        }
+        return Jsoup.parse(
+                CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html());
     }
 
     /**
@@ -133,12 +162,19 @@ class StrictDatedTest {
      */
     static void date(Element document) {
         for (Element result :
-                document.select("section:has(> code[code=ANA]) > entry > procedure observation > value")) {
+                document.select("section:has(> code[code~=^[MB]?ANA$]) > entry > procedure observation > value")) {
             Element holder = result.parent();
             if (!holder.select("> effectiveTime[value]").isEmpty()) continue;
             holder.select("> effectiveTime").remove();
             result.before("<effectiveTime value=\"20200101\"/>");
         }
+    }
+
+    /** What becomes of the second result when it has no place: the tables of the oldest documents and answers refuse it. */
+    private static String unplaced(Table table) {
+        return table.time().equals(RESULT) || table.entry().contains("vastusSaatekirjale")
+                ? "UNSAFE_FIDELITY"
+                : "777 words";
     }
 
     /** The one result of the entry. */
@@ -165,18 +201,31 @@ class StrictDatedTest {
 
     @ParameterizedTest
     @MethodSource("tables")
-    void aResultWithoutTheTimeOfItsTableIsRefused(Table table) throws Exception {
+    void theWordsStandForAResultWithoutTheTimeOfItsTable(Table table) throws Exception {
         assertEquals("777 888", outcome(table, second -> {}));
         assertEquals(
-                "UNSAFE_FIDELITY",
+                unplaced(table),
                 outcome(table, second -> time(second, table.time()).remove()));
         // A time that says it is not known is none.
         assertEquals(
-                "UNSAFE_FIDELITY",
+                unplaced(table),
                 outcome(
                         table,
                         second -> time(second, table.time()).removeAttr("value").attr("nullFlavor", "UNK")));
-        assertEquals("UNSAFE_FIDELITY", outcome(table, second -> {
+        if (table.time().equals(RESULT))
+            assertEquals(
+                    unplaced(table),
+                    outcome(table, second -> time(second, table.time()).attr("value", "")));
+        // Nor is a day that no calendar has. The tables for the oldest documents and answers show it as the page does.
+        if (!unplaced(table).equals("UNSAFE_FIDELITY")) {
+            assertEquals(
+                    unplaced(table),
+                    outcome(table, second -> time(second, table.time()).attr("value", "20149999")));
+            assertTrue(!page(table, second -> time(second, table.time()).attr("value", "20149999"))
+                    .text()
+                    .contains("99.99"));
+        }
+        assertEquals(unplaced(table), outcome(table, second -> {
             time(second, table.time()).remove();
             Element value = result(second);
             value.after("<value code=\"POS\" displayName=\"positiivne\"/>");
@@ -190,34 +239,263 @@ class StrictDatedTest {
                         "without the time of the " + other);
     }
 
-    /** The rows go by the codes of the analysis and of its parameter; "ANA" stands for no parameter. */
+    /**
+     * In the tables of the oldest documents and answers a result without any time stands under the date of the document
+     * (product owner, 2026-12-23), and the other result stays where it was. One that has another time is still refused,
+     * and so is one in a document whose own date is none.
+     */
     @ParameterizedTest
     @MethodSource("tables")
-    void aResultThatNoRowShowsIsRefused(Table table) throws Exception {
-        boolean answer = table.entry().contains("vastusSaatekirjale"),
-                oldest = table.time().equals(RESULT);
+    void aResultWithoutAnyTimeHasTheDateOfAnOldDocument(Table table) throws Exception {
+        Consumer<Element> dated = second -> date(second, "20200410143000+0300"),
+                without = dated.andThen(second -> times(second).forEach(Element::remove)),
+                unknown =
+                        dated.andThen(second -> times(second)
+                                .forEach(time -> time.removeAttr("value").attr("nullFlavor", "UNK")));
+        boolean oldest = unplaced(table).equals("UNSAFE_FIDELITY");
+        for (var change : List.of(without, unknown)) {
+            if (!oldest) {
+                assertEquals("777 words", outcome(table, change));
+                continue;
+            }
+            assertEquals("777 888", outcome(table, change));
+            var page = page(table, change);
+            assertEquals("03.04.2020", dayOf(page, "777"));
+            assertEquals("10.04.2020", dayOf(page, "888"));
+            // Or the reader would take that day for the day of the sample.
+            assertEquals(1, page.text().split(OF_THE_DOCUMENT, -1).length - 1, page.text());
+        }
+        if (!oldest) return;
+        assertEquals("05.04.2020", dayOf(page(table, dated), "888"));
+        assertFalse(page(table, dated).text().contains("dokumendi kuupäev."));
+        // Another result of the same parameter with that very day: the two would read as one.
+        for (boolean parameter : new boolean[] {false, true})
+            assertEquals("777 words", outcome(table, without.andThen(second -> {
+                if (table.time().equals(RESULT)) {
+                    Element relation = result(second).closest("entryRelationship"), other = relation.clone();
+                    relation.after(other);
+                    Element value = other.selectFirst("observation > value").text("999");
+                    value.before("<effectiveTime value=\"20200410\"/>");
+                    return;
+                }
+                if (parameter)
+                    for (Element holder :
+                            second.parent().select("> entry > procedure > entryRelationship > observation"))
+                        holder.append(
+                                "<specimen><specimenRole><specimenPlayingEntity><code code=\"P1\" displayName=\"Osa\"/>"
+                                        + "</specimenPlayingEntity></specimenRole></specimen>");
+                Element other = second.clone();
+                second.after(other);
+                result(other).attr("value", "999");
+                other.selectFirst("> procedure").append("<effectiveTime value=\"20200410\"/>");
+            })));
+        for (String none : List.of("", "20149999", "2020"))
+            assertEquals("UNSAFE_FIDELITY", outcome(table, without.andThen(second -> date(second, none))), none);
+        for (String other : List.of(SAMPLE, ANALYSIS, RESULT))
+            if (!other.equals(table.time()))
+                assertEquals(
+                        "UNSAFE_FIDELITY",
+                        outcome(table, second -> {
+                            Element kept = time(second, other);
+                            for (Element time : times(second)) if (time != kept) time.remove();
+                        }),
+                        "with the time of the " + other);
+    }
+
+    /** The cells of the row that has the days. */
+    private static int columns(org.jsoup.nodes.Document page) {
+        return page.select("tr:not(:has(tr)):contains(03.04.2020)").first().childrenSize();
+    }
+
+    private static final String OF_THE_DOCUMENT = "kuupäev \\[ei ole märgitud\\]; tabelis on dokumendi kuupäev\\.";
+
+    private static void date(Element entry, String date) {
+        entry.ownerDocument().selectFirst("ClinicalDocument > effectiveTime").attr("value", date);
+    }
+
+    /** The day at the head of the column in which this result stands. */
+    private static String dayOf(org.jsoup.nodes.Document page, String result) {
+        Element cell = page.select("td").stream()
+                .filter(td -> td.text().matches(result + "( .*)?"))
+                .findFirst()
+                .orElseThrow();
+        int fromTheEnd = cell.parent().childrenSize() - cell.elementSiblingIndex();
+        Element heads = cell.closest("table").select("tr").stream()
+                .filter(row -> row.text().contains("04.2020"))
+                .findFirst()
+                .orElseThrow();
+        return heads.child(heads.childrenSize() - fromTheEnd)
+                .text()
+                .replaceAll(".*?(\\d\\d\\.\\d\\d\\.\\d{4}).*", "$1");
+    }
+
+    /** In the first answers an undated result gives way only to one of its own analysis and parameter, and a dated one to none. */
+    @ParameterizedTest
+    @MethodSource("tables")
+    void anUndatedResultStaysBesideThoseOfOthers(Table table) throws Exception {
+        if (table.time().equals(RESULT) || !unplaced(table).equals("UNSAFE_FIDELITY")) return;
+        Consumer<Element> undated = second -> {
+            date(second, "20200410");
+            times(second).forEach(Element::remove);
+        };
+        assertEquals(
+                "777 words", outcome(table, undated.andThen(second -> beside(second, "", ""))), table + "the same");
+        assertEquals("777 888", outcome(table, undated.andThen(second -> beside(second, "B", ""))), table + "analysis");
+        assertEquals("777 words", outcome(table, undated.andThen(second -> beside(second, "", "P1"))), table + "part");
+        assertEquals("777 888", outcome(table, undated.andThen(second -> beside(second, "", "P2"))), table + "parts");
+        assertTrue(
+                outcome(table, second -> {
+                            times(second).forEach(time -> time.attr("value", "20200410"));
+                            beside(second, "", "");
+                        })
+                        .equals("777"),
+                "two dated ones stand as the page has them");
+        var page = page(table, second -> {
+            times(second).forEach(time -> time.attr("value", "20200410"));
+            beside(second, "", "");
+        });
+        assertTrue(page.select("td").eachText().stream().anyMatch(td -> td.contains("888") && td.contains("999")));
+        assertFalse(page.text().contains("[ei saa töödelda]"));
+    }
+
+    /** Puts a third result, of the day of the document, after the second one: of another analysis, or of this parameter. */
+    private static void beside(Element second, String analysis, String parameter) {
+        if (!parameter.isEmpty())
+            for (Element holder : second.parent().select("> entry > procedure > entryRelationship > observation"))
+                holder.append(specimen("P1"));
+        Element other = second.clone();
+        second.after(other);
+        result(other).attr("value", "999");
+        Element procedure = other.selectFirst("> procedure");
+        procedure.select("> effectiveTime").remove();
+        procedure.append("<effectiveTime value=\"20200410\"/>");
+        if (!analysis.isEmpty())
+            procedure.selectFirst("> code").attr("code", analysis).attr("displayName", "Teine");
+        if (parameter.equals("P2"))
+            for (Element code : other.select("specimenPlayingEntity > code"))
+                code.attr("code", "P2").attr("displayName", "Teine osa");
+    }
+
+    private static String specimen(String code) {
+        return "<specimen><specimenRole><specimenPlayingEntity><code code=\"" + code
+                + "\" displayName=\"Osa\"/></specimenPlayingEntity></specimenRole></specimen>";
+    }
+
+    /** A parameter that says that its time is not known: the results below it have theirs, and are shown. */
+    @ParameterizedTest
+    @MethodSource("tables")
+    void anUnknownTimeOfTheParameterRefusesNothing(Table table) throws Exception {
+        if (!table.time().equals(RESULT) || table.entry().contains("vastus")) return;
+        for (String time : List.of(
+                "<effectiveTime nullFlavor=\"UNK\"/>",
+                "<effectiveTime><low/></effectiveTime>",
+                "<effectiveTime value=\"\"/>")) {
+            Consumer<Element> unknown = second -> second.parent()
+                    .select("> entry > procedure > entryRelationship > observation")
+                    .forEach(parameter -> parameter.prepend(time));
+            var page = page(table, unknown);
+            assertEquals("03.04.2020", dayOf(page, "777"), table + time);
+            assertEquals("05.04.2020", dayOf(page, "888"), table + time);
+            assertEquals(columns(page(table, second -> {})), columns(page), table + time);
+            // Nor does it keep a result without any time from the date of the document.
+            page = page(table, unknown.andThen(second -> {
+                date(second, "20200410");
+                times(second).forEach(t -> t.removeAttr("value").attr("nullFlavor", "UNK"));
+            }));
+            assertEquals("03.04.2020", dayOf(page, "777"), table + time);
+            assertEquals("10.04.2020", dayOf(page, "888"), table + time);
+        }
+    }
+
+    /** A time without a value took the column from the one after it, and a result stood under the day of another. */
+    @Test
+    void aTimeWithoutAValueMovesNoColumn() throws Exception {
+        var compared = new java.util.TreeSet<String>();
+        for (Table table : tables().toList()) if (keepsItsColumns(table)) compared.add(table.entry());
+        assertTrue(
+                compared.containsAll(List.of("4.0/epikriis.xsl", "5.2/ambulatoorne.xsl", "7.0/epikriis.xsl")),
+                compared.toString());
+    }
+
+    /** False for a table without a column for each time. */
+    private static boolean keepsItsColumns(Table table) throws Exception {
+        if (unplaced(table).equals("UNSAFE_FIDELITY")) return false;
+        for (String unknown : List.of("nullFlavor=\"UNK\"/>", "><low value=\"20200404\"/></effectiveTime>")) {
+            var page = page(table, second -> {
+                // Into the document first: a detached copy would read the new time as HTML, in small letters.
+                Element between = second.clone();
+                second.before(between);
+                Element result = result(between);
+                if (result.hasAttr("value")) result.attr("value", "999");
+                else result.text("999");
+                Element time = time(between, table.time());
+                String name = time.tagName();
+                time.after("<" + name + " " + unknown.replace("effectiveTime", name));
+                time.remove();
+            });
+            var grid = page.select("table").stream()
+                    .filter(t -> t.select("table").size() == 1 && t.text().contains("777"))
+                    .findFirst()
+                    .orElseThrow();
+            var heads = grid.select("tr").stream()
+                    .map(row -> row.children().eachText().stream()
+                            .filter(h -> h.matches(".*\\(.*\\)|.*\\d\\d\\.\\d\\d\\.\\d{4}.*"))
+                            .toList())
+                    .filter(row -> !row.isEmpty())
+                    .findFirst()
+                    .orElse(List.of());
+            if (heads.isEmpty()) return false;
+            int first = -1, second = -1;
+            for (int i = 0; i < heads.size(); i++) {
+                if (heads.get(i).contains("03.04.2020")) first = i;
+                if (heads.get(i).contains("05.04.2020")) second = i;
+            }
+            assertTrue(first >= 0 && second > first, table + " " + heads);
+            assertTrue(!grid.text().contains("999"), table + " " + grid.text());
+            for (Element row : grid.select("tr")) {
+                var cells = row.children().stream().map(Element::text).toList();
+                int extra = cells.size() - heads.size();
+                for (int i = Math.max(0, extra); i < cells.size(); i++) {
+                    if (cells.get(i).contains("777")) assertEquals(first, i - extra, table + " " + heads + cells);
+                    if (cells.get(i).contains("888")) assertEquals(second, i - extra, table + " " + heads + cells);
+                }
+            }
+        }
+        return true;
+    }
+
+    /** The rows go by the names of the analysis and of its parameter; "ANA" or no code stands for no parameter. */
+    @ParameterizedTest
+    @MethodSource("tables")
+    void everyResultHasARowOrTheWords(Table table) throws Exception {
+        boolean oldest = table.time().equals(RESULT);
         String analysis = "procedure > code", parameter = "procedure > entryRelationship > observation > code";
+        int kinds = 0;
         for (Consumer<Element> none : List.<Consumer<Element>>of(
                 Element::remove, code -> code.removeAttr("code").attr("nullFlavor", "OTH"))) {
+            // Without a code it still has its name.
+            boolean named = outcome(table, second -> none.accept(second.selectFirst(analysis)))
+                    .equals("777 888");
             assertEquals(
-                    oldest ? "777 888" : "UNSAFE_FIDELITY",
-                    outcome(table, second -> none.accept(second.selectFirst(analysis))));
+                    kinds++ == 1 && !table.entry().contains("vastusSaatekirjale") || oldest,
+                    named,
+                    table + " " + kinds);
+            if (!named)
+                assertEquals(unplaced(table), outcome(table, second -> none.accept(second.selectFirst(analysis))));
             // Without a result nothing is lost.
             assertEquals("777", outcome(table, second -> {
                 none.accept(second.selectFirst(analysis));
                 result(second).remove();
             }));
             // The first analysis has the parameter "ANA", then one with a name.
-            assertEquals(
-                    table.entry().startsWith("4.") && !oldest ? "UNSAFE_FIDELITY" : "777 888",
-                    outcome(table, second -> none.accept(second.selectFirst(parameter))));
-            assertEquals(oldest || answer ? "777 888" : "UNSAFE_FIDELITY", outcome(table, second -> {
+            assertEquals("777 888", outcome(table, second -> none.accept(second.selectFirst(parameter))));
+            assertEquals("777 888", outcome(table, second -> {
                 second.previousElementSibling().selectFirst(parameter).attr("code", "P1");
                 none.accept(second.selectFirst(parameter));
             }));
         }
         assertEquals(
-                oldest || answer || table.entry().startsWith("4.") ? "777 888" : "UNSAFE_FIDELITY",
+                "777 888",
                 outcome(
                         table,
                         second -> second.previousElementSibling()
@@ -233,14 +511,19 @@ class StrictDatedTest {
                     String.join(" ", codes));
     }
 
-    /** With two times a result stands in the column of each, or under the date of a sample it is not of. */
+    /**
+     * With samples of two times a result would stand in the column of each: the words do. An analysis cannot have two
+     * times of its own.
+     */
     @ParameterizedTest
     @MethodSource("tables")
-    void aResultWithTwoTimesOfItsTableIsRefused(Table table) throws Exception {
+    void aResultWithTwoTimesOfItsTableIsNotShownUnderBoth(Table table) throws Exception {
         if (table.time().equals(RESULT)) return; // One observation has one time.
         for (String again : List.of("20200405", "20200406")) {
             assertEquals(
-                    again.equals("20200405") ? "777 888" : "UNSAFE_FIDELITY",
+                    again.equals("20200405")
+                            ? "777 888"
+                            : table.time().equals(SAMPLE) ? "777 words" : "UNSAFE_FIDELITY",
                     outcome(table, second -> {
                         Element one = time(second, table.time());
                         if (table.time().equals(SAMPLE))
@@ -269,11 +552,13 @@ class StrictDatedTest {
             time(second, table.time()).remove();
             result(second).empty().removeAttr("value").attr("nullFlavor", "NI");
         }));
-        // An unknown time comes first and takes the column of the next one, in the table for the oldest documents.
-        assertEquals(table.time().equals(RESULT) ? "UNSAFE_FIDELITY" : "777", outcome(table, second -> {
+        // An unknown time comes first and may not take the column of the next one.
+        Consumer<Element> unknown = second -> {
             time(second, table.time()).removeAttr("value").attr("nullFlavor", "UNK");
             result(second).remove();
-        }));
+        };
+        assertEquals("777", outcome(table, unknown));
+        if (unplaced(table).equals("UNSAFE_FIDELITY")) assertEquals("03.04.2020", dayOf(page(table, unknown), "777"));
     }
 
     /** From 6.0 on the table for the oldest documents also shows a result that the analysis has itself. */
@@ -326,14 +611,16 @@ class StrictDatedTest {
                 null,
                 java.util.Set.of(),
                 false,
-                java.util.Set.of());
+                java.util.Set.of(),
+                false);
         String module = "<xsl:stylesheet version=\"1.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">" + key
                 + "<xsl:template match=\"/\">" + variable + "</xsl:template></xsl:stylesheet>";
         try {
             StrictInstrumenter.instrument(module.getBytes(StandardCharsets.UTF_8), List.of(record), true, true);
             return true;
         } catch (IllegalStateException refused) {
-            return false;
+            // Such a small stylesheet has no table for its rows.
+            return !refused.getMessage().contains("names another variable");
         } catch (Exception e) {
             throw new AssertionError(e);
         }
@@ -347,7 +634,8 @@ class StrictDatedTest {
     void noResultIsLostForItsTimeInAnyVersion() {
         // With results in the published sample, or in that of 8.0 with the same templates.
         var entries = StrictCatalogue.pinned().entries().keySet().stream()
-                .filter(e -> e.matches(".*/(epikriis|ambulatoorne|paevaravi|saatekiri|vastusSaatekirjale)\\.xsl"))
+                .filter(e -> e.matches(
+                        ".*/(epikriis|ambulatoorne|paevaravi|saatekiri|synniepikriis|vastusSaatekirjale)\\.xsl"))
                 .toList();
         var wrong = new java.util.concurrent.ConcurrentSkipListSet<String>();
         var compared = new java.util.concurrent.ConcurrentSkipListSet<String>();
@@ -367,7 +655,7 @@ class StrictDatedTest {
                                     Form.BOTH,
                                     own,
                                     second -> time(second, kind).remove());
-                            if (!without.matches("777 888|UNSAFE_FIDELITY"))
+                            if (!without.matches("777 888|777 words|UNSAFE_FIDELITY"))
                                 wrong.add(entry + " " + version + " without the time of the " + kind);
                         }
                     } catch (Exception e) {
@@ -376,9 +664,9 @@ class StrictDatedTest {
         });
         assertEquals(java.util.Set.of(), wrong);
         assertEquals(java.util.Set.copyOf(entries), compared);
-        assertEquals(30, entries.size());
+        assertEquals(35, entries.size());
         // Of 600; the rest draw the table of the narrative, or never the result of the analysis itself.
-        assertEquals(405, drawn.get());
+        assertEquals(499, drawn.get());
     }
 
     /** No catalogued page has a lab table with a column for each time and no check. */
@@ -394,8 +682,9 @@ class StrictDatedTest {
             for (String template : xsl.split("<xsl:template "))
                 if (template.contains("key('TimeKey'") && !template.startsWith("name=\"AllTimes\"")) expected++;
             // The table for the oldest documents of the day care epicrisis, in a file that others include and never
-            // use.
-            if (entry.getKey().matches("(8\\.1|9\\.0)/(epikriis|ambulatoorne|paevaravi|saatekiri)\\.xsl")) expected++;
+            // use, and that of the birth summary.
+            if (entry.getKey().matches("(8\\.1|9\\.0)/(epikriis|ambulatoorne|paevaravi|saatekiri|synniepikriis)\\.xsl"))
+                expected++;
             assertEquals(
                     expected,
                     entry.getValue().records().values().stream()
@@ -404,6 +693,6 @@ class StrictDatedTest {
                     entry.getKey());
             tables += expected;
         }
-        assertEquals(36, tables);
+        assertEquals(41, tables);
     }
 }

@@ -11,6 +11,7 @@ import java.util.function.Function;
 import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.nodes.Element;
 import org.jsoup.nodes.Node;
+import org.jsoup.nodes.TextNode;
 
 /**
  * Finds the smallest part of a page that holds a whole problem, and puts the place of the unprocessable words there
@@ -34,6 +35,8 @@ final class StrictParts {
     enum Reach {
         /** The smallest part round it. */
         PART,
+        /** Its line alone, where that part has another line without a problem. */
+        LINE,
         /** The table: what is wrong decides where its cells stand. */
         TABLE,
         /** The table or list, where the document has something on it that the page would act on. */
@@ -147,6 +150,9 @@ final class StrictParts {
     private final Map<Element, Boolean> ended = new IdentityHashMap<>();
     private final Map<Element, Boolean> layout = new IdentityHashMap<>();
     private final Map<Element, Boolean> divided = new IdentityHashMap<>();
+    private final Map<Element, Boolean> broken = new IdentityHashMap<>();
+    private final Map<Element, Boolean> mixed = new IdentityHashMap<>();
+    private final Set<Node> lines = Collections.newSetFromMap(new IdentityHashMap<>());
     private final Set<Node> gone = Collections.newSetFromMap(new IdentityHashMap<>());
 
     private StrictParts(String nonce, boolean parsed, Function<Element, String> marker) {
@@ -157,6 +163,10 @@ final class StrictParts {
 
     /** The element that stands for the words, inside whatever element it is put. */
     private Element place() {
+        return place(nonce);
+    }
+
+    static Element place(String nonce) {
         return new Element("span").attr(StrictInstrumenter.MARKER, nonce + ":" + PLACE);
     }
 
@@ -174,9 +184,15 @@ final class StrictParts {
         return false;
     }
 
-    /** Whether this element has given way: it holds the place of the words and nothing else. */
+    /**
+     * Whether this element has given way: it holds the place of the words and nothing else. One with a style has not: that
+     * is an element of a module which writes the words in it.
+     */
     static boolean isReplaced(Element element, String nonce) {
-        return element.childNodeSize() == 1 && element.childNode(0) instanceof Element e && isPlace(e, nonce);
+        return !element.hasAttr("style")
+                && element.childNodeSize() == 1
+                && element.childNode(0) instanceof Element e
+                && isPlace(e, nonce);
     }
 
     /** What gives way to the words: one element, or the nodes of a text run with the node the words stand before. */
@@ -195,19 +211,23 @@ final class StrictParts {
 
     private void replace(Collection<Problem> problems) {
         List<Part> parts = new ArrayList<>();
+        for (Problem problem : problems)
+            for (Node n = problem.node(); n != null; n = n.childNodeSize() > 0 ? n.childNode(0) : null) lines.add(n);
         for (Problem problem : problems) {
             // A neighbour in the same text run, or a second problem of the same element, is the same part.
             if (gone.contains(firstLeaf(problem.node()))) continue;
             Part part = part(problem);
             if (part.element() != null ? gone.add(part.element()) : gone.addAll(part.run())) parts.add(part);
         }
+        List<Part> runs = new ArrayList<>();
         for (Part part : parts) {
             Node node = part.element() != null ? part.element() : part.before();
             if (within(node.parent())) continue;
-            if (part.element() == null) replaceRun(part);
+            if (part.element() == null) runs.add(part);
             else if (part.alone()) part.element().replaceWith(place());
             else replaceElement(part.element());
         }
+        replaceRuns(runs);
     }
 
     private static Node firstLeaf(Node node) {
@@ -238,10 +258,12 @@ final class StrictParts {
                 if (n instanceof Element e && (e.normalName().equals("table") || LISTS.contains(e.normalName())))
                     return whole(e);
         }
+        boolean line = problem.reach() == Reach.LINE;
         for (Node n = node; n != null; n = n.parent()) {
             if (!(n instanceof Element e)) continue;
             String name = e.normalName();
             if (isPage(e)) break;
+            if (line && n != node && HOLD_LINES.contains(name) && mixed.computeIfAbsent(e, this::isMixed)) break;
             if (CELLS.contains(name)) {
                 if (n == node || !layout.computeIfAbsent(e, cell -> holds(cell, CONTENT_BLOCKS))) return whole(e);
                 break;
@@ -264,7 +286,37 @@ final class StrictParts {
             if (n != node && isBound(e)) break;
         }
         if (node instanceof Element e && isBound(e)) return whole(e);
-        return run(node);
+        return run(node, line);
+    }
+
+    /** Elements whose text can have several lines. */
+    private static final Set<String> HOLD_LINES = Set.of("td", "th", "li", "p");
+
+    /** Whether the element has a line with a text and without a problem. */
+    private boolean isMixed(Element element) {
+        boolean said = false, problem = false;
+        List<Node> leaves = new ArrayList<>();
+        for (Element e : element.getAllElements()) if (e != element && isBound(e)) return false;
+        leaves(element, leaves);
+        for (Node leaf : leaves) {
+            if (isBreak(leaf)) {
+                if (said && !problem) return true;
+                said = problem = false;
+            } else {
+                said |= !(leaf instanceof TextNode text) || !text.isBlank();
+                problem |= lines.contains(leaf);
+            }
+        }
+        return said && !problem;
+    }
+
+    private static void leaves(Node node, List<Node> into) {
+        if (node.childNodeSize() == 0) into.add(node);
+        for (Node child : node.childNodes()) leaves(child, into);
+    }
+
+    private static boolean isBreak(Node node) {
+        return node instanceof Element e && e.normalName().equals("br");
     }
 
     private static Element table(Node node) {
@@ -311,53 +363,74 @@ final class StrictParts {
         });
     }
 
-    /** All that stands between two blocks round this node. */
-    private Part run(Node node) {
+    private boolean broken(Element element) {
+        return broken.computeIfAbsent(element, holder -> holds(holder, Set.of("br")));
+    }
+
+    /** All that stands between two blocks round this node, or between two line breaks. */
+    private Part run(Node node, boolean line) {
         List<Node> run = new ArrayList<>();
         run.add(node);
         run.add(firstLeaf(node));
-        gather(node, false, run);
-        gather(node, true, run);
+        gather(node, false, line, run);
+        gather(node, true, line, run);
         // Before the outermost inline element round it, which could reverse the words or make them small.
         Node before = node;
-        while (before.parent() instanceof Element e && !isBound(e) && !divided(e)) before = e;
+        while (before.parent() instanceof Element e && !isBound(e) && !divided(e) && !(line && broken(e))) before = e;
         return new Part(null, false, run, before);
     }
 
     /** Adds the texts and empty elements on one side of the node up to the next block. */
-    private static void gather(Node node, boolean forward, List<Node> run) {
+    private static void gather(Node node, boolean forward, boolean line, List<Node> run) {
         for (Node n = node; ; ) {
             Node next = forward ? n.nextSibling() : n.previousSibling();
             if (next == null) {
                 if (!(n.parent() instanceof Element e) || isBound(e)) return;
                 n = e;
             } else {
-                if (!take(next, forward, run)) return;
+                if (!take(next, forward, line, run)) return;
                 n = next;
             }
         }
     }
 
-    private static boolean take(Node node, boolean forward, List<Node> run) {
-        if (node instanceof Element e && isBound(e)) return false;
+    private static boolean take(Node node, boolean forward, boolean line, List<Node> run) {
+        if (node instanceof Element e && isBound(e) || line && isBreak(node)) return false;
         int size = node.childNodeSize();
         if (size == 0) run.add(node);
         for (int i = 0; i < size; i++)
-            if (!take(node.childNode(forward ? i : size - 1 - i), forward, run)) return false;
+            if (!take(node.childNode(forward ? i : size - 1 - i), forward, line, run)) return false;
         return true;
     }
 
-    private void replaceRun(Part part) {
-        part.before().before(place());
-        for (Node node : part.run()) remove(node);
-    }
-
-    /** Removes a node, and each inline element left empty by that: its attributes were part of the text. */
-    private static void remove(Node node) {
-        Node parent = node.parent();
-        if (parent == null) return;
-        node.remove();
-        if (parent instanceof Element e && e.childNodeSize() == 0 && !isBound(e)) remove(e);
+    /**
+     * Puts the words in the place of each run, and takes out each inline element that this leaves empty: its attributes
+     * were part of the text. The children of an element are written anew once for all its runs; taking them out one by one
+     * costs time by the square of their number.
+     */
+    private void replaceRuns(List<Part> runs) {
+        Set<Node> before = Collections.newSetFromMap(new IdentityHashMap<>());
+        Set<Node> out = Collections.newSetFromMap(new IdentityHashMap<>());
+        Map<Element, Integer> left = new IdentityHashMap<>();
+        for (Part part : runs) {
+            before.add(part.before());
+            if (part.before().parent() instanceof Element parent) left.merge(parent, 1, Integer::sum);
+        }
+        for (Part part : runs)
+            for (Node node : part.run())
+                for (Node n = node; n.parent() instanceof Element parent && out.add(n); n = parent) {
+                    // One more for each place of the words that comes in.
+                    left.putIfAbsent(parent, 0);
+                    if (left.merge(parent, -1, Integer::sum) + parent.childNodeSize() > 0 || isBound(parent)) break;
+                }
+        for (Element parent : left.keySet()) {
+            List<Node> children = new ArrayList<>(parent.childNodes());
+            parent.empty();
+            for (Node child : children) {
+                if (before.contains(child)) parent.appendChild(place());
+                if (!out.contains(child)) parent.appendChild(child);
+            }
+        }
     }
 
     private void replaceElement(Element element) {

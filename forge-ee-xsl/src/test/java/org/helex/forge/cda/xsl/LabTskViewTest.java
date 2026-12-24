@@ -2,7 +2,6 @@ package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -11,7 +10,6 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.junit.jupiter.api.Test;
@@ -30,7 +28,6 @@ class LabTskViewTest {
     /** The cases that read as the page in both versions. */
     private static final List<String> SAME = List.of(
             "values",
-            "text",
             "groups",
             "bounds",
             "length-250",
@@ -41,10 +38,11 @@ class LabTskViewTest {
 
     /** The cases a test below reads. */
     private static final List<String> OTHER = List.of(
+            "text",
             "sample-dates",
             "sample-day-in-two-groups",
             "own-days-differ",
-            "refused-two-specimens",
+            "two-specimens",
             "result-not-given",
             "note-main",
             "note-sub",
@@ -73,7 +71,7 @@ class LabTskViewTest {
                 .resolve(name);
     }
 
-    private static byte[] document(String version, String name) throws Exception {
+    static byte[] document(String version, String name) throws Exception {
         return Files.readAllBytes(path("cases/" + version + "/" + name + ".xml"));
     }
 
@@ -99,6 +97,19 @@ class LabTskViewTest {
     void theSameTableAsThePage() throws Exception {
         for (String version : VERSIONS) {
             for (String name : SAME) {
+                // One of its analyses has no time at all, where the page writes nothing.
+                if (name.equals("groups")) {
+                    List<String> lines = LabTskTable.lines(baseline("case__" + version + "_" + name)).stream()
+                            .map(line -> line.replaceFirst("^# +\\|", "# [ei ole märgitud] |"))
+                            .toList();
+                    assertEquals(
+                            1,
+                            lines.stream()
+                                    .filter(line -> line.contains("märgitud"))
+                                    .count());
+                    assertEquals(lines, strict(version, name));
+                    continue;
+                }
                 assertNull(
                         LabTable.difference(
                                 baseline("case__" + version + "_" + name),
@@ -210,7 +221,7 @@ class LabTskViewTest {
                 strict(version, "own-days-differ"));
         assertEquals(
                 List.of(first, "1 sampled twice: 1, mmol/L", "1 sampled on the third: 2, mmol/L"),
-                published(version, "refused-two-specimens"));
+                published(version, "two-specimens"));
     }
 
     /** HTML policy rule 12: a mark alone would call a missing result abnormal. */
@@ -426,7 +437,7 @@ class LabTskViewTest {
                         "2 sub",
                         "3 subsub: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
                         "3 subsub: Tulemus: 5 (!), mmol/L, 6 - 8",
-                        "1 single: 9 (!), mmol/L, 3.5 - 7.5",
+                        "1 single: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
                         "1 own ranges: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
                         "1 own ranges: Tulemus: 5 (!), mmol/L, 6 - 8",
                         "1 own ranges: Tulemus: 2, mmol/L, 1 - 3",
@@ -443,7 +454,7 @@ class LabTskViewTest {
                         "1 one remark: Tulemus: 1, mmol/L",
                         label + "ainus",
                         "1 one remark: Tulemus: 2, mmol/L",
-                        "1 nothing own: 1; 2, mmol/L",
+                        "1 nothing own: Tulemus: 1; 2, mmol/L",
                         "1 own and deeper: 4, mmol/L",
                         "1 own and deeper: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
                         "1 reference deeper: 9 (!), mmol/L, 3.5 - 7.5"),
@@ -488,6 +499,22 @@ class LabTskViewTest {
                 strict(version, "unit-first").get(1));
     }
 
+    /** The page takes a no-break space out of a result, so that two numbers read as one: 1 2 as 12. */
+    @Test
+    void aNoBreakSpaceInAResultStays() throws Exception {
+        assertNull(LabTable.difference(baseline("case__8.0_text"), LabTskTable.strict(page(document("8.0", "text")))));
+        List<String> wanted = new java.util.ArrayList<>(published("9.0", "text"));
+        int at = wanted.indexOf("1 nbspname: 12, gL");
+        assertTrue(at >= 0, wanted.toString());
+        wanted.set(at, "1 nbspname: 1 2, gL");
+        // LabTable reads every white space alike.
+        assertEquals(
+                wanted,
+                strict("9.0", "text").stream()
+                        .map(l -> l.replace('\u00A0', ' '))
+                        .toList());
+    }
+
     /** A plain number written as text is compared with its range (product owner, 2026-12-22); the page compares none. */
     @ParameterizedTest
     @CsvSource(
@@ -522,9 +549,9 @@ class LabTskViewTest {
         }
     }
 
-    /** The unit 1 is no unit, as in the other lab tables drawn by script (lab correction 15), so its number is compared. */
+    /** The unit 1 beside a real one: 0.45 beside 40 - 50 % would read as 0.45 % (product owner, 2026-12-22). */
     @Test
-    void aResultWithTheUnitOneIsCompared() throws Exception {
+    void aNumberWithTheUnitOneIsNotComparedWithAnotherUnit() throws Exception {
         for (String version : VERSIONS) {
             // The published samples give the unit beside a text; here the result is one number with its unit.
             byte[] number = changed(
@@ -535,42 +562,108 @@ class LabTskViewTest {
                     "unit=\"%\"",
                     "value=\"21.0\" unit=\"1\"");
             assertEquals(
-                    "1 unit first: 21.0 (!), 1, 3.5 - 7.5",
+                    "1 unit first: 21.0 [võrdlemata: erinev ühik], 1, 3.5 - 7.5 mmol/L",
                     LabTskTable.lines(LabTskTable.strict(page(number))).get(1),
                     version);
         }
     }
 
-    /** One analysis with samples of two days has no one date to stand under, and one time of day more is the same day. */
+    /** Nobody can say of which day a result is; one time of day more is the same day. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
-    void anAnalysisWithSamplesOfTwoDaysIsRefused(String version) throws Exception {
-        String end = "</ext:productOf></ext:specimen>";
+    void anAnalysisWithSamplesOfTwoDaysHasTheWordsForItsDate(String version) throws Exception {
+        List<String> parted = List.of(
+                "# 03.04.2014 | VERI",
+                "1 sampled on the third: 2, mmol/L",
+                "# " + WORDS + " | VERI",
+                "1 sampled twice: 1, mmol/L");
+        assertEquals(parted, words(document(version, "two-specimens"), 1));
+        // In the other order of the samples the page is the same.
+        assertEquals(
+                parted,
+                words(
+                        bytes(string(document(version, "two-specimens"))
+                                .replace("201404010800", "FIRST")
+                                .replaceFirst("201404030800", "201404010800")
+                                .replace("FIRST", "201404030800")),
+                        1));
+        // Two such analyses are two groups, in the order of the document.
+        String twice = string(document(version, "two-specimens"));
+        int start = twice.lastIndexOf("<entry", twice.indexOf("sampled twice"));
+        int end = twice.indexOf("</entry>", start) + "</entry>".length();
+        String other = twice.substring(start, end).replace("sampled twice", "sampled again");
+        assertEquals(
+                List.of(
+                        "# 03.04.2014 | VERI",
+                        "1 sampled on the third: 2, mmol/L",
+                        "# " + WORDS + " | VERI",
+                        "1 sampled twice: 1, mmol/L",
+                        "# " + WORDS + " | VERI",
+                        "1 sampled again: 1, mmol/L"),
+                words(bytes(twice.substring(0, end) + other + twice.substring(end)), 2));
         String more = "</ext:productOf><ext:productOf><ext:process moodCode=\"EVN\"><ext:effectiveTime value=\"%s\"/>"
                 + "</ext:process></ext:productOf></ext:specimen>";
-        assertEquals(
-                strict(version, "unit-first"),
-                LabTskTable.lines(
-                        LabTskTable.strict(page(changed(version, "unit-first", end, more.formatted("201405161700"))))));
-        assertUnsafe(changed(version, "unit-first", end, more.formatted("201405170900")));
+        String last = "</ext:productOf></ext:specimen>";
+        List<String> one = strict(version, "unit-first");
+        assertEquals(one, words(changed(version, "unit-first", last, more.formatted("201405161700")), 0));
+        List<String> two = words(changed(version, "unit-first", last, more.formatted("201405170900")), 1);
+        assertEquals("# " + WORDS + " | VERI", two.get(0));
+        assertEquals(one.subList(1, one.size()), two.subList(1, two.size()));
     }
 
-    /** An analysis of two materials names both, once each: its result does not say which it comes from. */
+    /** The page takes no notice of a sample below the analysis, so its result stood under another day and material. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
-    void everyMaterialOfAnAnalysisIsNamed(String version) throws Exception {
+    void aSampleBelowTheAnalysisCounts(String version) throws Exception {
+        String at = "</observationRange></referenceRange>";
+        String sample = at + "<ext:specimen><ext:specimenNatural><ext:code code=\"%s\" displayName=\"%s\"/>"
+                + "</ext:specimenNatural><ext:productOf><ext:process moodCode=\"EVN\"><ext:effectiveTime value=\"%s\"/>"
+                + "</ext:process></ext:productOf></ext:specimen>";
+        List<String> one = strict(version, "unit-first");
+        String code =
+                string(document(version, "unit-first")).replaceFirst("(?s).*?<ext:code code=\"([^\"]*)\".*", "$1");
+        assertEquals(one, words(changed(version, "unit-first", at, sample.formatted(code, "Veri", "201405160700")), 0));
+        List<String> day = words(changed(version, "unit-first", at, sample.formatted(code, "Veri", "201405190700")), 0);
+        assertEquals("# 19.05.2014 | VERI", day.get(0));
+        assertEquals(one.subList(1, one.size()), day.subList(1, day.size()));
+        assertEquals(
+                "# 16.05.2014 | URIIN",
+                words(changed(version, "unit-first", at, sample.formatted("U", "Uriin", "")), 0)
+                        .get(0));
+    }
+
+    static String string(byte[] cda) {
+        return new String(cda, StandardCharsets.UTF_8);
+    }
+
+    static byte[] bytes(String cda) {
+        return cda.getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** A sample of two materials: its result does not say which it comes from, so the words stand for them. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void severalMaterialsHaveTheWords(String version) throws Exception {
         String end = "</ext:productOf></ext:specimen>";
         String more = end + "<ext:specimen><ext:specimenNatural><ext:code code=\"U\" displayName=\"%s\"/>"
                 + "</ext:specimenNatural></ext:specimen>";
         List<String> one = strict(version, "unit-first");
         assertEquals("# 16.05.2014 | VERI", one.get(0));
-        assertEquals(one, words(changed(version, "unit-first", end, more.formatted("veri")), 0));
-        List<String> both = words(changed(version, "unit-first", end, more.formatted("Uriin")), 0);
-        assertEquals("# 16.05.2014 | VERI, URIIN", both.get(0));
+        // The same one twice is one. Another code is another material, also under the same name.
+        String code =
+                string(document(version, "unit-first")).replaceFirst("(?s).*?<ext:code code=\"([^\"]*)\".*", "$1");
+        String same = more.replace("code=\"U\"", "code=\"" + code + "\"").formatted("veri");
+        assertEquals(one, words(changed(version, "unit-first", end, same), 0));
+        assertEquals(
+                "# 16.05.2014 | " + WORDS,
+                words(changed(version, "unit-first", end, more.formatted("veri")), 1)
+                        .get(0));
+        List<String> both = words(changed(version, "unit-first", end, more.formatted("Uriin")), 1);
+        assertEquals("# 16.05.2014 | " + WORDS, both.get(0));
         assertEquals(one.subList(1, one.size()), both.subList(1, both.size()));
-        // One with a code but no name has the words, beside the other and alone.
+        // One with a code but no name has them too, beside the other and alone.
         List<String> nameless = words(changed(version, "unit-first", end, more.replace(" displayName=\"%s\"", "")), 1);
-        assertEquals("# 16.05.2014 | VERI, " + WORDS, nameless.get(0));
+        assertEquals("# 16.05.2014 | " + WORDS, nameless.get(0));
         assertEquals(one.subList(1, one.size()), nameless.subList(1, nameless.size()));
         List<String> alone = words(changed(version, "unit-first", "displayName=\"Veri\"", ""), 1);
         assertEquals("# 16.05.2014 | " + WORDS, alone.get(0));
@@ -620,6 +713,38 @@ class LabTskViewTest {
                     lines.stream().filter(l -> l.contains("147")).findFirst().orElseThrow();
             assertTrue(line.contains("147 (!), mmol/L, negatiivne"), lines.toString());
             if (told != null) assertTrue(lines.toString().contains(told), lines.toString());
+        }
+    }
+
+    /**
+     * A reference written as text is compared where it can mean one thing, and a ratio with no text (product owner,
+     * 2026-12-23). The text beside a reference is no reference.
+     */
+    @ParameterizedTest
+    @CsvSource({
+        "ED 3.5 - 7.5,5.0,5.0",
+        "'ED 3,5–7,5',7.6,7.6 (!)",
+        "ED alla 5.0,4.8,4.8",
+        "ED alla 5.0,5.0,5.0 (!)",
+        "ED &lt;= 5,5.0,5.0",
+        "ED üle 60,59,59 (!)",
+        "ED kuni 5,9.0,9.0 [võrdlemata]",
+        "ED 7.5 - 3.5,9.0,9.0 [võrdlemata]",
+        "ED &lt; 40,1:80,1:80 [võrdlemata]",
+        "text alla 5.0,9.0,9.0"
+    })
+    void aReferenceWrittenAsTextIsCompared(String reference, String result, String shown) throws Exception {
+        String said = reference.substring(reference.indexOf(' ') + 1);
+        String own = range(
+                reference.startsWith("ED")
+                        ? "<value xsi:type=\"ED\">" + said + "</value>"
+                        : "<text>" + said + "</text>");
+        String value = result.contains(":")
+                ? "<value xsi:type=\"RTO\"><numerator value=\"1\"/><denominator value=\"80\"/></value>"
+                : pq(result, "mmol/L");
+        for (byte[] cda : both(observation("R", value + own), "")) {
+            List<String> lines = LabTskTable.lines(LabTskTable.strict(page(cda)));
+            assertTrue(lines.stream().anyMatch(l -> l.contains(": " + shown + ", ")), lines.toString());
         }
     }
 
@@ -682,16 +807,10 @@ class LabTskViewTest {
         return cda.getBytes(StandardCharsets.UTF_8);
     }
 
-    private static void assertUnsafe(byte[] cda) {
-        var refusal =
-                assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
-        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
-    }
-
     private static final String WORDS = StrictParts.Words.EST.part;
 
     /** The lines of the lab table of a page with this many parts that give way, the same on both descriptions. */
-    private static List<String> words(byte[] cda, int parts) {
+    static List<String> words(byte[] cda, int parts) {
         String xml = new String(cda, StandardCharsets.UTF_8);
         String version = xml.replaceFirst("(?s).*?Standards/([0-9.]+)/XSL/tsk.*", "$1");
         List<String> lines = null;
@@ -727,8 +846,8 @@ class LabTskViewTest {
     }
 
     /**
-     * The page shows "NaN.NaN.NaN" for the date, and joins the two numbers of "5, line break, 10" to 510. An analysis
-     * with samples of two days, and a number that the script reads in part, still refuse the document.
+     * The page shows "NaN.NaN.NaN" for the date, and joins the two numbers of "5, line break, 10" to 510. A number
+     * that the script reads in part has the words in its place.
      */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
@@ -737,10 +856,11 @@ class LabTskViewTest {
                 "# NaN.NaN.NaN | VERI", published(version, "refused-short-date").get(0));
         assertEquals(
                 "1 markup: 510", published(version, "refused-markup-in-result").get(1));
-        assertUnsafe(document(version, "refused-two-specimens"));
         String value = " value=\"4\" unit=\"mmol/L\"";
-        for (String number : List.of("3,5", "1 000"))
-            assertUnsafe(changed(version, "several-results", value, value.replace("4", number)));
+        for (String number : List.of("3,5", "1 000")) {
+            List<String> lines = words(changed(version, "several-results", value, value.replace("4", number)), 1);
+            assertTrue(lines.stream().noneMatch(l -> l.contains(number)), lines.toString());
+        }
     }
 
     @Test

@@ -53,8 +53,14 @@ class LabViewEquivalenceTest {
     private static Templates driver;
     /** The module of the 8.0 entries, whose lab script and template are older. */
     private static Templates driver80;
-    /** The module with a refusal that nothing catches, so that a test reads its reason. */
+    /** The modules with a refusal that nothing catches, so that a test reads its reason. */
     private static Templates reasons;
+
+    private static Templates reasonsAnswer;
+    /** The module of the referral answers, whose lab script and template are their own. */
+    private static Templates driverAnswer;
+    /** The module of the birth summaries, whose template draws the section its caller names. */
+    private static Templates driverBirth;
 
     private static Map<String, String[]> expected;
 
@@ -71,19 +77,35 @@ class LabViewEquivalenceTest {
         }
         driver = driver("strict/labs.xsl");
         driver80 = driver("strict/labs-8.0.xsl");
-        reasons = driver("strict/labs.xsl", """
+        String uncaught = """
                 <xsl:function name="fl:refuse" xmlns:fl="urn:forge-strict:labs">
                   <xsl:param name="reason"/>
                   <xsl:sequence select="error(QName('urn:forge-strict', 'forge:REASON'), $reason)"/>
                 </xsl:function>
-                """);
+                """;
+        reasons = driver("strict/labs.xsl", uncaught, ANALYSES);
+        reasonsAnswer = driver("strict/labs-answer.xsl", uncaught, ANSWERS);
+        driverAnswer = driver("strict/labs-answer.xsl", "", ANSWERS);
+        driverBirth = driver("strict/labs-birth.xsl", "", """
+                <xsl:call-template name="Analüüsid">
+                  <xsl:with-param name="title">Ema laboratoorsed uuringud</xsl:with-param>
+                  <xsl:with-param name="type">MANA</xsl:with-param>
+                </xsl:call-template>
+                <xsl:call-template name="Analüüsid">
+                  <xsl:with-param name="title">Vastsündinu laboratoorsed uuringud</xsl:with-param>
+                  <xsl:with-param name="type">BANA</xsl:with-param>
+                </xsl:call-template>""");
     }
+
+    private static final String ANALYSES = "<xsl:call-template name=\"Analüüsid\"/>";
+    private static final String ANSWERS = "<xsl:call-template name=\"LaboratoorsedUuringud\"/>";
 
     private static Templates driver(String module) throws Exception {
-        return driver(module, "");
+        return driver(module, "", ANALYSES);
     }
 
-    private static Templates driver(String module, String override) throws Exception {
+    /** The module with this declaration over its own, drawing what these instructions call. */
+    private static Templates driver(String module, String override, String calls) throws Exception {
         String labs = LabViewEquivalenceTest.class
                 .getResource(CdaStylesheets.XSL_ROOT + module)
                 .toString();
@@ -97,10 +119,10 @@ class LabViewEquivalenceTest {
                        which a 9.0 pre-line cell would show as a line break. -->
                   <xsl:output method="html" version="5.0" encoding="UTF-8" indent="no"/>
                   <xsl:template match="/">
-                    <html><body><xsl:for-each select="*"><xsl:call-template name="Analüüsid"/></xsl:for-each></body></html>
+                    <html><body><xsl:for-each select="*">%s</xsl:for-each></body></html>
                   </xsl:template>
                 </xsl:stylesheet>
-                """.formatted(labs, override);
+                """.formatted(labs, override, calls);
         TransformerFactoryImpl factory = new TransformerFactoryImpl();
         factory.setErrorListener(SILENT);
         factory.getConfiguration().setErrorReporterFactory(config -> error -> {});
@@ -115,7 +137,11 @@ class LabViewEquivalenceTest {
     record Outcome(String html, String refusal) {}
 
     static Outcome run(byte[] cda) throws TransformerException {
-        return run(names(cda, "/8.0/") ? driver80 : driver, cda);
+        return run(
+                names(cda, ANSWER)
+                        ? driverAnswer
+                        : names(cda, "/synniepikriis.xsl") ? driverBirth : names(cda, "/8.0/") ? driver80 : driver,
+                cda);
     }
 
     private static Outcome run(Templates module, byte[] cda) throws TransformerException {
@@ -138,13 +164,16 @@ class LabViewEquivalenceTest {
         return new Outcome(out.toString().replace(PLACE, LabTable.WORDS), null);
     }
 
-    /** Whether the document names a stylesheet of this version ({@code /8.0/}). */
+    private static final String ANSWER = "/vastusSaatekirjale.xsl";
+
+    /** Whether the document names a stylesheet with this in its address ({@code /8.0/}). */
     private static boolean names(byte[] cda, String version) {
         Matcher m = STYLESHEET.matcher(new String(cda, 0, Math.min(cda.length, 4096), StandardCharsets.UTF_8));
         return m.find() && m.group(1).contains(version);
     }
 
     static List<String> prelineClasses(byte[] cda) {
+        if (names(cda, ANSWER)) return List.of("analyse-result-3", "analyse-remark", "text-content");
         return names(cda, "/9.0/") ? List.of("analyse-result-3", "analyse-remark") : List.of();
     }
 
@@ -165,7 +194,7 @@ class LabViewEquivalenceTest {
         ObjectMapper json = new ObjectMapper();
         Map<String, Path> documents = documents();
         List<String> failures = new ArrayList<>();
-        int matched = 0, unshown = 0, refused = 0, skipped = 0, corrected = 0;
+        int matched = 0, unshown = 0, skipped = 0, corrected = 0;
         List<Path> baselines;
         try (Stream<Path> files = Files.list(baseline)) {
             baselines =
@@ -187,17 +216,11 @@ class LabViewEquivalenceTest {
             Outcome outcome = run(cda);
             JsonNode page = json.readTree(file.toFile());
             if (expectation[1].equals("part")) {
-                String reason = run(reasons, cda).refusal();
+                String reason =
+                        run(names(cda, ANSWER) ? reasonsAnswer : reasons, cda).refusal();
                 if (reason == null || !reason.contains(expectation[2]))
                     failures.add(name + ": expected the reason '" + expectation[2] + "', got '" + reason + "'");
                 unshown++;
-            }
-            if (expectation[1].equals("refuse")) {
-                if (outcome.refusal() == null || !outcome.refusal().contains(expectation[2]))
-                    failures.add(
-                            name + ": expected the refusal '" + expectation[2] + "', got '" + outcome.refusal() + "'");
-                else refused++;
-                continue;
             }
             if (outcome.refusal() != null) {
                 failures.add(name + ": refused: " + outcome.refusal());
@@ -210,10 +233,10 @@ class LabViewEquivalenceTest {
             else matched++;
         }
         System.out.printf(
-                "lab view: %d matched (%d of them with a declared correction), %d with a part that cannot be shown, %d refused, %d skipped%n",
-                matched, corrected, unshown, refused, skipped);
+                "lab view: %d matched (%d of them with a declared correction), %d with a part that cannot be shown, %d skipped%n",
+                matched, corrected, unshown, skipped);
         assertTrue(failures.isEmpty(), failures.size() + " document(s) differ:\n" + String.join("\n\n", failures));
-        assertTrue(matched > 0 && unshown > 0 && refused > 0 && corrected > 0, "the comparison examined nothing");
+        assertTrue(matched > 0 && unshown > 0 && corrected > 0, "the comparison examined nothing");
     }
 
     /**
@@ -284,11 +307,10 @@ class LabViewEquivalenceTest {
                 outcome = ex.getMessage();
             }
             outcomes.merge(outcome, 1, Integer::sum);
-            boolean refused = expectation[1].equals("refuse");
             if (outcome.equals("UNSUPPORTED_STYLESHEET")) {
                 if (name.startsWith("case__")) failures.add(name + ": every case is in a pilot frame");
-            } else if (refused ? !outcome.equals("UNSAFE_FIDELITY") : !outcome.startsWith("rendered")) {
-                failures.add(name + ": " + outcome + " where the lab module " + (refused ? "refuses" : "draws"));
+            } else if (!outcome.startsWith("rendered")) {
+                failures.add(name + ": " + outcome + " where the lab module draws");
             }
         }
         System.out.println("strict lab view: " + outcomes);
@@ -328,14 +350,14 @@ class LabViewEquivalenceTest {
             assertTrue(Files.exists(baseline.resolve(entry.getKey() + ".json")), entry.getKey() + " has no baseline");
             String[] line = entry.getValue();
             assertTrue(
-                    List.of("part", "refuse", "correct", "skip").contains(line[1]),
+                    List.of("part", "correct", "match", "skip").contains(line[1]),
                     entry.getKey() + ": unknown outcome " + line[1]);
             assertTrue(
                     (line.length == 3 && !line[1].equals("part"))
                             || (line.length == 4 && line[1].equals("part") && line[3].contains("unshown"))
                             || (line.length == 4
                                     && line[3].matches("wrapped [1-9][0-9]*")
-                                    && line[1].equals("correct")),
+                                    && List.of("correct", "match").contains(line[1])),
                     entry.getKey()
                             + ": a reason is required, a part names its cells, and the only option is wrapped N");
             if (List.of("part", "correct").contains(line[1])) {
@@ -363,9 +385,9 @@ class LabViewEquivalenceTest {
         }
     }
 
-    /** A plain number written as text is compared, so a bound that the script reads only in part refuses it too. */
+    /** A plain number written as text is compared, so beside a bound that the script reads only in part it gives way too. */
     @Test
-    void aTextComparedWithABoundReadInPartIsRefused() throws Exception {
+    void aTextComparedWithABoundReadInPartGivesWay() throws Exception {
         String document = Files.readString(documents().get("case__twin-number-in-part"));
         String text = document.replaceFirst(
                 "<value xsi:type=\"PQ\" value=\"3.2\"[^>]*/>", "<value xsi:type=\"ST\">3.2</value>");
@@ -374,8 +396,7 @@ class LabViewEquivalenceTest {
         assertTrue(shown.html().contains("<strong>3.2</strong> (!)"), "below its range");
         String comma = text.replace("value=\"3.5\"", "value=\"3,5\"");
         assertTrue(!comma.equals(text), "the case has the bound");
-        String refusal = run(comma.getBytes(StandardCharsets.UTF_8)).refusal();
-        assertTrue(refusal != null && refusal.contains("a result or a bound that is not a plain number"), refusal);
+        givesWay(comma.getBytes(StandardCharsets.UTF_8), "3.2");
     }
 
     /** Two units beside one result written as text: nobody can say which is its own, and only that cell gives way. */
@@ -470,19 +491,22 @@ class LabViewEquivalenceTest {
 
     /** A result between the part of a bound that is read and the whole of it would have the wrong mark, or none. */
     @Test
-    void aBoundOnOneSideThatIsReadInPartIsRefused() throws Exception {
+    void aResultBesideOneBoundReadInPartGivesWay() throws Exception {
         for (String[] side : new String[][] {{"low", "3,5", "3.2"}, {"high", "5,1", "5.05"}})
             for (String result : List.of(
                     "<value xsi:type=\"PQ\" value=\"" + side[2] + "\"/>",
                     "<value xsi:type=\"ST\">" + side[2] + "</value>")) {
                 String values = result + "<referenceRange><observationRange><value xsi:type=\"IVL_PQ\"><" + side[0]
                         + " value=\"" + side[1] + "\"/></value></observationRange></referenceRange>";
-                String refusal =
-                        run(withEntry(atEachLevel("completed", values).get(0))).refusal();
-                assertTrue(
-                        refusal != null && refusal.contains("a result or a bound that is not a plain number"),
-                        values + refusal);
+                givesWay(withEntry(atEachLevel("completed", values).get(0)), side[2]);
             }
+    }
+
+    /** The one result has the words for that reason, and the page is drawn. */
+    private static void givesWay(byte[] cda, String result) throws Exception {
+        String html = run(cda).html();
+        assertTrue(html != null && !html.contains("<strong>" + result), html);
+        assertEquals(1, LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())));
     }
 
     /** The published health certificates write a result of a sub-analysis into it, as a text and a value for its unit. */
@@ -499,6 +523,239 @@ class LabViewEquivalenceTest {
         String html = run(withEntry(entry)).html();
         assertTrue(html.contains("<strong>21.0</strong> (!)"), html);
         assertEquals(0, LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())));
+    }
+
+    private static final String CODE = "<code code=\"X\" displayName=\"NAME\"/>";
+
+    private static String observation(String name, String content) {
+        return "<entryRelationship><observation>" + CODE.replace("NAME", name) + content
+                + "</observation></entryRelationship>";
+    }
+
+    private static String procedure(String name, String content) {
+        return "<procedure>" + CODE.replace("NAME", name) + "<statusCode code=\"completed\"/>" + content
+                + "</procedure>";
+    }
+
+    private static String number(String value) {
+        return "<value xsi:type=\"PQ\" value=\"" + value + "\" unit=\"g/L\"/>";
+    }
+
+    private static String sampled(String day) {
+        return "<ext:specimen><ext:productOf><ext:process><ext:effectiveTime value=\"" + day
+                + "0900\"/></ext:process></ext:productOf></ext:specimen>";
+    }
+
+    /** The cells of the rows of a lab section with this analysis alone, or the refusal. */
+    private static List<List<String>> rows(String analysis) throws Exception {
+        var outcome = run(withEntry("<entry typeCode=\"COMP\">" + analysis + "</entry>"));
+        if (outcome.refusal() != null) return List.of(List.of(outcome.refusal()));
+        return Jsoup.parse(outcome.html()).select("table tr:has(> td)").stream()
+                .map(row -> row.select("> td").eachText())
+                .toList();
+    }
+
+    private static final String DAY = "<effectiveTime value=\"201405161030\"/>";
+
+    /** The page draws the sub-analyses that are procedures, and leaves out the others beside them. */
+    @Test
+    void aSubAnalysisOfEitherKindHasARow() throws Exception {
+        String inner = procedure("esimene", observation("tulemus", number("92.2")));
+        String one = "<entryRelationship>" + inner + "</entryRelationship>", two = observation("teine", number("93.3"));
+        for (String both : List.of(one + two, two + one)) {
+            var rows = rows(procedure("paneel", DAY + both));
+            assertEquals(3, rows.size(), rows.toString());
+            int first = both.startsWith("<entryRelationship><procedure>") ? 1 : 2;
+            assertTrue(rows.get(first).containsAll(List.of("esimene: tulemus", "92.2")), rows.toString());
+            assertTrue(rows.get(3 - first).containsAll(List.of("teine", "93.3")), rows.toString());
+        }
+    }
+
+    /** A result where the page never looks has the words, and those beside it stay. */
+    @Test
+    void aResultThatNoRowReadsHasTheWords() throws Exception {
+        String good = observation("hea", number("77.7")), lost = observation("kadunud", number("93.3"));
+        String deep = lost;
+        for (int i = 0; i < 3; i++) deep = "<entryRelationship>" + procedure("samm", deep) + "</entryRelationship>";
+        for (String place : List.of(
+                "<entryRelationship><act>" + lost + "</act></entryRelationship>",
+                "<entryRelationship><organizer><component>" + lost.replaceAll("</?entryRelationship>", "")
+                        + "</component></organizer></entryRelationship>",
+                deep)) {
+            String page = rows(procedure("paneel", DAY + good + place)).toString();
+            assertTrue(page.contains("77.7") && !page.contains("93.3") && page.contains(LabTable.WORDS), page);
+        }
+        String page = rows(procedure("paneel", DAY + good)).toString();
+        assertTrue(!page.contains(LabTable.WORDS), page);
+    }
+
+    /** One cell cannot say which of two values belongs to which name. */
+    @Test
+    void resultsWithNamesOfTheirOwnHaveARowEach() throws Exception {
+        String two = observation("DX", number("92.2")) + observation("EX", number("4.4"));
+        for (String analysis : List.of(
+                procedure(
+                        "PX",
+                        DAY + "<entryRelationship><observation><code code=\"ANA\"/>" + two
+                                + "</observation></entryRelationship>"),
+                procedure("paneel", DAY + observation("PX", two)),
+                procedure(
+                        "paneel",
+                        DAY + "<entryRelationship>"
+                                + procedure(
+                                        "samm", "<entryRelationship>" + procedure("PX", two) + "</entryRelationship>")
+                                + "</entryRelationship>"))) {
+            var rows = rows(analysis);
+            assertTrue(rows.stream().anyMatch(r -> r.containsAll(List.of("PX: DX", "92.2"))), rows.toString());
+            assertTrue(rows.stream().anyMatch(r -> r.containsAll(List.of("PX: EX", "4.4"))), rows.toString());
+            // The same name is no difference, nor is that of the analysis.
+            var same = rows(analysis.replace("\"EX\"", "\"DX\""));
+            assertEquals(rows.size() - 1, same.size(), same.toString());
+        }
+    }
+
+    /** The unit of a coded result stands beside it, and "1" beside a text is none. */
+    @Test
+    void aValueWithAUnitAloneIsNoResult() throws Exception {
+        String coded = "<value xsi:type=\"CD\" code=\"POS\" displayName=\"positiivne\"/>",
+                text = "<value xsi:type=\"ED\">21.0</value>";
+        for (String[] pair :
+                new String[][] {{coded, "%", "positiivne"}, {coded, "1", "positiivne"}, {text, "1", "21.0"}})
+            for (String entry :
+                    atEachLevel("completed", pair[0] + "<value xsi:type=\"PQ\" unit=\"" + pair[1] + "\"/>")) {
+                var body = Jsoup.parse(run(withEntry(entry)).html()).body();
+                assertEquals(0, LabTable.unshown(LabTable.fromStrict(body, List.of())), entry);
+                var row = body.select("tr:has(> td:containsOwn(uuritav)) > td").eachText();
+                assertTrue(row.contains(pair[2]), row + entry);
+                if (pair[1].equals("%")) assertTrue(row.contains("%"), row + entry);
+            }
+    }
+
+    /** An analysis without any time says so, in the language of the document. */
+    @Test
+    void anAnalysisWithoutAnyDateSaysThatNoneIsRecorded() throws Exception {
+        String cda = new String(
+                withEntry("<entry typeCode=\"COMP\">" + days(new String[] {"", "", ""}) + "</entry>"),
+                StandardCharsets.UTF_8);
+        for (String[] language : new String[][] {
+            {"EST", "[ei ole märgitud]"},
+            {"rus", "[не указано]"},
+            {"ENG", "[not recorded]"},
+            {"FIN", "[ei ole märgitud]"}
+        }) {
+            String own = cda.replaceFirst("<languageCode[^>]*/>", "<languageCode code=\"" + language[0] + "\"/>");
+            assertTrue(own.contains("<languageCode code=\"" + language[0] + "\"/>"));
+            String text = Jsoup.parse(run(own.getBytes(StandardCharsets.UTF_8)).html())
+                    .text();
+            assertTrue(text.contains("Proovi kuupäev: " + language[1]), language[0] + " " + text);
+        }
+    }
+
+    /** The heading of a group has one date, and every result below it is of that day. */
+    @Test
+    void eachResultStandsUnderItsOwnDay() throws Exception {
+        String own = sampled("20140516"), split = "[16.05.2014 93.3, 14.05.2014 92.2 94.4]";
+        for (String[] analysis : new String[][] {
+            // Samples below: of another day than the analysis, or of two days.
+            {own, sampled("20140514"), sampled("20140516"), split},
+            {DAY, sampled("20140514"), "", split},
+            {"", sampled("20140514"), sampled("20140516"), split},
+            {"", sampled("20140514"), "", "[14.05.2014 92.2 94.4, [ei ole märgitud] 93.3]"},
+            // No sample at all: parts of two days.
+            {"", time("20140514"), time("20140516"), split},
+            // The day of one part is not that of another without any.
+            {"", "", time("20140516"), "[16.05.2014 93.3, 14.05.2014 94.4, [ei ole märgitud] 92.2]"},
+            // Two samples in one place: the words, after another analysis.
+            {own + sampled("20140514"), "", "", "[14.05.2014 94.4, " + LabTable.WORDS + " 92.2 93.3]"}
+        }) {
+            String both = days(analysis)
+                    + "</entry><entry typeCode=\"COMP\">"
+                    + procedure("muu", sampled("20140514") + observation("muu tulemus", number("94.4")));
+            var page = Jsoup.parse(run(withEntry("<entry typeCode=\"COMP\">" + both + "</entry>"))
+                            .html())
+                    .body();
+            assertEquals(
+                    analysis[3],
+                    LabTable.fromStrict(page, List.of()).get(0).groups().stream()
+                            .map(g -> g.date()
+                                    + Stream.of("92.2", "93.3", "94.4")
+                                            .filter(g.rows().toString()::contains)
+                                            .map(v -> " " + v)
+                                            .collect(java.util.stream.Collectors.joining()))
+                            .toList()
+                            .toString(),
+                    String.join(" ", analysis));
+        }
+        for (String[] analysis : new String[][] {
+            {own, sampled("20140516").replace("0900", "1200"), ""},
+            {own, "<effectiveTime value=\"201405170900\"/>", ""},
+            {DAY, sampled("20140516"), sampled("20140516")},
+            // One day of samples below is the day, whatever the analysis or its results say.
+            {"", sampled("20140516"), sampled("20140516")},
+            {time("20140513"), sampled("20140516"), sampled("20140516")},
+            {"", sampled("20140516") + time("20140517"), sampled("20140516") + time("20140518")},
+            // Without a sample the time of the analysis is the heading, else the one day of its parts.
+            {DAY, time("20140514"), time("20140515")},
+            {"", time("20140516"), time("20140516")}
+        }) {
+            String html = run(withEntry("<entry typeCode=\"COMP\">" + days(analysis) + "</entry>"))
+                    .html();
+            var group = LabTable.fromStrict(Jsoup.parse(html).body(), List.of())
+                    .get(0)
+                    .groups();
+            assertEquals(1, group.size());
+            assertEquals("16.05.2014", group.get(0).date(), String.join(" ", analysis));
+            String page = group.get(0).rows().toString();
+            assertTrue(page.contains("92.2") && page.contains("93.3"), page);
+        }
+        // Two such analyses have a group each: nothing says that their results are of one day.
+        String unsure = days(new String[] {sampled("20140514") + sampled("20140516"), "", ""});
+        String two = run(withEntry("<entry typeCode=\"COMP\">" + unsure + "</entry><entry typeCode=\"COMP\">"
+                        + unsure.replace("92.2", "94.4") + "</entry>"))
+                .html();
+        var groups =
+                LabTable.fromStrict(Jsoup.parse(two).body(), List.of()).get(0).groups();
+        assertEquals(
+                List.of(LabTable.WORDS, LabTable.WORDS),
+                groups.stream().map(LabTable.Group::date).toList());
+        assertTrue(groups.get(0).rows().toString().contains("92.2"), "in the order of the document");
+        // The nearest sample is the result's own, whatever the step between says.
+        String between = procedure(
+                "paneel",
+                own + "<entryRelationship>"
+                        + procedure(
+                                "samm",
+                                sampled("20140514") + "<entryRelationship>"
+                                        + procedure(
+                                                "aine", sampled("20140516") + observation("tulemus", number("92.2")))
+                                        + "</entryRelationship>")
+                        + "</entryRelationship>");
+        assertTrue(rows(between).toString().contains("92.2"), rows(between).toString());
+        String apart = run(withEntry("<entry typeCode=\"COMP\">"
+                        + between.replaceFirst("(?s)(?<step>aine.*?)20140516", "${step}20140514") + "</entry>"))
+                .html();
+        assertEquals(
+                "14.05.2014",
+                LabTable.fromStrict(Jsoup.parse(apart).body(), List.of())
+                        .get(0)
+                        .groups()
+                        .get(0)
+                        .date());
+        // One without a result has none that could stand under a wrong date.
+        String page = rows(procedure(
+                        "paneel", own + observation("hea", number("92.2")) + observation("tühi", sampled("20140514"))))
+                .toString();
+        assertTrue(page.contains("92.2"), page);
+    }
+
+    private static String time(String day) {
+        return "<effectiveTime value=\"" + day + "0900\"/>";
+    }
+
+    private static String days(String[] of) {
+        return procedure(
+                "paneel",
+                of[0] + observation("esimene", of[1] + number("92.2")) + observation("teine", of[2] + number("93.3")));
     }
 
     /** The words for a result in another unit: Estonian, unless the document is Russian or English. */
@@ -541,9 +798,12 @@ class LabViewEquivalenceTest {
         String labs = Files.readString(Path.of(LabViewEquivalenceTest.class
                 .getResource(CdaStylesheets.XSL_ROOT + "strict/labs.xsl")
                 .toURI()));
+        // The answers' module reads the document itself where its script differs.
+        labs += Files.readString(Path.of(LabViewEquivalenceTest.class
+                .getResource(CdaStylesheets.XSL_ROOT + "strict/labs-answer.xsl")
+                .toURI()));
         java.util.Set<String> module = new java.util.TreeSet<>();
-        Matcher literal =
-                Pattern.compile("fl:refuse(?:-document)?\\('([^']*)'\\)").matcher(labs);
+        Matcher literal = Pattern.compile("fl:refuse\\('([^']*)'\\)").matcher(labs);
         while (literal.find()) module.add(literal.group(1));
         // fl:single names what there are several of; its one refusal builds the reason around that name.
         assertTrue(
@@ -555,12 +815,11 @@ class LabViewEquivalenceTest {
             assertTrue(what.matches("'[^']+'"), "fl:single's second argument is a literal: " + what);
             module.add("several " + what.substring(1, what.length() - 1) + " where the script reads one");
         }
-        assertEquals(19, module.size(), "the module's reasons: " + module);
+        assertEquals(20, module.size(), "the module's reasons: " + module);
 
         java.util.Set<String> cased = new java.util.TreeSet<>();
-        for (String[] line : expected.values()) if (List.of("part", "refuse").contains(line[1])) cased.add(line[2]);
-        assertEquals(
-                module, cased, "every reason has a part or a refuse line naming it whole, and no line names another");
+        for (String[] line : expected.values()) if (line[1].equals("part")) cased.add(line[2]);
+        assertEquals(module, cased, "every reason has a part line naming it whole, and no line names another");
 
         Path spec = Path.of(System.getProperty("forge.cda.reference")).getParent();
         List<String> lines = Files.readAllLines(spec.resolve("PROVENANCE-AND-FIDELITY.md"));
@@ -584,12 +843,8 @@ class LabViewEquivalenceTest {
             for (String name : named) {
                 String[] line = expected.get("case__" + name);
                 assertTrue(
-                        line != null && List.of("part", "refuse").contains(line[1]) && line[2].equals(reasons.get(0)),
-                        name + " has a part or a refusal for " + reasons.get(0) + " in expected.tsv");
-                if (line[1].equals("refuse")) {
-                    assertTrue(cells[5].contains("the document is refused"), name);
-                    continue;
-                }
+                        line != null && line[1].equals("part") && line[2].equals(reasons.get(0)),
+                        name + " has a part for " + reasons.get(0) + " in expected.tsv");
                 for (String cell : List.of("result", "reference", "time", "table"))
                     if (line[3].matches(".*unshown.*\\b" + cell + "\\b.*"))
                         assertTrue(cells[5].contains(cell), name + ": the table names the " + cell);

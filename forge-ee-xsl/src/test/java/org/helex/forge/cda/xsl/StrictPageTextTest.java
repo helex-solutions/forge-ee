@@ -73,7 +73,8 @@ class StrictPageTextTest {
                 }
             assertTrue(pieces.size() > 20, page.name() + ": the baseline holds a page");
             Map<String, String> declared = pages.missing.getOrDefault(page.entry(), Map.of());
-            for (String piece : absent(pieces, Jsoup.parse(result.html()).body().text())) {
+            for (String piece :
+                    absent(pieces, unraised(Jsoup.parse(result.html()).body().text(), pieces))) {
                 String line = declared.keySet().stream()
                         .filter(text -> covers(text, piece))
                         .findFirst()
@@ -86,6 +87,28 @@ class StrictPageTextTest {
             for (String text : texts) failures.add(entry + ": declared missing, but is not: " + text);
         });
         assertTrue(failures.isEmpty(), failures.size() + " difference(s):\n" + String.join("\n", failures));
+    }
+
+    /**
+     * The text with the raised and lowered characters that stand for a lost mark (HTML policy rule 33) as the published
+     * page has them. Those that the published page has itself stay, so that neither can stand for the other there.
+     */
+    static String unraised(String text, List<String> published) {
+        String raised = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉₊₋", plain = "0123456789+-0123456789+-";
+        StringBuilder out = new StringBuilder(text);
+        for (int i = 0; i < out.length(); i++) {
+            int at = raised.indexOf(out.charAt(i));
+            if (at >= 0 && published.stream().noneMatch(p -> p.indexOf(raised.charAt(at)) >= 0))
+                out.setCharAt(i, plain.charAt(at));
+        }
+        return out.toString();
+    }
+
+    @Test
+    void onlyARaisedOrLoweredCharacterOfOursIsTheSameText() {
+        assertEquals("109/L H2O", unraised("10⁹/L H₂O", List.of("109/L")));
+        assertEquals("10⁹/L", unraised("10⁹/L", List.of("10⁹/L")));
+        assertEquals(List.of("109/L"), absent(List.of("109/L"), unraised("108/L 10½/L", List.of("109/L"))));
     }
 
     private static boolean covers(String declared, String piece) {
@@ -129,9 +152,12 @@ class StrictPageTextTest {
         return -1;
     }
 
-    /** White space as the capture writes it: Python's split() takes a no-break space for a space, as here. */
+    /**
+     * White space as the capture writes it: Python's split() takes a no-break space for a space, as here. The parser
+     * that reads the strict page leaves out soft hyphens, which the page itself keeps.
+     */
     private static String spaced(String text) {
-        return text.replaceAll("[\\s\\p{Z}]+", " ").strip();
+        return text.replace("\u00ad", "").replaceAll("[\\s\\p{Z}]+", " ").strip();
     }
 
     @Test

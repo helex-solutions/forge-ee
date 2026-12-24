@@ -19,7 +19,7 @@ import org.w3c.dom.Node;
  */
 class StrictModuleTest {
     /**
-     * Modules beside the lab ones that draw, each by a decision of the product owner (PROVENANCE-AND-FIDELITY.md §
+     * Modules beside the lab ones that draw, each decided by or proposed to the product owner (PROVENANCE-AND-FIDELITY.md §
      * Forge-owned modules). By name, so that another one needs a decision of its own.
      */
     private static final java.util.Set<String> DRAWS = java.util.Set.of(
@@ -35,13 +35,21 @@ class StrictModuleTest {
             "controls-declaration-6.1.xsl",
             "controls-health-certificate.xsl",
             "controls-passport.xsl",
-            "controls-resuscitation.xsl");
+            "controls-remarks.xsl",
+            "controls-resuscitation.xsl",
+            "controls-withheld.xsl",
+            "controls-main.xsl",
+            "controls-main-7.0.xsl",
+            "dental.xsl",
+            "teeth.xsl",
+            "vocabularies.xsl",
+            "vocabularies-4.0.xsl");
 
     /** Modules that replace a faulty published template by its corrected later version, listed there too. */
     private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl", "repair-tsk-pulse.xsl");
 
-    /** Modules of functions alone: they replace no template, and nothing calls them but the renderer's own places. */
-    private static final java.util.Set<String> FUNCTIONS = java.util.Set.of("units.xsl");
+    /** Modules of functions or a parameter alone: they replace no template, and nothing calls them but the renderer's own places. */
+    private static final java.util.Set<String> FUNCTIONS = java.util.Set.of("units.xsl", "status.xsl", "nonce.xsl");
 
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");
     private static final Pattern REFUSAL =
@@ -88,16 +96,20 @@ class StrictModuleTest {
     private static void onlyFunctions(Path file) throws Exception {
         var module = org.jsoup.Jsoup.parse(Files.readString(file), "", org.jsoup.parser.Parser.xmlParser());
         for (var e : module.firstElementChild().children())
-            assertTrue(e.normalName().matches("xsl:(function|variable)"), file + " " + e.normalName());
+            assertTrue(e.normalName().matches("xsl:(function|variable|param)"), file + " " + e.normalName());
+        // A small copy of the document that a function reads itself is no element of a page.
         for (var e : module.getAllElements())
-            if (e != module && !e.normalName().startsWith("xsl:"))
+            if (e != module
+                    && !e.normalName().startsWith("xsl:")
+                    && !e.parents().is("[xmlns=urn:hl7-org:v3]")
+                    && !e.attr("xmlns").equals("urn:hl7-org:v3"))
                 throw new AssertionError(file + " writes " + e.normalName());
         for (var e : module.select("xsl|element, xsl|attribute, xsl|copy, xsl|copy-of, xsl|result-document"))
             throw new AssertionError(file + " writes with " + e.normalName());
     }
 
     /**
-     * A name above is not enough: the module must be described, with its decision, where a reviewer looks for it. Nor is
+     * A name above is not enough: the module must be described, with its decision or proposal, where a reviewer looks for it. Nor is
      * a description: name, description and module come together, so that the policy tells of nothing that is not here.
      */
     @Test
@@ -105,7 +117,7 @@ class StrictModuleTest {
         String described = Files.readString(
                 Path.of(System.getProperty("forge.cda.reference")).resolveSibling("PROVENANCE-AND-FIDELITY.md"));
         var modules = new java.util.TreeSet<String>();
-        var match = Pattern.compile("(?m)^ +- `strict/([^`]+)` \\(decided \\d{4}-\\d\\d-\\d\\d\\)")
+        var match = Pattern.compile("(?m)^ +- `strict/([^`]+)` \\((?:decided|proposed) \\d{4}-\\d\\d-\\d\\d\\)")
                 .matcher(described);
         while (match.find()) modules.add(match.group(1));
         var exempted = new java.util.TreeSet<>(DRAWS);

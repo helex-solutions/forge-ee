@@ -1,0 +1,80 @@
+# 5.1/hambastaatus.xsl strict classification, proposed 2026-12-23 for the owner's approval with the pull request that adds it. The page loads the pictures of its teeth with a
+# script and places them with CSS; strict/dental.xsl does both.
+entry	5.1/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
+module	strict/dental.xsl	forge-owned: strict/controls-main.xsl for these pages; the pictures of the teeth, which the page loads with a script, their places as a table, and the table of the work done
+hide	class	show-in-print
+hide	class	show-row-in-print
+hide	id	print-select
+hide	class	regular-checkbox
+hide	class	print-checkbox
+hide	id	combined-table
+hide	class	openable
+hide	class	helper
+site	5.1/hambastaatus.xsl	30	meta	DROP	page metadata
+site	5.1/hambastaatus.xsl	31	script	DROP	page script; strict output runs no script
+site	5.1/hambastaatus.xsl	317	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	5.1/hambastaatus.xsl	320	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	5.1/hambastaatus.xsl	347	div	DROP	side bar: section navigation menu and print menu
+site	5.1/hambastaatus.xsl	363	div	DROP	print options panel: print checkboxes and print button
+site	5.1/hambastaatus.xsl	380	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	475	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	491	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	515	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	540	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	563	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	588	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	613	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	616	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	749	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	775	div	KEEP	empty place that the page fills while the chart is fixed on the screen
+site	5.1/hambastaatus.xsl	979	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1018	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	1052	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1052	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1054	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1054	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1060	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1198	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1216	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	1220	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1220	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1221	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1221	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1225	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1232	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1301	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	1334	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1334	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1338	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1411	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	1445	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1445	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1447	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1447	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1453	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1591	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1612	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1629	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1701	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	1735	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1735	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1737	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1737	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1743	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1881	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1899	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	5.1/hambastaatus.xsl	1903	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1903	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1904	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1904	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.1/hambastaatus.xsl	1908	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1915	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1947	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1964	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1981	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	1998	div	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	2021	tr	KEEP	content the screen view shows only in print or on click
+site	5.1/hambastaatus.xsl	2076	div	KEEP	content the screen view shows only in print or on click
+site	strict/dental.xsl	57	img	IMAGE	published picture of the tooth, from strict/teeth.xsl
+site	strict/dental.xsl	269	img	IMAGE	place of the picture of the whole mouth beside work
+site	strict/dental.xsl	272	img	IMAGE	place of the picture of a tooth beside its work

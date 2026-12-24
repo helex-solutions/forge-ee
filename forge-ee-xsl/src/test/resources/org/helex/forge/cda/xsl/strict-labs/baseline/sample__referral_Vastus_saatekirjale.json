@@ -1,20 +1,16 @@
 {
- "chrome": "Google Chrome 159.0.8154.60",
+ "chrome": "Google Chrome 159.0.8154.113",
  "blocks": [
   {
    "drawn": true,
    "groups": [
     {
-     "date": null,
-     "rows": [
+     "specimen": [
       {
-       "level": 1,
-       "unknown": "<tr class=\"analyse-header\">\n                                 <td class=\"analyse-name\">Analüüs</td>\n                                 <td class=\"analyse-result-1\">Tulemus</td>\n                                 <td class=\"analyse-unit\">Ühik</td>\n                                 <td class=\"analyse-reference\">Ref.väärtus</td>\n                              </tr>"
+       "text": "Proovimaterjal: VENOOSNE VERI, Proovinõu ID: 130315000001-2, Võetud: 02.04.2018 10:35",
+       "raw": "Proovimaterjal: VENOOSNE VERI, Proovinõu ID: 130315000001-2,\n                           Võetud: 02.04.2018 10:35"
       }
-     ]
-    },
-    {
-     "date": null,
+     ],
      "rows": [
       {
        "level": 1,
@@ -23,10 +19,28 @@
         "text": "Hemogramm",
         "raw": "Hemogramm"
        },
-       "results": [],
+       "results": [
+        {
+         "value": {
+          "text": "",
+          "raw": ""
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
        "unit": null,
        "reference": null,
-       "time": null
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 02.04.2018 14:05",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: VENOOSNE VERI",
+         "Proovinõu ID: 130315000001-2",
+         "Võetud: 02.04.2018 10:35"
+        ],
+        "stale": false
+       }
       },
       {
        "level": 1,
@@ -39,10 +53,19 @@
        "level": 2,
        "shape": 1,
        "name": {
-        "text": "",
-        "raw": ""
+        "text": "WBC",
+        "raw": "\n                                                   WBC"
        },
-       "results": [],
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
        "unit": {
         "text": "10*9/L",
         "raw": "10*9/L"
@@ -51,7 +74,10 @@
         "text": "4.0 - 10.0",
         "raw": "4.0 - 10.0\n"
        },
-       "time": null
+       "box": {
+        "lines": [],
+        "stale": false
+       }
       },
       {
        "level": 2,
@@ -64,10 +90,19 @@
        "level": 2,
        "shape": 1,
        "name": {
-        "text": "",
-        "raw": ""
+        "text": "RBC",
+        "raw": "\n                                                   RBC"
        },
-       "results": [],
+       "results": [
+        {
+         "value": {
+          "text": "4.4",
+          "raw": "4.4"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
        "unit": {
         "text": "10*12/L",
         "raw": "10*12/L"
@@ -76,16 +111,28 @@
         "text": "4.5 - 6.0",
         "raw": "4.5 - 6.0\n"
        },
-       "time": null
+       "box": {
+        "lines": [],
+        "stale": false
+       }
       },
       {
        "level": 2,
        "shape": 1,
        "name": {
-        "text": "",
-        "raw": ""
+        "text": "Hb",
+        "raw": "\n                                                   Hb"
        },
-       "results": [],
+       "results": [
+        {
+         "value": {
+          "text": "142",
+          "raw": "142"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
        "unit": {
         "text": "g/L",
         "raw": "g/L"
@@ -94,7 +141,10 @@
         "text": "130 - 180",
         "raw": "130 - 180\n"
        },
-       "time": null
+       "box": {
+        "lines": [],
+        "stale": false
+       }
       },
       {
        "level": 2,
@@ -114,10 +164,19 @@
        "level": 2,
        "shape": 1,
        "name": {
-        "text": "",
-        "raw": ""
+        "text": "Hct",
+        "raw": "\n                                                   Hct"
        },
-       "results": [],
+       "results": [
+        {
+         "value": {
+          "text": "0.43",
+          "raw": "0.43"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
        "unit": {
         "text": "L/L",
         "raw": "L/L"
@@ -126,7 +185,10 @@
         "text": "0.40 - 0.52 referentsväärtuse tõlgendus",
         "raw": "0.40 - 0.52\nreferentsväärtuse tõlgendus"
        },
-       "time": null
+       "box": {
+        "lines": [],
+        "stale": false
+       }
       },
       {
        "level": 2,
@@ -139,10 +201,19 @@
        "level": 2,
        "shape": 1,
        "name": {
-        "text": "",
-        "raw": ""
+        "text": "MCV",
+        "raw": "\n                                                   MCV"
        },
-       "results": [],
+       "results": [
+        {
+         "value": {
+          "text": "102.5",
+          "raw": "102.5"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
        "unit": {
         "text": "fL",
         "raw": "fL"
@@ -151,7 +222,10 @@
         "text": "80.0 - 98.0 referentsväärtuse tõlgendus",
         "raw": "80.0 - 98.0\nreferentsväärtuse tõlgendus"
        },
-       "time": null
+       "box": {
+        "lines": [],
+        "stale": false
+       }
       },
       {
        "level": 2,
@@ -164,34 +238,67 @@
        "level": 2,
        "shape": 3,
        "name": {
-        "text": "",
-        "raw": ""
+        "text": "MCH",
+        "raw": "\n                                                   MCH"
        },
-       "results": [],
+       "results": [
+        {
+         "value": {
+          "text": "tühistatud",
+          "raw": "tühistatud"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
        "unit": null,
        "reference": null,
-       "time": null
+       "box": {
+        "lines": [],
+        "stale": false
+       }
       },
       {
        "level": 2,
        "shape": 3,
        "name": {
-        "text": "",
-        "raw": ""
+        "text": "MCHC",
+        "raw": "\n                                                   MCHC"
        },
-       "results": [],
+       "results": [
+        {
+         "value": {
+          "text": "tühistatud",
+          "raw": "tühistatud"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
        "unit": null,
        "reference": null,
-       "time": null
+       "box": {
+        "lines": [],
+        "stale": false
+       }
       },
       {
        "level": 2,
        "shape": 1,
        "name": {
-        "text": "",
-        "raw": ""
+        "text": "Plt",
+        "raw": "\n                                                   Plt"
        },
-       "results": [],
+       "results": [
+        {
+         "value": {
+          "text": "289",
+          "raw": "289"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
        "unit": {
         "text": "10*9/L",
         "raw": "10*9/L"
@@ -200,7 +307,10 @@
         "text": "150 - 400 referentsväärtuse tõlgendus",
         "raw": "150 - 400\nreferentsväärtuse tõlgendus"
        },
-       "time": null
+       "box": {
+        "lines": [],
+        "stale": false
+       }
       },
       {
        "level": 2,
@@ -213,13 +323,768 @@
        "level": 2,
        "shape": 3,
        "name": {
+        "text": "Pct",
+        "raw": "\n                                                   Pct"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "tühistatud",
+          "raw": "tühistatud"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-5, Võetud: 02.04.2018 12:00",
+       "raw": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-5,\n                           Võetud: 02.04.2018 12:00"
+      },
+      {
+       "text": "proovimaterjal hemolüütiline",
+       "raw": "proovimaterjal hemolüütiline"
+      },
+      {
+       "text": "märkused",
+       "raw": "märkused"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "Kaalium",
+        "raw": "Kaalium"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "katkestatud",
+          "raw": "katkestatud"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: SEERUM",
+         "proovimaterjal hemolüütiline",
+         "märkused",
+         "Proovinõu ID: 130315000001-5",
+         "Võetud: 02.04.2018 12:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse tõlgendus: Põhjus, miks analüüs katkestati",
+        "raw": "Tulemuse tõlgendus: Põhjus, miks analüüs katkestati"
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-6, Võetud: 02.04.2018 12:00",
+       "raw": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-6,\n                           Võetud: 02.04.2018 12:00"
+      },
+      {
+       "text": "märkused",
+       "raw": "märkused"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "Glükoos paastuseerumis/-plasmas",
+        "raw": "Glükoos paastuseerumis/-plasmas"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "7.68",
+          "raw": "7.68"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": ">=7.0 diabeedile diagnostiline",
+        "raw": " >=7.0\ndiabeedile diagnostiline"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 03.04.2018 08:35",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: SEERUM",
+         "märkused",
+         "Proovinõu ID: 130315000001-6",
+         "Võetud: 02.04.2018 12:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: Analüüsi tulemuse märkus",
+        "raw": "Tulemuse märkus: Analüüsi tulemuse märkus"
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: VENOOSNE VERI, Proovinõu ID: 130315000001-3, Võetud: 02.04.2018 10:35",
+       "raw": "Proovimaterjal: VENOOSNE VERI, Proovinõu ID: 130315000001-3,\n                           Võetud: 02.04.2018 10:35"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "Naatrium",
+        "raw": "Naatrium"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "147",
+          "raw": "147"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "136 - 145",
+        "raw": "136 - 145"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 02.04.2018 15:30",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: VENOOSNE VERI",
+         "Proovinõu ID: 130315000001-3",
+         "Võetud: 02.04.2018 10:35"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: RÖGA, Proovinõu ID: 130315000001-1, Võetud: 02.04.2018 09:00",
+       "raw": "Proovimaterjal: RÖGA, Proovinõu ID: 130315000001-1,\n                           Võetud: 02.04.2018 09:00"
+      },
+      {
+       "text": "Proovimaterjal oli hägune",
+       "raw": "Proovimaterjal oli hägune"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "Aeroobne külv",
+        "raw": "Aeroobne külv"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "positiivne",
+          "raw": "positiivne"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "negatiivne",
+        "raw": "negatiivne"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 03.04.2018 10:30",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: RÖGA",
+         "Proovimaterjal oli hägune",
+         "Proovinõu ID: 130315000001-1",
+         "Võetud: 02.04.2018 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "Mikroobide samastamine",
+        "raw": "\n                                                   Mikroobide samastamine"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "Escherichia coli",
+          "raw": "Escherichia coli"
+         },
+         "abnormal": false,
+         "bold": true
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse märkus: Analüüsi tulemuse märkus",
+        "raw": "Tulemuse märkus: Analüüsi tulemuse märkus"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "Mikroobide hulk külvis",
+        "raw": "\n                                                               Mikroobide hulk külvis"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3+",
+          "raw": "3+"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Tulemuse märkus: Analüüsi tulemuse märkus",
+        "raw": "Tulemuse märkus: Analüüsi tulemuse märkus"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "Amoksitsilliin+klavulaanhape",
+        "raw": "\n                                                               Amoksitsilliin+klavulaanhape"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "R",
+          "raw": "R"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "Ampitsilliin",
+        "raw": "\n                                                               Ampitsilliin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "R",
+          "raw": "R"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Tulemuse tõlgendus: Analüüsi tulemuse tõlgendus",
+        "raw": "Tulemuse tõlgendus: Analüüsi tulemuse tõlgendus"
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Tulemuse märkus: Ampcilliin R tüvi on ka piperatsilliin-tasobaktaami ja karbapeneemide suhtes resistentne",
+        "raw": "Tulemuse märkus: Ampcilliin R tüvi on ka piperatsilliin-tasobaktaami ja karbapeneemide suhtes resistentne"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "Ertapeneem",
+        "raw": "\n                                                               Ertapeneem"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "T",
+          "raw": "T"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "Ertapeneem Grad",
+        "raw": "\n                                                               Ertapeneem Grad"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "0.016",
+          "raw": "0.016"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/L",
+        "raw": "mg/L"
+       },
+       "reference": {
         "text": "",
         "raw": ""
        },
-       "results": [],
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "Tsefotaksiim",
+        "raw": "\n                                                               Tsefotaksiim"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "T",
+          "raw": "T"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
        "unit": null,
        "reference": null,
-       "time": null
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "Mikroobide samastamine",
+        "raw": "\n                                                   Mikroobide samastamine"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "Staphylococcus aureus",
+          "raw": "Staphylococcus aureus"
+         },
+         "abnormal": false,
+         "bold": true
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "Mikroobide hulk külvis",
+        "raw": "\n                                                               Mikroobide hulk külvis"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3+",
+          "raw": "3+"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "Erütromütsiin",
+        "raw": "\n                                                               Erütromütsiin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "R",
+          "raw": "R"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "Fosfomütsiin",
+        "raw": "\n                                                               Fosfomütsiin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "T",
+          "raw": "T"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "Fosfomütsiin Grad",
+        "raw": "\n                                                               Fosfomütsiin Grad"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/L",
+        "raw": "mg/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "Klaritromütsiin",
+        "raw": "\n                                                               Klaritromütsiin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "T",
+          "raw": "T"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "Oksatsilliin",
+        "raw": "\n                                                               Oksatsilliin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "T",
+          "raw": "T"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: LUUÜDI, Proovinõu ID: 130315000001-9, Võetud: 02.04.2018 10:35",
+       "raw": "Proovimaterjal: LUUÜDI, Proovinõu ID: 130315000001-9,\n                           Võetud: 02.04.2018 10:35"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "Luuüdi aspiraadi tsütoloogiline uuring",
+        "raw": "Luuüdi aspiraadi tsütoloogiline uuring"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "MIKROSKOOPILINE LEID: Luuüdi histoloogilist materjali vähe. Leidub kergelt hüpertsellulaarseid\nluuüdi fragmente, raskvkoe osakaal ca 30-40%, granulo- / erütropoeesi suhe normilähedane.\nMüelomatoosne prevaskulaarne ja interstitsiaalne infiltratsioon\nca 40-50% ulatuses, morfol. monomortne, väikeserakuline. Granulopoeesi koosseis\nja küpsemin normis, morfol. normilähedane, kerge eosinofiilide leid; perif. veres\nWBC 6,1 x 109/L, leukogramm patoloogiata. Erütropoeesi koosseis paiguti noorenenud,\nmofol. normilähedane\nperif. veres RBC, Hb ja Hct referentsväärtuste piires, erütrotsüütide tugev\naglomergatsioon. Rauavärvingul depoorauda piisavalt, raua väärkasutuse tunnused puuduvad.\nMegakarüotsüütide hulk ja mofrol. normilähedane; perif. veres Plt hulk normis. Lümfotsüütide\nhulk\nca 5%; perif. veres lümfotsüütide hulk 2,0x109/L - 33%. LÕPPOTSUS: Müeloom,\nmaliigsusaste madal, väikerakuline subtüüp, infiltratsioon mõõdukas.",
+          "raw": "MIKROSKOOPILINE LEID: Luuüdi histoloogilist materjali vähe. Leidub kergelt hüpertsellulaarseid\n                                          luuüdi fragmente, raskvkoe osakaal ca 30-40%, granulo- / erütropoeesi suhe normilähedane.\n                                          Müelomatoosne prevaskulaarne ja interstitsiaalne infiltratsioon\n                                          \t\t\t\t\t\t\t\t\tca 40-50% ulatuses, morfol. monomortne, väikeserakuline. Granulopoeesi koosseis\n                                          ja küpsemin normis, morfol. normilähedane, kerge eosinofiilide leid; perif. veres\n                                          WBC 6,1 x 109/L, leukogramm patoloogiata. Erütropoeesi koosseis paiguti noorenenud,\n                                          mofol. normilähedane\n                                          \t\t\t\t\t\t\t\t\tperif. veres RBC, Hb ja Hct referentsväärtuste piires, erütrotsüütide tugev\n                                          aglomergatsioon. Rauavärvingul depoorauda piisavalt, raua väärkasutuse tunnused puuduvad.\n                                          Megakarüotsüütide hulk ja mofrol. normilähedane; perif. veres Plt hulk normis. Lümfotsüütide\n                                          hulk\n                                          \t\t\t\t\t\t\t\t\tca 5%; perif. veres lümfotsüütide hulk 2,0x109/L - 33%. LÕPPOTSUS: Müeloom,\n                                          maliigsusaste madal, väikerakuline subtüüp, infiltratsioon mõõdukas."
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 02.04.2018 15:30",
+         "Teostanud: Ida-Tallinna Keskhaigla kesklabor",
+         "Proovimaterjal: LUUÜDI",
+         "Proovinõu ID: 130315000001-9",
+         "Võetud: 02.04.2018 10:35"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: NINANEELUKAABE, Proovinõu ID: , Võetud: 01.08.2021 12:15",
+       "raw": "Proovimaterjal: NINANEELUKAABE, Proovinõu ID: ,\n                           Võetud: 01.08.2021 12:15"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "SARS koroonaviirus 2 Ag (ribaanalüüs)",
+        "raw": "SARS koroonaviirus 2 Ag (ribaanalüüs)"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "Positiivne",
+          "raw": "Positiivne"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "Negatiivne",
+        "raw": "Negatiivne"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 02.04.2018 15:30",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: NINANEELUKAABE",
+         "Võetud: 01.08.2021 12:15"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
       }
      ]
     }

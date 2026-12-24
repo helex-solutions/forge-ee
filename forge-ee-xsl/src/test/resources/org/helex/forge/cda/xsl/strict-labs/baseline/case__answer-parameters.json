@@ -1,0 +1,1036 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: VERI, Proovinõu ID: 130315000001-1, Võetud: 24.11.2013 09:30",
+       "raw": "Proovimaterjal: VERI, Proovinõu ID: 130315000001-1,\n                           Võetud: 24.11.2013 09:30"
+      },
+      {
+       "text": "märkused",
+       "raw": "märkused"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "Hemogramm",
+        "raw": "Hemogramm"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "",
+          "raw": ""
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 28.11.2013 10:05",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: VERI",
+         "märkused",
+         "Proovinõu ID: 130315000001-1",
+         "Võetud: 24.11.2013 09:30"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "WBC",
+        "raw": "\n                                                   WBC"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "7.95",
+          "raw": "7.95"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "10^9/L",
+        "raw": "10^9/L"
+       },
+       "reference": {
+        "text": "4.0 - 10.0 referentsväärtuse tõlgendus",
+        "raw": "4.0 - 10.0\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse märkus: Analüüsi tulemuse märkus",
+        "raw": "Tulemuse märkus: Analüüsi tulemuse märkus"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "RBC",
+        "raw": "\n                                                   RBC"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4.69",
+          "raw": "4.69"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "10*12/L",
+        "raw": "10*12/L"
+       },
+       "reference": {
+        "text": "4.5 - 6.0 referentsväärtuse tõlgendus",
+        "raw": "4.5 - 6.0\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse tõlgendus: Tulemuse tõlgendus",
+        "raw": "Tulemuse tõlgendus: Tulemuse tõlgendus"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "Hb",
+        "raw": "\n                                                   Hb"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "75",
+          "raw": "75"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "g/L",
+        "raw": "g/L"
+       },
+       "reference": {
+        "text": "130 - 180 referentsväärtuse tõlgendus",
+        "raw": "130 - 180\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse tõlgendus: Aneemia",
+        "raw": "Tulemuse tõlgendus: Aneemia"
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse märkus: Analüüsi tulemuse märkus",
+        "raw": "Tulemuse märkus: Analüüsi tulemuse märkus"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "Hct",
+        "raw": "\n                                                   Hct"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "0.41",
+          "raw": "0.41"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "L/L",
+        "raw": "L/L"
+       },
+       "reference": {
+        "text": "0.40 - 0.52 referentsväärtuse tõlgendus",
+        "raw": "0.40 - 0.52\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "MCV",
+        "raw": "\n                                                   MCV"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "87.4",
+          "raw": "87.4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "fL",
+        "raw": "fL"
+       },
+       "reference": {
+        "text": "80.0 - 98.0 referentsväärtuse tõlgendus",
+        "raw": "80.0 - 98.0\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "MCH",
+        "raw": "\n                                                   MCH"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "31.6",
+          "raw": "31.6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "pg",
+        "raw": "pg"
+       },
+       "reference": {
+        "text": "28.0 - 34.0 referentsväärtuse tõlgendus",
+        "raw": "28.0 - 34.0\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "MCHC",
+        "raw": "\n                                                   MCHC"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "361",
+          "raw": "361"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "g/L",
+        "raw": "g/L"
+       },
+       "reference": {
+        "text": "320 - 360 referentsväärtuse tõlgendus",
+        "raw": "320 - 360\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "Plt",
+        "raw": "\n                                                   Plt"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "265",
+          "raw": "265"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "10*9/L",
+        "raw": "10*9/L"
+       },
+       "reference": {
+        "text": "150 - 400 referentsväärtuse tõlgendus",
+        "raw": "150 - 400\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "Pct",
+        "raw": "\n                                                   Pct"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "0.32",
+          "raw": "0.32"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "0.17 - 0.35 referentsväärtuse tõlgendus",
+        "raw": "0.17 - 0.35\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-3, Võetud: 24.11.2013 08:22",
+       "raw": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-3,\n                           Võetud: 24.11.2013 08:22"
+      },
+      {
+       "text": "proovimaterjal hemolüütiline",
+       "raw": "proovimaterjal hemolüütiline"
+      },
+      {
+       "text": "märkused",
+       "raw": "märkused"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "Kaalium",
+        "raw": "Kaalium"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "katkestatud",
+          "raw": "katkestatud"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 25.11.2013 13:00",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: SEERUM",
+         "proovimaterjal hemolüütiline",
+         "märkused",
+         "Proovinõu ID: 130315000001-3",
+         "Võetud: 24.11.2013 08:22"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-2, Võetud: 25.11.2013 09:30",
+       "raw": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-2,\n                           Võetud: 25.11.2013 09:30"
+      },
+      {
+       "text": "Paige: Veen (vena)",
+       "raw": "Paige: Veen (vena)"
+      },
+      {
+       "text": "märkused",
+       "raw": "märkused"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "Naatrium",
+        "raw": "Naatrium"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "140",
+          "raw": "140"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "136 - 145 referentsväärtuse tõlgendus",
+        "raw": "136 - 145\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 27.11.2013 11:45",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: SEERUM",
+         "märkused",
+         "Proovinõu ID: 130315000001-2",
+         "Võetud: 25.11.2013 09:30"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-2, Võetud: 25.11.2013 09:30",
+       "raw": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-2,\n                           Võetud: 25.11.2013 09:30"
+      },
+      {
+       "text": "märkused",
+       "raw": "märkused"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "Glükoos paastuseerumis/-plasmas",
+        "raw": "Glükoos paastuseerumis/-plasmas"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "7.68",
+          "raw": "7.68"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": ">=7.0 diabeedile diagnostiline",
+        "raw": " >=7.0\ndiabeedile diagnostiline"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.03.2013 10:15",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: SEERUM",
+         "märkused",
+         "Proovinõu ID: 130315000001-2",
+         "Võetud: 25.11.2013 09:30"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: Analüüsi tulemuse märkus",
+        "raw": "Tulemuse märkus: Analüüsi tulemuse märkus"
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: URIIN (ÖÖPÄEVANE), Proovinõu ID: 130315000001-4, Võetud: 26.11.2013 11:15",
+       "raw": "Proovimaterjal: URIIN (ÖÖPÄEVANE), Proovinõu ID: 130315000001-4,\n                           Võetud: 26.11.2013 11:15"
+      },
+      {
+       "text": "2500 ml",
+       "raw": "2500 ml"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "Kaalium ööpäevases uriinis",
+        "raw": "Kaalium ööpäevases uriinis"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "76",
+          "raw": "76"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/d",
+        "raw": "mmol/d"
+       },
+       "reference": {
+        "text": "25 - 125 <=150 ng/mL",
+        "raw": "25 - 125\n<=150 ng/mL"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 25.11.2013 15:00",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: URIIN (ÖÖPÄEVANE)",
+         "2500 ml",
+         "Proovinõu ID: 130315000001-4",
+         "Võetud: 26.11.2013 11:15"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: URIIN (ESMANE HOMMIKUNE), Proovinõu ID: 130315000001-5, Võetud: 25.11.2013 10:25",
+       "raw": "Proovimaterjal: URIIN (ESMANE HOMMIKUNE), Proovinõu ID: 130315000001-5,\n                           Võetud: 25.11.2013 10:25"
+      },
+      {
+       "text": "märkused",
+       "raw": "märkused"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "Uriini ribaanalüüs",
+        "raw": "Uriini ribaanalüüs"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "",
+          "raw": ""
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 27.11.2013 14:30",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: URIIN (ESMANE HOMMIKUNE)",
+         "märkused",
+         "Proovinõu ID: 130315000001-5",
+         "Võetud: 25.11.2013 10:25"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "Uriini erikaal (refr)",
+        "raw": "\n                                                   Uriini erikaal (refr)"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1.02",
+          "raw": "1.02"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "1.015 - 1.025 referentsväärtuse tõlgendus",
+        "raw": "1.015 - 1.025\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "pH",
+        "raw": "\n                                                   pH"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "7",
+          "raw": "7"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "4.5 - 8.0 referentsväärtuse tõlgendus",
+        "raw": "4.5 - 8.0\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "Leukotsüüdid",
+        "raw": "\n                                                   Leukotsüüdid"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1+",
+          "raw": "1+"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "negatiivne referentsväärtuse tõlgendus",
+        "raw": "negatiivne\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "Erütrotsüüdid",
+        "raw": "\n                                                   Erütrotsüüdid"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "positiivne",
+          "raw": "positiivne"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "negatiivne referentsväärtuse tõlgendus",
+        "raw": "negatiivne\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "Glükoos",
+        "raw": "\n                                                   Glükoos"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "negatiivne",
+          "raw": "negatiivne"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "negatiivne referentsväärtuse tõlgendus",
+        "raw": "negatiivne\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "Valk uriinis",
+        "raw": "\n                                                   Valk uriinis"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1+",
+          "raw": "1+"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "negatiivne referentsväärtuse tõlgendus",
+        "raw": "negatiivne\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-3, Võetud: 16.03.2013 09:05",
+       "raw": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-3,\n                           Võetud: 16.03.2013 09:05"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ALAT",
+        "raw": "ALAT"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<20",
+          "raw": " <20"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "U/L",
+        "raw": "U/L"
+       },
+       "reference": {
+        "text": "<41 referentsväärtuse tõlgendus",
+        "raw": " <41\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 26.11.2013 15:00",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: SEERUM",
+         "Proovinõu ID: 130315000001-3",
+         "Võetud: 16.03.2013 09:05"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-3, Võetud: 16.03.2017 09:05",
+       "raw": "Proovimaterjal: SEERUM, Proovinõu ID: 130315000001-3,\n                           Võetud: 16.03.2017 09:05"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ALAT",
+        "raw": "ALAT"
+       },
+       "results": [
+        {
+         "value": {
+          "text": ">500",
+          "raw": " >500"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "U/L",
+        "raw": "U/L"
+       },
+       "reference": {
+        "text": "<41 referentsväärtuse tõlgendus",
+        "raw": " <41\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 26.11.2013 15:00",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: SEERUM",
+         "Proovinõu ID: 130315000001-3",
+         "Võetud: 16.03.2017 09:05"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "Hantaviiruste IgM",
+        "raw": "Hantaviiruste IgM"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1:1000",
+          "raw": "1:1000"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "<1:100 referentsväärtuse tõlgendus",
+        "raw": " <1:100\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 26.11.2013 15:00",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: SEERUM",
+         "Proovinõu ID: 130315000001-3",
+         "Võetud: 16.03.2017 09:05"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: VERI, Proovinõu ID: 130315000001-3, Võetud: 16.03.2017 09:05",
+       "raw": "Proovimaterjal: VERI, Proovinõu ID: 130315000001-3,\n                           Võetud: 16.03.2017 09:05"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "Tsüklosporiin A",
+        "raw": "Tsüklosporiin A"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "450",
+          "raw": "450"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": ">400 referentsväärtuse tõlgendus",
+        "raw": " >400\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 26.11.2013 15:00",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: VERI",
+         "Proovinõu ID: 130315000001-3",
+         "Võetud: 16.03.2017 09:05"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "HbA",
+        "raw": "HbA"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "100",
+          "raw": "100"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": ">=96.5 referentsväärtuse tõlgendus",
+        "raw": " >=96.5\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 26.11.2013 15:00",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: VERI",
+         "Proovinõu ID: 130315000001-3",
+         "Võetud: 16.03.2017 09:05"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: URIIN, Proovinõu ID: 130315000001-3, Võetud: 16.03.2017 09:05",
+       "raw": "Proovimaterjal: URIIN, Proovinõu ID: 130315000001-3,\n                           Võetud: 16.03.2017 09:05"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "Amülaas/kreatiniin uriinis",
+        "raw": "Amülaas/kreatiniin uriinis"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "412",
+          "raw": "412"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "<=310 referentsväärtuse tõlgendus",
+        "raw": " <=310\nreferentsväärtuse tõlgendus"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 26.11.2013 15:00",
+         "Teostanud: SA Põhja-Eesti Regionaalhaigla",
+         "Proovimaterjal: URIIN",
+         "Proovinõu ID: 130315000001-3",
+         "Võetud: 16.03.2017 09:05"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

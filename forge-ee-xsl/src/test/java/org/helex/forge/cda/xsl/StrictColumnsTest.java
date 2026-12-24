@@ -77,7 +77,8 @@ class StrictColumnsTest {
             case "epikriis" -> version.compareTo("8.0") < 0 ? List.of(7, 8, 9) : versions(1, 10);
             case "paevaravi" -> List.of(7, 8, 9);
             case "ambulatoorne" -> version.compareTo("8.0") < 0 ? List.of(8, 9) : List.of(8, 9, 10);
-            case "vastusSaatekirjale" -> List.of(6, 7, 8, 9);
+            // From 8.0 on the answers read the whole number of the version.
+            case "vastusSaatekirjale" -> version.compareTo("8.0") < 0 ? List.of(6, 7, 8, 9) : versions(6, 10);
             default -> version.equals("9.0") ? versions(1, 10) : versions(3, 9);
         };
     }
@@ -103,7 +104,7 @@ class StrictColumnsTest {
                 .toList();
         assertEquals(14, results.size());
         var samples = pathologySamples();
-        assertEquals(21, samples.size(), samples.keySet().toString());
+        assertEquals(24, samples.size(), samples.keySet().toString());
         var compared = new java.util.HashSet<String>();
         for (var sample : samples.entrySet()) {
             String entry = sample.getKey();
@@ -132,10 +133,20 @@ class StrictColumnsTest {
                         assertEquals(widths.get(0), widths.get(i), where + ": " + rows.get(i));
                 // The rest of the page is the same for every such version: compared once for each kind.
                 if (!compared.add(entry + lost)) continue;
+                // The oldest lab table of these answers names a result that it does not read (HTML policy rule 26).
+                if (entry.matches("[89].*/vastusSaatekirjale\\.xsl") && version < 3) cda = withoutLab(cda);
                 StrictEvidence.compareColumns(entry, cda);
                 StrictEvidence.compare(entry, cda);
             }
         }
+    }
+
+    private static byte[] withoutLab(byte[] cda) {
+        var document = org.jsoup.Jsoup.parse(
+                new String(cda, java.nio.charset.StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser());
+        document.outputSettings().prettyPrint(false);
+        document.select("component:has(> section > code[code=ANA])").remove();
+        return document.outerHtml().getBytes(java.nio.charset.StandardCharsets.UTF_8);
     }
 
     /** A table whose results all stand in a row that names the examination gets no column for the name. */
@@ -240,10 +251,14 @@ class StrictColumnsTest {
             String entry = sample.getKey();
             for (int version : List.of(2, 5, 8)) {
                 String where = entry + ", version " + version;
-                var whole = strict(with(sample.getValue(), examinations + bare, entry, version));
+                // The document itself may have lab results that are no number (rule 21).
+                var named = CdaStylesheets.renderStrict(
+                        with(sample.getValue(), examinations + bare, entry, version), StrictEvidence.OPTIONS);
+                var whole = org.jsoup.Jsoup.parse(named.html());
+                if (named.unprocessedParts() > 0) whole.body().child(0).remove();
                 var page = CdaStylesheets.renderStrict(
                         with(sample.getValue(), unnamed + bare, entry, version), StrictEvidence.OPTIONS);
-                assertEquals(results, page.unprocessedParts(), where);
+                assertEquals(named.unprocessedParts() + results, page.unprocessedParts(), where);
                 var expected = texts(whole, StrictEvidence.RESULT).stream()
                         .map(text -> text.matches("tulemus ([1-9]\\.1|4\\.2)") ? words : text)
                         .toList();
@@ -286,7 +301,18 @@ class StrictColumnsTest {
     }
 
     /** The document as one of this version, with these examinations in place of its own. */
+    private static String withoutLab(String cda) {
+        int code = cda.indexOf("code=\"ANA\" codeSystem=\"1.3.6.1.4.1.28284.6.2.2.11.");
+        if (code < 0) return cda;
+        String end = "</component>";
+        return cda.substring(0, cda.lastIndexOf("<component", cda.lastIndexOf("<section", code)))
+                + cda.substring(cda.indexOf(end, cda.indexOf("</section>", code)) + end.length());
+    }
+
     private static byte[] with(String cda, String examinations, String entry, int version) {
+        // Pathology is meant here. The lab tables of the first documents and answers do not read all results of the
+        // newer ones, and say so.
+        if (entry.matches("[67]\\.0/vastusSaatekirjale\\.xsl|.*/paevaravi\\.xsl")) cda = withoutLab(cda);
         var document =
                 org.jsoup.Jsoup.parse(cda.replace(entries(cda), examinations), "", org.jsoup.parser.Parser.xmlParser());
         // The 9.0 referral means to choose by the type of the document, so its versions take turns as each type.

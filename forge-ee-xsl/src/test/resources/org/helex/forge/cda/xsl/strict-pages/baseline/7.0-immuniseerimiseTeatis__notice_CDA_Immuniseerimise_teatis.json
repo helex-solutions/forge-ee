@@ -1,6 +1,6 @@
 {
  "chrome": "Google Chrome 159.0.8154.113",
- "pageTextSha256": "338e008b4e4f9b1cd38665bd3f48b7d8229cc4cfa988a71d791135994f6db7bc",
+ "pageTextSha256": "b92ec42b67b7b951bc8d20cb27ce6a88f421741f92863c5862222cde2ae51a5f",
  "text": [
   "Ly Cuusk",
   "48905059995",
@@ -35,7 +35,7 @@
   "Kõrvalnähu diagnoosija",
   "26.11.2015",
   "M17.1 - Muud esmased gonartroosid",
-  "Tatjana Katjuk (D90004)",
+  "Tiina Tamm (D90004)",
   "Eriala E300 - peremeditsiin",
   "Tuberkuliin/Mantoux test",
   "Testi kuupäev",
@@ -45,15 +45,15 @@
   "Märkused",
   "Märkused vabas vormis.",
   "Dokumendi koostaja",
-  "Ülle Jõema (D90007)",
+  "Liis Lepp (D90007)",
   "Telefon: +3725000007",
   "Eriala: E300 - peremeditsiin",
-  "Tervishoiuasutus: Perearst Ülle Jõema OÜ (11387746)",
+  "Tervishoiuasutus: Perearst Liis Lepp OÜ (11387746)",
   "Perearst",
-  "Ülle Jõema (D90007)",
+  "Liis Lepp (D90007)",
   "Telefon: +3725000007",
   "E-post: vaktsineerija.test@example.com",
-  "Praksise nimetus: Perearst Ülle Jõema OÜ",
+  "Praksise nimetus: Perearst Liis Lepp OÜ",
   "Tegevuskoha aadressid:",
   "Ravi tn 18,Tallinn,10138 Harju maakond,Eesti",
   "Patsient",
@@ -89,6 +89,6 @@
   "Eestkostjale/usaldusisikule: piiratud",
   "Tervishoiutöötajale: avatud",
   "Vastutaja",
-  "Perearst Ülle Jõema OÜ (11387746)"
+  "Perearst Liis Lepp OÜ (11387746)"
  ]
 }

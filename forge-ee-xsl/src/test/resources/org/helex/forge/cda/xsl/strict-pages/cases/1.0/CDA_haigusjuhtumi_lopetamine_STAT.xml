@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards/XSL/1.0/main.xsl"?>
+<ClinicalDocument
+    xmlns="urn:hl7-org:v3" 
+    xmlns:mif="urn:hl7-org:v3/mif" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="urn:hl7-org:v3 http://pub.e-tervis.ee/standards/XSD/1.0/CDA.xsd">
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.2.1"/>
+	<id root="OIDnr" extension="8890"/>
+	<code code="8" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Haigusjuhtumi lõpetamise teatis"/>
+	<title>Haigusjuhtumi lõpetamise teatis</title>
+	<effectiveTime value="20070215114723"/>
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus"/>
+	<languageCode code="EST"/>
+	<setId root="1.3.6.1.4.1.28284.6.2.4.3" extension="31 100"/>
+	<versionNumber value="1"/>
+	<recordTarget typeCode="RCT">
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="44610090100"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">					
+				<name>
+					<given>Aino</given>
+					<family>Katse</family>
+				</name>
+				<birthTime value="19730220" xsi:type="IVL_TS">
+					<width value="33" unit="a"/>
+				</birthTime>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<author typeCode="AUT">
+		<time value="200705051755"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<templateId root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E03" assigningAuthorityName="endokrinoloogia"/>
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90101"/>
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Einar</given>
+					<family>Proov</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+						<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+						<name>SA Põhja-Eesti Regionaalhaigla</name>
+						<telecom value="tel:+372 5 000 033"/>
+						<telecom value="kontakt1@example.org"/>
+						<addr use="PHYS">
+							<county>Harju</county>
+							<city>Tallinn</city>
+							<streetAddressLine>J.Sütiste 19</streetAddressLine>
+							<streetName>J.Sütiste</streetName>
+							<houseNumber>19</houseNumber>
+							<unitID>0784</unitID>
+							<postalCode>50700</postalCode>
+						</addr>
+					</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<participant typeCode="PART">
+		<associatedEntity classCode="PRS">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="47101010123"/>
+			<code code="PARENT" codeSystem="1.3.6.1.4.1.28284.6.2.2.7.1" codeSystemName="Osaluse tüüp" displayName="Lapsevanem" />
+			 <associatedPerson>
+					 <name>
+						<given>Karl</given>
+						<family>Kujutelm</family>
+					</name>
+				 </associatedPerson>
+			</associatedEntity>
+	</participant>
+		  <componentOf>
+			  <encompassingEncounter>
+				  <id root="1.3.6.1.4.1.28284.6.2.4.3" extension="31 100"/>
+				  <code code="STAT" codeSystem="1.3.6.1.4.1.28284.6.2.2.13.1" codeSystemName="Sündmuse põhjustaja kood" displayName="Statsionaarne haigusjuht" />
+				  <effectiveTime>
+					 <high value="20070215"/>
+				  </effectiveTime>
+			  </encompassingEncounter>
+		  </componentOf>
+ <component typeCode="COMP">
+	 <structuredBody classCode="DOCBODY" moodCode="EVN">
+		<component typeCode="COMP">
+			<section classCode="DOCSECT" moodCode="EVN">
+				<code code="CASE_END" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Haiglas viibimine"/>
+				<title>Haigusjuhtum</title>
+				<entry typeCode="COMP">
+					<encounter classCode="ENC" moodCode="EVN">
+						<id root="1.3.6.1.4.1.28284.6.2.4.3" extension="31 100"/>
+						<code code="CUR" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.1" codeSystemName="Haiglas viibimine" displayName="käesolev haigusjuht"/>
+						<effectiveTime>
+							<high value="20070131081300"/>
+						</effectiveTime>
+						<entryRelationship typeCode="REFR">
+							<act classCode="ACT" moodCode="EVN">
+								<code code="DEATH" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.1" codeSystemName="Sündmuse liik" displayName="Surm"/>
+								<effectiveTime value="20070215232212"/>
+							</act>
+						</entryRelationship>
+						<entryRelationship typeCode="REFR">
+							<encounter moodCode="EVN" classCode="ENC">
+								<code code="NXT" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.1" codeSystemName="Haiglas viibimine" displayName="järgnev, suunatud asutus"/>
+								<effectiveTime value="20070131081300"/>
+								<performer typeCode="PRF">
+									<modeCode code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="suunatud asutusse"/>
+									<assignedEntity>
+										<id />
+										<representedOrganization>
+											<name>Tartu Ülikooli Kliinikum</name>
+										</representedOrganization>
+									</assignedEntity>
+								</performer>
+							</encounter>
+						</entryRelationship>	
+					</encounter>
+				</entry>
+			</section>
+		</component>
+	</structuredBody>
+</component>
+</ClinicalDocument>

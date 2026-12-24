@@ -47,6 +47,7 @@ jobs:
         run: |
           python3 scripts/cda/build-strict-catalogue.py --check
           python3 scripts/cda/test_build_strict_catalogue.py
+          python3 scripts/cda/test_make_teeth.py
 
       - name: Build + test
         run: ./gradlew build --no-daemon --warning-mode=none

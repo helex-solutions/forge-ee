@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.jsoup.Jsoup;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import tools.jackson.databind.ObjectMapper;
@@ -25,6 +26,11 @@ import tools.jackson.databind.ObjectMapper;
  * table, so it is checked whole.
  */
 class LabViewMatrixTest {
+    @BeforeAll
+    static void load() throws Exception {
+        LabViewEquivalenceTest.load();
+    }
+
     private static final Set<String> BOUNDS = Set.of("one", "two");
     private static final Set<String> SAY = Set.of("ed", "coded", "one", "two");
     private static final Set<String> NUMBERS = Set.of("147", "140", "interval");
@@ -87,8 +93,10 @@ class LabViewMatrixTest {
                 failures.add(one.getKey() + ": shows the reference '" + text(strict) + "', not '" + text(flat) + "'");
             if (marked && !abnormal) {
                 // Declared, row 14: the page marks by another reference than the one that decides, or a number by a
-                // text.
-                boolean declared = SAY.contains(id[0]) && decides.equals(id[0]) || number && BOUNDS.contains(decides);
+                // text. And a reference that says nothing is none (decided 2026-12-23, HTML policy rule 28).
+                boolean declared = SAY.contains(id[0]) && decides.equals(id[0])
+                        || number && BOUNDS.contains(decides)
+                        || decides.equals("null");
                 if (!declared) failures.add(one.getKey() + ": lost the mark of the page");
                 seen.merge("mark of the page gone, " + id[2] + " by " + decides, 1, Integer::sum);
             } else seen.merge(abnormal == marked ? "marked as the page" : "marked, the page does not", 1, Integer::sum);

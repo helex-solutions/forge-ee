@@ -10,6 +10,7 @@ import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Properties;
+import java.util.Set;
 import javax.xml.transform.ErrorListener;
 import javax.xml.transform.OutputKeys;
 import javax.xml.transform.Templates;
@@ -108,11 +109,16 @@ final class StrictRender {
             transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
             // C5: the document is read again here, by the same hardened parser as at selection, never a default one.
             org.xml.sax.XMLReader reader = StrictXml.reader(null);
-            if (marked != null)
-                reader = new StrictMarkedDocument(reader, marked.mark(), marked.elements(), entry::selectsId);
-            tree = new StrictResultTree(nonce, entry, marked == null ? null : marked.mark(), maxIntermediateBytes);
+            if (marked != null) reader = new StrictMarkedDocument(reader, marked, entry::selectsId);
+            tree = new StrictResultTree(
+                    nonce,
+                    entry,
+                    marked == null ? null : marked.mark(),
+                    marked == null ? null : marked.signs(),
+                    maxIntermediateBytes);
             transformer.transform(
                     new SAXSource(reader, new InputSource(new ByteArrayInputStream(cda))), new SAXResult(tree));
+            tree.settleLostMarks();
             tree.replaceProblems();
             TransformerHandler serializer = serializer();
             Properties output = new Properties();
@@ -185,13 +191,16 @@ final class StrictRender {
 
     /** The entry's pinned resources, its catalogued modules instrumented, every denial recorded. */
     private static StrictResourceResolver resolver(StrictCatalogue.Entry entry, Failure failure) {
+        boolean listsTheRest = entry.modules().stream().anyMatch(m -> m.startsWith("strict/controls-main"));
         return new StrictResourceResolver(
                 entry.resources(),
                 path -> CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + path),
                 (path, bytes, systemId) -> {
                     var records = entry.recordsFor(path);
                     boolean entryModule = path.equals(entry.name());
-                    if (records.isEmpty() && !entryModule) return null;
+                    // The published ones without a record too: any of them may write a word of its own (rule 32). The
+                    // general page lists what it leaves out, so there the first of several can stay.
+                    if (records.isEmpty() && (path.startsWith("strict/") || listsTheRest && !entryModule)) return null;
                     return new DOMSource(StrictInstrumenter.instrument(bytes, records, entryModule, true), systemId);
                 },
                 () -> failure.denied = true);
@@ -247,9 +256,6 @@ final class StrictRender {
 
     static final String REFUSAL_CODE = "UNSAFE_FIDELITY";
 
-    /** The same from inside a lab module, which catches the other round a part of its table. */
-    static final String DOCUMENT_REFUSAL_CODE = "UNSAFE_DOCUMENT";
-
     /** Whether a forge module refused the document: {@code error(QName('urn:forge-strict', 'UNSAFE_FIDELITY'))}. */
     private static boolean refusedByModule(Throwable ex) {
         for (Throwable t = ex; t != null; t = t.getCause()) {
@@ -257,8 +263,7 @@ final class StrictRender {
                 var code = xe.getErrorCodeQName();
                 if (code != null
                         && REFUSAL_NAMESPACE.equals(code.getURI())
-                        && (REFUSAL_CODE.equals(code.getLocalPart())
-                                || DOCUMENT_REFUSAL_CODE.equals(code.getLocalPart()))) {
+                        && REFUSAL_CODE.equals(code.getLocalPart())) {
                     return true;
                 }
             }
@@ -280,8 +285,28 @@ final class StrictRender {
         }
     }
 
-    /** The elements of a document that give way before it is drawn, and the character that marks them. */
-    record Marked(StrictMarkedDocument.Mark mark, Map<Integer, Boolean> elements) {}
+    /**
+     * What gives way in a document before it is drawn, and the character that marks it.
+     *
+     * @param elements elements of the narrative, each with whether it is a table or a list
+     * @param denied statements that the document denies or cancels, each with whether its date and source give way too
+     * @param unanswered the questions whose answer is not known, by their place
+     * @param verdicts the verdict that each statement with one gets as an attribute
+     * @param stopped the values of stopped laboratory results, each with whether the word stands in its place
+     * @param codes the codes that the stylesheet names, which stay in such a statement
+     * @param lost where a text of a section loses a mark or a line when a page takes only its words
+     * @param signs the characters that stand for these places
+     */
+    record Marked(
+            StrictMarkedDocument.Mark mark,
+            Map<Integer, Boolean> elements,
+            Map<Integer, Boolean> denied,
+            Set<Integer> unanswered,
+            Map<Integer, String> verdicts,
+            Map<Integer, Boolean> stopped,
+            Set<String> codes,
+            StrictLostMarks.Places lost,
+            StrictLostMarks.Signs signs) {}
 
     private static final class LimitedBytes extends OutputStream {
         private final ByteArrayOutputStream content = new ByteArrayOutputStream();

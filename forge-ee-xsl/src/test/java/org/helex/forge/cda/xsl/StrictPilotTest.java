@@ -288,15 +288,17 @@ class StrictPilotTest {
     }
 
     /**
-     * The published lab script and template a lab module stands for, by their path under the version's folder. A new
-     * module, or a module that serves another script, adds a line; an inline script is pinned with its entry's file.
+     * The published files a lab module stands for, by their path under the version's folder: the lab script and its
+     * template, or the entry itself where the page holds both. A new module, or a module that serves another script,
+     * adds a line.
      */
-    private record LabPin(String module, String script, String scriptSha256, String template, String templateSha256) {
+    private record LabPin(String module, java.util.Map<String, String> files) {
         boolean isPinnedBy(StrictCatalogue.Entry entry) {
             String version = entry.name().substring(0, entry.name().indexOf('/') + 1);
             return entry.modules().contains(module)
-                    && scriptSha256.equals(entry.resources().get(version + script))
-                    && templateSha256.equals(entry.resources().get(version + template));
+                    && files.entrySet().stream()
+                            .allMatch(file ->
+                                    file.getValue().equals(entry.resources().get(version + file.getKey())));
         }
     }
 
@@ -310,24 +312,43 @@ class StrictPilotTest {
     private static final java.util.List<LabPin> LAB_PINS = java.util.List.of(
             new LabPin(
                     "strict/labs.xsl",
-                    "common/js/analysis.js.xsl",
-                    "5901bfd47828e1d5a74ac2dba12708ed22fcb3a640a10498d6d44b0ab5c112dd",
-                    "common/templates/analysis-template.xsl",
-                    "0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a"),
+                    java.util.Map.of(
+                            "common/js/analysis.js.xsl",
+                            "5901bfd47828e1d5a74ac2dba12708ed22fcb3a640a10498d6d44b0ab5c112dd",
+                            "common/templates/analysis-template.xsl",
+                            "0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a")),
             new LabPin(
                     "strict/labs-8.0.xsl",
-                    "common/js/analysis.js.xsl",
-                    "5fb618dec35ed4728ca387193046830e8482ed90449e282ab8a3e84cf9b81dfd",
-                    "common/templates/analysis-template.xsl",
-                    "ad9b219e8892d41d1631ab2a39e8e52f675559cfee05c557f3c9f9a7d3d4da53"),
+                    java.util.Map.of(
+                            "common/js/analysis.js.xsl",
+                            "5fb618dec35ed4728ca387193046830e8482ed90449e282ab8a3e84cf9b81dfd",
+                            "common/templates/analysis-template.xsl",
+                            "ad9b219e8892d41d1631ab2a39e8e52f675559cfee05c557f3c9f9a7d3d4da53")),
+            new LabPin(
+                    "strict/labs-birth.xsl",
+                    java.util.Map.of(
+                            "common/js/generic-analysis.js.xsl",
+                            "d78a1db91667ef1e187a9d8833343e2dc0f248de721d9c3afda2a6ed4d40048e",
+                            "common/templates/generic-analysis-template.xsl",
+                            "e767f356cadc08707c06f3e313a7897b5fbb9cf0ceae087207232df891593f06")),
+            new LabPin(
+                    "strict/labs-answer.xsl",
+                    java.util.Map.of(
+                            "vastusSaatekirjale.xsl",
+                            "028ce16541dac5f4dfa2f1c38ed323913630df729b4f34dfe0ee3176c569ff8e")),
+            new LabPin(
+                    "strict/labs-answer.xsl",
+                    java.util.Map.of(
+                            "vastusSaatekirjale.xsl",
+                            "0d7e9d6e32e8b0ad645f26cbb4cc46889f2a1f4489dfc8ff284ee2735d9b27e2")),
             // tsk.xsl holds its lab script and its lab template itself.
-            new LabPin("strict/labs-tsk.xsl", "tsk.xsl", TSK_80, "tsk.xsl", TSK_80),
-            new LabPin("strict/labs-tsk-8.0.xsl", "tsk.xsl", TSK_80, "tsk.xsl", TSK_80),
-            new LabPin("strict/labs-tsk.xsl", "tsk.xsl", TSK_81, "tsk.xsl", TSK_81),
+            new LabPin("strict/labs-tsk.xsl", java.util.Map.of("tsk.xsl", TSK_80)),
+            new LabPin("strict/labs-tsk-8.0.xsl", java.util.Map.of("tsk.xsl", TSK_80)),
+            new LabPin("strict/labs-tsk.xsl", java.util.Map.of("tsk.xsl", TSK_81)),
             // So does tsk_t.xsl; StrictTskTTest compares its table with the one it draws.
-            new LabPin("strict/labs-tsk.xsl", "tsk_t.xsl", TSK_T_80, "tsk_t.xsl", TSK_T_80),
-            new LabPin("strict/labs-tsk-8.0.xsl", "tsk_t.xsl", TSK_T_80, "tsk_t.xsl", TSK_T_80),
-            new LabPin("strict/labs-tsk.xsl", "tsk_t.xsl", TSK_T_81, "tsk_t.xsl", TSK_T_81));
+            new LabPin("strict/labs-tsk.xsl", java.util.Map.of("tsk_t.xsl", TSK_T_80)),
+            new LabPin("strict/labs-tsk-8.0.xsl", java.util.Map.of("tsk_t.xsl", TSK_T_80)),
+            new LabPin("strict/labs-tsk.xsl", java.util.Map.of("tsk_t.xsl", TSK_T_81)));
 
     /** A lab module stands for one lab script and template: an entry that uses it must pin exactly those bytes. */
     @Test
@@ -450,6 +471,8 @@ class StrictPilotTest {
                     bytes = in.readAllBytes();
                 }
                 assertEquals(resource.getValue(), StrictCatalogue.sha256(bytes), resource.getKey());
+                // A vocabulary that the page looks up is no stylesheet.
+                if (resource.getKey().endsWith(".xml")) continue;
                 var records = entry.recordsFor(resource.getKey());
                 StrictInstrumenter.instrument(
                         CdaStylesheets.dialect(bytes, resource.getKey()),

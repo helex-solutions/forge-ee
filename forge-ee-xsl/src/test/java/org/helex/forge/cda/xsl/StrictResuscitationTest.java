@@ -260,6 +260,7 @@ class StrictResuscitationTest {
         "'',cancelled",
         "'',nullified",
         "'',' cancelled'",
+        "'','\u00a0nullified\u202f'",
         "'',CANCELLED",
         "'',Nullified"
     })
@@ -413,7 +414,7 @@ class StrictResuscitationTest {
                         "esimene rida teine rida",
                         "Tabel"),
                 shown.select("p").eachText());
-        assertEquals(2, shown.select("br").size());
+        assertEquals(2, shown.select("br").size(), shown.outerHtml());
         assertTrue(shown.text().startsWith("enne Loend "), shown.text());
         assertTrue(page.body().text().startsWith("Osa sellest dokumendist ei saanud töödelda."));
     }
@@ -586,6 +587,349 @@ class StrictResuscitationTest {
         assertFalse(page.body().text().contains("teine põhjus"));
     }
 
+    /** One that is on hold or replaced is none, and one beside a valid one adds nothing to it. */
+    @ParameterizedTest
+    @ValueSource(strings = {"aborted", "held", "suspended", "obsolete", "OBSOLETE", "nullFlavor"})
+    void aRefusalThatDoesNotStandSaysNothingOnThePage(String how) throws Exception {
+        Consumer<Element> change = act -> {
+            if (how.equals("nullFlavor")) act.attr("nullFlavor", "UNK");
+            else act.append("<statusCode code=\"" + how + "\"/>");
+        };
+        Document page = changed(cda -> change.accept(refusal(cda)));
+        assertFalse(page.body().text().contains(REFUSES), page.body().text());
+        assertFalse(parts(page)[0].contains(QUESTION), parts(page)[0]);
+        page = changed(cda -> {
+            Element second = again(refusal(cda).parent()).selectFirst("act");
+            second.selectFirst("> text").text("teine põhjus");
+            second.selectFirst("> effectiveTime").attr("value", "20070217111100");
+            change.accept(second);
+        });
+        String row = visitResult(page);
+        assertTrue(row.contains(REFUSES + ", Situatsiooni kirjeldav tekst"), row);
+        assertFalse(row.contains("teine põhjus") || row.contains("17.02.2007"), row);
+        assertTrue(parts(page)[1].contains("teine põhjus"), parts(page)[1]);
+    }
+
+    private static final String QUESTION = "Edasisest abist keeldumine";
+
+    private static String visitResult(Document page) {
+        return page.selectFirst("td:has(> span:contains(Visiidi tulemus))").text();
+    }
+
+    /** Where the title alone says that the patient refuses, nobody can tell whether it is so. */
+    @Test
+    void aRefusalThatOnlyTheTitleTellsOfIsUnclear() throws Exception {
+        for (String title : List.of(
+                REFUSES, "Patsient  keeldub\n edasisest   abist", "Patsient\u00a0keeldub \u00a0edasisest\u202fabist"))
+            for (String code : List.of("OTHER", "")) {
+                Consumer<Document> titled = cda -> {
+                    Element section = refusal(cda).parent().parent();
+                    if (code.isEmpty()) section.select("> code").remove();
+                    else section.selectFirst("> code").attr("code", code);
+                    section.select("> title").remove();
+                    section.prepend("<title>" + title + "</title>");
+                    section.selectFirst("> entry > act").selectFirst("> code").attr("code", "MUU");
+                };
+                String name = title + code;
+                Document page = changed(titled);
+                assertTrue(visitResult(page).endsWith(QUESTION + ": " + UNREADABLE), name + visitResult(page));
+                assertFalse(page.body().text().replaceAll("[\\s\\p{Z}]+", " ").contains(REFUSES), name);
+                // A text alone tells of one too; without either there is nothing to say, nor for one that is denied.
+                page = changed(titled.andThen(cda -> {
+                    Element section = titledSection(cda);
+                    section.select("> entry, > text").remove();
+                    section.append("<text>Ei soovi abi</text>");
+                }));
+                assertTrue(visitResult(page).endsWith(QUESTION + ": " + UNREADABLE), name + visitResult(page));
+                page = changed(titled.andThen(
+                        cda -> titledSection(cda).select("> entry, > text").remove()));
+                assertFalse(visitResult(page).contains(QUESTION), name + visitResult(page));
+                page = changed(titled.andThen(
+                        cda -> titledSection(cda).select("> entry > act").attr("negationInd", "true")));
+                assertFalse(visitResult(page).contains(QUESTION), name + visitResult(page));
+            }
+    }
+
+    private static Element titledSection(Document cda) {
+        return cda.select("section:has(> title)").stream()
+                .filter(s -> s.selectFirst("> title")
+                        .text()
+                        .replaceAll("[\\s\\p{Z}]+", " ")
+                        .equals(REFUSES))
+                .findFirst()
+                .orElseThrow();
+    }
+
+    /** The published page says that the patient refuses for whatever is in the section, so a refusal may not get lost. */
+    @Test
+    void aRefusalWrittenInAnotherWayIsNotLost() throws Exception {
+        for (String code : List.of("reject", " REJECT ", "Reject")) {
+            Document page = changed(cda -> refusal(cda).selectFirst("> code").attr("code", code));
+            assertTrue(visitResult(page).contains(REFUSES + ", Situatsiooni kirjeldav tekst"), code);
+            assertFalse(page.body().text().contains(QUESTION), code);
+        }
+        Map<String, Consumer<Document>> unclear = Map.of(
+                "no code", cda -> refusal(cda).select("> code").remove(),
+                "an unknown code",
+                        cda -> refusal(cda)
+                                .selectFirst("> code")
+                                .removeAttr("code")
+                                .attr("nullFlavor", "NI"),
+                "another code", cda -> refusal(cda).selectFirst("> code").attr("code", "REFUSED"),
+                "an observation", cda -> refusal(cda).tagName("observation"),
+                "in an organizer", cda -> refusal(cda).wrap("<organizer><component></component></organizer>"));
+        for (String name : unclear.keySet()) {
+            Document page = changed(unclear.get(name));
+            String row = visitResult(page);
+            assertTrue(row.endsWith(QUESTION + ": " + UNREADABLE), name + ": " + row);
+            assertFalse(page.body().text().contains(REFUSES), name);
+            assertTrue(parts(page)[1].contains("Situatsiooni kirjeldav tekst"), name);
+            // Denied or stopped it may not be one.
+            for (String attribute : List.of("negationInd=true", "nullFlavor=UNK", "status=cancelled", "status=held")) {
+                String[] pair = attribute.split("=");
+                page = changed(cda -> {
+                    Element act = refusal(cda);
+                    if (pair[0].equals("status")) act.append("<statusCode code=\"" + pair[1] + "\"/>");
+                    else act.attr(pair[0], pair[1]);
+                    unclear.get(name).accept(cda);
+                });
+                assertFalse(visitResult(page).contains(QUESTION), name + " " + attribute + visitResult(page));
+            }
+        }
+        // Beside a valid one nothing is in doubt.
+        Document page = changed(
+                cda -> again(refusal(cda).parent()).selectFirst("act > code").attr("code", "REFUSED"));
+        assertTrue(visitResult(page).contains(REFUSES), visitResult(page));
+        assertFalse(visitResult(page).contains(UNREADABLE), visitResult(page));
+    }
+
+    private static Element refusalSection(Document cda) {
+        return refusal(cda).parent().parent();
+    }
+
+    /** The published page knows the section by its exact code. */
+    @Test
+    void theSectionOfARefusalIsKnownInOtherLettersToo() throws Exception {
+        for (String code : List.of("reject", " REJECT ", "Reject")) {
+            Document page =
+                    changed(cda -> refusalSection(cda).selectFirst("> code").attr("code", code));
+            assertTrue(visitResult(page).contains(REFUSES + ", Situatsiooni kirjeldav tekst"), code);
+            assertFalse(page.body().text().contains(QUESTION), code);
+            page = changed(cda -> {
+                refusal(cda).attr("negationInd", "true");
+                refusalSection(cda).selectFirst("> code").attr("code", code);
+            });
+            assertFalse(page.body().text().contains(REFUSES), code + page.body().text());
+        }
+    }
+
+    /** In a section of another code, or none, a refusal is one all the same, and nothing on the page would say so. */
+    @Test
+    void aRefusalInAnotherSectionHasTheWords() throws Exception {
+        Map<String, Consumer<Element>> sections = Map.of(
+                "none", section -> section.select("> code").remove(),
+                "empty", section -> section.selectFirst("> code").attr("code", ""),
+                "another", section -> section.selectFirst("> code").attr("code", "KEELDUMINE"));
+        for (String name : sections.keySet()) {
+            Document page = changed(cda -> sections.get(name).accept(refusalSection(cda)));
+            assertTrue(visitResult(page).endsWith(QUESTION + ": " + UNREADABLE), name + ": " + visitResult(page));
+            assertTrue(parts(page)[1].contains("Situatsiooni kirjeldav tekst"), name);
+            assertFalse(page.body().text().contains(REFUSES), name);
+            for (String how : List.of("negationInd=true", "nullFlavor=UNK")) {
+                page = changed(cda -> {
+                    Element section = refusalSection(cda);
+                    refusal(cda).attr(how.split("=")[0], how.split("=")[1]);
+                    sections.get(name).accept(section);
+                });
+                assertFalse(visitResult(page).contains(QUESTION), name + how);
+                assertFalse(page.body().text().contains(REFUSES), name + how);
+            }
+        }
+        // The title of the section says that the patient refuses, also over another entry or an act without the code.
+        for (String how : List.of("negationInd=true", "nullFlavor=UNK"))
+            for (String name : sections.keySet())
+                for (boolean other : List.of(true, false)) {
+                    Document page = changed(cda -> {
+                        Element section = refusalSection(cda);
+                        refusal(cda).attr(how.split("=")[0], how.split("=")[1]);
+                        if (other)
+                            section.append(
+                                    "<entry><observation><code code=\"X\" displayName=\"Muu asi\"/></observation></entry>");
+                        else refusal(cda).select("> code").remove();
+                        sections.get(name).accept(section);
+                    });
+                    assertFalse(page.body().text().contains(REFUSES), name + how + other);
+                    assertTrue(page.select("h4").eachText().contains(QUESTION), name + how + other);
+                }
+        // A section with other entries and a title of its own keeps it.
+        Document page = changed(cda -> one(cda, "section:has(> code[code=AMBVISITSUMMARY])")
+                .appendChild(refusal(cda).parent()));
+        assertTrue(visitResult(page).contains(QUESTION + ": " + UNREADABLE), visitResult(page));
+        assertEquals(
+                draw(sample()).select("h4").eachText().stream()
+                                .filter(h -> h.equals(QUESTION))
+                                .count()
+                        + 1,
+                page.select("h4").eachText().stream()
+                        .filter(h -> h.equals(QUESTION))
+                        .count(),
+                page.select("h4").eachText().toString());
+    }
+
+    /** A text alone may tell of a refusal, which nobody but its reader can say. */
+    @Test
+    void aRefusalInTheTextAloneHasTheWords() throws Exception {
+        String told = "Patsient keeldus kell 02.39";
+        Document page = changedWhole(cda -> {
+            Element section = refusalSection(cda);
+            section.select("> text, > entry").remove();
+            section.append("<text>" + told + "</text>");
+        });
+        assertTrue(visitResult(page).endsWith(QUESTION + ": " + UNREADABLE), visitResult(page));
+        assertTrue(parts(page)[1].contains(told), parts(page)[1]);
+        page = changedWhole(cda -> refusalSection(cda).select("> text, > entry").remove());
+        assertFalse(visitResult(page).contains(QUESTION), visitResult(page));
+        // Beside a valid refusal nothing is in doubt.
+        page = changedWhole(cda -> refusalSection(cda)
+                .parent()
+                .after("<component><section><code code=\"REJECT\"/><text>" + told + "</text></section></component>"));
+        assertTrue(visitResult(page).contains(REFUSES), visitResult(page));
+        assertFalse(visitResult(page).contains(UNREADABLE), visitResult(page));
+        assertTrue(parts(page)[1].contains(told), parts(page)[1]);
+    }
+
+    @Test
+    void anUnknownObservationInARefusalHasItsSign() throws Exception {
+        for (String kind : List.of("observation", "encounter")) {
+            Document page =
+                    changed(cda -> refusal(cda).attr("nullFlavor", "UNK").tagName(kind));
+            assertTrue(
+                    items(page).stream()
+                            .anyMatch(item ->
+                                    item.contains("Situatsiooni kirjeldav tekst") && item.endsWith("; " + NONE)),
+                    kind + items(page));
+            page = changed(cda -> refusal(cda)
+                    .attr("nullFlavor", "UNK")
+                    .tagName(kind)
+                    .select("> text, > effectiveTime")
+                    .remove());
+            assertTrue(items(page).contains(QUESTION + ": " + NONE), kind + items(page));
+            page = changed(cda -> {
+                Element section = refusalSection(cda);
+                refusal(cda).attr("nullFlavor", "UNK").tagName(kind);
+                section.selectFirst("> code").attr("code", "KEELDUMINE");
+            });
+            assertTrue(
+                    items(page).stream()
+                            .anyMatch(item ->
+                                    item.contains("Situatsiooni kirjeldav tekst") && item.endsWith("; " + NONE)),
+                    kind + items(page));
+        }
+    }
+
+    /** "130/" looks cut off. */
+    @Test
+    void aPressureIsNotCutOff() throws Exception {
+        String state = "section:has(> code[code=CPR]) > entry > observation:has(> interpretationCode[code=12.24])";
+        String measurement = "observation:has(> interpretationCode[code=13.3])";
+        Map<String, Consumer<Element>> denied = Map.of(
+                "itself", o -> o.attr("negationInd", "true"),
+                "without a value",
+                        o -> o.attr("negationInd", "true").select("> value").remove(),
+                "its relation", o -> o.parent().attr("negationInd", "true"));
+        for (String name : denied.keySet()) {
+            Document page = changed(cda -> denied.get(name).accept(finding(one(cda, state), "12.24.8.2")));
+            assertTrue(parts(page)[0].contains("Vererõhk 130/" + UNREADABLE), name + parts(page)[0]);
+            page = changed(cda -> denied.get(name).accept(finding(one(cda, measurement), "12.24.8.2")));
+            String cell = filled(row(page, "Hemodünaamika", "Vererõhk")).get(0);
+            assertTrue(cell.startsWith("130/" + UNREADABLE), name + cell);
+        }
+        Map<String, Consumer<Element>> missing = Map.of(
+                "no statement", o -> o.parent().remove(),
+                "no value", o -> o.select("> value").remove());
+        for (String name : missing.keySet()) {
+            Document page = changed(cda -> missing.get(name).accept(finding(one(cda, state), "12.24.8.2")));
+            assertTrue(parts(page)[0].contains("Vererõhk 130/" + NONE), name + parts(page)[0]);
+            if (name.equals("no value")) {
+                page = changed(cda -> missing.get(name).accept(finding(one(cda, state), "12.24.8.1")));
+                assertTrue(parts(page)[0].contains("Vererõhk " + NONE + "/80"), parts(page)[0]);
+            }
+            // A measurement has no stroke without a second number.
+            page = changed(cda -> missing.get(name).accept(finding(one(cda, measurement), "12.24.8.2")));
+            assertEquals(List.of("130 keskm 80"), filled(row(page, "Hemodünaamika", "Vererõhk")), name);
+            // Nor has it the sign for a systolic one: its column is the page's.
+            page = changed(cda -> missing.get(name).accept(finding(one(cda, measurement), "12.24.8.1")));
+            assertFalse(row(page, "Hemodünaamika", "Vererõhk").toString().contains(NONE), name);
+        }
+    }
+
+    /** An entry that is denied as a whole is off the page, so the list may not have it as a fact. */
+    @Test
+    void aDeniedEntryIsNoFact() throws Exception {
+        Document page = changed(cda -> refusal(cda).parent().attr("negationInd", "true"));
+        assertFalse(
+                page.body().text().contains("Situatsiooni kirjeldav tekst"),
+                page.body().text());
+        assertTrue(items(page).contains(UNREADABLE), items(page).toString());
+    }
+
+    @Test
+    void aShockThatIsUnknownGivesWayToAnother() throws Exception {
+        for (String time : List.of("200702152350", "200702160030")) {
+            Document page = changed(cda -> {
+                call(cda, "20070215235959");
+                Element first = again(procedure(cda, "CPR", "12.14").parent()).selectFirst("procedure");
+                first.attr("nullFlavor", "UNK").selectFirst("> effectiveTime").attr("value", time);
+            });
+            // It may have been the first.
+            String which = time.compareTo("20070215235959") < 0 ? "üks" : "esimene";
+            assertTrue(
+                    parts(page)[0].contains("Defibrilleerimine 23:59 (" + which + " 2-st, ülejäänud lehe lõpus) "),
+                    parts(page)[0]);
+            assertTrue(item(page, "Defibrilleerimine").contains(NONE), item(page, "Defibrilleerimine"));
+        }
+    }
+
+    @Test
+    void emptyBracketsOfTheDocumentStay() throws Exception {
+        String own = "3 () ja ( ) edasi";
+        Document page = changed(cda -> refusal(cda).selectFirst("> text").text(own));
+        assertTrue(visitResult(page).contains(REFUSES + ", " + own), visitResult(page));
+        page = changed(cda ->
+                refusal(cda).attr("nullFlavor", "UNK").selectFirst("> text").text(own));
+        assertTrue(
+                items(page).toString().contains(QUESTION + ": " + own),
+                items(page).toString());
+        page = changedWhole(cda -> refusalSection(cda).selectFirst("> text").text(own));
+        assertTrue(parts(page)[1].contains("Tekst: " + own), parts(page)[1]);
+    }
+
+    /** What the document does not know has its sign, also when the page has all its values. */
+    @Test
+    void anUnknownActHasItsSign() throws Exception {
+        // Those that the page shows whole, so that the list has them for their sign alone.
+        List<String> before = items(draw(sample()));
+        var names = new ArrayList<String>();
+        changed(cda -> cda.select("structuredBody act:not([nullFlavor], [negationInd]) > code[displayName]")
+                .forEach(code -> names.add(code.attr("displayName"))));
+        names.removeIf(name -> before.stream().anyMatch(item -> item.contains(name)));
+        assertFalse(names.isEmpty());
+        for (String name : names) {
+            Document shown = changed(
+                    cda -> one(cda, "act:has(> code[displayName=" + name + "])").attr("nullFlavor", "UNK"));
+            assertTrue(
+                    items(shown).stream().anyMatch(item -> item.startsWith(name + ": ") && item.endsWith(NONE)),
+                    name + items(shown));
+        }
+        Document page;
+        page = changed(cda -> {
+            Element summary = one(cda, "section:has(> code[code=AMBVISITSUMMARY]) > entry > observation");
+            summary.selectFirst("> value").attr("code", "C1").attr("displayName", "anti üle");
+            one(cda, "act:has(> code[code=HANDOVERAMB])").attr("nullFlavor", "UNK");
+        });
+        assertTrue(visitResult(page).matches(".*\\d\\d:\\d\\d \\Q" + NONE + "\\E anti üle:.*"), visitResult(page));
+    }
+
     /** The published page writes a number with its unit alone, so that another amount leaves an empty place. */
     @ParameterizedTest
     @CsvSource({
@@ -636,6 +980,13 @@ class StrictResuscitationTest {
                 .selectFirst("procedure > effectiveTime")
                 .remove()))[0];
         assertTrue(shown.contains("(varaseim teadaoleva ajaga 2-st, ülejäänud lehe lõpus)"), shown);
+        // The one on the page, whose time nobody can read, is not the earliest with a known time.
+        shown = parts(changed(cda -> {
+            Element known = again(procedure(cda, "CPR", "12.14").parent()).selectFirst("procedure");
+            known.attr("nullFlavor", "UNK");
+            procedure(cda, "CPR", "12.14").selectFirst("> effectiveTime").attr("value", "eile");
+        }))[0];
+        assertTrue(shown.contains("(üks 2-st, ülejäänud lehe lõpus)"), shown);
     }
 
     @Test
@@ -755,6 +1106,66 @@ class StrictResuscitationTest {
         }
     }
 
+    /**
+     * Of a finding of which the document says that it knows nothing no value stays, on the page or after it, whatever it asks:
+     * an allergy, a pregnancy, the date of death. Each has the words once more than before.
+     */
+    @Test
+    void nothingStaysOfAFindingThatIsUnknown() throws Exception {
+        String findings = "structuredBody section:not(:has(> code[code=REJECT])) > entry observation,"
+                + " structuredBody section:not(:has(> code[code=REJECT])) > entry organizer";
+        int count =
+                Jsoup.parse(sample(), "", Parser.xmlParser()).select(findings).size();
+        assertTrue(count > 60, "only " + count);
+        List<String> left = new ArrayList<>();
+        int seen = 0;
+        for (int i = 0; i < count; i++) {
+            int at = i;
+            Consumer<Document> named = cda -> {
+                cda.select("section > text").remove();
+                Element finding = cda.select(findings).get(at);
+                int n = 0;
+                for (Element value : finding.select("value")) {
+                    if (value.hasAttr("displayName")) value.attr("displayName", "Zq" + n++ + "z");
+                    for (Element text : value.select("originalText")) text.text("Zq" + n++ + "z");
+                    if (value.attr("xsi:type").matches("PQ|INT|REAL")) value.attr("value", "73" + (10 + n++));
+                    else if (value.childrenSize() == 0 && value.hasText()) value.text("Zq" + n++ + "z");
+                }
+            };
+            String before = changed(named).body().text();
+            String after = changed(
+                            named.andThen(cda -> cda.select(findings).get(at).attr("nullFlavor", "UNK")))
+                    .body()
+                    .text();
+            var token = java.util.regex.Pattern.compile("Zq\\d+z|\\b73[1-9]\\d\\b");
+            if (token.matcher(before).find()) seen++;
+            var stays = token.matcher(after);
+            if (stays.find()) left.add(at + " " + stays.group());
+            else if (token.matcher(before).find() && !after.contains(UNREADABLE)) left.add(at + " without the words");
+        }
+        assertEquals(List.of(), left);
+        assertTrue(seen > 50, "only " + seen);
+    }
+
+    /** The text of the section can still tell what an unknown finding says; nothing there was denied. */
+    @Test
+    void theTextOverAnUnknownFindingIsSaidToBeAsWritten() throws Exception {
+        for (String how : List.of("nullFlavor=UNK", "negationInd=true")) {
+            Document page = changedWhole(cda -> {
+                Element section = one(cda, "section:has(> code[code=ALL])");
+                section.select("> text").remove();
+                section.selectFirst("> code").after("<text>ALLERGIATEKST</text>");
+                section.selectFirst("> entry > observation").attr(how.split("=")[0], how.split("=")[1]);
+            });
+            String text = page.body().text();
+            int at = text.indexOf("ALLERGIATEKST");
+            assertTrue(at > 0, how);
+            String above = text.substring(Math.max(0, at - 110), at);
+            assertTrue(above.endsWith("Tekst on esitatud nii, nagu see on dokumendis. "), above);
+            assertEquals(how.startsWith("negation"), above.contains("on eitatud või tühistatud kanne"), above);
+        }
+    }
+
     /** The number of people in need is an attribute of the code that names it. */
     @Test
     void aNumberBesideTheNameOfACodeIsShown() throws Exception {
@@ -787,10 +1198,19 @@ class StrictResuscitationTest {
 
     /** The sample after a change of its elements. */
     private static Document changed(Consumer<Document> change) throws Exception {
+        return draw(altered(change));
+    }
+
+    /** With the texts of the sections. */
+    private static Document changedWhole(Consumer<Document> change) throws Exception {
+        return whole(altered(change), "9.0");
+    }
+
+    private static String altered(Consumer<Document> change) throws Exception {
         Document cda = Jsoup.parse(sample(), "", Parser.xmlParser());
         cda.outputSettings().prettyPrint(false);
         change.accept(cda);
-        return draw(cda.outerHtml());
+        return cda.outerHtml();
     }
 
     private static Element one(Document cda, String query) {
@@ -932,6 +1352,28 @@ class StrictResuscitationTest {
         assertTrue(shown.contains("Elektrokardiostimulatsioon 23:59 (katkestatud) - 16.02.2007 00:12"), shown);
         assertFalse(shown.contains("16.02.2007 00:12 (katkestatud)"), "said once, beside the beginning: " + shown);
         assertTrue(item(page, "Manustatud ravim: Citromon").contains("katkestatud"), item(page, "Manustatud ravim"));
+    }
+
+    /** Work that was only planned and then stopped was never begun, so it is cancelled; one that was begun says that it was stopped. */
+    @ParameterizedTest
+    @CsvSource({"INT,aborted,true", "RQO, Held ,true", "EVN,aborted,false", "INT,active,false"})
+    void plannedWorkThatWasStoppedIsCancelled(String mood, String status, boolean cancelled) throws Exception {
+        Document page = changed(cda -> procedure(cda, "AMBULANCEPROC", "12.14")
+                .attr("moodCode", mood)
+                .prependElement("statusCode")
+                .attr("code", status));
+        String usual = parts(draw(sample()))[0], shown = parts(page)[0];
+        assertEquals(cancelled, count(shown, "Defibrilleerimine") < count(usual, "Defibrilleerimine"), shown);
+        assertEquals(
+                cancelled,
+                count(page.body().text(), UNREADABLE)
+                        > count(draw(sample()).body().text(), UNREADABLE),
+                page.body().text());
+        assertEquals(status.equals("aborted") && !cancelled, shown.contains("katkestatud"), shown);
+    }
+
+    private static int count(String text, String word) {
+        return text.split(java.util.regex.Pattern.quote(word), -1).length - 1;
     }
 
     /** The page writes the text of a medicine, and its name when there is none. */
@@ -1174,8 +1616,16 @@ class StrictResuscitationTest {
         shown = parts(changed(
                 cda -> value(one(cda, state), "12.24.8.1").removeAttr("value").attr("nullFlavor", "UNK")))[0];
         assertTrue(shown.contains("Vererõhk [ei ole märgitud]/80"), shown);
+        // One that is denied has the words in its place, in a state and in a measurement.
+        shown = parts(changed(cda -> finding(one(cda, state), "12.24.8.2").attr("negationInd", "true")))[0];
+        assertTrue(shown.contains("Vererõhk 130/" + UNREADABLE), shown);
         Document page =
-                changed(cda -> finding(one(cda, state), "12.24.8.1").parent().remove());
+                changed(cda -> finding(one(cda, "observation:has(> interpretationCode[code=13.3])"), "12.24.8.2")
+                        .attr("negationInd", "true"));
+        assertTrue(
+                filled(row(page, "Hemodünaamika", "Vererõhk")).get(0).startsWith("130/" + UNREADABLE),
+                row(page, "Hemodünaamika", "Vererõhk").toString());
+        page = changed(cda -> finding(one(cda, state), "12.24.8.1").parent().remove());
         assertFalse(parts(page)[0].contains("Vererõhk /80"), parts(page)[0]);
         assertTrue(items(page).contains("Vererõhk diastoolne: 80 mmHg"));
     }

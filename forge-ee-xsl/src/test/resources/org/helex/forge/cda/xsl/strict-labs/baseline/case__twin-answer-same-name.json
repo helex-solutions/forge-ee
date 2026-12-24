@@ -1,0 +1,89 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: , Proovinõu ID: , Võetud: 16.05.2014 09:00",
+       "raw": "Proovimaterjal: , Proovinõu ID: ,\n                           Võetud: 16.05.2014 09:00"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ALAT",
+        "raw": "ALAT"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1",
+          "raw": "1"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 18.05.2014 12:00",
+         "Teostanud: Kesklabor",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ASAT",
+        "raw": "ASAT"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 19.05.2014 12:00",
+         "Teostanud: Verekeskus",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

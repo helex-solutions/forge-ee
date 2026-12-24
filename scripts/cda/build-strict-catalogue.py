@@ -30,24 +30,32 @@ colour, a fixed height, a text size or a float needs an EXPLANATION: why nothing
 come from the candidate dependency closure and are re-checked against the vendored bytes. A module is pinned by the
 digest of its own bytes and checked like the closure: whatever it can emit must be classified too.
 
+A stylesheet that reads a file while the page is drawn is accepted when each file is published for that version, and
+pinned like the stylesheets, or when a module stands in place of every template that reads an unpublished one. The words
+such a module writes are ours; a file from another version never fills the place.
+
 A heading is one of HEADINGS, which the product owner decided, and must be a text of the same stylesheet. A note is one of
 NOTES, decided likewise; no stylesheet writes it.
 
 'follows FILE LINE LINE...' names a kept cell every row has, and the cells of the column before it. A row that has none
 of them gets an empty cell there, so its later values stay under their own headings (HTML-POLICY.md rule 15). 'own-row FILE LINE' names a kept tr: a rowspan of 0 on its cells is
-one row (rule 16).
+one row (rule 16). 'attribute-result FILE LINE' names a kept td that writes results alone: one without a text stands there too,
+read from its attributes (rule 21).
 
 A SINGLE, APART or REFERENCE site names an instruction that would write two values as one or mix two (rule 22), a
 COMPARED site the reference an older lab table compares a result with (rule 24), a SPACE site an instruction that writes a
 unit directly after its number (rule 25), a DATED
-site the variable such a table takes its analyses or its times from (rule 26), a UNITS site the instruction that writes a
+site the variable such a table takes its analyses or its times from (rule 26), a NARRATIVE site the variable
+with the section whose table is that of the narrative (rule 21), a UNITS site the instruction that writes a
 result or the unit of a reference in a table that marks by comparing (rule 28).
 
 The catalogue also lists, per entry, the ids its page acts on ('select ENTRY id TOKEN') and the literal starts of
 ids a template or script builds ('select ENTRY id-prefix TOKEN'): every #id its CSS selects, every #id or
 getElementById its scripts name, and every id its own markup writes. A document carrying one fails the render.
 """
+import functools
 import hashlib
+import importlib.util
 import json
 import posixpath
 import re
@@ -62,13 +70,13 @@ CLOSURE = REPO / 'forge-ee-xsl/strict-policy/dependency-closure.json'
 OUTPUT = XSL_ROOT / 'strict/catalogue.tsv'
 XSL = 'http://www.w3.org/1999/XSL/Transform'
 ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED', 'ALWAYS', 'NAME', 'ADEQUACY', 'SINGLE', 'APART', 'REFERENCE',
-           'COMPARED', 'SPACE', 'DATED', 'UNITS'}
+           'COMPARED', 'SPACE', 'DATED', 'NARRATIVE', 'UNITS'}
 # Those that mark no element of the page but add to it (StrictCatalogue.Action.addsToThePage).
 ON_A_CONDITION = {'ALWAYS', 'NAME'}
 # The actions that mark no element, with the instructions each may name (rules 22 to 28, StrictCatalogue.Action.guarded).
 GUARDS = {'SINGLE': {'for-each', 'value-of', 'param'}, 'APART': {'for-each'}, 'REFERENCE': {'variable', 'param'},
           'COMPARED': {'variable'}, 'SPACE': {'for-each', 'value-of'},
-          'DATED': {'variable'}, 'UNITS': {'call-template', 'value-of'}}
+          'DATED': {'variable'}, 'NARRATIVE': {'variable'}, 'UNITS': {'call-template', 'value-of'}}
 GUARDED = set().union(*GUARDS.values())
 CONTAINERS = {'DROP', 'UNSUPPORTED'}
 # The reconstructor's element sets (StrictHtmlReconstructor.java, HTML-POLICY.md rule 1), which StrictRuleSyncTest
@@ -219,6 +227,37 @@ KEEPS_LINES = {'pre', 'pre-line', 'pre-wrap', 'break-spaces'}
 DRAWS_BOX = re.compile(r'border|background|box-shadow|outline')
 
 
+# CSS that a page loads from an address, and the published copy of it, which must be this file. It is read like a style element.
+STYLES_1_0 = 'afa0f33dc49ea49c61c561f74ae0c4330252474f90f8d6c2eabab46551affb08'
+LINKED_CSS = {
+    'http://pub.e-tervis.ee/standards/CSS/0.9/styles.css': ('1.0/CSS/0.9/styles.css', STYLES_1_0),
+    'http://pub.e-tervis.ee/standards/CSS/1.0/styles.css': ('1.0/CSS/1.0/styles.css', STYLES_1_0),
+}
+
+
+@functools.lru_cache(None)
+def module_bytes(name):
+    """The bytes of a stylesheet, or None. The pictures of the teeth are not in the repository: the build makes that
+    module from the published stylesheets, and so does this."""
+    if name == 'strict/teeth.xsl':
+        spec = importlib.util.spec_from_file_location('teeth', Path(__file__).with_name('make-teeth.py'))
+        teeth = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(teeth)
+        return teeth.module(teeth.read()).encode('utf-8')
+    path = XSL_ROOT / name
+    return path.read_bytes() if path.is_file() else None
+
+
+def linked_css(place, address):
+    if address not in LINKED_CSS:
+        raise ValueError(f'{place}: the page loads CSS that is not published with it')
+    file, digest = LINKED_CSS[address]
+    css = (XSL_ROOT / file).read_bytes()
+    if hashlib.sha256(css).hexdigest() != digest:
+        raise ValueError(f'{file}: not the CSS that was read')
+    return css.decode('utf-8')
+
+
 def screen_rules(trees):
     """The (selector, {property: value}) rules of the CSS an entry's page has on screen, one per selector of a list."""
     named = {}
@@ -245,10 +284,12 @@ def screen_rules(trees):
             if attrs.get('media') == 'print':
                 continue
             if ascii_lower(e.local) == 'link' and 'stylesheet' in attrs.get('rel', ''):
-                raise ValueError(f'{file}:{e.line}: the page loads CSS that is not published with it')
-            if ascii_lower(e.local) != 'style':
+                css = linked_css(f'{file}:{e.line}', e.attrs.get('href'))
+            elif ascii_lower(e.local) == 'style':
+                css = text(e, frozenset())
+            else:
                 continue
-            css = re.sub(r'/\*.*?\*/', ' ', text(e, frozenset()), flags=re.S)
+            css = re.sub(r'/\*.*?\*/', ' ', css, flags=re.S)
             if css.count('{') != css.count('}'):
                 raise ValueError(f'{file}:{e.line}: the braces of this CSS do not match, so it cannot be read')
             around = []
@@ -330,7 +371,7 @@ def selected_ids(files):
     render, since the page's CSS or script would act on the document's element."""
     exact, prefixes = set(), set()
     for f in files:
-        text = (XSL_ROOT / f).read_text(encoding='utf-8')
+        text = module_bytes(f).decode('utf-8')
         css = text if '/css/' in f else ''.join(re.findall(r'<style[^>]*>(.*?)</style>', text, re.S))
         css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
         css = re.sub(r'\{[^{}]*\}', ' ', css)
@@ -353,7 +394,10 @@ def selected_ids(files):
                     if value.split('{', 1)[0]:
                         prefixes.add(value.split('{', 1)[0])
                     else:
-                        raise ValueError(f'{f}:{e.line}: an id built wholly by a template cannot be bounded')
+                        passed = passed_literals(e, value, files)
+                        if not passed:
+                            raise ValueError(f'{f}:{e.line}: an id built wholly by a template cannot be bounded')
+                        exact |= passed
                 else:
                     exact.add(value)
     return exact, prefixes
@@ -371,6 +415,43 @@ def writes_only_cells(instruction):
     return not instruction.text.strip() and all(
         (e.local == 'variable' or e.local in ('if', 'choose', 'when', 'otherwise', 'for-each') and writes_only_cells(e))
         if e.is_xsl else e.local in ('th', 'td') for e in instruction.children)
+
+
+def writes_only_results(cell):
+    """Whether it writes the text of urn:value elements and nothing else (StrictInstrumenter.addAttributeResults)."""
+    return bool(cell.children) and not cell.text.strip() and all(
+        e.is_xsl and e.local == 'value-of' and e.attrs.get('select', '').endswith('/urn:value') for e in cell.children)
+
+
+def passed_literals(element, value, files):
+    """The ids an id="{$name}" can be, when $name is a parameter without a default of the named template around it and
+    every call of that template in the closure passes literal text; an empty set otherwise."""
+    reference = re.fullmatch(r'\{\$([\w.-]+)\}', value)
+    template = element
+    while template is not None and not (template.is_xsl and template.local == 'template'):
+        template = template.parent
+    if not reference or template is None or 'name' not in template.attrs or 'match' in template.attrs:
+        return set()
+    declared = [c for c in walk(template) if c.is_xsl and c.local in ('param', 'variable')
+                and c.attrs.get('name') == reference.group(1)]
+    # A second one of the name would hide the parameter.
+    if len(declared) != 1 or declared[0].local != 'param' or declared[0].parent is not template \
+            or 'select' in declared[0].attrs or declared[0].children or declared[0].text.strip():
+        return set()
+    found = set()
+    for f in files:
+        if not f.endswith('.xsl'):
+            continue
+        for call in walk(parse(module_bytes(f))):
+            if not (call.is_xsl and call.local == 'call-template' and call.attrs.get('name') == template.attrs['name']):
+                continue
+            given = [c for c in call.children if c.is_xsl and c.local == 'with-param'
+                     and c.attrs.get('name') == reference.group(1)]
+            if len(given) != 1 or given[0].children or 'select' in given[0].attrs \
+                    or not re.fullmatch(IDENT, given[0].text.strip()):
+                return set()
+            found.add(given[0].text.strip())
+    return found
 
 
 class Element:
@@ -483,7 +564,7 @@ def literal_parent(element):
 
 def load_source(path, errors):
     entry = None
-    hides, prelines, flags, modules, sites, headings, follows, own_rows = [], [], [], [], [], [], [], []
+    hides, prelines, flags, modules, sites, headings, follows, own_rows, attributed = [], [], [], [], [], [], [], [], []
     for number, line in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
         if not line or line.startswith('#'):
             continue
@@ -508,13 +589,90 @@ def load_source(path, errors):
             headings.append((f[0], f[1], int(f[2]), f[3], [int(value) for value in f[4:]], where))
         elif f[0] == 'own-row' and len(f) == 3 and f[2].isdigit():
             own_rows.append((f[1], int(f[2]), where))
+        elif f[0] == 'attribute-result' and len(f) == 3 and f[2].isdigit():
+            attributed.append((f[1], int(f[2]), where))
         elif f[0] == 'follows' and len(f) >= 4 and all(value.isdigit() for value in f[2:]):
             follows.append((f[1], int(f[2]), [int(value) for value in f[3:]], where))
         else:
             errors.append(f'{where}: malformed line')
     if entry is None:
         errors.append(f'{path.name}: no entry line')
-    return entry, hides, prelines, flags, modules, sites, headings, follows, own_rows
+    return entry, hides, prelines, flags, modules, sites, headings, follows, own_rows, attributed
+
+
+# What reads a file while the page is drawn. Matched in every attribute: also in one that XSLT would not evaluate.
+READS = re.compile(r'(?<![\w.-])(?:[\w.-]+:)?(document|doc|doc-available|collection|uri-collection|unparsed-text(?:-lines|-available)?|json-doc|'
+                   r'stream-available|transform)\s*\(')
+LITERAL = r"'([^']*)'"
+CONCAT = re.compile(rf"concat\(\s*(?:{LITERAL}|\$([\w-]+))\s*,\s*{LITERAL}\s*\)")
+
+
+def lookups(trees, files):
+    """The files that the stylesheets read while a page is drawn: (stylesheet, named template, address from the stylesheet).
+
+    Only the one form that the published stylesheets have can be read: document() of a literal, or of a variable of the
+    same template that joins a literal, or a global parameter with a literal, with a literal. Raises ValueError otherwise.
+    """
+    literals = {}
+    for file in files:
+        for element in trees[file].children:
+            if element.is_xsl and element.local in ('param', 'variable') and 'name' in element.attrs:
+                literals.setdefault(element.attrs['name'], []).append(element.attrs.get('select', ''))
+    found = []
+    for file in files:
+        for element in walk(trees[file]):
+            for value in element.attrs.values():
+                calls = READS.findall(value)
+                if not calls:
+                    continue
+                where = f'{file}:{element.line}'
+                call = re.fullmatch(rf"document\((?:{LITERAL}|\$([\w-]+))\)([^()]*)", value)
+                if not call or not element.is_xsl or len(calls) != 1:
+                    raise ValueError(f'{where}: a look-up of a file in a form that cannot be read')
+                template = element
+                while template and not (template.is_xsl and template.local == 'template'):
+                    template = template.parent
+                if not template or 'name' not in template.attrs:
+                    raise ValueError(f'{where}: a look-up of a file outside a named template')
+                target = call[1]
+                if target is None:
+                    named = [e for e in walk(template) if e.is_xsl and e.local in ('variable', 'param') and e.attrs.get('name') == call[2]]
+                    joined = CONCAT.fullmatch(named[0].attrs.get('select', '')) if len(named) == 1 else None
+                    start = joined and joined[1]
+                    if joined and start is None:
+                        given = literals.get(joined[2], [])
+                        literal = re.fullmatch(LITERAL, given[0]) if len(given) == 1 else None
+                        start = literal and literal[1]
+                    if start is None:
+                        raise ValueError(f'{where}: a look-up of a file whose address cannot be read')
+                    target = start + joined[3]
+                found.append((file, template.attrs['name'], target))
+    return found
+
+
+def lookup_problems(name, trees, compiled, modules, pins, out):
+    """Pins each published file that the entry reads. An unpublished one needs a module in place of its reader."""
+    problems = []
+    try:
+        if lookups(trees, [m for m in trees if m not in compiled]):
+            problems.append(f'{name}: a module reads a file')
+        read = lookups(trees, compiled)
+    except ValueError as ex:
+        return problems + [f'{name}: {ex}']
+    for file, template, address in read:
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(file), address))
+        version = file.split('/')[0] + '/'
+        if target.startswith(version) and (XSL_ROOT / target).is_file():
+            if target not in pins:
+                pins[target] = hashlib.sha256((XSL_ROOT / target).read_bytes()).hexdigest()
+                out.append('\t'.join(['resource', name, target, pins[target]]))
+            continue
+        published = [e for e in trees[file].children if e.is_xsl and e.local == 'template' and e.attrs.get('name') == template]
+        replaced = [e for m in modules if m in trees for e in trees[m].children if e.is_xsl and e.local == 'template'
+                    and e.attrs.get('name') == template and all(e.attrs.get('match') == p.attrs.get('match') for p in published)]
+        if not replaced:
+            problems.append(f'{name}: {template} of {file} reads {target}, which is not published, and no module stands in its place')
+    return problems
 
 
 def record_id(file, path):
@@ -526,9 +684,10 @@ def build():
     closure = json.loads(CLOSURE.read_text(encoding='utf-8'))['entries']
     out = ['# Strict-rendering catalogue. Generated by scripts/cda/build-strict-catalogue.py from',
            '# forge-ee-xsl/strict-policy/catalogue/*.tsv; do not edit. Its SHA-256 is resourceManifestSha256.']
-    records, followers, one_rows, heads = {}, {}, {}, {}
+    records, followers, one_rows, attribute_results, heads = {}, {}, {}, {}, {}
     for source in sorted(SOURCES.glob('*.tsv')):
-        entry, hides_declared, prelines, flags, modules, sites, headings, follows, own_rows = load_source(source, errors)
+        entry, hides_declared, prelines, flags, modules, sites, headings, follows, own_rows, attributed = \
+            load_source(source, errors)
         if entry is None:
             continue
         name, status, note = entry
@@ -536,8 +695,8 @@ def build():
             errors.append(f'{source.name}: {name} is not a candidate entry')
             continue
         spec = closure[name]
-        if spec.get('missing_compile') or spec.get('runtime_expressions'):
-            errors.append(f'{source.name}: {name} has unresolved includes or runtime document() targets')
+        if spec.get('missing_compile'):
+            errors.append(f'{source.name}: {name} has unresolved includes')
             continue
         out.append('\t'.join(['entry', name, status, note]))
         trees = {}
@@ -550,28 +709,33 @@ def build():
             trees[file] = parse(data)
         pins = dict(spec['compile_files'])
         for module in modules:
-            path = XSL_ROOT / module
-            if module in pins or not path.is_file():
+            data = module_bytes(module)
+            if module in pins or data is None:
                 errors.append(f'{source.name}: module {module} is missing or already in the closure')
                 continue
-            data = path.read_bytes()
             pins[module] = hashlib.sha256(data).hexdigest()
             out.append('\t'.join(['resource', name, module, pins[module]]))
             trees[module] = parse(data)
-            # A module may import another forge module; both are pinned, and only the named one is compiled over the entry.
-            for element in walk(trees[module]):
+            # A module may import other forge modules, and these further ones; all are pinned, and only the named one is
+            # compiled over the entry.
+            imports = [(module, element) for element in walk(trees[module])]
+            while imports:
+                importing, element = imports.pop(0)
                 if not (element.is_xsl and element.local in ('import', 'include')):
                     continue
-                imported = posixpath.normpath(posixpath.join(posixpath.dirname(module), element.attrs['href']))
-                if not imported.startswith('strict/') or imported in pins or not (XSL_ROOT / imported).is_file():
-                    errors.append(f'{source.name}: {module} imports {imported}, which cannot be pinned')
+                imported = posixpath.normpath(posixpath.join(posixpath.dirname(importing), element.attrs['href']))
+                if imported.startswith('strict/') and imported in pins:
                     continue
-                data = (XSL_ROOT / imported).read_bytes()
+                if not imported.startswith('strict/') or module_bytes(imported) is None:
+                    errors.append(f'{source.name}: {importing} imports {imported}, which cannot be pinned')
+                    continue
+                data = module_bytes(imported)
                 pins[imported] = hashlib.sha256(data).hexdigest()
                 out.append('\t'.join(['resource', name, imported, pins[imported]]))
                 trees[imported] = parse(data)
-                if any(e.is_xsl and e.local in ('import', 'include') for e in walk(trees[imported])):
-                    errors.append(f'{source.name}: {imported} imports further; only one level is pinned')
+                imports += [(imported, further) for further in walk(trees[imported])]
+        compiled = [file for file in trees if file in spec['compile_files']]
+        errors += lookup_problems(name, trees, compiled, [m for m in trees if m not in compiled], pins, out)
         hidden_classes = {t for k, t in hides_declared if k == 'class'}
         hidden_ids = {t for k, t in hides_declared if k == 'id'}
         for kind, token in hides_declared:
@@ -590,6 +754,9 @@ def build():
         for module in modules:
             if module in pins:
                 out.append('\t'.join(['module', name, module]))
+        # The renderer writes calls of these functions there; without them the page fails only when it is drawn.
+        if any(site[3] in ('DATED', 'NARRATIVE', 'UNITS') for site in sites) and 'strict/units.xsl' not in modules:
+            errors.append(f'{source.name}: DATED, NARRATIVE and UNITS sites need the module strict/units.xsl')
         classified = {}
         for file, line, tag, action, reason, where in sites:
             if file not in trees:
@@ -660,6 +827,14 @@ def build():
                 continue
             rid = record_id(file, rows[0].path)
             one_rows[rid] = ['own-row', rid]
+        for file, line, where in attributed:
+            cells = [e for e, (f, tag, action, _) in classified.items()
+                     if f == file and e.line == line and tag == 'td' and action == 'KEEP']
+            if len(cells) != 1 or not writes_only_results(cells[0]):
+                errors.append(f'{where}: no cell that writes results alone is kept at {file}:{line}')
+                continue
+            rid = record_id(file, cells[0].path)
+            attribute_results[rid] = ['attribute-result', rid]
         for file, line, others, where in follows:
             cells = [[e for e, (f, tag, action, _) in classified.items()
                       if f == file and e.line == number and tag == 'td' and action == 'KEEP']
@@ -748,7 +923,8 @@ def build():
                 continue
             records[rid], heads[rid] = row, head
     out.extend('\t'.join(row) for row in records.values())
-    out.extend('\t'.join(row) for row in (*filter(None, heads.values()), *followers.values(), *one_rows.values()))
+    out.extend('\t'.join(row) for row in (*filter(None, heads.values()), *followers.values(), *one_rows.values(),
+                                             *attribute_results.values()))
     return '\n'.join(out) + '\n', errors
 
 

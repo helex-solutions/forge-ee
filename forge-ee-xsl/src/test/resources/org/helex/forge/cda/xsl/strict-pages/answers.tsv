@@ -42,3 +42,77 @@ unreached	5.1/vastusSaatekirjale.xsl	R8269f44fa787	a result of the lab table; th
 unreached	5.1/vastusSaatekirjale.xsl	Rcc2154dda19a	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
 unreached	5.2/vastusSaatekirjale.xsl	R476d835d00e5	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
 unreached	5.2/vastusSaatekirjale.xsl	Re41e5ee3ac3d	a result of the lab table; the note before the table is about it
+# From version 8.0 the page draws the lab results with its script, so a published sample is read in the version it names.
+page	8.0/vastusSaatekirjale.xsl	cases/8.0/Vastus_saatekirjale_e-konsultatsioon.xml
+page	8.0/vastusSaatekirjale.xsl	cases/8.0/Vastus_saatekirjale_e-konsultatsioon_ulevotmisega.xml
+page	8.1/vastusSaatekirjale.xsl	cases/8.1/Vastus_saatekirjale_analuusid_parameetriga.xml
+page	8.0/vastusSaatekirjale.xsl	cases/synthetic/answer_pathology.xml
+page	8.1/vastusSaatekirjale.xsl	cases/synthetic/answer_pathology.xml
+page	9.0/vastusSaatekirjale.xsl	cases/synthetic/answer_pathology.xml
+# The samples of version 7.0 in the later pages: what the pages have in common.
+page	8.0/vastusSaatekirjale.xsl	cases/7.0/Vastus_saatekirjale.xml
+page	8.1/vastusSaatekirjale.xsl	cases/7.0/Vastus_saatekirjale.xml
+page	9.0/vastusSaatekirjale.xsl	cases/7.0/Vastus_saatekirjale.xml
+page	8.1/vastusSaatekirjale.xsl	cases/8.0/Vastus_saatekirjale_e-konsultatsioon.xml
+page	9.0/vastusSaatekirjale.xsl	cases/8.0/Vastus_saatekirjale_e-konsultatsioon.xml
+page	9.0/vastusSaatekirjale.xsl	cases/8.1/Vastus_saatekirjale_analuusid_parameetriga.xml
+# The box of a result under the pointer, as the stylesheet writes it before its script fills it.
+missing	8.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().performer}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().substance}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().takenTime}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().adeque}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().time}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().text}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().id}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	Proovimaterjal:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	Proovinõu ID:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	Võetud:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	Analüüsi kinnitamise aeg:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	Teostanud:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().performer}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().substance}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().takenTime}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().adeque}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().time}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().text}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().id}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	Proovimaterjal:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	Proovinõu ID:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	Võetud:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	Analüüsi kinnitamise aeg:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.1/vastusSaatekirjale.xsl	Teostanud:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().performer}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().substance}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().takenTime}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().adeque}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().time}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().text}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	{Analyses.analyzeInfo().id}	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	Proovimaterjal:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	Proovinõu ID:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	Võetud:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	Analüüsi kinnitamise aeg:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	9.0/vastusSaatekirjale.xsl	Teostanud:	empty box the page's script fills for a result under the pointer; strict/labs-answer.xsl shows it under the result
+missing	8.0/vastusSaatekirjale.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	8.0/vastusSaatekirjale.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.0/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.0/vastusSaatekirjale.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.0/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.1/vastusSaatekirjale.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	8.1/vastusSaatekirjale.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.1/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.1/vastusSaatekirjale.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.1/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	9.0/vastusSaatekirjale.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	9.0/vastusSaatekirjale.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	9.0/vastusSaatekirjale.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	9.0/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.1/vastusSaatekirjale.xsl	4.0 - 10.0 referentsväärtuse tõlgendus	the unit of the reference stands after its number, since the result has it in another spelling
+missing	9.0/vastusSaatekirjale.xsl	4.0 - 10.0 referentsväärtuse tõlgendus	the unit of the reference stands after its number, since the result has it in another spelling
+missing	8.0/vastusSaatekirjale.xsl	Vastus (25.11.2013 13:00)	the one result of this column is nullified; the analysis is named after the page (HTML policy rule 31)
+missing	8.1/vastusSaatekirjale.xsl	Vastus (25.11.2013 13:00)	the one result of this column is nullified; the analysis is named after the page (HTML policy rule 31)
+missing	9.0/vastusSaatekirjale.xsl	Vastus (25.11.2013 13:00)	the one result of this column is nullified; the analysis is named after the page (HTML policy rule 31)
+unreached	8.0/vastusSaatekirjale.xsl	Rb4ee3bf30570	a result of the lab table; the note before the table is about it
+unreached	8.1/vastusSaatekirjale.xsl	Rcb023b9e75d1	a result of the lab table; the note before the table is about it
+unreached	9.0/vastusSaatekirjale.xsl	Rff1cc4765ffb	a result of the lab table; the note before the table is about it

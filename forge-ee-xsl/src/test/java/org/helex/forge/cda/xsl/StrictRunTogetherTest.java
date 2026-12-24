@@ -1,7 +1,6 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -9,7 +8,6 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
-import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -56,29 +54,36 @@ class StrictRunTogetherTest {
             5.2/ambulatoorne.xsl       COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 SPACE=2 UNITS=3
             5.2/epikriis.xsl           COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
             5.2/vastusSaatekirjale.xsl APART=2 COMPARED=1 DATED=1 REFERENCE=1 SINGLE=4 UNITS=3
-            6.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2
-            6.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2
-            6.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1
-            6.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=4
-            6.1/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1
-            7.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2
-            7.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2
-            7.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1
-            7.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=4
+            6.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            6.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            6.0/saatekiri.xsl          APART=4 DATED=1 NARRATIVE=1 REFERENCE=3 SINGLE=1 UNITS=3
+            6.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=5 UNITS=5
+            6.1/saatekiri.xsl          APART=4 DATED=1 NARRATIVE=1 REFERENCE=3 SINGLE=1 UNITS=3
+            7.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            7.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            7.0/saatekiri.xsl          APART=4 DATED=1 NARRATIVE=1 REFERENCE=3 SINGLE=1 UNITS=3
+            7.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=5 UNITS=5
+            8.0/ambulatoorne.xsl       NARRATIVE=1
+            8.0/epikriis.xsl           NARRATIVE=1
             8.0/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
-            8.0/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
-            8.1/ambulatoorne.xsl       DATED=1
-            8.1/epikriis.xsl           DATED=1
+            8.0/saatekiri.xsl          APART=13 NARRATIVE=1 SINGLE=1 SPACE=6
+            8.0/vastusSaatekirjale.xsl DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
+            8.1/ambulatoorne.xsl       DATED=1 NARRATIVE=1
+            8.1/epikriis.xsl           DATED=1 NARRATIVE=1
             8.1/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
-            8.1/paevaravi.xsl          DATED=1
-            8.1/saatekiri.xsl          APART=13 DATED=1 SINGLE=1 SPACE=6
+            8.1/paevaravi.xsl          DATED=1 NARRATIVE=1
+            8.1/saatekiri.xsl          APART=13 DATED=1 NARRATIVE=1 SINGLE=1 SPACE=6
+            8.1/synniepikriis.xsl      DATED=1 SPACE=4
+            8.1/vastusSaatekirjale.xsl DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
             8.2/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
-            8.2/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
-            9.0/ambulatoorne.xsl       DATED=1
-            9.0/epikriis.xsl           DATED=1
+            8.2/saatekiri.xsl          APART=13 NARRATIVE=1 SINGLE=1 SPACE=6
+            9.0/ambulatoorne.xsl       DATED=1 NARRATIVE=1
+            9.0/epikriis.xsl           DATED=1 NARRATIVE=1
             9.0/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
-            9.0/paevaravi.xsl          DATED=1
-            9.0/saatekiri.xsl          APART=13 DATED=1 SINGLE=1 SPACE=6
+            9.0/paevaravi.xsl          DATED=1 NARRATIVE=1
+            9.0/saatekiri.xsl          APART=13 DATED=1 NARRATIVE=1 SINGLE=1 SPACE=6
+            9.0/synniepikriis.xsl      DATED=1 SPACE=4
+            9.0/vastusSaatekirjale.xsl DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
             """;
 
     /** The entries with a check of this kind. */
@@ -86,12 +91,13 @@ class StrictRunTogetherTest {
         return CHECKS.lines().filter(line -> line.contains(" " + action + "=")).map(line -> line.split(" ")[0]);
     }
 
+    /** From 8.0 on an answer has the table for its first two versions alone, which has tests of its own. */
     static Stream<String> oldLabTables() {
-        return entries(StrictCatalogue.Action.SINGLE).filter(e -> e.contains("vastusSaatekirjale"));
+        return entries(StrictCatalogue.Action.SINGLE).filter(e -> e.matches("[67].*vastusSaatekirjale.*"));
     }
 
     static Stream<String> devices() {
-        return entries(StrictCatalogue.Action.SINGLE).filter(e -> e.matches("[89].*"));
+        return entries(StrictCatalogue.Action.SINGLE).filter(e -> e.matches("[89].*(?<!vastusSaatekirjale.xsl)"));
     }
 
     static Stream<String> nursing() {
@@ -173,9 +179,9 @@ class StrictRunTogetherTest {
         String shown = drawn(entry, 5, GRID, same);
         assertTrue(shown.contains("3 - 9 g/L") && shown.contains("777") && shown.contains("888"), entry);
         for (Consumer<Element> other : List.<Consumer<Element>>of(
-                v -> v.attr("unit", "mg/L"),
+                v -> unit(v, "mg/L"),
                 // A giga is no gram, and the row prints one unit.
-                v -> v.attr("unit", "G/L"),
+                v -> unit(v, "G/L"),
                 v -> v.removeAttr("unit"),
                 v -> v.selectFirst("high").attr("value", "8"),
                 v -> {
@@ -184,11 +190,7 @@ class StrictRunTogetherTest {
                 })) {
             Consumer<Element> change = same.andThen(value ->
                     other.accept(value.closest("entry").nextElementSibling().selectFirst("referenceRange value")));
-            // 4.0 gives other bounds a row of their own.
-            if (entry.startsWith("4.")
-                    && !new String(at(entry, 5, GRID, change), StandardCharsets.UTF_8).matches("(?s).*(mg|G)/L.*"))
-                continue;
-            refusedAt(entry, 5, GRID, change);
+            ownRow(entry, change, "777", "888");
         }
         // 5 and 5.0 are one number.
         drawn(
@@ -199,25 +201,69 @@ class StrictRunTogetherTest {
                         .nextElementSibling()
                         .selectFirst("referenceRange low")
                         .attr("value", "3.0")));
-        // A result without a reference says nothing against that of the row, unless the row marks results.
+        // Beside the reference of another, a result without one would seem to have been compared with it.
         Consumer<Element> later = same.andThen(value -> value.closest("entry")
                 .nextElementSibling()
                 .select("referenceRange")
                 .remove());
-        if (showsUnits(entry)) refusedAt(entry, 5, GRID, later);
-        else drawn(entry, 5, GRID, later);
-        // The row shows none, so the reference of the later result would be lost.
-        refusedAt(
+        Element none = ownRow(entry, later, "777", "888").get(1);
+        assertEquals("", none.select("> td").get(3).text(), entry);
+        assertTrue(!none.text().contains("(!)") && !none.text().contains("["), entry + none);
+        ownRow(
                 entry,
-                5,
-                GRID,
                 same.andThen(
-                        value -> value.closest("entry").select("referenceRange").remove()));
+                        value -> value.closest("entry").select("referenceRange").remove()),
+                "777",
+                "888");
+        // In the order of the first day.
+        Consumer<Element> earlier = later.andThen(value -> {
+            for (Element e : value.closest("entry").nextElementSibling().getAllElements())
+                if (e.normalName().endsWith("effectivetime") && e.hasAttr("value")) e.attr("value", "19990102");
+        });
+        ownRow(entry, earlier, "888", "777");
     }
 
-    /** The tables that mark by comparing show the unit of such a result instead ({@link StrictUnitsTest}). */
-    private static boolean showsUnits(String entry) {
-        return CHECKS.lines().anyMatch(line -> line.startsWith(entry + " ") && line.contains(" UNITS="));
+    /** Two results of one entry without a parameter, which the page reads as one cell of its day. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void twoReferencesOfOneEntryHaveTheirRows(String entry) throws Exception {
+        Consumer<Element> two = value -> {
+            Element link = value.parent().parent().parent().parent();
+            for (Element other : List.copyOf(link.siblingElements()))
+                if (other.normalName().equals("entryrelationship")) other.remove();
+            Element analysis = link.selectFirst("> observation");
+            analysis.selectFirst("> code").attr("code", "ANA");
+            analysis.select("> referenceRange").remove();
+            analysis.appendChild(range(3, 9, "g/L"));
+            value.attr("value", "777").attr("unit", "g/L");
+            Element second = link.clone();
+            link.after(second);
+            second.select("value[value=777]").attr("value", "888");
+            second.select("referenceRange high").attr("value", "8");
+        };
+        var rows = ownRow(entry, two, "777", "888");
+        assertTrue(
+                rows.get(0).text().contains("3 - 9 g/L") && rows.get(1).text().contains("3 - 8 g/L"), entry + rows);
+    }
+
+    /** Of the reference and of its result. */
+    private static void unit(Element reference, String unit) {
+        reference.attr("unit", unit);
+        reference.closest("entry").select("value[value=888]").attr("unit", unit);
+    }
+
+    /** The rows of these two results, which stand one after the other, each with one of the two. */
+    private static List<Element> ownRow(String entry, Consumer<Element> change, String one, String other)
+            throws Exception {
+        var rows = Jsoup.parse(CdaStylesheets.renderStrict(at(entry, 5, GRID, change), StrictEvidence.OPTIONS)
+                        .html())
+                .select("tr:not(:has(tr)):matches(\\b(777|888)\\b)");
+        String where = entry + rows;
+        assertEquals(2, rows.size(), where);
+        assertTrue(rows.get(0).text().contains(one) && !rows.get(0).text().contains(other), where);
+        assertTrue(rows.get(1).text().contains(other) && !rows.get(1).text().contains(one), where);
+        assertEquals(rows.get(1), rows.get(0).nextElementSibling(), where);
+        return rows;
     }
 
     /** The tables print the unit of the reference alone: a result in another unit would be read in that one. */
@@ -230,12 +276,12 @@ class StrictRunTogetherTest {
                 {"g/L", "g/L", "shown"},
                 {"g/L", "g / l", "shown"},
                 {"g/L", "", "shown"},
-                {"g/L", "1", "refused"},
-                {"g/L", "mg/L", "refused"},
-                {"g/L", "G/L", "refused"},
-                {"", "mg/L", reference ? "refused" : "shown"},
-                {"mg/L", "mg/L", reference ? "refused" : "shown"},
-                {"u[iU]/mL", "\u00B5IU/mL", reference ? "refused" : "shown"}
+                {"g/L", "1", "named"},
+                {"g/L", "mg/L", "named"},
+                {"g/L", "G/L", "named"},
+                {"", "mg/L", reference ? "named" : "shown"},
+                {"mg/L", "mg/L", reference ? "named" : "shown"},
+                {"u[iU]/mL", "\u00B5IU/mL", reference ? "named" : "shown"}
             }) {
                 Consumer<Element> two = value -> {
                     Element first = value.closest("entry");
@@ -243,20 +289,15 @@ class StrictRunTogetherTest {
                     if (reference) value.parent().parent().parent().appendChild(range(3, 9, "g/L"));
                     value.attr("value", "777").attr("unit", units[0]);
                     Element next = twin(first);
-                    // A row that marks shows a result without a reference in none of its own.
-                    if (!showsUnits(entry)) next.select("referenceRange").remove();
                     next.select("value[value=777]").attr("value", "888").attr("unit", units[1]);
                     for (Element e : next.getAllElements())
                         if (e.normalName().endsWith("effectivetime") && e.hasAttr("value")) e.attr("value", "20200102");
                 };
                 String where = entry + " " + reference + " " + String.join(", ", units);
-                if (units[2].equals("refused") && !showsUnits(entry)) refusedAt(entry, 5, GRID, two);
-                else {
-                    String shown = drawn(entry, 5, GRID, two);
-                    assertTrue(shown.contains("777") && shown.contains("888"), where);
-                    if (units[2].equals("refused") && (reference || !units[1].equals("1")))
-                        assertTrue(shown.contains("888 " + units[1].replace("1", "[võrdlemata")), where);
-                }
+                String shown = drawn(entry, 5, GRID, two);
+                assertTrue(shown.contains("777") && shown.contains("888"), where);
+                if (units[2].equals("named") && (reference || !units[1].equals("1")))
+                    assertTrue(shown.contains("888 " + units[1].replace("1", "[võrdlemata")), where);
             }
     }
 
@@ -277,19 +318,20 @@ class StrictRunTogetherTest {
                     analysis.appendChild(range(3, 9, "g/L"));
                     value.attr("value", "777").attr("unit", unit);
                 };
-                if (unit.matches("1|mg/L|G/L") && !showsUnits(entry))
-                    refused(entry, LAB + " > value[value]", "777", one);
-                else shown(entry, LAB + " > value[value]", "777", one);
+                // Another spelling of the unit is shown, another unit is also not compared.
+                String says = "777" + (unit.matches("mg/L|G/L") ? " " + unit : "")
+                        + (unit.matches("1|mg/L") ? " [võrdlemata: erinev ühik]" : "");
+                shown(entry, LAB + " > value[value]", says, one);
             }
     }
 
-    /** The answers of the first versions, drawn by 6.0 and 7.0: the reference is a text and the result its analysis's. */
+    /** The answers of the first versions, drawn by 6.0 to 9.0: the reference is a text and the result its analysis's. */
     @Test
     void aResultOfAnOldAnswerIsNeverReadInTheUnitOrBesideTheReferenceOfAnother() throws Exception {
         String range = "<referenceRange><observationRange><text>%s</text></observationRange></referenceRange>";
         int tables = 0;
         for (var table : StrictDatedTest.tables().toList()) {
-            if (!table.entry().matches("[67].*vastus.*")) continue;
+            if (!table.entry().matches("[6-9].*vastus.*")) continue;
             tables++;
             for (boolean parameter : new boolean[] {true, false}) {
                 Consumer<Element> kind = second -> {
@@ -303,26 +345,29 @@ class StrictRunTogetherTest {
                     StrictDatedTest.result(second).attr("unit", "10^9/L");
                 });
                 assertEquals("777 888", StrictDatedTest.outcome(table, units));
-                assertEquals(
-                        "UNSAFE_FIDELITY",
-                        StrictDatedTest.outcome(
+                // The table shows no unit, so each number has its own.
+                var cells = StrictDatedTest.page(
                                 table,
                                 units.andThen(
-                                        second -> StrictDatedTest.result(second).attr("unit", "mg/L"))));
+                                        second -> StrictDatedTest.result(second).attr("unit", "mg/L")))
+                        .select("td")
+                        .eachText();
+                assertTrue(cells.containsAll(List.of("777 10*9/L", "888 mg/L")), cells.toString());
                 Consumer<Element> references = units.andThen(second -> {
                     first(second).after(range.formatted("3 - 9"));
                     StrictDatedTest.result(second).after(range.formatted("3 -  9"));
                 });
                 assertEquals("777 888", StrictDatedTest.outcome(table, references));
+                // The words stand in the place of the reference alone.
                 assertEquals(
-                        "UNSAFE_FIDELITY",
+                        "777 888 words",
                         StrictDatedTest.outcome(
                                 table,
                                 references.andThen(second -> second.selectFirst("referenceRange text")
                                         .text("3 - 7"))));
             }
         }
-        assertEquals(2, tables);
+        assertEquals(5, tables);
     }
 
     private static Element first(Element second) {
@@ -427,11 +472,7 @@ class StrictRunTogetherTest {
             {"A 10", "\u00B2 B"}
         }) {
             byte[] cda = changed(entry, DRUG, names(two));
-            var refusal = assertThrows(
-                    CdaXmlException.class,
-                    () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS),
-                    entry + " " + String.join("|", two));
-            assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+            inWords(cda, entry + " " + String.join("|", two));
         }
         shown(entry, DRUG, "vitamiin D3 tbl", names("vitamiin D", "3 tbl"));
     }
@@ -606,7 +647,65 @@ class StrictRunTogetherTest {
             refused(entry, "section observation > value:has(> numerator[unit])", "kg", StrictRunTogetherTest::twin);
     }
 
-    /** Two results of one parameter and one time, in one document entry or in two: both are shown, or none. */
+    /** Every entry that has a row for a vaccination, but the health certificates, which show each vaccine. */
+    static List<String> vaccinations() {
+        return StrictCatalogue.pinned().entries().keySet().stream()
+                .filter(e -> !e.contains("tsk") && !e.contains("elustamine"))
+                .filter(e -> {
+                    try {
+                        return has(e, VACCINE);
+                    } catch (Exception ex) {
+                        throw new IllegalStateException(ex);
+                    }
+                })
+                .toList();
+    }
+
+    private static final String VACCINE =
+            "section:has(> code[code=IMM]) > entry > procedure > entryRelationship:has(> substanceAdministration)";
+
+    /**
+     * Of two vaccines of one vaccination the row has room for one: its cells have the words, and the others stay. The
+     * template for the older documents has a line for each.
+     */
+    @ParameterizedTest
+    @MethodSource("vaccinations")
+    void aSecondVaccineIsNotLeftOut(String entry) throws Exception {
+        String lot = VACCINE + " manufacturedMaterial > lotNumberText";
+        shown(entry, lot, "ESIMENE", first -> first.text("ESIMENE"));
+        bothOrWords(entry, lot, first -> {
+            first.text("ESIMENE");
+            twin(first.closest("entryRelationship"))
+                    .selectFirst("lotNumberText")
+                    .text("TEINE");
+        });
+    }
+
+    /** Of two people who gave a vaccine the line names one. The same person twice is one. */
+    @ParameterizedTest
+    @MethodSource("vaccinations")
+    void aSecondPerformerIsNotLeftOut(String entry) throws Exception {
+        String name = "section:has(> code[code=IMM]) > entry > procedure > performer > assignedEntity > assignedPerson"
+                + " > name > family";
+        if (!has(entry, name)) return;
+        java.util.function.BiConsumer<Element, String> with = (family, other) -> {
+            family.text("ESIMENE");
+            twin(family.closest("performer")).selectFirst("family").text(other);
+        };
+        shown(entry, name, "ESIMENE", family -> with.accept(family, "ESIMENE"));
+        bothOrWords(entry, name, family -> with.accept(family, "TEINE"));
+    }
+
+    private static void bothOrWords(String entry, String selector, Consumer<Element> change) throws Exception {
+        String text = Jsoup.parse(CdaStylesheets.renderStrict(changed(entry, selector, change), StrictEvidence.OPTIONS)
+                        .html())
+                .text();
+        boolean one = text.contains("ESIMENE"), two = text.contains("TEINE");
+        assertEquals(one, two, entry + " shows one of the two");
+        assertTrue(one || text.contains(WORDS), entry + ": nothing says that a part is missing");
+    }
+
+    /** Two results of one parameter and one time, in one document entry or in two: both are shown, or the words. */
     @ParameterizedTest
     @MethodSource("grids")
     void aSecondResultOfOneTimeIsNotLeftOut(String entry) throws Exception {
@@ -616,8 +715,11 @@ class StrictRunTogetherTest {
                 byte[] cda = at(entry, version, GRID, value -> {
                     value.closest("entry").select("referenceRange").remove();
                     if (version == 2) {
-                        value.parent().select("> effectiveTime").remove();
-                        value.before("<effectiveTime value=\"20200102\"/>");
+                        // The table for the oldest documents goes by the time of each result.
+                        for (Element result : value.closest("section").select("observation > value")) {
+                            result.parent().select("> effectiveTime").remove();
+                            result.before("<effectiveTime value=\"20200102\"/>");
+                        }
                         value.text("777");
                     } else value.attr("value", "777");
                     Element whole = again.equals("entry")
@@ -628,17 +730,11 @@ class StrictRunTogetherTest {
                     if (version == 2) second.text("888");
                     else second.attr("value", "888");
                 });
-                String text;
-                try {
-                    text = Jsoup.parse(CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS)
-                                    .html())
-                            .text();
-                } catch (CdaXmlException refusal) {
-                    assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
-                    continue;
-                }
+                String text = Jsoup.parse(CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS)
+                                .html())
+                        .text();
                 assertTrue(
-                        text.contains("777") && text.contains("888"),
+                        text.contains("777") && text.contains("888") || text.contains(WORDS),
                         entry + " " + version + ": a second " + again + " is left out");
             }
         }
@@ -729,7 +825,7 @@ class StrictRunTogetherTest {
             }
         }
         assertEquals(java.util.Set.of(), without);
-        assertEquals(92, spaced);
+        assertEquals(100, spaced);
     }
 
     private static boolean has(String entry, String selector) throws Exception {
@@ -765,9 +861,23 @@ class StrictRunTogetherTest {
                         CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
                 .text();
         assertTrue(published.contains(misread), entry + ": the published page does not read " + misread);
-        var refusal = assertThrows(
-                CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS), entry);
-        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+        String strict = inWords(cda, entry);
+        assertTrue(times(misread, strict) < times(misread, published), entry + " reads " + misread);
+    }
+
+    static final String WORDS = "[ei saa töödelda]";
+
+    /** The text of the strict page, which has the words in the place of a part and is not refused. */
+    static String inWords(byte[] cda, String entry) throws Exception {
+        String text = Jsoup.parse(
+                        CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html())
+                .text();
+        assertTrue(text.contains(WORDS), entry + ": nothing says that a part is missing");
+        return text;
+    }
+
+    private static int times(String part, String text) {
+        return text.split(java.util.regex.Pattern.quote(part), -1).length - 1;
     }
 
     private static void shown(String entry, String selector, String text, Consumer<Element> change) throws Exception {
@@ -784,10 +894,7 @@ class StrictRunTogetherTest {
 
     private static void refusedAt(String entry, int version, String selector, Consumer<Element> change)
             throws Exception {
-        byte[] cda = at(entry, version, selector, change);
-        var refusal = assertThrows(
-                CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS), entry);
-        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+        inWords(at(entry, version, selector, change), entry);
     }
 
     static byte[] at(String entry, int version, String selector, Consumer<Element> change) throws Exception {

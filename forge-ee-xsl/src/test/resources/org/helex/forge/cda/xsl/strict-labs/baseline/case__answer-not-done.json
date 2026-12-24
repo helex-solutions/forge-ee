@@ -1,0 +1,198 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: , Proovinõu ID: , Võetud: 16.05.2014 09:00",
+       "raw": "Proovimaterjal: , Proovinõu ID: ,\n                           Võetud: 16.05.2014 09:00"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "aborted",
+        "raw": "aborted"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "katkestatud",
+          "raw": "katkestatud"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse tõlgendus: katsuti purunes",
+        "raw": "Tulemuse tõlgendus: katsuti purunes"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "nullified",
+        "raw": "nullified"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "tühistatud",
+          "raw": "tühistatud"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse tõlgendus: vale patsient",
+        "raw": "Tulemuse tõlgendus: vale patsient"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "ordered",
+        "raw": "ordered"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "tellitud",
+          "raw": "tellitud"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "panel",
+        "raw": "panel"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "",
+          "raw": ""
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "level 2, aborted",
+        "raw": "\n                                                   level 2, aborted"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "katkestatud",
+          "raw": "katkestatud"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "level 3, aborted",
+        "raw": "\n                                                               level 3, aborted"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "katkestatud",
+          "raw": "katkestatud"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Tulemuse tõlgendus: materjali ei jätkunud",
+        "raw": "Tulemuse tõlgendus: materjali ei jätkunud"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -61,7 +62,7 @@ final class StrictEvidence {
             if (m.group().startsWith("<!--")) return Matcher.quoteReplacement(m.group());
             seen[0]++;
             return Matcher.quoteReplacement("<?xml-stylesheet type=\"text/xsl\" href=\"http://pub.e-tervis.ee/"
-                    + "standards2/Standards/" + entry.replace("/", "/XSL/") + "\"?>");
+                    + "standards2/Standards/" + entry.replaceFirst("/", "/XSL/") + "\"?>");
         });
         assertEquals(1, seen[0], "live stylesheet instructions");
         return (prolog + xml.substring(root)).getBytes(StandardCharsets.UTF_8);
@@ -79,20 +80,136 @@ final class StrictEvidence {
     /** The published blood pressure and pulse but for a space before the unit, which strict adds to the page. */
     private static final String PULSE = "strict/repair-tsk-pulse.xsl";
 
-    /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
-    static Document audit(String name, byte[] cda, String nonce) throws Exception {
-        return audit(name, cda, nonce, true);
+    /** Draws the published page without what the document denies or cancels, and names that after the page. */
+    private static final String WITHHELD = "strict/controls-withheld.xsl";
+
+    /** HTML policy rule 31: the document the page is drawn from. A nullified analysis is all that the documents have. */
+    private static byte[] withoutNullified(String name, byte[] cda) {
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        if (!StrictCatalogue.pinned().entry(name).modules().contains(WITHHELD) || !xml.contains("\"nullified\""))
+            return cda;
+        var document = Jsoup.parse(xml, "", org.jsoup.parser.Parser.xmlParser());
+        document.outputSettings().prettyPrint(false);
+        document.select("entry:has(> procedure > statusCode[code=nullified])").remove();
+        return document.outerHtml().getBytes(StandardCharsets.UTF_8);
     }
 
-    /** Without what strict adds (HTML policy rules 17 to 19 and 24), this is the published page. */
-    private static Document audit(String name, byte[] cda, String nonce, boolean always) throws Exception {
+    /** What stands after the page by HTML policy rule 31; {@link StrictWithheldTest} reads it. */
+    static void removeRest(Document strict) {
+        var rest = strict.selectFirst("h3:matchesOwn(^Dokumendi ülejäänud andmed$)");
+        if (rest == null) return;
+        rest.parent().remove();
+        // The note before the page is there for these parts, unless the page has some of its own.
+        var body = strict.body();
+        Element note = body.child(0);
+        if (note.text().equals(StrictParts.Words.EST.topLine)
+                && !body.text().replace(note.text(), "").contains(StrictParts.Words.EST.part)) note.remove();
+    }
+
+    /** Functions that replace nothing of the page; the instrumented stylesheet calls them. */
+    private static final String FUNCTIONS = "strict/units.xsl";
+
+    /** The published page stops, or shows numbers for words, where a file it looks up was never published. */
+    private static final String VOCABULARIES = "strict/vocabularies";
+
+    /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
+    static Document audit(String name, byte[] cda, String nonce) throws Exception {
+        return audit(name, cda, nonce, true, true);
+    }
+
+    /** Without what strict adds (HTML policy rules 17 to 19, 21 and 24), this is the published page. */
+    private static Document audit(String name, byte[] cda, String nonce, boolean always, boolean attributes)
+            throws Exception {
+        var transformer = auditTemplates(name, always, attributes).newTransformer();
+        transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
+        transformer.setOutputProperty(OutputKeys.METHOD, "html");
+        transformer.setOutputProperty(OutputKeys.VERSION, "5.0");
+        StringWriter out = new StringWriter();
+        transformer.transform(new StreamSource(new ByteArrayInputStream(cda)), new StreamResult(out));
+        // A text straight in a row, which a parser would move out of the table: strict gives it a cell (rule 30).
+        Document page =
+                Jsoup.parse(out.toString().replaceAll("(<tr\\b[^>]*>)([^<]*[^<\\s][^<]*)(</tr>)", "$1<td>$2</td>$3"));
+        // The lines after a lab table for the results that the page leaves out (rule 26): StrictLabRowsTest reads them.
+        page.select("p:has(> [" + StrictInstrumenter.MARKER + "=" + nonce + ":" + StrictParts.PLACE + "])")
+                .remove();
+        removeLineOfTheNarrative(page);
+        return page;
+    }
+
+    /** Writes the words where a cell has a place for them; whether there was one. */
+    private static boolean writePlaces(Document page, String nonce) {
+        var places = page.select("[" + StrictInstrumenter.MARKER + "=" + nonce + ":" + StrictParts.PLACE + "]");
+        places.forEach(place -> place.replaceWith(new org.jsoup.nodes.TextNode(StrictParts.Words.EST.part)));
+        // The reference of a row is written as a text first, and so are the words for it.
+        var cells = page.select("td:contains(" + nonce + "):not(:has(td))");
+        cells.forEach(cell -> cell.text(StrictParts.Words.EST.part));
+        return !places.isEmpty() || !cells.isEmpty();
+    }
+
+    /** The line for results that the table of the narrative may lack (rule 21): StrictNarrativeResultsTest reads it. */
+    private static void removeLineOfTheNarrative(Document page) {
+        page.select("p:containsOwn(" + MORE + ")").remove();
+    }
+
+    static final String MORE = "Dokumendis võib olla laborianalüüside tulemusi, mida see tabel ei näita.";
+
+    /** Takes these lines from the strict page, with the line at the top that tells of them. */
+    private static void removeLinesOfResults(Document strict) {
+        removeLineOfTheNarrative(strict);
+        for (var words : StrictParts.Words.values()) {
+            var lines = strict.select("p").stream()
+                    .filter(p -> p.childrenSize() == 0 && p.text().endsWith(": " + words.part))
+                    .toList();
+            if (lines.isEmpty()) continue;
+            lines.forEach(Element::remove);
+            strict.select("p").stream()
+                    .filter(p -> p.text().equals(words.topLine))
+                    .toList()
+                    .forEach(Element::remove);
+        }
+    }
+
+    /** The last few compiled audits: many tests draw one page after another with the same entry. */
+    private static final Map<String, Templates> AUDITS = new java.util.LinkedHashMap<>(8, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Templates> eldest) {
+            return size() > 4;
+        }
+    };
+
+    /** The published page leaves a result written as attributes out (HTML policy rule 21). */
+    private static StrictCatalogue.Record withoutAttributeResult(StrictCatalogue.Record r) {
+        return new StrictCatalogue.Record(
+                r.id(),
+                r.file(),
+                r.fileSha256(),
+                r.path(),
+                r.tag(),
+                r.action(),
+                r.reason(),
+                r.style(),
+                r.before(),
+                r.follows(),
+                r.ownRow(),
+                r.results(),
+                false);
+    }
+
+    private static synchronized Templates auditTemplates(String name, boolean always, boolean attributes)
+            throws Exception {
+        Templates known = AUDITS.get(name + always + attributes);
+        if (known != null) return known;
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         var resolver = new StrictResourceResolver(
                 entry.resources(),
                 path -> CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + path),
                 (path, bytes, systemId) -> {
                     var records = entry.recordsFor(path).stream()
-                            .filter(r -> always || !r.action().addsToThePage())
+                            .filter(r -> always
+                                    || !r.action().addsToThePage()
+                                    // The columns are compared with what these write in them.
+                                    || attributes && r.action() == StrictCatalogue.Action.UNITS)
+                            .map(r -> attributes ? r : withoutAttributeResult(r))
                             .toList();
                     boolean entryModule = path.equals(name);
                     if (records.isEmpty() && !entryModule) return null;
@@ -101,32 +218,24 @@ final class StrictEvidence {
                 () -> {});
         var factory = StrictSaxonFactory.create(resolver);
         String file = name.substring(name.lastIndexOf('/') + 1);
+        List<String> modules = entry.modules().stream()
+                .filter(module -> List.of(UNITS, COLONOSCOPY, FUNCTIONS).contains(module)
+                        || always && List.of(PULSE, OPERATIONS).contains(module)
+                        || module.startsWith(VOCABULARIES))
+                .toList();
+        String includes = modules.stream()
+                .map(module -> "<xsl:include href=\"../" + module + "\"/>")
+                .collect(java.util.stream.Collectors.joining());
         Templates templates = factory.newTemplates(
-                entry.modules().contains(PULSE)
-                        ? new StreamSource(
+                modules.isEmpty()
+                        ? resolver.resolve(file, "forge-strict:/" + name)
+                        : new StreamSource(
                                 new java.io.StringReader("<xsl:stylesheet version=\"3.0\""
                                         + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import href=\""
-                                        + file
-                                        + "\"/><xsl:include href=\"../" + COLONOSCOPY + "\"/>"
-                                        + (always ? "<xsl:include href=\"../" + OPERATIONS + "\"/>" : "")
-                                        + (entry.modules().contains(UNITS)
-                                                ? "<xsl:include href=\"../" + UNITS + "\"/>"
-                                                : "")
-                                        + (always ? "<xsl:include href=\"../" + PULSE + "\"/>" : "")
-                                        + "</xsl:stylesheet>"),
-                                "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
-                        // The functions for units replace nothing of the page, and the instrumented stylesheet calls
-                        // them.
-                        : entry.modules().equals(java.util.List.of("strict/units.xsl"))
-                                ? StrictRender.wrapper(entry)
-                                : resolver.resolve(file, "forge-strict:/" + name));
-        var transformer = templates.newTransformer();
-        transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
-        transformer.setOutputProperty(OutputKeys.METHOD, "html");
-        transformer.setOutputProperty(OutputKeys.VERSION, "5.0");
-        StringWriter out = new StringWriter();
-        transformer.transform(new StreamSource(new ByteArrayInputStream(cda)), new StreamResult(out));
-        return Jsoup.parse(out.toString());
+                                        + file + "\"/>" + includes + "</xsl:stylesheet>"),
+                                "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "modules.xsl"));
+        AUDITS.put(name + always + attributes, templates);
+        return templates;
     }
 
     /** How {@link #compare} brings the published page's text to the strict page's at one marked site. */
@@ -168,15 +277,18 @@ final class StrictEvidence {
      */
     static void compare(String name, byte[] cda, Map<StrictCatalogue.Action, SiteText> siteText) throws Exception {
         String nonce = StrictRender.nonce();
-        Document audit = audit(name, cda, nonce);
-        String published = Jsoup.parse(
-                        CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
+        byte[] drawn = withoutNullified(name, cda);
+        Document audit = audit(name, drawn, nonce);
+        String published = Jsoup.parse(CdaStylesheets.render(drawn, CdaStylesheets.Scripts.KEEP)
+                        .html())
                 .body()
                 .text();
-        assertEquals(published, audit(name, cda, nonce, false).body().text(), name);
+        assertEquals(published, audit(name, drawn, nonce, false, false).body().text(), name);
 
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         int dropped = 0;
+        // A result that is no number stands in its cell as the words (HTML policy rule 21).
+        boolean places = writePlaces(audit, nonce);
         for (var marked : audit.select("[" + StrictInstrumenter.MARKER + "]")) {
             String value = marked.attr(StrictInstrumenter.MARKER);
             assertTrue(value.startsWith(nonce + ":"), value);
@@ -197,7 +309,15 @@ final class StrictEvidence {
         var result = CdaStylesheets.renderStrict(cda, OPTIONS);
         assertEquals(name, result.entry());
         var strict = Jsoup.parse(result.html());
-        removeLabTables(strict);
+        removeLabTables(name, strict);
+        removeLinesOfResults(strict);
+        // The general page has its own list, and no note before the page.
+        if (StrictCatalogue.pinned().entry(name).modules().contains(WITHHELD)) removeRest(strict);
+        if (places)
+            strict.select("p").stream()
+                    .filter(p -> p.text().equals(StrictParts.Words.EST.topLine))
+                    .toList()
+                    .forEach(Element::remove);
         assertEquals(audit.body().text(), strict.body().text(), name);
     }
 
@@ -208,7 +328,9 @@ final class StrictEvidence {
      */
     static void compareColumns(String name, byte[] cda) throws Exception {
         String nonce = StrictRender.nonce();
-        Document page = audit(name, cda, nonce, false);
+        // With the results written as attributes: each has a cell that stands under a heading too (rule 21).
+        Document page = audit(name, withoutNullified(name, cda), nonce, false, true);
+        writePlaces(page, nonce);
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         for (var marked : page.select("[" + StrictInstrumenter.MARKER + "]")) {
             var record =
@@ -216,7 +338,10 @@ final class StrictEvidence {
             if (record.action() == StrictCatalogue.Action.DROP || isLabView(record)) marked.remove();
         }
         var strict = Jsoup.parse(CdaStylesheets.renderStrict(cda, OPTIONS).html());
-        removeLabTables(strict);
+        removeLabTables(name, strict);
+        removeLinesOfResults(strict);
+        // The general page has its own list, and no note before the page.
+        if (StrictCatalogue.pinned().entry(name).modules().contains(WITHHELD)) removeRest(strict);
         // A part that the page leaves out without a word has a cell of its own, with its name and the words for it.
         strict.select("td").stream()
                 .filter(cell -> java.util.Arrays.stream(StrictParts.Words.values())
@@ -235,6 +360,11 @@ final class StrictEvidence {
                 for (var value : pathologyValues(strict, heading)) value.empty();
                 pathologyHeading(strict, heading).forEach(Element::empty);
             }
+        if (entry.modules().contains("strict/dental.xsl")) {
+            removeChart(strict, name);
+            removeToothWithoutWork(strict);
+        }
+        if (name.equals("4.0/epikriis.xsl")) removeAddedResults(page, strict);
         number(page);
         number(strict);
         assertEquals(
@@ -256,6 +386,41 @@ final class StrictEvidence {
                             + "\", on the screen under \""
                             + (cell.getValue() == null ? "" : cell.getValue().text()) + "\"");
         }
+    }
+
+    /**
+     * The chart of the teeth is a table on the strict page alone (HTML policy rule 7): the published page sets the same
+     * places by coordinates, so it has no cells to compare. {@code StrictDentalTest} checks what stands in each place.
+     */
+    private static void removeChart(Document strict, String name) {
+        var charts = strict.select("table").stream()
+                .filter(table -> table.select("> tbody > tr").size() == 2
+                        && table.select("> tbody > tr").stream()
+                                .allMatch(row -> row.select("> td").size() == 16))
+                .toList();
+        assertEquals(1, charts.size(), name + ": charts");
+        charts.get(0).remove();
+    }
+
+    /**
+     * The published page gives a diagnosis without work the picture of the whole mouth, also when it names a tooth. The
+     * strict page has the number of the tooth there, so that cell alone has no counterpart.
+     */
+    private static void removeToothWithoutWork(Document strict) {
+        for (var row : strict.select("table:has(> tbody > tr > th:containsOwn(Visiidi kuupäev)) > tbody > tr")) {
+            var cells = row.select("> td");
+            int work = cells.size() - 2;
+            if (work >= 2 && !cells.get(work).hasText()) cells.get(work - 2).empty();
+        }
+    }
+
+    /** The rows for results that are no number, which the page of 4.0 leaves out (HTML policy rule 28). */
+    private static void removeAddedResults(Document page, Document strict) {
+        java.util.function.Function<Element, String> analysis = row -> String.join(
+                "|", row.select("> td").stream().limit(3).map(Element::text).toList());
+        String rows = "tr:has(> td:nth-child(4))";
+        var published = page.select(rows).stream().map(analysis).toList();
+        for (Element row : strict.select(rows)) if (!published.contains(analysis.apply(row))) row.remove();
     }
 
     static final String PATHOLOGY = "h2:containsOwn(Patoloogia uuringud) ~ table";
@@ -377,7 +542,7 @@ final class StrictEvidence {
         var result = CdaStylesheets.renderStrict(cda, OPTIONS);
         assertEquals(name, result.entry());
         var page = Jsoup.parse(result.html());
-        removeLabTables(page);
+        removeLabTables(name, page);
         var strict = new ArrayList<String>();
         for (var value : page.select("td, th, span")) {
             if (!value.ownText().endsWith(StrictHtmlReconstructor.ABNORMAL_MARKER.strip())) continue;
@@ -401,18 +566,32 @@ final class StrictEvidence {
     }
 
     /** Takes out what a lab module drew, which the published page holds only once its script ran. */
-    private static void removeLabTables(Document strict) {
+    private static void removeLabTables(String name, Document strict) {
+        // The general page copies tables with such headings from the text itself.
+        if (StrictCatalogue.pinned().entry(name).modules().stream().noneMatch(m -> m.startsWith("strict/labs"))) return;
         for (var table : strict.select("table")) {
             var head = table.selectFirst("> thead > tr");
             if (head == null) continue;
-            var headings = head.children().eachText();
-            if (headings.equals(LabTable.HEADER)) table.parent().parent().remove();
-            else if (headings.equals(LabTskTable.HEADER)) table.parent().remove();
+            var names = head.children().eachText();
+            // The table of tsk.xsl has the same heading as that of an answer, and a line with the day over each group.
+            if (names.equals(LabTskTable.HEADER) && table.selectFirst("> tbody > tr > th[colspan]") != null) {
+                table.parent().remove();
+                continue;
+            }
+            if (!names.equals(LabTable.HEADER) && !names.equals(LabTable.ANSWER_HEADER)) continue;
+            // An answer has a table for each specimen in one block, which goes with the first.
+            Element block = table.parent().parent();
+            if (block.hasParent()) block.remove();
         }
     }
 
     /** The record of the vendored template the lab module overrides: the script-filled lab block. */
     static boolean isLabView(StrictCatalogue.Record record) {
+        if (record.action() == StrictCatalogue.Action.UNSUPPORTED
+                && record.reason()
+                        .matches("lab table the published page fills with its script; strict/labs[a-z0-9.-]*\\.xsl"
+                                + " overrides this template, so the site is reached only without that module"))
+            return true;
         String block = "/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]";
         return record.file().endsWith("/common/templates/analysis-template.xsl")
                         && record.path().contains("template[5]" + block)

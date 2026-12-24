@@ -19,6 +19,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /** The certificates and notices: every version of each entry against the published page of its sample documents. */
@@ -616,7 +617,7 @@ class StrictCertificatesTest {
         }
     }
 
-    /** An analysis without a date of its own has that of each result beside it; the page has the first date for all. */
+    /** The page has one date for all results of an analysis, that of its first sample; each has its own. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0"})
     void eachResultHasItsOwnDateWhereTheAnalysisHasNone(String version) throws Exception {
@@ -624,9 +625,20 @@ class StrictCertificatesTest {
         String second = deeper("<effectiveTime value=\"20160702\"/>" + value("72", ""));
         for (String place : List.of("B1", "B3")) {
             byte[] dated = parameterWith(version, place, first + second);
-            assertEquals("02.06.2016", cells(labTable(strict(dated))).get(4).get(0), place);
-            // B1, B2 and B3 are the parameters. An empty date below another reads as that one.
-            assertRefused(without(dated), place);
+            // The time of the analysis is that of a result without one.
+            assertEquals(
+                    place.equals("B1")
+                            ? List.of("01.07.2016", "02.07.2016", "02.06.2016", "02.06.2016")
+                            : List.of("02.06.2016", "02.06.2016", "01.07.2016", "02.07.2016"),
+                    dates(strict(dated)),
+                    place);
+            // B1, B2 and B3 are the parameters. An empty date below another would read as that one.
+            assertEquals(
+                    place.equals("B1")
+                            ? List.of("01.07.2016", "02.07.2016", NONE, NONE)
+                            : List.of(NONE, NONE, "01.07.2016", "02.07.2016"),
+                    dates(strict(without(dated))),
+                    place);
             byte[] all = new String(without(dated), StandardCharsets.UTF_8)
                     .replaceAll("(<code code=\"B[123]\"[^>]*/>)", "$1<effectiveTime value=\"20160703\"/>")
                     .getBytes(StandardCharsets.UTF_8);
@@ -658,16 +670,45 @@ class StrictCertificatesTest {
             assertEquals(
                     List.of(7, 4, 4, 4),
                     same.subList(4, 8).stream().map(List::size).toList());
-            assertEquals(time.isEmpty() ? "" : "01.07.2016", same.get(4).get(0));
+            assertEquals(time.isEmpty() ? NONE : "01.07.2016", same.get(4).get(0));
         }
         // A time given as a range is not in the column of the page.
         String span = "<effectiveTime><low value=\"20160701\"/><high value=\"20160702\"/></effectiveTime>";
-        assertRefused(without(parameterWith(version, "B1", deeper(span + value("5", "")))), "a range of time");
-        assertRefused(
-                new String(units(version, "viimane", "keskmine", "otse"), StandardCharsets.UTF_8)
-                        .replace("<effectiveTime value=\"20160602\"/>", span)
-                        .getBytes(StandardCharsets.UTF_8),
-                "a range of time of the analysis");
+        String words = "[ei saa töödelda]", own = deeper(span + value("5", "")) + deeper(value("72", ""));
+        // It is not passed over for the time of the analysis.
+        assertEquals(
+                List.of(words, "02.06.2016", "02.06.2016", "02.06.2016"),
+                dates(strict(parameterWith(version, "B1", own))));
+        // Nor is that of the analysis missing.
+        String whole = new String(units(version, "viimane", "keskmine", "otse"), StandardCharsets.UTF_8);
+        for (String range : List.of(
+                span,
+                "<effectiveTime><low value=\"20160701\"/></effectiveTime>",
+                "<effectiveTime><high value=\"20160701\"/></effectiveTime>",
+                "<effectiveTime><center value=\"20160701\"/></effectiveTime>",
+                // No day of the calendar, alone or as both ends.
+                "<effectiveTime value=\"20149999\"/>",
+                "<effectiveTime value=\"201402290800\"/>",
+                "<effectiveTime><low value=\"20149999\"/><high value=\"20149999\"/></effectiveTime>")) {
+            String ranged = whole.replace("<effectiveTime value=\"20160602\"/>", range);
+            assertEquals(words, cells(labTable(strict(utf8(ranged)))).get(4).get(0), range);
+        }
+        // One within a day is that day.
+        String within = "<effectiveTime><low value=\"201607010800\"/><high value=\"201607011000\"/></effectiveTime>";
+        assertEquals(
+                "01.07.2016",
+                cells(labTable(strict(utf8(whole.replace("<effectiveTime value=\"20160602\"/>", within)))))
+                        .get(4)
+                        .get(0));
+        assertEquals(
+                List.of("01.07.2016", "02.06.2016", "02.06.2016", "02.06.2016"),
+                dates(strict(parameterWith(version, "B1", deeper(within + value("5", "")) + deeper(value("72", ""))))));
+        String unknown = "<effectiveTime><low nullFlavor=\"UNK\"/></effectiveTime>";
+        assertEquals(
+                NONE,
+                cells(labTable(strict(utf8(whole.replace("<effectiveTime value=\"20160602\"/>", unknown)))))
+                        .get(4)
+                        .get(0));
         // Between parameters: the time of the parameter where the result has none.
         String parameters = new String(
                 without(parameterWith(version, "B1", "<effectiveTime value=\"20160301\"/>" + deeper(value("5", "")))),
@@ -681,7 +722,103 @@ class StrictCertificatesTest {
                 cells(labTable(strict(each))).subList(4, 7).stream()
                         .map(row -> row.get(0))
                         .toList());
-        assertRefused(parameters.getBytes(StandardCharsets.UTF_8), "one dated parameter");
+        assertEquals(
+                List.of("01.03.2016", NONE, NONE),
+                cells(labTable(strict(utf8(parameters)))).subList(4, 7).stream()
+                        .map(row -> row.get(0))
+                        .toList());
+        // Beside a range the time of the others is not missing: nobody can tell which it is.
+        String beside = new String(without(parameterWith(version, "B1", own)), StandardCharsets.UTF_8)
+                .replaceFirst("(<code code=\"B2\"[^>]*/>)", "$1<effectiveTime value=\"20160415\"/>");
+        assertEquals(List.of(words, words, "15.04.2016", words), dates(strict(utf8(beside))));
+        for (var word : Map.of("ENG", "[not recorded]", "rus", "[не указано]").entrySet())
+            assertEquals(
+                    word.getValue(),
+                    dates(strict(utf8(new String(
+                                            without(parameterWith(version, "B1", first + second)),
+                                            StandardCharsets.UTF_8)
+                                    .replaceFirst(
+                                            "languageCode code=\"[^\"]*\"",
+                                            "languageCode code=\"" + word.getKey() + "\""))))
+                            .get(3));
+    }
+
+    private static final String NONE = "[ei ole märgitud]";
+
+    /** The dates of the four rows of the middle analysis. */
+    private static List<String> dates(Document page) {
+        return cells(labTable(page)).subList(4, 8).stream()
+                .map(row -> row.get(0))
+                .toList();
+    }
+
+    /** A result without a time of its own has that of its sample, and the words where nobody can say which one that is. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void aResultHasTheDateOfItsOwnSampleOrTheWords(String version) throws Exception {
+        String own = deeper("<effectiveTime value=\"20160701\"/>" + value("5", "")) + deeper(value("72", ""));
+        String cda = new String(parameterWith(version, "B1", own), StandardCharsets.UTF_8);
+        String time = "<effectiveTime value=\"20160602\"/>";
+        assertTrue(cda.contains(time));
+        String first = sampled("20160401"), third = sampled("20160403"), words = "[ei saa töödelda]";
+        assertEquals(
+                List.of("01.07.2016", "01.04.2016", "01.04.2016", "01.04.2016"),
+                dates(strict(utf8(cda.replace(time, time + first)))));
+        for (String both : List.of(first + third, third + first)) {
+            Document page = strict(utf8(cda.replace(time, time + both)));
+            assertEquals(List.of("01.07.2016", words, words, words), dates(page));
+            assertTrue(
+                    page.body().text().startsWith("Osa sellest dokumendist"),
+                    page.body().text());
+            // The words take nothing from the row: name, reference, result and unit are those beside one date.
+            var one = cells(labTable(strict(utf8(cda.replace(time, time + first)))));
+            var many = cells(labTable(page));
+            for (int i = 4; i < 8; i++)
+                assertEquals(
+                        one.get(i).subList(1, one.get(i).size()),
+                        many.get(i).subList(1, many.get(i).size()));
+            // The sample of a parameter is that of its results.
+            page = strict(
+                    utf8(cda.replace(time, time + both).replaceFirst("(<code code=\"B2\"[^>]*/>)", "$1" + first)));
+            assertEquals(List.of("01.07.2016", words, "01.04.2016", words), dates(page));
+        }
+        // The column has the hour, so two samples of one day are two times.
+        Document page = strict(utf8(cda.replace(time, sampled("201604010800") + sampled("201604011200"))));
+        assertEquals(List.of("01.07.2016", words, words, words), dates(page));
+        page = strict(utf8(cda.replace(time, sampled("201604010800") + sampled("20160401080000"))));
+        assertFalse(page.body().text().contains(words), dates(page).toString());
+        // A sample with a range says no day, alone and beside another, and the analysis does not stand in for it.
+        String span = sampled("x").replace(" value=\"x\"/>", "><ext:low value=\"20160401\"/></ext:effectiveTime>");
+        for (String samples : List.of(span, span + third, third + span)) {
+            page = strict(utf8(cda.replace(time, time + samples)));
+            assertEquals(List.of("01.07.2016", words, words, words), dates(page));
+        }
+        String day = span.replace(
+                "<ext:low value=\"20160401\"/>", "<ext:low value=\"201604010800\"/><ext:high value=\"201604011000\"/>");
+        page = strict(utf8(cda.replace(time, time + day)));
+        assertEquals(List.of("01.07.2016", "01.04.2016", "01.04.2016", "01.04.2016"), dates(page));
+        page = strict(utf8(cda.replaceFirst("(<code code=\"B2\"[^>]*/>)", "$1" + span)));
+        assertEquals(List.of("01.07.2016", "02.06.2016", words, "02.06.2016"), dates(page));
+        // One that is written twice is one, and the time of an observation is that of the result deeper in it.
+        page = strict(utf8(cda.replace(time, first + first)
+                .replaceFirst("(<code code=\"B1\"[^>]*/>)", "$1<effectiveTime value=\"20160702\"/>")));
+        assertEquals(List.of("01.07.2016", "02.07.2016", "01.04.2016", "01.04.2016"), dates(page));
+        // All results without a date have one cell with the words.
+        String none = new String(
+                parameterWith(version, "B1", deeper(value("5", "")) + deeper(value("72", ""))), StandardCharsets.UTF_8);
+        var rows = cells(labTable(strict(utf8(none.replace(time, time + first + third)))));
+        assertEquals(words, rows.get(4).get(0));
+        assertEquals(
+                List.of(7, 4, 4, 4), rows.subList(4, 8).stream().map(List::size).toList());
+    }
+
+    private static String sampled(String time) {
+        return "<ext:specimen xmlns:ext=\"urn:hl7-EE-DL-Ext:v1\"><ext:productOf><ext:process><ext:effectiveTime value=\""
+                + time + "\"/></ext:process></ext:productOf></ext:specimen>";
+    }
+
+    private static byte[] utf8(String cda) {
+        return cda.getBytes(StandardCharsets.UTF_8);
     }
 
     private static void assertRefused(byte[] cda, String what) {
@@ -695,6 +832,39 @@ class StrictCertificatesTest {
         return new String(cda, StandardCharsets.UTF_8)
                 .replace("<effectiveTime value=\"20160602\"/>", "")
                 .getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** The page looks for results in the analyses of the section alone, and says nothing of another one. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void aResultInNoAnalysisIsNamedBelowTheTable(String version) throws Exception {
+        String words = "[ei saa töödelda]";
+        String cda = new String(units(version, "viimane"), StandardCharsets.UTF_8);
+        int end = cda.lastIndexOf("</entry>") + "</entry>".length();
+        String loose = "<entry><observation><code code=\"K\" displayName=\"Kaalium\"/>" + value("4", "mmol/L")
+                + "</observation></entry><entry><organizer><component><observation>" + value("5", "")
+                + "</observation></component></organizer></entry>"
+                + "<entry><observation><code code=\"N\" displayName=\"Naatrium\"/></observation></entry>";
+        Document before = strict(utf8(cda)), page = strict(utf8(cda.substring(0, end) + loose + cda.substring(end)));
+        assertEquals(cells(labTable(before)), cells(labTable(page)));
+        assertFalse(before.text().contains(words));
+        String text = page.selectFirst("h2:containsOwn(Laboratoorsed uuringud)")
+                .parent()
+                .text();
+        assertTrue(text.endsWith(" Kaalium: " + words + " " + words), text);
+        // Nor does it look into a section inside this one, not even for an analysis.
+        String inside =
+                "<component><section><code code=\"ANA\"/><entry><procedure><code code=\"P\" displayName=\"Paneel\"/>"
+                        + "<entryRelationship><observation><code code=\"K\" displayName=\"Kaalium\"/>"
+                        + value("4", "mmol/L")
+                        + "</observation></entryRelationship></procedure></entry><entry><observation><code code=\"N\" displayName=\"Naatrium\"/>"
+                        + value("5", "mmol/L") + "</observation></entry></section></component>";
+        page = strict(utf8(cda.substring(0, end) + inside + cda.substring(end)));
+        assertEquals(cells(labTable(before)), cells(labTable(page)));
+        text = page.selectFirst("h2:containsOwn(Laboratoorsed uuringud)")
+                .parent()
+                .text();
+        assertTrue(text.endsWith(" Paneel: Kaalium: " + words + " Naatrium: " + words), text);
     }
 
     /** The page writes a pulse of 65 with the unit 1/min as 651/min, on the published sample itself. */
@@ -875,6 +1045,36 @@ class StrictCertificatesTest {
                 .getBytes(StandardCharsets.UTF_8);
     }
 
+    /**
+     * The date of an analysis spans a row for each parameter, and strict takes a span of up to 100. With more the
+     * words stand in place of the whole table of the section, the other analyses in it included. From 8.0 on the lab module draws every result.
+     */
+    @ParameterizedTest
+    @CsvSource({"6.1,100", "6.1,101", "7.0,100", "7.0,101", "8.0,101", "9.0,101"})
+    void anAnalysisWithMoreThanAHundredParametersTakesItsTableWithIt(String version, int parameters) throws Exception {
+        String xml = new String(tskWithoutLabs(version), StandardCharsets.UTF_8);
+        String analysis =
+                "<entry><procedure><code code=\"%1$s\" displayName=\"%1$s\"/><effectiveTime value=\"20160601\"/>"
+                        + "%2$s</procedure></entry>";
+        String result = "<entryRelationship><observation><code code=\"P%1$d\" displayName=\"P%1$d\"/>"
+                + "<effectiveTime value=\"20160601\"/><value xsi:type=\"PQ\" value=\"%1$d\" unit=\"g\"/></observation>"
+                + "</entryRelationship>";
+        StringBuilder results = new StringBuilder();
+        for (int i = 0; i < parameters; i++) results.append(result.formatted(70000 + i));
+        String section = "<component xmlns=\"urn:hl7-org:v3\"><section><code code=\"ANA\"/>"
+                + analysis.formatted("Suur", results) + analysis.formatted("Teine", result.formatted(80000))
+                + "</section></component>";
+        String changed =
+                xml.replaceFirst("</(ns:)?structuredBody>", java.util.regex.Matcher.quoteReplacement(section) + "$0");
+        var page = CdaStylesheets.renderStrict(changed.getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS);
+        String text = Jsoup.parse(page.html()).body().text();
+        boolean whole = parameters <= 100 || !version.matches("6.1|7.0");
+        assertEquals(whole ? 0 : 1, page.unprocessedParts());
+        for (int i = 0; i < parameters; i++) assertEquals(whole, text.contains("" + (70000 + i)), text);
+        assertEquals(whole, text.contains("80000"), text);
+        assertEquals(whole, !text.contains("Laboratoorsed uuringud " + WORDS), text);
+    }
+
     /** Each finding of a colonoscopy has a row, beside its own site and detail; the page writes the names as one word. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
@@ -916,6 +1116,99 @@ class StrictCertificatesTest {
                 table.select("td[rowspan]").stream()
                         .map(td -> td.attr("rowspan"))
                         .toList());
+    }
+
+    /**
+     * Why a colonoscopy was not done or was broken off is no finding, as which the page writes it. One that was not done stays
+     * for its reason alone.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
+    void theReasonOfAMissingColonoscopyIsNoFinding(String version) throws Exception {
+        String xml = new String(units(version), StandardCharsets.UTF_8);
+        var matcher = java.util.regex.Pattern.compile(
+                        "(?s)<procedure\\b(?:(?!</procedure>).)*skoopia1(?:(?!</procedure>).)*</procedure>")
+                .matcher(xml);
+        assertTrue(matcher.find());
+        String done = matcher.group(), denied = done.replaceFirst("<procedure\\b", "<procedure negationInd=\"true\"");
+        String reason = "<entryRelationship><observation%s><code code=\"%s\"/>"
+                + "<value xsi:type=\"CD\" code=\"1\" displayName=\"soolesulgus\"/></observation></entryRelationship>";
+        String heading = "Uuringu ärajäämise või katkestamise põhjus: soolesulgus";
+        for (String[] shape : new String[][] {
+            {denied, "", "416237000", heading},
+            {done, "", "416237000", heading},
+            {done, "", "394908001", heading},
+            {denied, " negationInd=\"true\"", "416237000", WORDS},
+            {denied, " nullFlavor=\"UNK\"", "416237000", WORDS},
+            {denied.replaceFirst("(<procedure [^>]*>)", "$1<statusCode code=\"cancelled\"/>"), "", "416237000", WORDS},
+            {denied, "", "999", WORDS}
+        }) {
+            String changed = shape[0].replaceAll("(?s)<entryRelationship\\b.*</entryRelationship>", "")
+                    .replace("</procedure>", reason.formatted(shape[1], shape[2]) + "</procedure>");
+            var row = cells(strict(xml.replace(done, changed).getBytes(StandardCharsets.UTF_8))
+                            .selectFirst("h2:containsOwn(Koloskoopia uuringud) + table"))
+                    .get(1);
+            String what = version + " " + shape[1] + shape[2] + " " + row;
+            assertEquals("11.06.2016", row.get(0), what);
+            assertEquals(shape[3], row.get(2), what);
+            assertEquals(shape[3].equals(heading) ? "skoopia1 - skoopia1" : WORDS, row.get(1), what);
+        }
+    }
+
+    /**
+     * A reason without a name is not recorded; the heading alone would say nothing. What was found in an examination that was
+     * not done cannot hold as well, and has the words beside the reason.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
+    void anExaminationThatWasNotDoneHasItsReasonAlone(String version) throws Exception {
+        String xml = new String(units(version), StandardCharsets.UTF_8);
+        var matcher = java.util.regex.Pattern.compile(
+                        "(?s)<procedure\\b(?:(?!</procedure>).)*skoopia1(?:(?!</procedure>).)*</procedure>")
+                .matcher(xml);
+        assertTrue(matcher.find());
+        String done = matcher.group(), denied = done.replaceFirst("<procedure\\b", "<procedure negationInd=\"true\"");
+        String reason =
+                "<entryRelationship><observation><code code=\"416237000\"/><value xsi:type=\"CD\" %s/></observation>"
+                        + "</entryRelationship>";
+        String heading = "Uuringu ärajäämise või katkestamise põhjus:";
+        for (String unnamed : List.of("code=\"1\"", "nullFlavor=\"UNK\"")) {
+            String changed = done.replaceAll("(?s)<entryRelationship\\b.*</entryRelationship>", "")
+                    .replace("</procedure>", reason.formatted(unnamed) + "</procedure>");
+            for (String shape :
+                    List.of(changed, changed.replaceFirst("<procedure\\b", "<procedure negationInd=\"true\""))) {
+                var table = strict(xml.replace(done, shape).getBytes(StandardCharsets.UTF_8))
+                        .selectFirst("h2:containsOwn(Koloskoopia uuringud) + table");
+                assertFalse(table.text().contains(heading), version + table.text());
+                assertEquals("[ei ole märgitud]", cells(table).get(1).get(2), version + unnamed + table.text());
+            }
+        }
+        String both = denied.replace(
+                "</procedure>", reason.formatted("code=\"1\" displayName=\"soolesulgus\"") + "</procedure>");
+        var rows = cells(strict(xml.replace(done, both).getBytes(StandardCharsets.UTF_8))
+                .selectFirst("h2:containsOwn(Koloskoopia uuringud) + table"));
+        assertEquals(List.of(WORDS, "", ""), rows.get(1).subList(2, 5), version + rows);
+        assertEquals(heading + " soolesulgus", rows.get(2).get(0), version + rows);
+        // In one that was done, and then broken off, what was found holds.
+        String broken = done.replace(
+                "</procedure>", reason.formatted("code=\"1\" displayName=\"soolesulgus\"") + "</procedure>");
+        rows = cells(strict(xml.replace(done, broken).getBytes(StandardCharsets.UTF_8))
+                .selectFirst("h2:containsOwn(Koloskoopia uuringud) + table"));
+        assertEquals(List.of("leid1", "paik1,", "täpsustus1"), rows.get(1).subList(2, 5), version + rows);
+    }
+
+    /** With its only dose denied a vaccination does not hold, and no table of the passport has the date of the next one. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
+    void theNextVaccinationGivesWayInEveryTable(String version) throws Exception {
+        String xml = new String(passport(version), StandardCharsets.UTF_8);
+        assertEquals(3, strict(passport(version)).body().text().split("20\\.05\\.2025", -1).length - 1);
+        String denied =
+                xml.replaceFirst("<substanceAdministration\\b", "<substanceAdministration negationInd=\"true\"");
+        assertFalse(denied.equals(xml));
+        String page = strict(denied.getBytes(StandardCharsets.UTF_8)).body().text();
+        assertFalse(page.contains("20.05.2025"), page);
+        assertTrue(page.contains("10.10.2015 Infanrix-IPV+Hib"), page);
     }
 
     /** An operation has its side and its other further codes on lines below its name; the page writes the name alone. */
@@ -965,6 +1258,65 @@ class StrictCertificatesTest {
                             .get(1)
                             .get(1),
                     one.getKey());
+    }
+
+    /** An operation whose code says nothing has the sign, not an empty name. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
+    void anOperationWithAnEmptyCodeHasTheSign(String version) throws Exception {
+        String cda = new String(operation(version, ""), StandardCharsets.UTF_8);
+        String empty = cda.replaceFirst("(?s)<ns:code\\b[^>]*displayName=\"Konhoplastika\".*?</ns:code>", "<ns:code/>");
+        assertFalse(cda.equals(empty));
+        assertEquals(
+                NONE,
+                cells(strict(utf8(empty)).selectFirst("h2:containsOwn(Operatsioonid) + table"))
+                        .get(1)
+                        .get(1));
+    }
+
+    /** Of three operations each has its own side, and the one without a side has none. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
+    void noOperationHasTheSideOfAnother(String version) throws Exception {
+        String cda = new String(tsk(version), StandardCharsets.UTF_8);
+        int name = cda.indexOf("displayName=\"Konhoplastika\""),
+                start = cda.lastIndexOf("<ns:entry", name),
+                end = cda.indexOf("</ns:entry>", name) + "</ns:entry>".length();
+        String entry = cda.substring(start, end),
+                code = "(?s)(<ns:code [^>]*displayName=\")Konhoplastika(\"[^>]*>).*?</ns:code>";
+        String[][] operations = {
+            {"Parem op", side("Parem pool")},
+            {"Ilma", ""},
+            {"Vasak op", side("Vasak pool")},
+            // The price list code and an unknown or an empty side; a side is not taken from a translation.
+            {"Hinnakiri", side("Parem pool") + "<ns:translation code=\"P\">" + side("Vasak pool") + "</ns:translation>"
+            },
+            {"Tühi", "<ns:qualifier><ns:value/></ns:qualifier>"}
+        };
+        for (boolean turned : List.of(false, true)) {
+            var entries = new ArrayList<String>();
+            for (String[] one : operations) {
+                String changed = entry.replaceFirst(code, "$1" + one[0] + "$2" + one[1] + "</ns:code>");
+                assertFalse(changed.equals(entry));
+                entries.add(changed);
+            }
+            var expected = new ArrayList<>(List.of(
+                    "Parem op Parem pool", "Ilma", "Vasak op Vasak pool", "Hinnakiri Parem pool", "Tühi " + NONE));
+            if (turned) {
+                java.util.Collections.reverse(entries);
+                java.util.Collections.reverse(expected);
+            }
+            Document page = strict(utf8(cda.substring(0, start) + String.join("", entries) + cda.substring(end)));
+            List<String> names = cells(page.selectFirst("h2:containsOwn(Operatsioonid) + table")).stream()
+                    .skip(1)
+                    .map(row -> row.get(1))
+                    .toList();
+            assertEquals(expected, names.subList(0, 5));
+        }
+    }
+
+    private static String side(String name) {
+        return "<ns:qualifier><ns:value code=\"Z\" displayName=\"" + name + "\"/></ns:qualifier>";
     }
 
     /** The published sample as this version, with a site beside the first operation. */

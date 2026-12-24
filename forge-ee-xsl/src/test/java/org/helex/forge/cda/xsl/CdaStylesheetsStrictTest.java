@@ -19,8 +19,8 @@ class CdaStylesheetsStrictTest {
     @Test
     void anEntryTheCatalogueDoesNotApproveIsUnsupported() {
         for (String href : new String[] {
-            "http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/main.xsl",
-            "http://pub.e-tervis.ee/standards2/Standards/9.0/XSL/hambakaart.xsl",
+            "http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/hambakaardid.xsl",
+            "http://pub.e-tervis.ee/standards2/Standards/4.0/XSL/hambakaart.xsl",
             "../Schema/XSL/epikriis.xsl"
         }) {
             byte[] source = xml("<?xml-stylesheet type='text/xsl' href='" + href + "'?>"

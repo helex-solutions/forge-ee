@@ -180,6 +180,17 @@ class StrictPartsTest {
         assertTrue(System.nanoTime() - start < 20_000_000_000L);
     }
 
+    /** Many texts in one run, each in an element of its own, take time by their number and not by its square. */
+    @Test
+    void aLongRunGivesWayInTime() {
+        long start = System.nanoTime();
+        assertEquals(
+                "<h3>x</h3>" + WORDS + "<h3>y</h3>",
+                body(1, "<div><h3>x</h3>" + "<b>a</b>c".repeat(60_000) + BAD + "<h3>y</h3></div>")
+                        .replaceAll("</?div>|</?span>", ""));
+        assertTrue(System.nanoTime() - start < 10_000_000_000L);
+    }
+
     /** The other cells of each table stand in the same row and column as without the problem. */
     @Test
     void everyOtherCellStaysUnderItsHeading() {
@@ -215,5 +226,73 @@ class StrictPartsTest {
         List<String> all = new ArrayList<>();
         for (String[] r : grid) all.addAll(java.util.Arrays.asList(r));
         return all;
+    }
+
+    /** A denied finding (rule 32) takes its line, and a part only when no line of it is without a problem. */
+    @Test
+    void aDeniedFindingTakesItsLine() {
+        String[][] cases = {
+            {"<div>a<br><b>Rõhk:</b> X<br>b</div>", "<div>a<br>#<br>b</div>"},
+            {"<div><span>a<br>X<br>b</span></div>", "<div><span>a<br>#<br>b</span></div>"},
+            {"<div>X<br>X</div>", "<div>#<br>#</div>"},
+            {
+                "<table><tbody><tr><td>a<br>1 X</td></tr></tbody></table>",
+                "<table><tbody><tr><td>a<br>#</td></tr></tbody></table>"
+            },
+            {
+                "<table><tbody><tr><td>X<br> <br>1 X</td></tr></tbody></table>",
+                "<table><tbody><tr><td>#</td></tr></tbody></table>"
+            },
+            {"<p>EI <b>X</b> luba</p>", "<p>#</p>"},
+            {"<h2>a<br>X</h2>", "<h2>#</h2>"},
+        };
+        for (String[] one : cases) {
+            Document doc = Jsoup.parseBodyFragment(one[0]);
+            doc.outputSettings().prettyPrint(false);
+            List<StrictParts.Problem> problems = new ArrayList<>();
+            for (var text : doc.selectXpath("//text()", org.jsoup.nodes.TextNode.class))
+                if (text.text().contains("X")) problems.add(new StrictParts.Problem(text, StrictParts.Reach.LINE));
+            StrictParts.replace(problems, NONCE, false, e -> null);
+            for (Element place : doc.select("span"))
+                if (StrictParts.isPlace(place, NONCE)) place.replaceWith(new org.jsoup.nodes.TextNode("#"));
+            assertEquals(one[1], doc.body().html(), one[0]);
+        }
+    }
+
+    /** The title of an empty cell goes only when the row has the words for it; a cell that says something has them. */
+    @Test
+    void theTitleOfAnEmptyCellGoesWhenTheRowHasTheWords() throws Exception {
+        String[][] cases = {
+            {"<td>X</td><td title='X'/><td title='X'>1</td>", "td # | td | td #"},
+            {"<td>a</td><td title='X'/>", "td a | td #"},
+            {"<td title='X'/><td title='X'/>", "td # | td #"},
+            {"<td>X</td><td title='X'><hr/></td>", "td # | td #"},
+            {"<th>X</th><th title='X'/>", "th # | th #"},
+            {"<td>X</td><td title='b'/>", "td # | td title=b"},
+        };
+        for (String[] one : cases) {
+            var tree = new StrictResultTree(NONCE, ENTRY, null, null, 10_000);
+            var reader = StrictXml.reader(null);
+            reader.setContentHandler(tree);
+            reader.parse(new org.xml.sax.InputSource(new java.io.StringReader("<html><head/><body><table><tbody><tr>"
+                    + one[0].replace("X", NONCE) + "</tr></tbody></table></body></html>")));
+            tree.replaceProblems();
+            List<String> cells = new ArrayList<>();
+            tree.writeTo(new org.xml.sax.helpers.DefaultHandler() {
+                @Override
+                public void startElement(String uri, String name, String qName, org.xml.sax.Attributes attributes) {
+                    if (qName.equals("td") || qName.equals("th")) {
+                        String title = attributes.getValue("title");
+                        cells.add(qName + (title == null ? "" : " title=" + title));
+                    } else if (qName.equals("span")) cells.add(cells.removeLast() + " #");
+                }
+
+                @Override
+                public void characters(char[] ch, int start, int length) {
+                    cells.add(cells.removeLast() + " " + new String(ch, start, length));
+                }
+            });
+            assertEquals(one[1], String.join(" | ", cells), one[0]);
+        }
     }
 }

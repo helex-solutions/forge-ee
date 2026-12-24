@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/main.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.8.4"/>
+	<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="111"/>
+	<code code="9" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.8" codeSystemName="Dokumendi tüüp" displayName="Usaldusisiku volitus"/>
+	<title>Usaldusisiku volitus</title>
+	<effectiveTime value="20171016114723"/>
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud"/>
+	<languageCode code="EST"/>
+	<versionNumber value="1"/>
+	<recordTarget typeCode="RCT">
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Ly</given>
+					<family>Cuusk</family>
+				</name>
+				<guardian classCode="GUARD">
+					<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="34908027790"/>
+					<guardianPerson>
+						<name>
+							<family>Cuusk</family>
+							<given>Robert</given>
+						</name>
+					</guardianPerson>
+				</guardian>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<author typeCode="AUT">
+		<time value="20171016114723"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Katy</given>
+					<family>Cuusk</family>
+				</name>
+			</assignedPerson>
+		</assignedAuthor>
+	</author>
+	<dataEnterer>
+		<time value="20171016114723"/>
+		<assignedEntity>
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48512159978"/>
+			<assignedPerson>
+				<name>
+					<given>Kadri</given>
+					<family>Kask</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+				<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70009770"/>
+				<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+			</representedOrganization>
+		</assignedEntity>
+	</dataEnterer>
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+				<name>Katy Cuusk</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="TRUST" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.10" codeSystemName="Sektsiooni kodeering" displayName="Volituse ulatus"/>
+					<title>Volituse ulatus</title>
+					<text>
+						<paragraph>
+							<content>
+1 - vaatamisõiguslik
+3 - retsepti ostuõigusega
+						</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN">
+							<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.34.2" codeSystemName="Usaldusisiku volituse ulatus" displayName="vaatamisõiguslik"/>
+						</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN">
+							<code code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.34.2" codeSystemName="Usaldusisiku volituse ulatus" displayName="retsepti ostuõigusega"/>
+						</act>
+					</entry>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+</ClinicalDocument>

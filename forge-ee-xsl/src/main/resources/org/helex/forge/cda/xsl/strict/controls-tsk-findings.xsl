@@ -20,8 +20,9 @@
     exclude-result-prefixes="#all">
 
   <xsl:template match="/urn:ClinicalDocument">
-    <!-- The sex, the one coded value here, is not among the findings of the page. -->
-    <xsl:if test=".//urn:section[urn:code/@code = 'OBJFIND']//urn:observation[count(urn:value) gt 1
+    <!-- The sex, the one coded value here, is not among the findings of the page. Of a finding that the document denies
+         the page has the unprocessable words, whatever its value is. -->
+    <xsl:if test=".//urn:section[urn:code/@code = 'OBJFIND']//urn:observation[not(ancestor-or-self::*/@forge:verdict)][count(urn:value) gt 1
         or not(urn:code/@code = ('263495000', '60621009')) and urn:value[not(normalize-space(@value))]
             [normalize-space(.) or .//(@value | @code | @displayName | @unit)[normalize-space(.)]]
         or urn:code/@code = '60621009' and not(urn:value[

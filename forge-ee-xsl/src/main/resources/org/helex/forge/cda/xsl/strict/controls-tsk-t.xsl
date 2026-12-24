@@ -52,9 +52,10 @@
     xmlns:ext="urn:hl7-EE-DL-Ext:v1"
     xmlns:fl="urn:forge-strict:labs"
     xmlns:ft="urn:forge-strict:tsk-t"
+    xmlns:forge="urn:forge-strict" xmlns:fs="urn:forge-strict:status"
     xpath-default-namespace="urn:hl7-org:v3"
     exclude-result-prefixes="#all">
-
+  <xsl:import href="status.xsl"/>
   <!-- The published stylesheet strips white space everywhere, which would join the words of two marked runs. -->
   <xsl:preserve-space elements="urn:paragraph urn:content urn:caption urn:item urn:td urn:th"/>
 
@@ -98,10 +99,18 @@
       <xsl:call-template name="ft:medicines"><xsl:with-param name="s" select="$sections[code/@code = 'DRUG']"/></xsl:call-template>
       <xsl:call-template name="ft:devices"><xsl:with-param name="s" select="$sections[code/@code = 'DRUG']"/></xsl:call-template>
       <xsl:call-template name="ft:rest"><xsl:with-param name="s" select="$sections[code/@code = 'DRUG']"/><xsl:with-param name="drawn" select="$sections/entry/substanceAdministration"/></xsl:call-template>
-      <xsl:if test="$sections[code/@code = 'ANA']/entry/procedure">
+      <!-- Below the laboratory table each result that no analysis holds is named with the words, so the rest does not name it again;
+           a text of the section, which may have the result, stands there all the same. -->
+      <xsl:variable name="labs" select="$sections[code/@code = 'ANA']/descendant-or-self::section[code/@code = 'ANA']"/>
+      <xsl:variable name="results" select="$labs/entry/(* except procedure)[descendant-or-self::*[fl:holds(.)]]"/>
+      <xsl:if test="$labs/entry/procedure or $results">
         <xsl:call-template name="LaboratoorsedUuringud"/>
       </xsl:if>
-      <xsl:call-template name="ft:rest"><xsl:with-param name="s" select="$sections[code/@code = 'ANA']"/><xsl:with-param name="drawn" select="$sections/entry/procedure"/></xsl:call-template>
+      <xsl:call-template name="ft:rest">
+        <xsl:with-param name="s" select="$sections[code/@code = 'ANA']"/>
+        <xsl:with-param name="drawn" select="$labs/entry/procedure | $results[not(ft:said(../../text))]"/>
+        <xsl:with-param name="named" select="$results"/>
+      </xsl:call-template>
       <xsl:call-template name="ft:vaccinations"><xsl:with-param name="s" select="$sections[code/@code = 'IMM']"/></xsl:call-template>
       <xsl:call-template name="ft:rest"><xsl:with-param name="s" select="$sections[code/@code = 'IMM']"/><xsl:with-param name="drawn" select="$sections/entry/procedure"/></xsl:call-template>
       <xsl:call-template name="ft:epicrises">
@@ -200,10 +209,10 @@
                       </xsl:for-each>
                     </td>
                     <td>
-                      <xsl:value-of select="if (interpretationCode) then interpretationCode ! ft:name(.) else $ft:NONE" separator=", "/>
+                      <xsl:value-of select="if (ft:denied(.)) then $ft:UNREADABLE else if (interpretationCode) then interpretationCode ! ft:name(.) else $ft:NONE" separator=", "/>
                       <xsl:call-template name="ft:more"/>
                     </td>
-                    <td><xsl:value-of select="value/qualifier/value ! ft:name(.)" separator=", "/></td>
+                    <td><xsl:value-of select="ft:names(value/qualifier/value)"/></td>
                   </tr>
                 </xsl:for-each>
               </xsl:for-each-group>
@@ -244,14 +253,14 @@
               <xsl:variable name="one" select="$plain[count($plain) = 1][not(ft:denied(.))]"/>
               <xsl:variable name="parts" as="map(*)*">
                 <xsl:if test="ft:denied($study)">
-                  <xsl:sequence select="map{'sites': $sites, 'texts': (), 'values': (), 'denied': exists((text, value, $plain, $sited))}"/>
+                  <xsl:sequence select="map{'sites': $sites, 'texts': (), 'values': (), 'denied': true(), 'described': exists((text, value, $plain, $sited))}"/>
                 </xsl:if>
                 <xsl:if test="not(ft:denied($study)) and ($sites or text or value or $one or not($plain or $sited) or entryRelationship/(* except observation))">
                   <xsl:sequence select="map{'sites': $sites, 'of': ($study, $one), 'texts': (text, $one/text), 'values': (value, $one/value[not(ft:value(.) = $study/value/ft:value(.))])}"/>
                 </xsl:if>
                 <xsl:for-each select="($plain except $one, $sited)[not(ft:denied($study))]">
                   <!-- What the document denies says so in place of its words. -->
-                  <xsl:sequence select="if (ft:denied(.)) then map{'sites': targetSiteCode, 'texts': (), 'values': (), 'denied': true()}
+                  <xsl:sequence select="if (ft:denied(.)) then map{'sites': targetSiteCode, 'texts': (), 'values': (), 'denied': true(), 'described': true()}
                                         else map{'sites': targetSiteCode, 'of': ., 'texts': text, 'values': value}"/>
                 </xsl:for-each>
               </xsl:variable>
@@ -274,7 +283,8 @@
                     <xsl:with-param name="first" select="$first"/>
                   </xsl:call-template>
                   <td>
-                    <xsl:for-each select="$part?sites">
+                    <xsl:if test="$part?denied and exists($part?sites)"><xsl:value-of select="$ft:UNREADABLE"/></xsl:if>
+                    <xsl:for-each select="$part?sites[not($part?denied)]">
                       <div>
                         <xsl:value-of select="ft:name(.)"/>
                         <xsl:if test="*:qualifier/*:value"> (<xsl:value-of select="*:qualifier/*:value ! ft:name(.)" separator=", "/>)</xsl:if>
@@ -282,7 +292,7 @@
                       </div>
                     </xsl:for-each>
                   </td>
-                  <td><xsl:if test="$part?denied"><xsl:value-of select="$ft:UNREADABLE"/></xsl:if><xsl:for-each select="$part?texts"><div><xsl:value-of select="ft:result-of(..[not(value intersect $part?values)], $study)"/><xsl:apply-templates select="." mode="ft:inline"/></div></xsl:for-each>
+                  <td><xsl:if test="$part?described"><xsl:value-of select="$ft:UNREADABLE"/></xsl:if><xsl:for-each select="$part?texts"><div><xsl:value-of select="ft:result-of(..[not(value intersect $part?values)], $study)"/><xsl:apply-templates select="." mode="ft:inline"/></div></xsl:for-each>
                     <xsl:for-each select="$part?of"><xsl:call-template name="ft:below"><xsl:with-param name="drawn" select="($plain, $sited)"/></xsl:call-template></xsl:for-each></td>
                   <td><xsl:for-each select="$part?values"><div><xsl:call-template name="fl:long"><xsl:with-param name="text" select="ft:result-of(.., $study) || ft:value(.)"/></xsl:call-template></div></xsl:for-each></td>
                   <xsl:call-template name="ft:spanning">
@@ -313,7 +323,8 @@
                 <td><xsl:value-of select="ft:time(effectiveTime)"/></td>
                 <td>
                   <div><xsl:value-of select="ft:title-of(.)"/></div>
-                  <xsl:for-each select="code[not(ft:denied(..))]/qualifier/value"><div><xsl:value-of select="ft:name(.)"/></div></xsl:for-each>
+                  <!-- The side, and the site of the body when it is recorded apart, as in controls-tsk-operations.xsl. -->
+                  <xsl:for-each select="(code[1]/qualifier/value/(., qualifier/value), (approachSiteCode, targetSiteCode)[@nullFlavor or ft:name(.) != $ft:NONE]/(., qualifier/value))[not(ft:denied(current()))]"><div><xsl:value-of select="ft:name(.)"/></div></xsl:for-each>
                 </td>
                 <td><xsl:if test="text and ft:denied(.)"><xsl:value-of select="$ft:UNREADABLE"/></xsl:if><xsl:for-each select="text[not(ft:denied(..))]"><div><xsl:apply-templates select="." mode="ft:inline"/></div></xsl:for-each><xsl:call-template name="ft:below"/></td>
                 <td><xsl:value-of select="ft:source(.)"/></td>
@@ -391,7 +402,7 @@
   </xsl:function>
 
   <xsl:template name="ft:prescription-end">
-    <td><xsl:value-of select="entryRelationship/observation[code/@code = 'DGN']/value ! (if (ft:denied(..)) then $ft:UNREADABLE else (@code/string(), ft:diagnosis-name(.))[1]),
+    <td><xsl:value-of select="entryRelationship/observation[code/@code = 'DGN']/value ! (if (ft:denied(..)) then $ft:UNREADABLE else (@code[normalize-space(.)]/string(), ft:diagnosis-name(.))[1]),
         entryRelationship/observation[not(code/@code = 'DGN' and value)] ! ft:other-said(.)" separator=", "/>
       <xsl:for-each select="entryRelationship/observation"><xsl:call-template name="ft:rest-of-one"/></xsl:for-each></td>
     <td>
@@ -415,7 +426,7 @@
         <xsl:for-each select="effectiveTime/period"><div><b>Periood: </b><xsl:value-of select="ft:duration(.)"/></div></xsl:for-each>
         <!-- 103335007: the period in words. -->
         <xsl:for-each select="entryRelationship/act[code/qualifier/value/@code = '103335007']/text">
-          <div><b>Perioodi kirjeldus: </b><xsl:apply-templates select="." mode="ft:inline"/></div>
+          <div><b>Perioodi kirjeldus: </b><xsl:value-of select="$ft:UNREADABLE[ft:denied(current())]"/><xsl:apply-templates select=".[not(ft:denied(.))]" mode="ft:inline"/></div>
         </xsl:for-each>
         <xsl:for-each select="entryRelationship/act[code/qualifier/value/@code = '103335007']"><xsl:call-template name="ft:below"/></xsl:for-each>
         <xsl:for-each select="doseQuantity"><div><b>Ühekordne annus: </b><xsl:value-of select="ft:quantity(.)"/></div></xsl:for-each>
@@ -425,8 +436,8 @@
           <div>
             <b><xsl:value-of select="(map{'73775008': 'Hommikul', '71997007': 'Lõunal', '3157002': 'Õhtul', '2546009': 'Öösel'}(string((code/qualifier/value)[1]/@code)),
                                       (code/qualifier/value, code)[1] ! ft:name(.), $ft:NONE)[1]"/>: </b>
-            <xsl:value-of select="if (ft:void(.)) then $ft:UNREADABLE else if (not(@negationInd) or @negationInd = ('false', '0')) then 'jah' else if (@negationInd = ('true', '1')) then 'ei' else $ft:UNREADABLE"/>
-            <xsl:if test="ft:s(text) != '' and not(ft:void(.))">, <xsl:apply-templates select="text" mode="ft:inline"/></xsl:if>
+            <xsl:value-of select="(ft:no-answer(.), if (ft:is-no(.)) then 'ei' else 'jah')[1]"/>
+            <xsl:if test="ft:s(text) != '' and empty(ft:no-answer(.))">, <xsl:apply-templates select="text" mode="ft:inline"/></xsl:if>
           </div>
           <xsl:call-template name="ft:below"/>
         </xsl:for-each>
@@ -466,7 +477,7 @@
               <xsl:variable name="vaccination" select="."/>
               <xsl:variable name="given" select="entryRelationship[substanceAdministration]"/>
               <xsl:for-each select="if ($given) then $given else .">
-                <xsl:variable name="hidden" select="ft:denied(($vaccination, substanceAdministration)) or ft:not-given(($vaccination, substanceAdministration))"/>
+                <xsl:variable name="hidden" select="ft:denied(($vaccination, substanceAdministration))"/>
                 <xsl:variable name="material" select="substanceAdministration/consumable/manufacturedProduct/manufacturedMaterial"/>
                 <!-- What the vaccination says beside the fields of the page; of one that was not given, why. -->
                 <xsl:variable name="more">
@@ -492,9 +503,10 @@
                   <td>
                     <xsl:for-each select="$vaccination/entryRelationship/procedure">
                       <xsl:variable name="next" select="code/@code = '171279008'"/>
+                      <!-- With the code for a completed course the text says it alone, as on the page. -->
                       <div>
                         <xsl:value-of select="if (ft:denied(.) or ft:stopped(.)) then $ft:UNREADABLE else if ($next) then ft:day(effectiveTime/@value)
-                                              else ft:join((if (text) then ft:s(text) else ft:name(code[1]), ft:day(effectiveTime/@value)), ' ')"/>
+                                              else ft:join((ft:join((ft:name(code[1])[not(ft:s(current()/text)) or . != $ft:NONE and not(current()/code/@code = '171258008')], ft:s(text)[. != ft:name(current()/code[1])]), ': '), ft:day(effectiveTime/@value)), ' ')"/>
                       </div>
                       <xsl:choose>
                         <xsl:when test="$next"><xsl:call-template name="ft:more"/></xsl:when>
@@ -597,7 +609,14 @@
   <xsl:function name="ft:left" as="element()*">
     <xsl:param name="s" as="element()*"/>
     <xsl:param name="drawn" as="element()*"/>
-    <xsl:sequence select="$s[(ft:said(text) and not(entry/* intersect $drawn)) or entry/(* except $drawn) or component/section]"/>
+    <xsl:sequence select="$s[(ft:said(text) and not(entry/* intersect $drawn)) or entry/(* except $drawn) or component/section[not(ft:told(., $drawn))]]"/>
+  </xsl:function>
+  <!-- Whether a section within has nothing but entries that are drawn already. -->
+  <xsl:function name="ft:told" as="xs:boolean">
+    <xsl:param name="section" as="element()"/>
+    <xsl:param name="drawn" as="element()*"/>
+    <xsl:sequence select="exists($section/entry/*) and not(ft:said($section/text)) and empty($section/entry/(* except $drawn))
+        and empty($section/component/section[not(ft:told(., $drawn))])"/>
   </xsl:function>
 
   <xsl:function name="ft:said" as="xs:boolean">
@@ -608,13 +627,14 @@
   <xsl:template name="ft:rest">
     <xsl:param name="s" as="element()*"/>
     <xsl:param name="drawn" as="element()*"/>
+    <xsl:param name="named" as="element()*"/>
     <xsl:for-each select="ft:left($s, $drawn)">
       <div>
         <xsl:choose>
           <xsl:when test="entry/(* except $drawn) or not(entry/*)">
-            <xsl:call-template name="ft:other-section"><xsl:with-param name="unplaced" select="entry/(* except $drawn)[normalize-space(code[1]/@displayName)]"/></xsl:call-template>
+            <xsl:call-template name="ft:other-section"><xsl:with-param name="unplaced" select="entry/(* except ($drawn, $named))[normalize-space(code[1]/@displayName)]"/><xsl:with-param name="drawn" select="$drawn"/></xsl:call-template>
           </xsl:when>
-          <xsl:otherwise><xsl:for-each select="component/section"><xsl:call-template name="ft:other-section"/></xsl:for-each></xsl:otherwise>
+          <xsl:otherwise><xsl:for-each select="component/section[not(ft:told(., $drawn))]"><xsl:call-template name="ft:other-section"><xsl:with-param name="drawn" select="$drawn"/></xsl:call-template></xsl:for-each></xsl:otherwise>
         </xsl:choose>
       </div>
     </xsl:for-each>
@@ -634,8 +654,9 @@
 
   <xsl:template name="ft:other-section">
     <xsl:param name="unplaced" as="element()*"/>
+    <xsl:param name="drawn" as="element()*"/>
     <xsl:call-template name="ft:own"><xsl:with-param name="unplaced" select="$unplaced"/></xsl:call-template>
-    <xsl:for-each select="component/section"><xsl:call-template name="ft:other-section"/></xsl:for-each>
+    <xsl:for-each select="component/section[not(ft:told(., $drawn))]"><xsl:call-template name="ft:other-section"><xsl:with-param name="drawn" select="$drawn"/></xsl:call-template></xsl:for-each>
   </xsl:template>
 
   <xsl:template name="ft:state">
@@ -644,7 +665,7 @@
     <xsl:variable name="states" select="entry/observation/(value, text)"/>
     <xsl:for-each select="$states">
       <p>
-        <xsl:if test="count($states) gt 1"><xsl:value-of select="ft:name((../code, .)[1])"/>: </xsl:if>
+        <xsl:if test="count($states) gt 1"><xsl:value-of select="ft:name((../code, .)[1])[not(ft:denied(current()/..))] ! (. || ': ')"/></xsl:if>
         <xsl:value-of select="ft:held(.)"/>
       </p>
     </xsl:for-each>
@@ -679,7 +700,7 @@
       <xsl:sort select="(index-of(('MAIN', 'MAIN_COMPL', 'BY_ILLNESS', 'OUTER'), current-grouping-key()), 5)[1]"/>
       <table>
         <thead>
-          <tr><th colspan="3"><xsl:value-of select="($headings(current-grouping-key()), string-join(interpretationCode ! ft:name(.), ', ')[. != ''], 'Diagnoosi liik ' || $ft:NONE)[1]"/></th></tr>
+          <tr><th colspan="3"><xsl:value-of select="($headings(current-grouping-key()), $ft:UNREADABLE[every $o in current-group() satisfies ft:denied($o)], string-join(interpretationCode ! ft:name(.), ', ')[. != ''], 'Diagnoosi liik ' || $ft:NONE)[1]"/></th></tr>
           <tr><th>Kliiniline diagnoos</th><th>RHK-10 kood ja nimetus</th><th>Statistiline liik</th></tr>
         </thead>
         <tbody>
@@ -698,7 +719,7 @@
                   <xsl:otherwise><xsl:call-template name="ft:diagnosis"><xsl:with-param name="v" select="self::value"/></xsl:call-template></xsl:otherwise>
                 </xsl:choose>
               </td>
-              <td><b><xsl:value-of select="qualifier/value ! ft:name(.)" separator=", "/></b></td>
+              <td><b><xsl:value-of select="ft:names(qualifier/value)"/></b></td>
             </tr>
           </xsl:for-each>
         </tbody>
@@ -733,7 +754,7 @@
       <xsl:sequence select="ft:column('Lümfovaskulaarne invasioon', $invasion ! ft:invasion(.))"/>
       <xsl:sequence select="ft:column('Staadium', $stage ! ft:held(.))"/>
       <xsl:for-each select="$details except ($residual, $invasion)">
-        <xsl:sequence select="ft:column(ft:name((code, interpretationCode)[1]), ft:results(.))"/>
+        <xsl:sequence select="ft:column(if (ft:denied(.)) then $ft:UNREADABLE else ft:name((code, interpretationCode)[1]), ft:results(.))"/>
       </xsl:for-each>
       <xsl:sequence select="ft:unplaced-columns($below)"/>
     </xsl:variable>
@@ -772,7 +793,7 @@
       </xsl:for-each>
       <xsl:sequence select="ft:column('Pahaloomulise kasvaja levik', $tnm[ft:denied(.)][not(value)] ! $ft:UNREADABLE)"/>
       <xsl:for-each select="$tnm//entryRelationship/observation[not(ancestor::observation/ft:denied(.) = true())]">
-        <xsl:sequence select="if (code/@code = '395553001') then ft:column('Lümfovaskulaarne invasioon', ft:invasion(.)) else ft:column(ft:name(code[1]), ft:results(.))"/>
+        <xsl:sequence select="if (code/@code = '395553001') then ft:column('Lümfovaskulaarne invasioon', ft:invasion(.)) else ft:column(ft:title-of(.), ft:results(.))"/>
       </xsl:for-each>
       <xsl:sequence select="ft:unplaced-columns($tnm)"/>
     </xsl:variable>
@@ -820,17 +841,17 @@
   <xsl:function name="ft:invasion" as="xs:string">
     <xsl:param name="o" as="element()"/>
     <xsl:variable name="text" select="ft:s($o/text)"/>
-    <xsl:variable name="no" select="$o/@negationInd = ('true', '1')"/>
+    <xsl:variable name="no" select="ft:is-no($o)"/>
     <xsl:variable name="said" as="xs:string*" select="distinct-values(
-        if ($o/(@nullFlavor, code/@nullFlavor)) then $ft:NONE
-        else if (ft:void($o) or $o/@negationInd[not(. = ('true', '1', 'false', '0'))]) then $ft:UNREADABLE
+        if (exists(ft:no-answer($o))) then ft:no-answer($o)
+        else if ($o/code/@nullFlavor) then $ft:NONE
         else if ($o/value) then $o/value ! (
             if (@value = ('true', '1', 'false', '0')) then (if ($no = (@value = ('false', '0'))) then 'esineb lümfovaskulaarne invasioon' else 'ei esine')
             else if (@nullFlavor and ft:value(.) = $ft:NONE) then $ft:NONE
             else if ($no) then $ft:UNREADABLE else ft:value(.))
         else if ($no) then 'ei esine'
         else if ($o/@negationInd or $text = '') then 'esineb lümfovaskulaarne invasioon' else ())"/>
-    <xsl:sequence select="ft:join((if ($said = 'ei esine' and $said = 'esineb lümfovaskulaarne invasioon') then $ft:UNREADABLE else $said, $text), ', ')"/>
+    <xsl:sequence select="ft:join((if ($said = 'ei esine' and $said = 'esineb lümfovaskulaarne invasioon') then $ft:UNREADABLE else $said, $text[empty(ft:no-answer($o))]), ', ')"/>
   </xsl:function>
 
   <!-- ===== Objective findings ===== -->
@@ -861,7 +882,7 @@
                   <xsl:with-param name="rows" select="$rows"/>
                   <xsl:with-param name="content" select="$day"/>
                 </xsl:call-template>
-                <td><xsl:value-of select="ft:name(code[1]) || ft:mark(.)"/></td>
+                <td><xsl:value-of select="ft:title-of(.) || ft:mark(.)"/></td>
                 <td>
                   <xsl:variable name="hidden" select="$denied or ft:denied(.)"/>
                   <xsl:if test="$hidden"><xsl:value-of select="$ft:UNREADABLE"/></xsl:if>
@@ -897,13 +918,13 @@
             <xsl:sort select="(index-of(('50373000', '60621009', '276361009', '363809009', '420236003'), string(code[1]/@code)), 6)[1]"/>
             <tr>
               <td><xsl:value-of select="ft:day(effectiveTime/@value)"/></td>
-              <td><xsl:value-of select="ft:name(code[1])"/></td>
+              <td><xsl:value-of select="ft:title-of(.)"/></td>
               <td>
                 <xsl:if test="ft:denied(.)"><xsl:value-of select="$ft:UNREADABLE"/></xsl:if>
                 <xsl:for-each select="value[not(ft:denied(..))]"><div><xsl:call-template name="ft:measure"/></div></xsl:for-each>
               </td>
               <td>
-                <xsl:if test="code/qualifier/value"><div>Vanusegrupp <xsl:value-of select="code/qualifier/value ! ft:name(.)" separator=", "/></div></xsl:if>
+                <xsl:if test="code/qualifier/value"><div>Vanusegrupp <xsl:value-of select="ft:names(code/qualifier/value)"/></div></xsl:if>
                 <xsl:for-each select="text[not(ft:denied(..))]"><div><xsl:apply-templates select="." mode="ft:inline"/></div></xsl:for-each>
                 <xsl:call-template name="ft:below"/>
               </td>
@@ -925,7 +946,7 @@
             <xsl:variable name="rows" select="count(entryRelationship/observation)"/>
             <xsl:if test="$rows = 0">
               <tr>
-                <td><xsl:value-of select="$day"/></td><td><xsl:value-of select="ft:name(code[1])"/></td>
+                <td><xsl:value-of select="$day"/></td><td><xsl:value-of select="ft:title-of(.)"/></td>
                 <td><xsl:value-of select="if ($denied) then $ft:UNREADABLE else ft:results(.)" separator=", "/></td><td/>
               </tr>
             </xsl:if>
@@ -935,7 +956,7 @@
                   <xsl:with-param name="rows" select="$rows"/>
                   <xsl:with-param name="content" select="$day"/>
                 </xsl:call-template>
-                <td><xsl:value-of select="ft:name(code[1]) || ft:mark(.)"/></td>
+                <td><xsl:value-of select="ft:title-of(.) || ft:mark(.)"/></td>
                 <td>
                   <xsl:variable name="hidden" select="$denied or ft:denied(.)"/>
                   <xsl:if test="$hidden"><xsl:value-of select="$ft:UNREADABLE"/></xsl:if>
@@ -969,7 +990,7 @@
 
   <xsl:function name="ft:mark" as="xs:string">
     <xsl:param name="o" as="element()"/>
-    <xsl:sequence select="if ($o/interpretationCode/@code = 'FINDING') then $fl:abnormal-marker else ''"/>
+    <xsl:sequence select="if ($o/interpretationCode/@code = 'FINDING' and not(ft:denied($o))) then $fl:abnormal-marker else ''"/>
   </xsl:function>
 
   <!-- What stands below an entry and has no place of its own on the page: a line for each observation, a mark for the rest. -->
@@ -1023,25 +1044,25 @@
   <xsl:template name="ft:detail">
     <xsl:variable name="named" select="ft:join((ft:name(code[1]) || ft:mark(.),
                                                  targetSiteCode[not(contains(lower-case(ft:name(../code[1])), lower-case(ft:name(.))))] ! ft:name(.)), ', ')"/>
-    <xsl:variable name="unreadable" select="ft:void(.) or @negationInd[not(. = ('true', '1', 'false', '0'))]"/>
+    <xsl:variable name="question" select="code/@code = $ft:FINDINGS"/>
+    <!-- What stands in place of what it says. -->
+    <xsl:variable name="instead" as="xs:string?" select="if ($question) then ft:no-answer(.) else $ft:UNREADABLE[ft:denied(current())]"/>
     <xsl:variable name="said" as="xs:string*">
-      <xsl:if test="$unreadable"><xsl:sequence select="$ft:UNREADABLE"/></xsl:if>
       <!-- Snoring, tiredness, breathing stops, retrognathia: the answer is the negation, and one without it is undetermined. -->
-      <xsl:if test="not($unreadable) and code/@code = ('SNOR', 'TIRED', 'BRHALTS', 'VMR')">
-        <xsl:sequence select="if (@negationInd = ('true', '1')) then 'Ei' else if (@negationInd = ('false', '0')) then 'Jah' else 'Määramata'"/>
+      <xsl:if test="$question and empty($instead)">
+        <xsl:sequence select="if (ft:is-no(.)) then 'Ei' else if (@negationInd) then 'Jah' else 'Määramata'"/>
       </xsl:if>
-      <xsl:if test="not(code/@code = ('SNOR', 'TIRED', 'BRHALTS', 'VMR')) and @negationInd = ('true', '1')"><xsl:sequence select="'Ei'"/></xsl:if>
-      <xsl:sequence select="value[not($unreadable)] ! ft:value(.)"/>
+      <xsl:sequence select="$instead, value[empty($instead)] ! ft:value(.)"/>
     </xsl:variable>
     <xsl:variable name="below" select="entryRelationship/observation"/>
     <div>
-      <xsl:value-of select="$named || (if (exists($said) or text or empty($below)) then ': ' else '') || string-join($said, ', ')"/>
-      <xsl:if test="exists($said) and text and not($unreadable)">, </xsl:if>
-      <xsl:for-each select="text[not($unreadable)]"><xsl:apply-templates select="." mode="ft:inline"/></xsl:for-each>
+      <xsl:value-of select="(if (exists($instead) and not($question)) then '' else $named || (if (exists($said) or text or empty($below)) then ': ' else '')) || string-join($said, ', ')"/>
+      <xsl:if test="exists($said) and text and empty($instead)">, </xsl:if>
+      <xsl:for-each select="text[empty($instead)]"><xsl:apply-templates select="." mode="ft:inline"/></xsl:for-each>
     </div>
-    <xsl:for-each select="$below[not($unreadable)]"><xsl:call-template name="ft:detail"/></xsl:for-each>
+    <xsl:for-each select="$below[empty($instead)]"><xsl:call-template name="ft:detail"/></xsl:for-each>
     <!-- Also below an answer that is no. -->
-    <xsl:if test="not($unreadable)"><xsl:call-template name="ft:below"><xsl:with-param name="drawn" select="$below"/><xsl:with-param name="always" select="true()"/></xsl:call-template></xsl:if>
+    <xsl:if test="empty($instead)"><xsl:call-template name="ft:below"><xsl:with-param name="drawn" select="$below"/><xsl:with-param name="always" select="true()"/></xsl:call-template></xsl:if>
   </xsl:template>
 
   <!-- ===== Ambulance, bookings and referrals ===== -->
@@ -1076,7 +1097,7 @@
                   <xsl:for-each select="distinct-values($handed ! (if (ft:denied(.)) then $ft:UNREADABLE else performer/assignedEntity/representedOrganization ! (asOrganizationPartOf/wholeOrganization/name, name)[1] ! ft:s(.)))[. != '']">
                     <div><xsl:value-of select="."/></div>
                   </xsl:for-each>
-                  <xsl:for-each select="$assessed/value except ($priority, $result)"><div><xsl:value-of select="ft:name((../interpretationCode, ../code)[1]) || ': ' || ft:held(.)"/></div></xsl:for-each>
+                  <xsl:for-each select="$assessed/value except ($priority, $result)"><div><xsl:value-of select="ft:name((../interpretationCode, ../code)[1])[not(ft:denied(current()/..))] ! (. || ': ') || ft:held(.)"/></div></xsl:for-each>
                   <xsl:for-each select="$assessed[not(value)][text or ft:denied(.)]"><div><xsl:value-of select="ft:other-said(.)"/></div></xsl:for-each>
                   <xsl:for-each select="$assessed"><xsl:call-template name="ft:rest-of"><xsl:with-param name="drawn" select="$handed"/></xsl:call-template></xsl:for-each>
                   <!-- Its name, when it says more than to whom the patient was handed over, and the words when it says nothing. -->
@@ -1114,7 +1135,7 @@
                   <tr>
                     <xsl:call-template name="ft:service"/>
                     <td><xsl:value-of select="effectiveTime/(@value, low/@value)[1] ! ft:minute(.)" separator=", "/></td>
-                    <td><xsl:for-each select="value, text"><div><xsl:apply-templates select="." mode="ft:inline"/></div></xsl:for-each></td>
+                    <td><xsl:if test="(value, text) and (ft:denied(.) or ft:stopped(.))"><xsl:value-of select="$ft:UNREADABLE"/></xsl:if><xsl:for-each select="(value, text)[not(ft:denied(..) or ft:stopped(..))]"><div><xsl:apply-templates select="." mode="ft:inline"/></div></xsl:for-each></td>
                     <td><xsl:if test="reference/externalDocument/id/@extension">Saatekiri</xsl:if></td>
                   </tr>
                 </xsl:for-each>
@@ -1133,7 +1154,7 @@
                   <tr>
                     <xsl:call-template name="ft:service"/>
                     <td><xsl:value-of select="ft:period(effectiveTime)"/></td>
-                    <td><xsl:for-each select="text, value[ft:value(.) != '']"><div><xsl:apply-templates select="." mode="ft:inline"/></div></xsl:for-each></td>
+                    <td><xsl:if test="(value, text) and (ft:denied(.) or ft:stopped(.))"><xsl:value-of select="$ft:UNREADABLE"/></xsl:if><xsl:for-each select="(text, value[ft:value(.) != ''])[not(ft:denied(..) or ft:stopped(..))]"><div><xsl:apply-templates select="." mode="ft:inline"/></div></xsl:for-each></td>
                     <td><xsl:value-of select="ft:source(.)"/></td>
                   </tr>
                 </xsl:for-each>
@@ -1195,7 +1216,7 @@
                 <tr>
                   <td><xsl:value-of select="$day"/></td>
                   <td colspan="5">
-                    <xsl:value-of select="ft:name(code[1])"/>: <xsl:call-template name="ft:measures"/>
+                    <xsl:value-of select="ft:name(code[1])[not(ft:denied(current()))] ! (. || ': ')"/><xsl:call-template name="ft:measures"/>
                     <xsl:if test="ft:s(text) != '' and not(ft:denied(.))"> (<xsl:apply-templates select="text" mode="ft:inline"/>)</xsl:if>
 <xsl:call-template name="ft:below"/>
                   </td>
@@ -1251,7 +1272,7 @@
                   <tr>
                     <xsl:call-template name="ft:spanning">
                       <xsl:with-param name="rows" select="count($details)"/>
-                      <xsl:with-param name="content" select="ft:name($risk/code[1])"/>
+                      <xsl:with-param name="content" select="ft:title-of($risk)"/>
                     </xsl:call-template>
                     <xsl:call-template name="ft:spanning">
                       <xsl:with-param name="rows" select="count($details)"/>
@@ -1262,7 +1283,7 @@
                     </xsl:call-template>
                     <xsl:choose>
                       <xsl:when test="$details">
-                        <td><xsl:value-of select="ft:name(code[1])"/></td>
+                        <td><xsl:value-of select="ft:title-of(.)"/></td>
                         <!-- A number without its unit, as on the page: the question names what is counted. -->
                         <td><xsl:value-of select="if ($denied or ft:denied($risk) or ft:denied(.)) then $ft:UNREADABLE else if (value/@value = ('true', 'false')) then ft:yes-no(value) else if (value/@value) then value/@value else if (value) then value ! ft:value(.) else $ft:NONE" separator=", "/>
                           <xsl:if test="not($denied or ft:denied($risk))"><xsl:call-template name="ft:more"><xsl:with-param name="drawn" select="entryRelationship/observation"/></xsl:call-template></xsl:if></td>
@@ -1372,40 +1393,62 @@
     <xsl:sequence select="($code/@displayName/string(), $code/*:originalText/ft:s(.), $code/@code/string(), $ft:NONE)[normalize-space(.) != ''][1]"/>
   </xsl:function>
 
+  <!-- Further codes of an entry, or the mark in place of those that the document denies or has cancelled. -->
+  <xsl:function name="ft:names" as="xs:string">
+    <xsl:param name="codes" as="element()*"/>
+    <xsl:sequence select="if (exists($codes) and ft:denied($codes[1])) then $ft:UNREADABLE else string-join($codes ! ft:name(.), ', ')"/>
+  </xsl:function>
+
   <!-- The name of an entry, or the mark in place of one that the document denies or has cancelled. -->
   <xsl:function name="ft:title-of" as="xs:string">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="if (ft:denied($e)) then $ft:UNREADABLE else ft:name($e/code[1])"/>
   </xsl:function>
 
-  <!-- Whether the document denies any of these entries or has cancelled it. The page shows them like all others. A negation
-       that is neither yes nor no counts too. -->
+  <!--
+    Whether any of these entries is no fact: denied, cancelled, not known or, a vaccination, not given. The renderer decides
+    that for every page and writes it on the entry as the attribute verdict (HTML policy rule 32). What stands within such an
+    entry goes with it, but for two: the page answers some questions with "no" and shows what is said below them, and a
+    vaccination that was not given says there why.
+  -->
   <xsl:function name="ft:denied" as="xs:boolean">
     <xsl:param name="e" as="element()*"/>
-    <xsl:sequence select="exists($e/@negationInd[not(normalize-space(.) = ('false', '0'))]) or ft:void($e)"/>
+    <xsl:sequence select="exists($e/@forge:verdict) or exists($e/ancestor::*[@forge:verdict][not(ft:is-no(.) or ancestor::section[1]/code/@code = 'IMM')])"/>
   </xsl:function>
 
-  <!-- Cancelled, or denied as a part of the entry above it: then its own yes or no is no answer. -->
-  <xsl:function name="ft:void" as="xs:boolean">
-    <xsl:param name="e" as="element()*"/>
-    <xsl:sequence select="ft:status($e) = ('cancelled', 'nullified')
-        or exists($e/parent::entryRelationship/@negationInd[not(normalize-space(.) = ('false', '0'))])"/>
+  <!-- The questions that the page answers from the negation: a dose by the time of the day, four findings, and the invasion of a tumour. -->
+  <xsl:variable name="ft:FINDINGS" as="xs:string*" select="'SNOR', 'TIRED', 'BRHALTS', 'VMR'"/>
+  <xsl:function name="ft:is-question" as="xs:boolean">
+    <xsl:param name="o" as="element()"/>
+    <xsl:sequence select="exists($o[self::observation][code/@code = ($ft:FINDINGS, '395553001')]
+        | $o[self::act][parent::entryRelationship/parent::substanceAdministration/parent::entryRelationship/parent::encounter][not(code/qualifier/value/@code = '103335007')])"/>
+  </xsl:function>
+  <xsl:function name="ft:is-no" as="xs:boolean">
+    <xsl:param name="o" as="element()"/>
+    <xsl:sequence select="ft:is-question($o) and $o/@negationInd = 'true' and empty(ft:no-answer($o))"/>
+  </xsl:function>
+
+  <!-- What stands in place of the answer to such a question: the mark when it is cancelled, denied as a part of the entry above it
+       or answered neither with yes nor with no; that nothing is recorded when the document says so; else nothing. -->
+  <xsl:function name="ft:no-answer" as="xs:string?">
+    <xsl:param name="o" as="element()"/>
+    <xsl:sequence select="
+        if (ft:status($o) = ('cancelled', 'nullified')
+            or $o/parent::*[self::entry or self::entryRelationship or self::component]/@negationInd[not(normalize-space(.) = ('false', '0'))]
+            or $o/@negationInd[not(. = 'true' or normalize-space(.) = ('false', '0'))]
+            or $o/ancestor::*[self::act or self::observation or self::substanceAdministration or self::encounter][1][ft:denied(.) and not(ft:is-no(.))]) then $ft:UNREADABLE
+        else if (normalize-space($o/@nullFlavor)) then $ft:NONE else ()"/>
   </xsl:function>
 
   <xsl:function name="ft:status" as="xs:string*">
     <xsl:param name="e" as="element()*"/>
-    <xsl:sequence select="$e/statusCode/@code/lower-case(normalize-space(.))"/>
+    <xsl:sequence select="$e/fs:status(.)"/>
   </xsl:function>
 
+  <!-- A booking, a referral or the next vaccination that does not take place as it stands. -->
   <xsl:function name="ft:stopped" as="xs:boolean">
     <xsl:param name="e" as="element()*"/>
     <xsl:sequence select="ft:status($e) = ('aborted', 'held', 'suspended')"/>
-  </xsl:function>
-
-  <!-- A vaccination that was planned, stopped or paused, or has not begun. -->
-  <xsl:function name="ft:not-given" as="xs:boolean">
-    <xsl:param name="e" as="element()*"/>
-    <xsl:sequence select="ft:stopped($e) or ft:status($e) = 'new' or exists($e/@moodCode[normalize-space(.) != 'EVN'])"/>
   </xsl:function>
 
   <xsl:function name="ft:person" as="xs:string">
@@ -1427,12 +1470,12 @@
   <!-- The name of a diagnosis; one without a code or a name says what it says, such as a text. -->
   <xsl:function name="ft:diagnosis-name" as="xs:string">
     <xsl:param name="v" as="element()"/>
-    <xsl:sequence select="if ($v/(@code, @displayName, *:originalText)) then ft:name($v) else ft:value($v)"/>
+    <xsl:sequence select="if ($v/(@code, @displayName, *:originalText)[normalize-space(.)]) then ft:name($v) else ft:value($v)"/>
   </xsl:function>
 
   <xsl:function name="ft:diagnosis-text" as="xs:string">
     <xsl:param name="v" as="element()?"/>
-    <xsl:sequence select="if (empty($v)) then '' else if ($v/@code and ft:diagnosis-name($v) != $v/@code) then $v/@code || ' - ' || ft:diagnosis-name($v) else ft:diagnosis-name($v)"/>
+    <xsl:sequence select="if (empty($v)) then '' else if ($v/@code[normalize-space(.)] and ft:diagnosis-name($v) != $v/@code) then $v/@code || ' - ' || ft:diagnosis-name($v) else ft:diagnosis-name($v)"/>
   </xsl:function>
 
   <!-- A diagnosis in a line, or the mark in place of one that the document denies. -->
@@ -1459,7 +1502,7 @@
     <xsl:param name="v" as="element()?"/>
     <xsl:for-each select="$v">
       <xsl:choose>
-        <xsl:when test="@code and ft:diagnosis-name(.) != @code"><b><xsl:value-of select="@code"/> - </b><xsl:value-of select="ft:diagnosis-name(.)"/></xsl:when>
+        <xsl:when test="@code[normalize-space(.)] and ft:diagnosis-name(.) != @code"><b><xsl:value-of select="@code"/> - </b><xsl:value-of select="ft:diagnosis-name(.)"/></xsl:when>
         <xsl:otherwise><xsl:value-of select="ft:diagnosis-name(.)"/></xsl:otherwise>
       </xsl:choose>
     </xsl:for-each>
@@ -1498,12 +1541,10 @@
     <xsl:sequence select="if (ft:denied($v/..)) then $ft:UNREADABLE else ($v/@code/string(), ft:value($v))[1]"/>
   </xsl:function>
 
-  <!-- The results of an observation: its values, its text, or whether it is denied. -->
+  <!-- The results of an observation: its values and its text. -->
   <xsl:function name="ft:results" as="xs:string*">
     <xsl:param name="o" as="element()"/>
-    <xsl:variable name="said" select="$o/value ! ft:value(.), $o/text ! ft:s(.)"/>
-    <xsl:variable name="denied" as="xs:boolean" select="$o/@negationInd = ('true', '1')"/>
-    <xsl:sequence select="if (ft:void($o) or $o/@negationInd[not(. = ('true', '1', 'false', '0'))]) then $ft:UNREADABLE else if ($denied) then ('ei', $said) else if (exists($said)) then $said else if ($o/@negationInd) then 'jah' else $ft:NONE"/>
+    <xsl:sequence select="if (ft:denied($o)) then $ft:UNREADABLE else ($o/value ! ft:value(.), $o/text ! ft:s(.), $ft:NONE[not($o/(value, text))])"/>
   </xsl:function>
 
   <!-- An observation of another kind than the one its place is for: its name and what it says. -->
@@ -1648,6 +1689,8 @@
     </xsl:for-each>
   </xsl:template>
   <xsl:template match="content" mode="ft:lines"><xsl:apply-templates mode="ft:lines"/><xsl:if test="following-sibling::*[1][self::content]"><xsl:text> </xsl:text></xsl:if></xsl:template>
+  <!-- Deleted text would read as valid. -->
+  <xsl:template match="content[lower-case(normalize-space(@revised)) = 'delete']" mode="ft:lines ft:inline" priority="2"><xsl:value-of select="' ' || $ft:UNREADABLE || ' '"/></xsl:template>
   <xsl:template match="br" mode="ft:lines"><br/></xsl:template>
   <xsl:template match="sub | sup" mode="ft:lines"><xsl:apply-templates select="." mode="ft:inline"/></xsl:template>
   <xsl:template match="renderMultiMedia" mode="ft:lines"><xsl:apply-templates select="." mode="ft:inline"/></xsl:template>

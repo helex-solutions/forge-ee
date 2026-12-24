@@ -5,7 +5,9 @@
 + Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
 - Diagnoos: J45 - Astma
 + Diagnoos: [ei saa töödelda]
-+ Kirjeldus: tüsistus: [ei saa töödelda]
+- Diagnoosi liik: Põhihaigus
++ Diagnoosi liik: [ei saa töödelda]
++ Kirjeldus: [ei saa töödelda]
 - Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 7 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / Lõunal: jah Hommikul: jah
 + Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 7 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / Hommikul: [ei saa töödelda] / Lõunal: jah
 - Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 9 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV
@@ -45,7 +47,7 @@
 + Antropomeetrilised näitajad
 + [Kuupäev | Antropomeetrilised näitajad | Tulem | Kirjeldus]
 + Kuupäev: 10.01.2024
-+ Antropomeetrilised näitajad: Kehakaal
++ Antropomeetrilised näitajad: [ei saa töödelda]
 + Tulem: [ei saa töödelda]
 + Funktsioonide hindamine
 + [Kuupäev | Funktsioonide hindamine | Hinnangu kirjeldus | Abivahend(-id)]

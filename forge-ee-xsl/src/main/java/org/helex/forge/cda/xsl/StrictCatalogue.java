@@ -112,6 +112,11 @@ final class StrictCatalogue {
          */
         DATED,
         /**
+         * The {@code xsl:variable} with the laboratory section of a referral whose table is that of the narrative: a line
+         * after it names each analysis that the narrative does not have (rule 21).
+         */
+        NARRATIVE,
+        /**
          * Where a lab table that marks by comparing writes a result or the unit of a reference: the {@code
          * xsl:call-template} or {@code xsl:value-of}. The unit of the result and that of the reference stand there when
          * they differ, and words when the two are not compared (rule 28).
@@ -124,7 +129,7 @@ final class StrictCatalogue {
                 case SINGLE -> Set.of("for-each", "value-of", "param");
                 case APART -> Set.of("for-each");
                 case REFERENCE -> Set.of("variable", "param");
-                case COMPARED, DATED -> Set.of("variable");
+                case COMPARED, DATED, NARRATIVE -> Set.of("variable");
                 case SPACE -> Set.of("for-each", "value-of");
                 case UNITS -> Set.of("call-template", "value-of");
                 default -> Set.of();
@@ -141,7 +146,8 @@ final class StrictCatalogue {
      * {@code style} is the inline style accepted at this site, as the stylesheet writes it, or null; {@code before} the
      * decided heading or note put before it, or null; {@code follows} the ids of the cells one of which must stand
      * directly before this one, or empty (HTML policy rule 15); {@code ownRow} that a {@code rowspan} of 0 in this row
-     * is one row (rule 16); {@code results} the ids of the cells a note is about, or empty (rule 14).
+     * is one row (rule 16); {@code results} the ids of the cells a note is about, or empty (rule 14); {@code
+     * attributeResult} that this cell also shows a result that has no text but stands in attributes (rule 21).
      */
     record Record(
             String id,
@@ -155,7 +161,8 @@ final class StrictCatalogue {
             String before,
             Set<String> follows,
             boolean ownRow,
-            Set<String> results) {
+            Set<String> results,
+            boolean attributeResult) {
         /** A note is about the results of its table: without one it is left out ({@code results}, or any cell). */
         boolean isNote() {
             return before != null && NOTES.contains(before);
@@ -411,7 +418,7 @@ final class StrictCatalogue {
                                             f[1],
                                             new Record(
                                                     f[1], f[2], f[3], f[4], f[5], action, f[7], style, null, Set.of(),
-                                                    false, Set.of()))
+                                                    false, Set.of(), false))
                                     == null,
                             lineNo);
                     require(sites.add(f[2] + "\t" + f[3] + "\t" + f[4]), lineNo);
@@ -444,7 +451,8 @@ final class StrictCatalogue {
                                     f[2],
                                     r.follows(),
                                     r.ownRow(),
-                                    Collections.unmodifiableSet(results)));
+                                    Collections.unmodifiableSet(results),
+                                    r.attributeResult()));
                 }
                 case "follows" -> {
                     require(f.length >= 3, lineNo);
@@ -475,7 +483,8 @@ final class StrictCatalogue {
                                     r.before(),
                                     Collections.unmodifiableSet(others),
                                     r.ownRow(),
-                                    r.results()));
+                                    r.results(),
+                                    r.attributeResult()));
                 }
                 case "own-row" -> {
                     Record r = f.length == 2 ? records.get(f[1]) : null;
@@ -494,7 +503,28 @@ final class StrictCatalogue {
                                     r.before(),
                                     r.follows(),
                                     true,
-                                    r.results()));
+                                    r.results(),
+                                    r.attributeResult()));
+                }
+                case "attribute-result" -> {
+                    Record r = f.length == 2 ? records.get(f[1]) : null;
+                    require(isKeptCell(r) && !r.attributeResult(), lineNo);
+                    records.put(
+                            f[1],
+                            new Record(
+                                    r.id(),
+                                    r.file(),
+                                    r.fileSha256(),
+                                    r.path(),
+                                    r.tag(),
+                                    r.action(),
+                                    r.reason(),
+                                    r.style(),
+                                    r.before(),
+                                    r.follows(),
+                                    r.ownRow(),
+                                    r.results(),
+                                    true));
                 }
                 default -> require(false, lineNo);
             }

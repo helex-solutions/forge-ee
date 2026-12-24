@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLES = ROOT / 'forge-ee/src/test/resources/org/helex/forge/cda/samples'
+PAGES = ROOT / 'forge-ee-xsl/src/test/resources/org/helex/forge/cda/xsl/strict-pages/cases'
 OUT = ROOT / 'forge-ee-xsl/src/test/resources/org/helex/forge/cda/xsl/strict-labs/cases'
 
 
@@ -34,8 +35,8 @@ def lab_section(path):
     raise ValueError(path)
 
 
-def frame(path, code=None):
-    base = (SAMPLES / path).read_text(encoding='utf-8')
+def frame(path, code=None, root=SAMPLES):
+    base = (root / path).read_text(encoding='utf-8')
     if code:
         old, new = code
         assert base.count(old) >= 1, path
@@ -52,9 +53,9 @@ V80 = frame('readable/EPICRISIS_INPATIENT_V9.xml')
 V90 = frame('referral/saatekiri_analuusile.xml', ('code="63.6"', 'code="63.1"'))
 
 
-def section(entries, nested=''):
+def section(entries, nested='', code='ANA'):
     return ('<component><section classCode="DOCSECT" moodCode="EVN">'
-            '<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.4" displayName="Laboratoorsed uuringud"/>'
+            f'<code code="{code}" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.4" displayName="Laboratoorsed uuringud"/>'
             '<title>Laboratoorsed uuringud</title><text>synthetic</text>\n' + '\n'.join(entries) + nested
             + '\n</section></component>')
 
@@ -172,8 +173,8 @@ def apart(v, unit):
 
 
 def marked(v, unit, reference):
-    """Drawn with a mark beside this reference: the page marks a number beside a text that says something else."""
-    return ana(pq(v, unit), rng(f'<value xsi:type="ED">{reference}</value>'))
+    """Drawn with a mark beside this reference: the page marks a number beside a name."""
+    return ana(pq(v, unit), rng(f'<value xsi:type="CD" code="N" displayName="{reference}"/>'))
 
 
 def unmarked(v, unit, reference):
@@ -202,10 +203,11 @@ def ratio(numerator, denominator, one='', other=''):
             f' unit="{other}"/></value>').replace(' unit=""', '')
 
 
+FIO2 = rng(ivl('3.5', '7.5', unit='%'))
 # Pairs of a result and a range in one unit, as the page takes them all to be: compared, the unit of the range shown
 # only where it is written otherwise. A line for each kind of spelling that does not count, and for no unit.
-ONE_UNIT = [('mmol/L', 'mmol/L', ''), ('', 'mmol/L', ''), ('1', 'mmol/L', ''), (' ', 'mmol/L', ''), ('mmol/L', '', ''),
-            ('mmol/L', '1', ''), (' mmol/L ', 'mmol/L', '')] + [(u, r, r) for u, r in (
+ONE_UNIT = [('mmol/L', 'mmol/L', ''), ('', 'mmol/L', ''), (' ', 'mmol/L', ''), ('mmol/L', '', ''),
+            (' mmol/L ', 'mmol/L', '')] + [(u, r, r) for u, r in (
                 ('mmol / L', 'mmol/L'), ('mmol/l', 'mmol/L'), ('G/L', 'g/L'), ('10^9/L', '10*9/L'),
                 ('10E9/L', '10*9/L'), ('10⁹/L', '10*9/L'), ('x10^9/L', '10*9/L'), ('×10⁹/L', '10*9/L'),
                 ('*10^12/L', '10*12/L'), ('\u00b5mol/L', '\u03bcmol/L'), ('umol/L', '\u00b5mol/L'), ('mcg/L', '\u00b5g/L'),
@@ -219,6 +221,17 @@ UNITS = [(f'{u} ja {r}', ana(pq('150', u), rng(ivl('136', '145', unit=r))),
           marked('150', u, '136 - 145' + (f' {shown}' if shown else ''))) for u, r, shown in ONE_UNIT]
 UNITS += [(f'{v} {u} ja {r}', ana(pq(v, u), rng(ivl('136', '145', unit=r))), uncompared(v, u, f'136 - 145 {r}'))
           for u, r in TWO_UNITS for v in ('4.0', '140')]
+# The unit "1" is another unit than a real one, but not than one that names a pure number.
+UNITS += [
+    ('1 ja mmol/L', ana(pq('150', '1'), NA), uncompared('150', '1', '136 - 145 mmol/L')),
+    ('mmol/L ja 1', ana(pq('140'), rng(ivl('136', '145', unit='1'))), uncompared('140', 'mmol/L', '136 - 145')),
+    ('1 ja 1', ana(pq('150', '1'), rng(ivl('136', '145', unit='1'))), marked('150', '1', '136 - 145')),
+    ('1 ja ühikuta', ana(pq('150', '1'), rng(ivl('136', '145', unit=''))), marked('150', '1', '136 - 145')),
+    ('1 ja {ratio}', ana(pq('1.3', '1'), rng(ivl('0.9', '1.2', unit='{ratio}'))), marked('1.3', '1', '0.9 - 1.2')),
+    ('pH ja 1', ana(pq('7.4', 'pH'), rng(ivl('7.35', '7.45', unit='1'))), unmarked('7.4', 'pH', '7.35 - 7.45')),
+    ('piir 1', ana(pq('5'), rng(bounds('1', '1'))), uncompared('5', 'mmol/L', '136 - 145')),
+    ('tekst ja 1', ana(apart('21.0', '1'), FIO2), uncompared('21.0', '1', '3.5 - 7.5 %')),
+]
 UNITS += [
     ('piirides', ana(pq('4.0', 'g/L'), rng(bounds('mmol/L', 'mmol/L'))), uncompared('4.0', 'g/L', '136 - 145 mmol/L')),
     ('piirides aste', ana(pq('150', '10^9/L'), rng(bounds('10*9/L', '10*9/L'))), marked('150', '10^9/L', '136 - 145 10*9/L')),
@@ -239,11 +252,24 @@ UNITS += [
     ('suhe ja viide, nimetaja', ana(ratio(1, 80, 'mg', 'L'), rng(ratio(1, 40, 'mg', 'mL'))), uncompared('1:80', 'mg / L', '1:40 mg / mL')),
     ('suhe ja viide, üks ühik', ana(ratio(1, 80, 'mg', 'ml'), rng(ratio(1, 40, 'mg', 'mL'))), marked('1:80', 'mg / ml', '1:40 mg / mL')),
     # What says nothing, or is no quantity, is not compared by its unit, and there is nothing to add to it.
-    ('tulemuseta', ana('<value xsi:type="PQ" unit="g/L"/>', NA), ana('<value xsi:type="PQ" unit="g/L"/>', rng('<value xsi:type="ED">136 - 145 mmol/L</value>'))),
+    ('tulemuseta', ana('<value xsi:type="PQ" unit="g/L"/>', NA), ana('<value xsi:type="PQ" unit="g/L"/>', rng('<value xsi:type="CD" code="N" displayName="136 - 145 mmol/L"/>'))),
     ('kood', ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', NA),
-     ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', rng('<value xsi:type="ED">136 - 145</value>'))),
+     ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', rng('<value xsi:type="CD" code="N" displayName="136 - 145"/>'))),
 ]
-FIO2 = rng(ivl('3.5', '7.5', unit='%'))
+
+
+def in_words(said):
+    return rng(f'<value xsi:type="ED">{said}</value>')
+
+
+IN_WORDS = in_words('3.5 - 7.5')
+
+
+def beside_words(v, unit='', said='3.5 - 7.5'):
+    """Drawn with the words for a result that is not compared, beside a reference written as text."""
+    return ana(text(v + ' [võrdlemata]', unit), rng(text=said))
+
+
 TEXTS = [
     ('üle', ana(apart('21.0', '%'), FIO2), marked('21.0', '%', '3.5 - 7.5')),
     ('normis', ana(apart('5.0', '%'), FIO2), unmarked('5.0', '%', '3.5 - 7.5')),
@@ -269,6 +295,21 @@ TEXTS = [
     ('üle piiri', ana(text('&gt;100').replace('ED', 'ST'), FIO2), unread('&gt;100')),
     ('tühik', ana(text('1 000'), FIO2), unread('1 000')),
     ('alla teises ühikus', ana(apart('&lt;5', 'g/L'), FIO2), uncompared('&lt;5', 'g/L', '3.5 - 7.5 %')),
+    # A no-break space between two numbers stays a space; "INF" is a word; nothing is compared with numbers in a text.
+    ('kõva tühik', ana(text('4&#xA0;5'), FIO2), unread('4 5')),
+    ('kõva tühik arvus', ana('<value xsi:type="PQ" value="4&#xA0;5"/>'), ana('<value xsi:type="PQ" value="4 5"/>')),
+    ('kitsas tühik', ana(text('4&#x2009;5'), FIO2), unread('4&#x2009;5')),
+    ('nähtamatu', ana(text('4&#x200B;5'), FIO2), unread('4&#x200B;5')),
+    ('lõpmatus', ana(text('INF'), FIO2), unmarked('INF', '', '3.5 - 7.5')),
+    # A reference written as text is compared when it is certain what it means, and else says that it is not.
+    ('sõnades', ana(pq('5.0', '%'), IN_WORDS), unmarked('5.0', '%', '3.5 - 7.5')),
+    ('sõnades väljas', ana(pq('9.5', '%'), IN_WORDS), marked('9.5', '%', '3.5 - 7.5')),
+    ('sõnades tekst', ana(text('9.5'), IN_WORDS), marked('9.5', '', '3.5 - 7.5')),
+    ('sõnades alla', ana(pq('5.0', '%'), in_words('alla 5,0')), marked('5.0', '%', 'alla 5,0')),
+    ('sõnades kuni', ana(pq('5.0', '%'), in_words('kuni 5')), beside_words('5.0', '%', 'kuni 5')),
+    ('sõnades vanusega', ana(pq('5.0', '%'), in_words('82..98 (18a ..)')), beside_words('5.0', '%', '82..98 (18a ..)')),
+    ('sõnades ja alla', ana(text('&lt;5'), IN_WORDS), beside_words('&lt;5')),
+    ('sõnades tulemuseta', ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS), ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS)),
     ('alla tekstväärtusega', ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>')),
      ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>'))),
     ('alla tekstiga', ana(text('&lt;5'), rng(text='vt markust')), ana(text('&lt;5'), rng(text='vt markust'))),
@@ -357,16 +398,14 @@ LEVELS = [
          '<entryRelationship typeCode="COMP"><procedure classCode="PROC" moodCode="EVN">'
          '<code code="AB3" codeSystem="2.16.840.1.113883.6.1" displayName="Tsiprofloksatsiin"/>'
          '<statusCode code="nullified"/>' + ana(pq('1', 'mg/L')) + '</procedure></entryRelationship>'
-         '</procedure></entryRelationship>'
-         '<entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN">'
-         '<code code="IGNORED" displayName="observation next to a procedure"/>' + ana(pq('9')) + '</observation></entryRelationship>'),
+         '</procedure></entryRelationship>'),
     proc('level-2 own value', param('bold by translation',
          '<value xsi:type="CD" code="Q" displayName="kvalitatiivne"><translation code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.9"/></value>',
          extra='<text>level 2 note</text>')),
 ]
 
 TEXT = [
-    proc('nbsp name', ana(pq('1 2', 'g L')), ptext='märkus nbsp'),
+    proc('nbsp name', ana(pq('12', 'g L')), ptext='märkus nbsp'),
     proc('markup &lt;b&gt; &amp; {braces}', ana(pq('3'), text='a &lt; b &amp;&amp; c &gt; d')),
     proc('quote &quot;x&quot; \'y\'', ana('<value xsi:type="ST">5 &lt; 6</value>')),
     proc('narrative', ana(pq('4'), text='rida <content>sees</content> ja <br/>edasi')),
@@ -485,6 +524,7 @@ def statuses(*codes):
 
 # Portal defects (the port refuses or corrects these, as the owner decided on 2026-12-16) and the twin each one is
 # checked beside.
+POSITIVE = '<value xsi:type="CD" code="POS" displayName="positiivne"/>'
 DEFECTS = {
     'defect-status-level1': ([proc('aborted', ana(pq('1')), status='aborted')],
                              [proc('aborted', ana(pq('1')), status='completed')]),
@@ -668,6 +708,10 @@ DEFECTS = {
     # Each analysis under its own date (row 16), whichever comes first.
     'defect-dates': (dated('AB') + dated('BA') + dated('AC') + dated('CA'), dated('AB', 1) + dated('BA', 1) + dated('AC', 1) + dated('CA', 1)),
     'defect-two-sample-days': ([twice('201404010800', '201404030800')], [twice('201404030800', '201404031200')]),
+    'defect-sub-sample-days': (
+        [proc('paneel', param('üks', ana(pq('1')), spec('201405140900')) + param('kaks', ana(pq('2')), spec('201405160900')), sample=None)],
+        # A group for each day. The name above the results of the second has no time beside it.
+        [proc('paneel', param('üks', ana(pq('1'))), sample='201405140900'), proc('paneel', param('kaks', ana(pq('2'))), sample='201405160900', time=None)]),
     'defect-nested-units': (
         [proc('ühikud', ana(inner=deeper(pq('5')) + deeper(pq('90', 'mg/dL')) + deeper('<value xsi:type="INT" value="7"/>'))),
          proc('üks ühikuta', ana(inner=deeper(pq('5')) + deeper('<value xsi:type="INT" value="8"/>'))),
@@ -741,6 +785,18 @@ DEFECTS = {
     'defect-nested-named': (
         [proc('paneel', ana(inner=named('Naatrium', deeper(pq('147'), NA)) + named('Kaalium', deeper(pq('4.0'), K))))],
         [proc('paneel: Naatrium', ana(pq('147'), NA)), proc('paneel: Kaalium', ana(pq('4.0'), K))]),
+    # Different names are a difference too, when unit, reference and remarks are the same.
+    'defect-nested-names': (
+        [proc('paneel', ana(inner=named('DX', deeper(pq('92.2'))) + named('EX', deeper(pq('4.4')))))],
+        [proc('paneel: DX', ana(pq('92.2'))), proc('paneel: EX', ana(pq('4.4')))]),
+    # Beside a sub-analysis written as a procedure, the page leaves out one that is an observation.
+    'defect-both-kinds': (
+        [proc('paneel', antibiotic('esimene', ana(pq('140'), NA)) + param('teine', ana(pq('147'), NA)))],
+        [proc('paneel', param('esimene', ana(pq('140'), NA)) + param('teine', ana(pq('147'), NA)))]),
+    # A coded result has no place for its unit, as a text has none; "1" beside a text is no unit.
+    'defect-coded-unit': (
+        [proc('kood', ana(POSITIVE + '<value xsi:type="PQ" unit="%"/>')), proc('tekst', ana(text('21.0') + '<value xsi:type="PQ" unit="1"/>'))],
+        [proc('kood', ana(POSITIVE.replace('/>', ' unit="%"/>'))), proc('tekst', ana(text('21.0', '1')))]),
     # The analyses below follow the last of the rows, once.
     'defect-nested-once': (
         [proc('paneel', param('kaks', ana(pq('147'), NA) + ana(pq('4.0'), K) + antibiotic('all', ana(pq('1')))))],
@@ -791,9 +847,9 @@ DEFECTS = {
                                  proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
                                  culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
                                          antibiotic('mitu', ana(ref=NA + rng(text='mehed'))))],
-                                [proc('viide', ana(pq('7'), rng('<value xsi:type="ED">5 10</value>'))),
-                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5 10</value>'))),
-                                 culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5 10</value>'))),
+                                [proc('viide', ana(pq('7'), rng('<value xsi:type="ED">viis kuni kümme</value>'))),
+                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">viis kuni kümme</value>'))),
+                                 culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">viis kuni kümme</value>'))),
                                          antibiotic('mitu', ana(ref=rng(ivl('136', '145'), 'mehed'))))]),
     # The copy is serialized with indentation, which the script reads as text inside markup.
     # The same, in a document indented at its source: the interpretation holds only white space around its markup.
@@ -891,6 +947,132 @@ cases['part-nullified'] = doc([proc('tühine', ana(pq('125'), rng(ivl('120', '16
                                     status='nullified')], 'a cancelled analysis with two references')
 cases['type-empty-prefix'] = doc([proc('empty type prefix', ana('<value xsi:type=":ED">vaata kirjeldust</value>',
                                                                   rng(ivl('1', '2'))))], 'xsi:type=":ED"')
+
+# The referral answers' own lab script and template (strict/labs-answer.xsl), the same in 8.0, 8.1 and 9.0.
+A81 = frame('referral/Vastus_saatekirjale.xml')
+A80 = frame('readable/REFERRAL_ANSWER_V9.xml')
+A90 = frame('referral/Vastus_saatekirjale.xml', ('/8.1/XSL/vastusSaatekirjale.xsl', '/9.0/XSL/vastusSaatekirjale.xsl'))
+
+
+def specimen(name='', code='B', id='', time='', site='', adequacy='', remark=''):
+    """A specimen as an answer writes it; each part only when given."""
+    return ('<ext:specimen>' + (f'<ext:id root="1.2.4" extension="{id}"/>' if id else '')
+            + '<ext:specimenNatural>' + (f'<ext:code code="{code}" displayName="{name}"/>' if name and code else
+                                         f'<ext:code nullFlavor="OTH" displayName="{name}"/>' if name else '')
+            + (f'<ext:desc>{remark}</ext:desc>' if remark else '') + '</ext:specimenNatural>'
+            + (f'<ext:subjectOf1><ext:specimenObservationEvent><ext:value xsi:type="ext:CD" code="A{len(adequacy)}" '
+               f'displayName="{adequacy}"/></ext:specimenObservationEvent></ext:subjectOf1>' if adequacy else '')
+            + '<ext:productOf><ext:process moodCode="EVN">' + (f'<ext:effectiveTime value="{time}"/>' if time else '')
+            + (f'<ext:targetSiteCode code="S{len(site)}" displayName="{site}"/>' if site else '')
+            + '</ext:process></ext:productOf></ext:specimen>')
+
+
+def performer(lab='', time=''):
+    return ('<performer>' + (f'<time value="{time}"/>' if time else '') + '<assignedEntity><id root="1.2.5" extension="1"/>'
+            + (f'<representedOrganization><name>{lab}</name></representedOrganization>' if lab else '')
+            + '</assignedEntity></performer>')
+
+
+def act(text):
+    return ('<entryRelationship typeCode="COMP"><act classCode="ACT" moodCode="EVN"><code code="15220000"/>'
+            f'<text>{text}</text></act></entryRelationship>')
+
+
+def sub(name, body, status='completed', extra=''):
+    return ('<entryRelationship typeCode="COMP"><procedure classCode="PROC" moodCode="EVN">'
+            f'<code code="S{zlib.crc32(name.encode()) % 100000}" displayName="{name}"/><statusCode code="{status}"/>'
+            + extra + body + '</procedure></entryRelationship>')
+
+
+SINGLE = [entry for entry in VALUES if 'displayName="several-results"' not in entry]
+assert len(SINGLE) == len(VALUES) - 1
+# The page repeats a sub-analysis's own value on the row above it (case defect-answer-sub-value); here the value is its
+# observation's, which the page also draws bold.
+BOLD = ('<value xsi:type="CD" code="Q" displayName="kvalitatiivne">'
+        '<translation code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.9"/></value>')
+# A sub-analysis after the one that has a level below it.
+LAST = ana(pq('1', 'mg/L')) + '</procedure></entryRelationship></procedure></entryRelationship>'
+ANSWER_LEVELS = [entry.replace(BOLD, ana(BOLD)).replace(LAST, LAST + sub('second procedure', ana(pq('9')))) for entry in LEVELS]
+assert sum(a != b for a, b in zip(ANSWER_LEVELS, LEVELS)) == 2
+SPECIMENS = [
+    proc('blood', ana(pq('1')), sample=None, extra=specimen('Veri', id='V-1', time='201405160900', site='vasak käsi',
+                                                            adequacy='hemolüüs', remark='esimene rida\nteine rida')),
+    proc('urine', ana(pq('2')), sample=None, extra=specimen('Uriin', 'U', id='U-1', time='201405150700')),
+    proc('blood again', ana(pq('3')), sample=None, time='201405170900',
+         extra=specimen('Veri', id='V-1', time='201405160900', site='vasak käsi', adequacy='hemolüüs',
+                        remark='esimene rida\nteine rida')),
+    proc('blood of another container', ana(pq('4')), sample=None, extra=specimen('Veri', id='V-2', time='201405160900')),
+    proc('container only', ana(pq('5')), sample=None, extra=specimen(id='V-3')),
+    proc('no specimen', ana(pq('6')), sample=None),
+]
+LABS = [
+    proc('own time and laboratory', ana(pq('1')), extra=performer('Kesklabor', '201405181200')),
+    proc('time of the analysis', ana(pq('2')), extra=performer('Verekeskus')),
+    proc('no time', ana(pq('3')), time=None, extra=performer('Kesklabor')),
+    proc('nothing', ana(pq('4')), time=None),
+    proc('culture', ana('<value xsi:type="ST">kasv</value>')
+         + sub('microbe', ana('<value xsi:type="ST">E. coli</value>')
+               + sub('antibiotic', ana('<value xsi:type="ST">R</value>'), extra=performer('Kolmas labor', '201405201200')),
+               extra=performer('Teine labor', '201405191200')
+               + specimen('Kultuur', 'K', id='K-1', time='201405171000', adequacy='sobiv', remark='külv')),
+         extra=performer('Esimene labor', '201405181300')),
+]
+NOT_DONE = [
+    proc('aborted', act('katsuti purunes') + ana(interp='ei kehti'), status='aborted'),
+    proc('nullified', act('vale patsient'), status='nullified'),
+    proc('ordered', '', status='active'),
+    proc('panel', sub('level 2, aborted', act('ei näidata') + sub('level 3, aborted', act('materjali ei jätkunud'),
+                                                                  status='aborted'), status='aborted')),
+]
+for v, answer in (('8.0', A80), ('8.1', A81), ('9.0', A90)):
+    cases[f'answer-{v}-values'] = doc(SINGLE, f'{v} answer: values, references and abnormal flags', answer)
+    cases[f'answer-{v}-levels'] = doc(ANSWER_LEVELS, f'{v} answer: levels 1-3', answer)
+    cases[f'answer-{v}-specimens'] = doc(SPECIMENS, f'{v} answer: groups by specimen', answer)
+cases['answer-text'] = doc(TEXT, 'answer: escaping, non-breaking spaces, narrative markup', A81)
+cases['answer-labs'] = doc(LABS, 'answer: the box with the time and laboratory of a row', A81)
+cases['answer-not-done'] = doc(NOT_DONE, 'answer: analyses that were not done', A81)
+cases['answer-statuses'] = doc(statuses('active', 'aborted', 'active', 'nullified', 'aborted', 'aborted'),
+                               'answer: statuses at levels 1 and 2', A81)
+cases['answer-parameters'] = (PAGES / '8.1/Vastus_saatekirjale_analuusid_parameetriga.xml').read_text(encoding='utf-8')
+for name, (defect, twin) in {
+    # The page shows the first of several results only; the twin is one result per analysis.
+    'defect-answer-several': (
+        [entry for entry in VALUES if entry not in SINGLE]
+        + [proc('panel', param('two results', ana(pq('4')) + ana(pq('9')) + rng(ivl('0', '5'))))],
+        [proc('several-results', ana(pq('1'))), proc('panel', param('two results', ana(pq('4')) + rng(ivl('0', '5'))))]),
+    # The value of a sub-analysis, which the page also shows on the row above it.
+    'defect-answer-sub-value': ([proc('panel', param('param', pq('7')))], [proc('panel', param('param', ana(pq('7'))))]),
+    # Two rows of one name: the page's box keeps the first one's time and laboratory over the second.
+    'defect-answer-same-name': (
+        [proc('ALAT', ana(pq('1')), extra=performer('Kesklabor', '201405181200')),
+         proc('ALAT', ana(pq('2')), extra=performer('Verekeskus', '201405191200'))],
+        [proc('ALAT', ana(pq('1')), extra=performer('Kesklabor', '201405181200')),
+         proc('ASAT', ana(pq('2')), extra=performer('Verekeskus', '201405191200'))]),
+    # A specimen with no material, container or time: the page shows none of the rest.
+    'defect-answer-bare-specimen': (
+        [proc('x', ana(pq('1')), sample=None, extra=specimen(site='kõrv', adequacy='sobimatu', remark='vähe materjali'))],
+        [proc('x', ana(pq('1')), sample=None, extra=specimen(id='V-9', time='201405160900', site='kõrv', adequacy='sobimatu', remark='vähe materjali'))]),
+    # Two materials without a code: one group on the page, under the first one's name.
+    'defect-answer-uncoded': (
+        [proc('x', ana(pq('1')), sample=None, extra=specimen('Lima', None, id='V-9', time='201405160900')),
+         proc('y', ana(pq('2')), sample=None, extra=specimen('Mäda', None, id='V-9', time='201405160900'))],
+        [proc('x', ana(pq('1')), sample=None, extra=specimen('Lima', 'L', id='V-9', time='201405160900')),
+         proc('y', ana(pq('2')), sample=None, extra=specimen('Mäda', 'M', id='V-9', time='201405160900'))]),
+    'defect-answer-beside': ([proc('panel', sub('sub', ana(pq('1'))) + param('beside', pq('7')))],
+                             [proc('panel', sub('sub', ana(pq('1'))) + sub('beside', ana(pq('7'))))]),
+}.items():
+    cases[name] = doc(defect, name, A81)
+    cases[name.replace('defect-', 'twin-')] = doc(twin, name.replace('defect-', 'twin of '), A81)
+
+# The birth summaries' lab script and template (strict/labs-birth.xsl): the mother's section and the newborn's.
+BIRTH = 'CDA_Synniepikriis.xml'
+B81 = frame('8.1/' + BIRTH, root=PAGES)
+B90 = frame('8.1/' + BIRTH, ('/8.1/XSL/synniepikriis.xsl', '/9.0/XSL/synniepikriis.xsl'), root=PAGES)
+cases['birth-sample'] = (PAGES / '8.1' / BIRTH).read_text(encoding='utf-8')
+for v, birth in (('8.1', B81), ('9.0', B90)):
+    cases[f'birth-{v}'] = doc(None, f'{v} birth summary: levels for the mother, groups for the newborn', birth,
+                              body=section(LEVELS, code='MANA') + '\n' + section(GROUPS, code='BANA'))
+cases['birth-text'] = doc(None, '9.0 birth summary: text, of the newborn only', B90, body=section(TEXT, code='BANA'))
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)

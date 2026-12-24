@@ -1,0 +1,277 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: VERI, Proovinõu ID: V-1, Võetud: 16.05.2014 09:00",
+       "raw": "Proovimaterjal: VERI, Proovinõu ID: V-1,\n                           Võetud: 16.05.2014 09:00"
+      },
+      {
+       "text": "Paige: vasak käsi",
+       "raw": "Paige: vasak käsi"
+      },
+      {
+       "text": "hemolüüs",
+       "raw": "hemolüüs"
+      },
+      {
+       "text": "esimene rida\nteine rida",
+       "raw": "esimene rida\n                                          teine rida"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "blood",
+        "raw": "blood"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1",
+          "raw": "1"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Proovimaterjal: VERI",
+         "hemolüüs",
+         "esimene rida\n                                          teine rida",
+         "Proovinõu ID: V-1",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "blood again",
+        "raw": "blood again"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3",
+          "raw": "3"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 17.05.2014 09:00",
+         "Proovimaterjal: VERI",
+         "hemolüüs",
+         "esimene rida\n                                          teine rida",
+         "Proovinõu ID: V-1",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: URIIN, Proovinõu ID: U-1, Võetud: 15.05.2014 07:00",
+       "raw": "Proovimaterjal: URIIN, Proovinõu ID: U-1,\n                           Võetud: 15.05.2014 07:00"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "urine",
+        "raw": "urine"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Proovimaterjal: URIIN",
+         "Proovinõu ID: U-1",
+         "Võetud: 15.05.2014 07:00"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: VERI, Proovinõu ID: V-2, Võetud: 16.05.2014 09:00",
+       "raw": "Proovimaterjal: VERI, Proovinõu ID: V-2,\n                           Võetud: 16.05.2014 09:00"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "blood of another container",
+        "raw": "blood of another container"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Proovimaterjal: VERI",
+         "Proovinõu ID: V-2",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: , Proovinõu ID: V-3, Võetud:",
+       "raw": "Proovimaterjal: , Proovinõu ID: V-3,\n                           Võetud: "
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "container only",
+        "raw": "container only"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Proovinõu ID: V-3"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    },
+    {
+     "specimen": [],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "no specimen",
+        "raw": "no specimen"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

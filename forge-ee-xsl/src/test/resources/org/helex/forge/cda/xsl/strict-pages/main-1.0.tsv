@@ -1,0 +1,46 @@
+# main.xsl of the first collection, 0.9, 0.91 and 1.0: the same stylesheets but for the address of their CSS, for nine types of
+# document. One published sample of each type, and the epicrisis whose summary has every element that a text may have.
+page	1.0/1.0/main.xsl	cases/1.0/CDA_Aegkriitiliste_andmete_teatis.xml
+page	1.0/1.0/main.xsl	cases/1.0/CDA_Ambulatoorne.xml
+page	1.0/1.0/main.xsl	cases/1.0/CDA_Epikriis.xml
+page	1.0/1.0/main.xsl	cases/1.0/CDA_Paevaravi.xml
+page	1.0/1.0/main.xsl	cases/1.0/CDA_Patsiendi_volitus_usaldusisikule.xml
+page	1.0/1.0/main.xsl	cases/1.0/CDA_Synniepikriis.xml
+page	1.0/1.0/main.xsl	cases/1.0/CDA_Tervishoiustatistika_koondandmed_STAT.xml
+page	1.0/1.0/main.xsl	cases/1.0/CDA_haigusjuhtumi_avamine_STAT.xml
+page	1.0/1.0/main.xsl	cases/1.0/CDA_haigusjuhtumi_lopetamine_STAT.xml
+page	1.0/0.9/main.xsl	cases/1.0/CDA_Aegkriitiliste_andmete_teatis.xml
+page	1.0/0.9/main.xsl	cases/1.0/CDA_Epikriis.xml
+page	1.0/0.9/main.xsl	cases/1.0/CDA_Patsiendi_volitus_usaldusisikule.xml
+page	1.0/0.91/main.xsl	cases/1.0/CDA_Aegkriitiliste_andmete_teatis.xml
+page	1.0/0.91/main.xsl	cases/1.0/CDA_Epikriis.xml
+page	1.0/0.91/main.xsl	cases/1.0/CDA_Patsiendi_volitus_usaldusisikule.xml
+page	1.0/0.9/main.xsl	cases/synthetic/main_text_elements.xml
+page	1.0/0.91/main.xsl	cases/synthetic/main_text_elements.xml
+page	1.0/1.0/main.xsl	cases/synthetic/main_text_elements.xml
+# Dates that are none, as 20073112, which the published page writes all the same.
+missing	1.0/0.9/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	1.0/0.9/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+missing	1.0/0.9/main.xsl	Immuniseerimine 12.31.2007 - 110 Tuberkuloos	a date that does not exist; the strict page marks the part
+spaced	1.0/0.9/main.xsl	90006399SA Põhja-Eesti Regionaalhaigla	90006399; SA Põhja-Eesti Regionaalhaigla
+missing	1.0/0.91/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	1.0/0.91/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+missing	1.0/0.91/main.xsl	Immuniseerimine 12.31.2007 - 110 Tuberkuloos	a date that does not exist; the strict page marks the part
+spaced	1.0/0.91/main.xsl	90006399SA Põhja-Eesti Regionaalhaigla	90006399; SA Põhja-Eesti Regionaalhaigla
+missing	1.0/1.0/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	1.0/1.0/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+missing	1.0/1.0/main.xsl	12.31.2007	a date that does not exist; the strict page marks the part
+missing	1.0/1.0/main.xsl	Immuniseerimine 12.31.2007 - 110 Tuberkuloos	a date that does not exist; the strict page marks the part
+spaced	1.0/1.0/main.xsl	90006399SA Põhja-Eesti Regionaalhaigla	90006399; SA Põhja-Eesti Regionaalhaigla
+# The published table never calls the templates of col and colgroup.
+unreached	1.0/1.0/main.xsl	R2dd34b4c9622	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	1.0/1.0/main.xsl	R614d7ae07cc8	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	1.0/0.9/main.xsl	R8e667784913f	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	1.0/0.9/main.xsl	R9eccc59ab742	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	1.0/0.91/main.xsl	R4491313f118d	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	1.0/0.91/main.xsl	Re4a2ce62630a	text of the document; its id comes from the document, and this page gives no id a meaning
+
+# A footnote is set apart from the word it follows (HTML policy rule 33).
+spaced	1.0/0.9/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	1.0/0.91/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	1.0/1.0/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus

@@ -1,13 +1,17 @@
 # What the strict lab module does with each lab-view document, where it does not simply draw what the published
 # script draws. One line per baseline name:
 #   part     a fragment of the module's reason, and in a fourth column, written as for correct, what holds the
-#              unprocessable words: unshown: ROW => result, reference, time (one or more), or unshown table
+#              unprocessable words: unshown: ROW => result, reference, time (one or more), unshown: DATE => date, or unshown table
 #   correct  how the module's table differs from the page's, ;-separated, and nothing else may differ:
 #              TEXT normal|abnormal   the next result the page shows as "undefined" (status corrections)
 #              FIELD: FROM => TO      every date, time, result, flag (by result), remark (TO "-" removes the row)
 #                                     name
 #                                     or reference equal to FROM; an edit that matches nothing fails
+#                                     (\n in TO is a line break)
+#              results: V => V normal|abnormal, ...   the row whose only result is V has these instead (- for none)
+#              added: ROW => TEXT     a remark after those of the row with that name
 #              base: NAME             start from the page's drawing of another document (a twin) instead
+#   match    -, with a fourth column: reads the same but for the line breaks that column takes
 #   skip     why the document is not compared
 # A fourth column, wrapped N, takes exactly N line breaks the page draws where the module draws a space as that space.
 # forge-ee renders the page with Saxon-HE, whose indenter wraps a long text line of the page's copy of the document at a
@@ -28,7 +32,10 @@ case__answer-in-referral	correct	tühistatud abnormal; tühistatud abnormal; tü
 #
 # The other portal defects, one by one (owner decisions 2026-12-16).
 case__defect-short-date	correct	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014
-case__defect-month-overflow	correct	time: 16.01.2015 10:30 => 201413161030
+# An analysis without any date: the words for what is not recorded, where the page has nothing.
+case__groups	correct	date:  => [ei ole märgitud]
+case__8.0-groups	correct	date:  => [ei ole märgitud]
+case__defect-month-overflow	part	a day that no calendar has	unshown: month 13 => time
 case__defect-dollar	correct	remark: Tulemuse märkus: hind 5{analyse1.remark} ja $ => Tulemuse märkus: hind 5$& ja $$
 case__defect-markup-text	correct	remark: Tulemuse tõlgendus: => -
 case__defect-markup-indented	correct	remark: Tulemuse tõlgendus: => -
@@ -53,7 +60,7 @@ case__defect-ratio-opposite	part	a ratio bound result against a reference that i
 # in strict/labs.xsl is named by a part or a refuse line here (LabViewEquivalenceTest.everyModuleReasonHasACaseAndIsInTheTable).
 case__defect-radix	part	a number in radix notation	unshown: radix result => result
 case__defect-bound-notation	part	a result at an inclusive bound is equal to it only in another number notation	unshown: at the bound in exponent notation => result
-case__defect-number-in-part	refuse	a result or a bound that is not a plain number
+case__defect-number-in-part	part	a result or a bound that is not a plain number	unshown: comma in a bound => result
 case__defect-bound-not-number	part	a bound that is not a plain number	unshown: interval against an exponent bound => result
 case__defect-interval-ratio	part	an interval ratio result is compared as text	unshown: <1:40-80 => result
 case__defect-ratio-no-denominator	part	a ratio result without a denominator value is compared as NaN	unshown: number against a titre => result
@@ -79,10 +86,6 @@ case__defect-8.0-coded	correct	flag: negatiivne => normal
 # It draws no table for a document whose copy it cannot parse; the module reads the document (proposed correction).
 case__defect-8.0-attr-lt	correct	base: case__twin-8.0-attr-lt; name: lt 5 => lt <5
 case__answer-in-8.0	correct	tühistatud abnormal; tühistatud abnormal; tühistatud abnormal; katkestatud normal
-# vastusSaatekirjale.xsl (8.0, 8.1) carries its own inline copy of the lab script with its own template; not ported yet.
-sample__readable_REFERRAL_ANSWER_V9	skip	8.1 vastusSaatekirjale inline lab script
-sample__referral_Vastus_saatekirjale	skip	8.1 vastusSaatekirjale inline lab script
-sample__readable_REFERRAL_ANSWER_V8	skip	8.0 vastusSaatekirjale inline lab script
 # A result one level deeper than its analysis (owner decision 2026-12-22, row 14): compared with the reference of its
 # own observation, which stands beside it. Several of them get a row each, as the page draws them in analyses of their own.
 case__defect-nested-level1	correct	flag: 147 => abnormal; flag: 151 => abnormal
@@ -98,6 +101,9 @@ case__defect-nested-own-result	correct	base: case__twin-nested-own-result
 case__defect-nested-whole	correct	base: case__twin-nested-whole
 case__defect-nested-named	correct	base: case__twin-nested-named
 case__defect-nested-once	correct	base: case__twin-nested-once
+case__defect-nested-names	correct	base: case__twin-nested-names
+case__defect-both-kinds	correct	base: case__twin-both-kinds
+case__defect-coded-unit	correct	base: case__twin-coded-unit
 case__defect-nested-status	correct	base: case__twin-nested-status; result: 147 => tellitud; result: 140 => tellitud
 # A result in another unit than its reference is not compared and says so; a number written as text is compared; each
 # analysis stands under its own date (owner decisions 2026-12-22, rows 15 to 17).
@@ -117,10 +123,11 @@ sample__referral_Saatekiri_e-konsultatsioonile	correct	reference: 4.0 - 10.0 ref
 sample__referral_Saatekiri_haiglaravile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
 sample__referral_Saatekiri_oendusabiteenusele	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
 case__defect-units	correct	base: case__twin-units
-case__defect-units-two-bounds	refuse	bounds in two units
+case__defect-units-two-bounds	part	bounds in two units	reference: 136 - 145 => 136 mmol/L - 145 g/L; unshown: kaks => result
 case__defect-text-results	correct	base: case__twin-text-results
 case__defect-dates	correct	base: case__twin-dates
-case__defect-two-sample-days	refuse	an analysis with samples of different days
+case__defect-two-sample-days	part	a result of an unknown day	unshown: 01.04.2014 => date
+case__defect-sub-sample-days	correct	base: case__twin-sub-sample-days
 case__defect-nested-too-deep	part	a result deeper than the script reads	unshown: üks => result
 case__defect-nested-too-deep-2	part	a result deeper than the script reads	unshown: kaks => result
 case__defect-nested-too-deep-3	part	a result deeper than the script reads	unshown: kolm => result
@@ -143,3 +150,26 @@ case__defect-part-among-results	part	a lab text field holds markup	unshown: kaks
 case__defect-range-and-text	part	several reference ranges where the script reads one	unshown: Hemoglobiin => result, reference
 case__defect-reference-markup	part	a lab text field holds markup	unshown: viide => result, reference; unshown: tulemuseta => reference; unshown: kolmas => reference; unshown: mitu => reference
 case__part-nullified	part	several reference ranges where the script reads one	tühistatud abnormal; unshown: tühine => reference
+# The referral answers' own lab script and template (strict/labs-answer.xsl), corrections proposed 2026-12-22.
+# A group's date is the lines about its specimen there, and the box of a row is a remark under it.
+sample__readable_REFERRAL_ANSWER_V8	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati	wrapped 9
+sample__readable_REFERRAL_ANSWER_V9	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati	wrapped 9
+sample__referral_Vastus_saatekirjale	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati	wrapped 9
+case__answer-parameters	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+case__birth-sample	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+# Why an analysis was not done stands at every level, and beside an interpretation.
+case__answer-not-done	correct	remark: Tulemuse tõlgendus: katsuti purunes => Tulemuse tõlgendus: katsuti purunes\nei kehti; added: level 2, aborted => Tulemuse tõlgendus: ei näidata
+case__answer-statuses	correct	results: kvalitatiivne => -
+case__defect-answer-several	correct	results: 1 => 1 normal, 2 normal, 3 normal; results: 4 => 4 normal, 9 abnormal
+case__defect-answer-sub-value	correct	base: case__twin-answer-sub-value
+case__defect-answer-same-name	correct	base: case__twin-answer-same-name; name: ASAT => ALAT
+case__defect-answer-bare-specimen	correct	base: case__twin-answer-bare-specimen; date: Proovimaterjal: , Proovinõu ID: V-9, Võetud: 16.05.2014 09:00 | Paige: kõrv | sobimatu | vähe materjali => Paige: kõrv | sobimatu | vähe materjali
+case__defect-answer-uncoded	correct	base: case__twin-answer-uncoded
+case__defect-answer-beside	correct	base: case__twin-answer-beside
+# As for the epicrises: an analysis without any date.
+case__birth-8.1	correct	date:  => [ei ole märgitud]
+case__birth-9.0	correct	date:  => [ei ole märgitud]
+# A specimen without a time says so.
+case__answer-8.0-specimens	correct	date: Proovimaterjal: , Proovinõu ID: V-3, Võetud: => Proovimaterjal: , Proovinõu ID: V-3, Võetud: [ei ole märgitud]
+case__answer-8.1-specimens	correct	date: Proovimaterjal: , Proovinõu ID: V-3, Võetud: => Proovimaterjal: , Proovinõu ID: V-3, Võetud: [ei ole märgitud]
+case__answer-9.0-specimens	correct	date: Proovimaterjal: , Proovinõu ID: V-3, Võetud: => Proovimaterjal: , Proovinõu ID: V-3, Võetud: [ei ole märgitud]

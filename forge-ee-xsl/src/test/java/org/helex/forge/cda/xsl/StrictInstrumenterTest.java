@@ -43,7 +43,8 @@ class StrictInstrumenterTest {
                 null,
                 java.util.Set.of(),
                 false,
-                java.util.Set.of());
+                java.util.Set.of(),
+                false);
     }
 
     private static String text(Document doc) throws Exception {
@@ -130,6 +131,47 @@ class StrictInstrumenterTest {
                         List.of(adequacy),
                         false,
                         true));
+    }
+
+    /** Only a cell that writes results and nothing else can take one from attributes: beside other text it would mislead. */
+    @Test
+    void onlyACellOfResultsReadsAttributes() throws Exception {
+        String result = "<xsl:value-of select=\"$param[urn:effectiveTime/@value = $time/@value]/urn:value\"/>";
+        String reference = "<xsl:variable name=\"spec\"><xsl:value-of"
+                + " select=\"urn:referenceRange/urn:observationRange/urn:text\"/></xsl:variable>";
+        var record = new StrictCatalogue.Record(
+                "R000000000001",
+                "t/m.xsl",
+                SHA,
+                TEMPLATE + "/td[1]",
+                "td",
+                StrictCatalogue.Action.KEEP,
+                "test",
+                null,
+                null,
+                java.util.Set.of(),
+                false,
+                java.util.Set.of(),
+                true);
+        for (String fits : new String[] {result, result + "<!-- x -->" + result})
+            StrictInstrumenter.instrument(pathology(reference + "<td>" + fits + "</td>"), List.of(record), false, true);
+        for (String other : new String[] {
+            "",
+            "x" + result,
+            result + "<b/>",
+            result.replace("urn:value", "urn:code"),
+            "<xsl:value-of select=\"$a/urn:value\"/>",
+            "<b>" + result + "</b>"
+        })
+            assertThrows(
+                    IllegalStateException.class,
+                    () -> StrictInstrumenter.instrument(
+                            pathology(reference + "<td>" + other + "</td>"), List.of(record), false, true),
+                    other);
+        assertThrows(
+                IllegalStateException.class,
+                () -> StrictInstrumenter.instrument(pathology("<td>" + result + "</td>"), List.of(record), false, true),
+                "a row without its reference");
     }
 
     /** An ALWAYS record makes a condition on the document's version hold, writes no marker, and names nothing else. */
@@ -262,5 +304,40 @@ class StrictInstrumenterTest {
     void theEntryModuleAlwaysDeclaresTheNonceEvenWithoutRecords() throws Exception {
         String out = text(StrictInstrumenter.instrument(MODULE, List.of(), true, true));
         assertEquals(1, out.split("name=\"forge-strict-nonce\"", -1).length - 1);
+    }
+
+    /** The oldest lab table is in many stylesheets, also in some that no entry draws yet: each needs the guard. */
+    @Test
+    void everyCellOfOneTimeIsGuarded() throws Exception {
+        var root = java.nio.file.Path.of(CdaStylesheets.class
+                        .getResource(CdaStylesheets.XSL_ROOT + "4.0")
+                        .toURI())
+                .getParent();
+        var cell = java.util.regex.Pattern.compile(
+                "<td[^>]*>\\s*<xsl:value-of select=\"\\$param[^\"]*\\$time/@value]/urn:value\"");
+        var guarded = new java.util.TreeSet<String>();
+        try (var files = java.nio.file.Files.walk(root)) {
+            for (var file : files.filter(p -> p.toString().endsWith(".xsl")).toList()) {
+                byte[] module = java.nio.file.Files.readAllBytes(file);
+                long cells = cell.matcher(new String(module, java.nio.charset.StandardCharsets.UTF_8))
+                        .results()
+                        .count();
+                if (cells == 0) continue;
+                String out = text(StrictInstrumenter.instrument(module, List.of(), false, true));
+                long guards = java.util.regex.Pattern.compile("<xsl:if test=\"count\\(\\(\\(\\$param")
+                        .matcher(out)
+                        .results()
+                        .count();
+                assertEquals(cells, guards, file.toString());
+                guarded.add(root.relativize(file).toString());
+            }
+        }
+        assertTrue(
+                guarded.containsAll(List.of(
+                        "4.0/epikriis.xsl",
+                        "8.1/common/templates/generic-analysis-template.xsl",
+                        "9.0/common/templates/generic-analysis-template.xsl",
+                        "9.0/common/templates/analysis-template.xsl")),
+                guarded.toString());
     }
 }

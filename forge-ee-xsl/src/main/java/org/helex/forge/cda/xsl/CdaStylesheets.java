@@ -284,7 +284,8 @@ public final class CdaStylesheets {
                 nonce,
                 entry,
                 StrictParts.Words.of(input.language()));
-        if (marked != null && marked.mark().in(page.html())) throw new CdaXmlException("UNSAFE_FIDELITY");
+        if (marked != null && (marked.mark().in(page.html()) || marked.signs().in(page.html()))
+                || page.html().contains(nonce)) throw new CdaXmlException("UNSAFE_FIDELITY");
         String version = entry.name().substring(0, entry.name().indexOf('/'));
         return new StrictRendered(
                 page.html(),
@@ -304,10 +305,30 @@ public final class CdaStylesheets {
             if (suspect.element() < 0) throw new CdaXmlException("UNSAFE_FIDELITY");
             elements.put(suspect.element(), suspect.group());
         }
-        if (elements.isEmpty()) return null;
+        java.util.Map<Integer, Boolean> denied = input.denied().givingWay(entry);
+        for (String id : input.denied().ids(denied.keySet())) {
+            Integer place = input.narrativeIds().get(id);
+            if (place != null) elements.putIfAbsent(place, false);
+        }
+        var verdicts = input.denied().verdicts();
+        var stopped = input.denied().stopped(entry);
+        if (elements.isEmpty()
+                && verdicts.isEmpty()
+                && stopped.isEmpty()
+                && input.lost().isEmpty()) return null;
         var mark = StrictMarkedDocument.Mark.notIn(input.privateUse());
-        if (mark == null) throw new CdaXmlException("UNSAFE_FIDELITY");
-        return new StrictRender.Marked(mark, elements);
+        var signs = mark == null ? null : StrictLostMarks.Signs.notIn(input.privateUse(), mark);
+        if (signs == null) throw new CdaXmlException("UNSAFE_FIDELITY");
+        return new StrictRender.Marked(
+                mark,
+                elements,
+                denied,
+                input.denied().unanswered(entry),
+                verdicts,
+                stopped,
+                denied.isEmpty() ? Set.of() : StrictDenied.literals(entry),
+                input.lost(),
+                signs);
     }
 
     /**
@@ -326,7 +347,10 @@ public final class CdaStylesheets {
             java.util.List<Suspect> suspects,
             boolean bodyInstruction,
             String language,
-            java.util.BitSet privateUse) {}
+            java.util.BitSet privateUse,
+            StrictDenied denied,
+            java.util.Map<String, Integer> narrativeIds,
+            StrictLostMarks.Places lost) {}
 
     /**
      * HTML policy rule 8: attributes a copied narrative element would carry into the page, where they hide, move or
@@ -375,9 +399,12 @@ public final class CdaStylesheets {
                     }
                     int ordinal = ++elements;
                     boolean hl7 = "urn:hl7-org:v3".equals(uri);
+                    denied.start(ordinal, uri, localName, attributes);
                     if (narrative < 0 && hl7 && localName.equals("text") && "section".equals(open.peek())) {
                         narrative = open.size();
                     }
+                    if (narrative >= 0)
+                        lost.start(ordinal, localName, hl7 && StrictLostMarks.isDeleted(localName, attributes));
                     if (open.size() == 1 && hl7 && localName.equals("languageCode") && language == null) {
                         language = attributes.getValue("", "code");
                     }
@@ -394,6 +421,8 @@ public final class CdaStylesheets {
                         note(attributes.getValue(i));
                         if (!attributes.getURI(i).isEmpty()) continue;
                         String name = StrictHtmlReconstructor.asciiLower(attributes.getQName(i));
+                        if (narrative >= 0 && name.equals("id"))
+                            narrativeIds.putIfAbsent(attributes.getValue(i), ordinal);
                         if (StrictMarkedDocument.refused(localName, name))
                             suspects.add(new Suspect(null, place, group));
                         else if (name.equals("id")) suspects.add(new Suspect(attributes.getValue(i), place, group));
@@ -402,6 +431,8 @@ public final class CdaStylesheets {
 
                 @Override
                 public void endElement(String uri, String localName, String qName) {
+                    denied.end();
+                    lost.end();
                     open.pop();
                     tables.pop();
                     if (open.size() == narrative) narrative = -1;
@@ -410,6 +441,8 @@ public final class CdaStylesheets {
                 @Override
                 public void characters(char[] ch, int start, int length) {
                     StrictMarkedDocument.Mark.note(ch, start, length, privateUse);
+                    denied.text(ch, start, length);
+                    lost.text(ch, start, length);
                 }
 
                 private void note(String value) {
@@ -424,6 +457,9 @@ public final class CdaStylesheets {
                 private final java.util.Deque<Integer> tables = new java.util.ArrayDeque<>();
                 private final java.util.List<Suspect> suspects = new java.util.ArrayList<>();
                 private final java.util.BitSet privateUse = new java.util.BitSet();
+                private final StrictDenied denied = new StrictDenied();
+                private final StrictLostMarks lost = new StrictLostMarks();
+                private final java.util.Map<String, Integer> narrativeIds = new java.util.HashMap<>();
                 private boolean rootSeen;
                 private boolean nonXmlBody;
                 private int stylesheetCount;
@@ -457,7 +493,14 @@ public final class CdaStylesheets {
                     handler.stylesheetCount == 1 ? StrictStylesheetSelector.select(handler.stylesheet) : null;
             if (selection == null) throw new CdaXmlException("UNSUPPORTED_STYLESHEET");
             return new StrictInput(
-                    selection, handler.suspects, handler.bodyInstruction, handler.language, handler.privateUse);
+                    selection,
+                    handler.suspects,
+                    handler.bodyInstruction,
+                    handler.language,
+                    handler.privateUse,
+                    handler.denied,
+                    handler.narrativeIds,
+                    handler.lost.places());
         } catch (javax.xml.parsers.ParserConfigurationException
                 | org.xml.sax.SAXNotRecognizedException
                 | org.xml.sax.SAXNotSupportedException
@@ -522,6 +565,11 @@ public final class CdaStylesheets {
                 entry = m.group(2);
             }
         }
+        return render(cda, scripts, version, entry, declared);
+    }
+
+    /** As {@link #render(byte[], Scripts)} with this stylesheet, whether or not that method selects it. */
+    static Rendered render(byte[] cda, Scripts scripts, String version, String entry, String declared) {
         String key = version + "/" + entry;
         Templates templates = COMPILED.get(key);
         if (templates == null) {

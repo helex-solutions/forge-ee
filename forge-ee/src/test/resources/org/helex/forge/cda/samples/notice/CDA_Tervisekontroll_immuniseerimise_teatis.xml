@@ -194,9 +194,9 @@
 					<assignedPerson classCode="PSN" determinerCode="INSTANCE">
 						<name>
 							<!-- tervishoiutöötaja eesnimi -->
-							<given>Tatjana</given>
+							<given>Tiina</given>
 							<!-- tervishoiutöötaja perekonnanimi-->
-							<family>Katjuk</family>
+							<family>Tamm</family>
 						</name>
 					</assignedPerson>
 				</assignedEntity>
@@ -300,7 +300,7 @@ Vaktsiin J07AN01 - BCG VACCINE SSI
 Partii ABS32413 
 Annus 400 mg 
 Immuniseerija 
-Nimi Tatjana Katjuk Registreerimiskood D90004 
+Nimi Tiina Tamm Registreerimiskood D90004 
 Eriala E10 - peremeditsiin 
 						</content>
 						</paragraph>
@@ -341,9 +341,9 @@ Eriala E10 - peremeditsiin
 									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
 										<name>
 											<!-- eesnimi-->
-											<given>Tatjana</given>
+											<given>Tiina</given>
 											<!-- perenimi-->
-											<family>Katjuk</family>
+											<family>Tamm</family>
 										</name>
 									</assignedPerson>
 									<!-- immuniseerija nimi lõpp-->
@@ -404,9 +404,9 @@ Eriala E10 - peremeditsiin
 											<assignedPerson classCode="PSN" determinerCode="INSTANCE">
 												<name>
 													 eesnimi
-													<given>Tatjana</given>
+													<given>Tiina</given>
 													perenimi
-													<family>Katjuk</family>
+													<family>Tamm</family>
 												</name>
 											</assignedPerson>
 											diagnoosija nimi lõpp

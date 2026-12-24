@@ -157,10 +157,11 @@
     <xsl:sequence select="$reading/../../urn:entryRelationship/urn:observation[urn:code/@code = ('271649006', '271650006')]
         [fc:arm(.) = fc:arm($reading)]"/>
   </xsl:function>
-  <!-- An arm without a code is known by its name. -->
+  <!-- An arm without a code is known by its name. A reading that is denied has the sign of the renderer before both, and its
+       arm is still the one of the valid value beside it. -->
   <xsl:function name="fc:arm" as="xs:string">
     <xsl:param name="reading" as="element()"/>
-    <xsl:sequence select="string($reading/urn:targetSiteCode/(@code, @displayName)[normalize-space(.)][1])"/>
+    <xsl:sequence select="replace(string($reading/urn:targetSiteCode/(@code, @displayName)[normalize-space(.)][1]), '^\p{Co}+', '')"/>
   </xsl:function>
   <!-- The minute at which a reading was taken, when it says so. -->
   <xsl:function name="fc:minute" as="xs:string?">
@@ -202,7 +203,9 @@
         <xsl:text>vererõhk</xsl:text>
         <xsl:if test="$kasi">
           <xsl:text> - </xsl:text>
-          <xsl:value-of select="urn:targetSiteCode/@displayName"/>
+          <!-- The arm of a denied value is withheld, but not that of a valid one beside it. -->
+          <xsl:value-of select="((., $own)/urn:targetSiteCode/@displayName[not(matches(., '^\p{Co}'))])[1]"/>
+          <xsl:if test="every $name in (., $own)/urn:targetSiteCode/@displayName satisfies matches($name, '^\p{Co}')"><xsl:value-of select="urn:targetSiteCode/@displayName"/></xsl:if>
         </xsl:if>
       </td>
     </tr>

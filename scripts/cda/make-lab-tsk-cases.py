@@ -207,8 +207,8 @@ cases = {
     'coded-normal': lambda v: [proc('coded', ana(coded('NEG', 'negatiivne'), rng(coded('NEG', 'negatiivne'))))],
     'less-than-in-attribute': lambda v: [proc('coded', ana(coded('L', 'alla &lt;5')))],
     'unit-first': lambda v: [proc('unit first', ana(UNIT + ED, RANGE))],
-    # Refused.
-    'refused-two-specimens': lambda v: [
+    # Not shown as the page has it.
+    'two-specimens': lambda v: [
         proc('sampled twice', ana(pq('1')), time='201404051000', sample='201404010800',
              extra=specimen('201404030800', 'B', 'Veri')),
         ON_THE_THIRD],

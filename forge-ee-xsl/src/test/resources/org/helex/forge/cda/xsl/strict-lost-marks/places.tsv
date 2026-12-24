@@ -1,0 +1,67 @@
+1.0/0.9/main.xsl	DIR REGIME STATE SUM
+1.0/0.91/main.xsl	DIR REGIME STATE SUM
+1.0/1.0/main.xsl	BSTATE DIR OBJFIND PRGN REGIME SPEC STATE SUM
+2.0/main.xsl	DIR REGIME STATE SUM
+3.0/main.xsl	DIR REGIME STATE SUM
+4.0/certificatemain.xsl	REASON WILL
+4.0/epikriis.xsl	DIR REGIME STATE
+4.0/main.xsl	DIR REGIME STATE SUM
+5.0/epikriis.xsl	DIR REGIME STATE
+5.0/main.xsl	DIR REGIME STATE SUM
+5.0/vastusSaatekirjale.xsl	DEC INFO
+5.1/ambulatoorne.xsl	DIR REGIME STATE SUM
+5.1/epikriis.xsl	DIR REGIME STATE
+5.1/hambakaart.xsl	DIR REGIME REM SUM
+5.1/main.xsl	BSTATE DIR PRGN REGIME SPEC STATE SUM
+5.1/vastusSaatekirjale.xsl	DEC INFO
+5.2/ambulatoorne.xsl	DIR REGIME STATE SUM
+5.2/epikriis.xsl	DIR REGIME STATE
+5.2/main.xsl	BSTATE DIR PRGN REGIME SPEC STATE SUM
+5.2/vastusSaatekirjale.xsl	DEC INFO
+6.0/ambulatoorne.xsl	DIR REGIME STATE SUM
+6.0/epikriis.xsl	DIR REGIME STATE
+6.0/hambakaart.xsl	DIR REGIME REM SUM
+6.0/immuniseerimiseTeatis.xsl	ANAM
+6.0/main.xsl	DIR REGIME REM STATE SUM
+6.0/saatekiri.xsl	ANA INFO
+6.0/vastusSaatekirjale.xsl	DEC INFO
+6.1/certificatemain.xsl	WILL
+6.1/elustamine.xsl	ANAMEC
+6.1/saatekiri.xsl	ANA INFO
+7.0/ambulatoorne.xsl	DIR REGIME STATE SUM
+7.0/elustamine.xsl	ANAMEC
+7.0/epikriis.xsl	DIR REGIME STATE
+7.0/hambakaart.xsl	DIR REGIME REM SUM
+7.0/immuniseerimiseTeatis.xsl	ANAM
+7.0/main.xsl	DIR REGIME STATE SUM
+7.0/saatekiri.xsl	ANA INFO
+7.0/vastusSaatekirjale.xsl	DEC INFO
+8.0/ambulatoorne.xsl	DIR REGIME STATE SUM
+8.0/elustamine.xsl	ANAMEC
+8.0/epikriis.xsl	DIR REGIME STATE
+8.0/hambakaart.xsl	DIR REGIME REM SUM
+8.0/immuniseerimiseTeatis.xsl	ANAM
+8.0/main.xsl	DIR REGIME REM STATE SUM
+8.0/oendusepikriis.xsl	STATE
+8.0/saatekiri.xsl	ANA INFO
+8.0/vastusSaatekirjale.xsl	DEC INFO
+8.1/ambulatoorne.xsl	DIR REGIME STATE SUM
+8.1/epikriis.xsl	DIR REGIME STATE
+8.1/oendusepikriis.xsl	STATE
+8.1/paevaravi.xsl	DIR REGIME STATE
+8.1/saatekiri.xsl	INFO
+8.1/synniepikriis.xsl	BSTATE PRGN SPEC
+8.1/vastusSaatekirjale.xsl	DEC INFO
+8.2/oendusepikriis.xsl	STATE
+8.2/saatekiri.xsl	INFO
+9.0/ambulatoorne.xsl	DIR REGIME STATE SUM
+9.0/elustamine.xsl	ANAMEC
+9.0/epikriis.xsl	DIR REGIME STATE
+9.0/hambakaart.xsl	DIR REGIME REM SUM
+9.0/immuniseerimiseTeatis.xsl	ANAM
+9.0/main.xsl	BSTATE DIR PRGN REGIME REM SPEC STATE SUM
+9.0/oendusepikriis.xsl	STATE
+9.0/paevaravi.xsl	DIR REGIME STATE
+9.0/saatekiri.xsl	ANA INFO
+9.0/synniepikriis.xsl	BSTATE PRGN SPEC
+9.0/vastusSaatekirjale.xsl	DEC INFO

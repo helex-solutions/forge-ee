@@ -20,7 +20,15 @@ import org.xml.sax.helpers.XMLFilterImpl;
  * <p>The elements in it stay, with every attribute the page does not act on: it finds some texts by their {@code ID}
  * ({@code REFCAUSE}) or {@code styleCode}, and without them it would leave the part out and not say so.
  *
- * <p>Only the narrative is changed this way. A coded value or an element of the header never is.
+ * <p>Of the narrative only the texts are changed. In a statement that the document denies or cancels (HTML policy rule
+ * 26) each name, code, value, unit and text has the mark. A code that the stylesheet names stays, since the page decides by
+ * it whether it draws the statement at all; so do dates, authors and sources. An element of the header is never changed.
+ *
+ * <p>A laboratory result that was stopped has the word for it in place of its value, where the page has an older table,
+ * which does not look at the status.
+ *
+ * <p>In a text of a section it also writes the signs of {@link StrictLostMarks}. A text that the document marks as deleted
+ * is one of them alone, so no page can draw it, copy it or read it for an entry that refers to it.
  */
 final class StrictMarkedDocument extends XMLFilterImpl {
     /**
@@ -28,16 +36,20 @@ final class StrictMarkedDocument extends XMLFilterImpl {
      *
      * @param part for the smallest part round it
      * @param group for the table or list round it
+     * @param line for its line alone, where the part has other lines: a denied finding stands beside others that hold
      */
-    record Mark(char part, char group) {
+    record Mark(char part, char group, char line) {
         private static final char FIRST = '\uE000';
         private static final char LAST = '\uF8FF';
 
-        /** Two characters for private use that the document does not have, or null when it has them all. */
+        /** Three characters for private use that the document does not have, or null when it has them all. */
         static Mark notIn(BitSet privateUse) {
             int part = privateUse.nextClearBit(0);
             int group = privateUse.nextClearBit(part + 1);
-            return group > LAST - FIRST ? null : new Mark((char) (FIRST + part), (char) (FIRST + group));
+            int line = privateUse.nextClearBit(group + 1);
+            return line > LAST - FIRST
+                    ? null
+                    : new Mark((char) (FIRST + part), (char) (FIRST + group), (char) (FIRST + line));
         }
 
         /** Notes the characters for private use in a text. */
@@ -47,7 +59,11 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         }
 
         boolean in(String text) {
-            return text.indexOf(part) >= 0 || isGroup(text);
+            return text.indexOf(part) >= 0 || isGroup(text) || isLine(text);
+        }
+
+        boolean isLine(String text) {
+            return text.indexOf(line) >= 0;
         }
 
         boolean isGroup(String text) {
@@ -63,7 +79,23 @@ final class StrictMarkedDocument extends XMLFilterImpl {
 
     private final Mark mark;
     private final Map<Integer, Boolean> elements;
+    private final Map<Integer, Boolean> denied;
+    private final Set<Integer> unanswered;
+    private final Map<Integer, String> verdicts;
+    private final Map<Integer, Boolean> stopped;
+    private final Set<String> codes;
     private final Predicate<String> selected;
+    private final StrictLostMarks.Places lost;
+    private final StrictLostMarks.Signs signs;
+    /** The open elements, by their place in the document. */
+    private final java.util.Deque<Integer> ordinals = new java.util.ArrayDeque<>();
+    /** The open mark whose text can be written raised or lowered, or -1; and whether it is raised. */
+    private int written = -1;
+
+    private boolean raised;
+    /** How many elements are open from one whose text is deleted, itself included. */
+    private int deleted;
+
     private int ordinal = -1;
     /** How many elements are open from the one that gives way, itself included. */
     private int inside;
@@ -71,24 +103,97 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private char character;
     private boolean marked;
 
+    /** How many elements are open from a denied statement, itself included. */
+    private int statement;
+    /** From which of them on the date and the source give way too; 0 for none. */
+    private int all;
+    /** How many are open in it from one that says who, when or where from, itself included. */
+    private int source;
+    /** How many are open from the value of a stopped result, itself included, and whether the word is in it. */
+    private int halted;
+
+    private boolean word;
+    /** How many are open from a result or a reference of the laboratory in it, itself included. */
+    private int result;
+
+    private final java.util.Deque<String> open = new java.util.ArrayDeque<>();
+    /** The codes of the sections that are open. */
+    private final java.util.Deque<String> sections = new java.util.ArrayDeque<>();
+
     /**
-     * @param elements which elements give way, by their place in the document, counted from 0; and for each whether it is
-     *     a table or a list, which gives way as a whole
+     * @param marked which elements and statements give way, by their place in the document, counted from 0
      * @param selected whether the page acts on an id
      */
-    StrictMarkedDocument(XMLReader reader, Mark mark, Map<Integer, Boolean> elements, Predicate<String> selected) {
+    StrictMarkedDocument(XMLReader reader, StrictRender.Marked marked, Predicate<String> selected) {
         super(reader);
-        this.mark = mark;
-        this.elements = elements;
+        this.mark = marked.mark();
+        this.elements = marked.elements();
+        this.denied = marked.denied();
+        this.unanswered = marked.unanswered();
+        this.verdicts = marked.verdicts();
+        this.stopped = marked.stopped();
+        this.codes = marked.codes();
         this.selected = selected;
+        this.lost = marked.lost();
+        this.signs = marked.signs();
     }
 
     @Override
     public void startElement(String uri, String localName, String qName, Attributes attributes) throws SAXException {
         ordinal++;
+        if (lost.before().contains(ordinal)) sign(signs.line());
+        if (deleted > 0 || lost.deleted().contains(ordinal)) deleted++;
+        boolean marks = deleted == 0;
+        if (marks && lost.joined().contains(ordinal)) sign(signs.goesOn());
+        ordinals.push(ordinal);
+        String verdict = verdicts.get(ordinal);
+        if (verdict != null) attributes = with(verdict, attributes);
+        boolean question = unanswered.contains(ordinal);
+        if (question && statement == 0) attributes = negation(attributes, UNANSWERED);
+        if (localName.equals("section")) sections.push("");
+        if (localName.equals("code")
+                && "section".equals(open.peek())
+                && sections.peek().isEmpty()) {
+            sections.pop();
+            sections.push(String.valueOf(attributes.getValue("", "code")));
+        }
+        open.push(localName);
+        if (halted > 0 || statement == 0 && stopped.containsKey(ordinal)) {
+            if (halted++ == 0) {
+                word = stopped.get(ordinal);
+                if (word) super.startElement(uri, localName, qName, new AttributesImpl());
+                if (word) super.characters(STOPPED, 0, STOPPED.length);
+            }
+            return;
+        }
+        if (statement > 0 || denied.containsKey(ordinal)) {
+            if (denied.getOrDefault(ordinal, false) && all == 0) all = statement + 1;
+            statement++;
+            if (source > 0 || localName.equals("templateId") || all == 0 && SOURCE.contains(localName)) source++;
+            if (result > 0) result++;
+            else if (source == 0 && localName.equals("value") && "ANA".equals(sections.peek())) {
+                // The tables compare a number with its reference and refuse one they cannot read. A text they only
+                // write.
+                result = 1;
+                super.startElement(uri, localName, qName, new AttributesImpl());
+                super.characters(new char[] {mark.line()}, 0, 1);
+            } else
+                super.startElement(
+                        uri,
+                        localName,
+                        qName,
+                        source > 0 ? attributes : unsaid(localName, attributes, question && statement == 1));
+            return;
+        }
         Boolean group = elements.get(ordinal);
         if (inside == 0 && group == null) {
             super.startElement(uri, localName, qName, attributes);
+            if (marks && lost.joined().contains(ordinal)) sign(signs.joins());
+            if (marks && lost.lost().contains(ordinal)) sign(signs.lost());
+            if (marks && lost.raised().containsKey(ordinal)) {
+                written = ordinal;
+                raised = lost.raised().get(ordinal);
+            }
             return;
         }
         if (inside++ == 0) {
@@ -96,6 +201,66 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             marked = false;
         }
         super.startElement(uri, localName, qName, kept(localName, attributes));
+    }
+
+    /** The attributes with this verdict in place of any that the document gives, or with none for an empty one. */
+    private static Attributes with(String verdict, Attributes attributes) {
+        AttributesImpl with = new AttributesImpl(attributes);
+        for (int i = with.getLength() - 1; i >= 0; i--)
+            if (with.getURI(i).equals(StrictDenied.NAMESPACE)) with.removeAttribute(i);
+        if (!verdict.isEmpty())
+            with.addAttribute(StrictDenied.NAMESPACE, "verdict", "forge-strict:verdict", "CDATA", verdict);
+        return with;
+    }
+
+    /** What the tables of {@code strict/labs.xsl} write for a stopped result; {@code strict/units.xsl} looks for it. */
+    private static final char[] STOPPED = "katkestatud".toCharArray();
+
+    /** What a statement has of its author, its source and its place; these stay when it gives way. */
+    private static final Set<String> SOURCE = Set.of("author", "performer", "informant", "reference");
+
+    /** The parts of a time that are a date. */
+    private static final Set<String> DATES = Set.of("effectiveTime", "low", "high", "center", "time");
+
+    /** The attributes of an element in a denied statement, with the mark in all that says something. */
+    private Attributes unsaid(String localName, Attributes attributes, boolean question) {
+        AttributesImpl unsaid = new AttributesImpl(attributes);
+        for (int i = 0; i < unsaid.getLength(); i++) {
+            if (!unsaid.getURI(i).isEmpty()) continue;
+            String value = unsaid.getValue(i);
+            if (value.isBlank()) continue;
+            switch (unsaid.getLocalName(i)) {
+                case "displayName" -> unsaid.setValue(i, mark.line() + value);
+                case "code" -> {
+                    if (localName.equals("priorityCode") || !codes.contains(value) && !localName.equals("statusCode"))
+                        unsaid.setValue(i, mark.line() + value);
+                }
+                case "value" -> {
+                    if (!(value.startsWith("#")
+                            || all == 0 && DATES.contains(localName) && value.matches("[0-9]{4}[0-9.+-]*")))
+                        unsaid.setValue(i, String.valueOf(mark.line()));
+                }
+                case "extension" -> unsaid.setValue(i, mark.line() + value);
+                case "unit" -> unsaid.setValue(i, String.valueOf(mark.line()));
+                default -> {}
+            }
+        }
+        // For the places where the page writes a word of its own by this attribute.
+        if (StrictDenied.STATEMENTS.contains(localName)) {
+            return negation(unsaid, question ? UNANSWERED : String.valueOf(mark.line()));
+        }
+        return unsaid;
+    }
+
+    /** The {@code negationInd} of a question whose answer is not known; one that the document writes so is denied. */
+    static final String UNANSWERED = "unanswered";
+
+    private static Attributes negation(Attributes attributes, String value) {
+        AttributesImpl with = new AttributesImpl(attributes);
+        int negation = with.getIndex("", "negationInd");
+        if (negation >= 0) with.setValue(negation, value);
+        else with.addAttribute("", "negationInd", "negationInd", "CDATA", value);
+        return with;
     }
 
     private Attributes kept(String localName, Attributes attributes) {
@@ -126,11 +291,33 @@ final class StrictMarkedDocument extends XMLFilterImpl {
 
     @Override
     public void endElement(String uri, String localName, String qName) throws SAXException {
+        int place = ordinals.pop();
+        if (lost.after().contains(place)) sign(signs.line());
+        if (place == written) written = -1;
+        if (deleted > 0) deleted--;
+        open.pop();
+        if (localName.equals("section")) sections.pop();
+        if (halted > 0) {
+            if (--halted == 0 && word) super.endElement(uri, localName, qName);
+            return;
+        }
+        if (statement > 0) {
+            if (all == statement) all = 0;
+            statement--;
+            if (source > 0) source--;
+            if (result == 0 || --result == 0) super.endElement(uri, localName, qName);
+            return;
+        }
         boolean last = inside == 1;
         if (last && !marked && HOLD_TEXT.contains(localName)) mark();
         super.endElement(uri, localName, qName);
         if (inside > 0) inside--;
         if (last && !marked) mark();
+    }
+
+    /** Writes a sign of a lost mark or line, but not where the text gives way anyway. */
+    private void sign(char sign) throws SAXException {
+        if (inside == 0 && statement == 0) super.characters(new char[] {sign}, 0, 1);
     }
 
     private void mark() throws SAXException {
@@ -140,7 +327,17 @@ final class StrictMarkedDocument extends XMLFilterImpl {
 
     @Override
     public void characters(char[] ch, int start, int length) throws SAXException {
-        if (inside == 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);
+        if (halted > 0) return;
+        if (statement > 0) {
+            if (result > 0) return;
+            if (source > 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);
+            else super.characters(new char[] {mark.line()}, 0, 1);
+        } else if (inside == 0 && deleted > 0 && !new String(ch, start, length).isBlank()) {
+            sign(signs.deleted());
+        } else if (inside == 0 && written >= 0) {
+            char[] signed = signs.of(raised, new String(ch, start, length)).toCharArray();
+            super.characters(signed, 0, signed.length);
+        } else if (inside == 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);
         else mark();
     }
 

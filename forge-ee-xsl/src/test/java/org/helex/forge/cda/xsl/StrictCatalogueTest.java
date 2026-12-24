@@ -34,12 +34,12 @@ class StrictCatalogueTest {
         assertEquals(java.util.List.of("strict/labs.xsl"), pilot.modules());
         assertTrue(pilot.resources().containsKey("strict/labs.xsl"));
         assertEquals(
-                java.util.List.of("strict/labs.xsl"),
+                java.util.List.of("strict/units.xsl", "strict/labs.xsl", "strict/controls-remarks.xsl"),
                 pinned.entry("9.0/saatekiri.xsl").modules());
         assertTrue(pinned.entry("9.0/saatekiri.xsl").prelineClasses().contains("analyse-remark"));
         assertFalse(pilot.prelineClasses().contains("analyse-remark"), "8.1 CSS keeps no line breaks in lab cells");
         // An entry the catalogue does not list is not supported, however it appears in the research inventory.
-        assertEquals(null, pinned.entry("7.0/main.xsl"));
+        assertEquals(null, pinned.entry("4.0/hambakaart.xsl"));
     }
 
     @Test
@@ -193,7 +193,8 @@ class StrictCatalogueTest {
             "variable\tCOMPARED\tx",
             "for-each\tSPACE\tx",
             "value-of\tSPACE\tx",
-            "variable\tDATED\tx"
+            "variable\tDATED\tx",
+            "variable\tNARRATIVE\tx"
         }) parse(entry, self, record + good);
         for (String bad : new String[] {
             "td\tSINGLE\tx",
@@ -204,10 +205,35 @@ class StrictCatalogueTest {
             "variable\tSPACE\tx",
             "td\tSPACE\tx",
             "for-each\tDATED\tx",
+            "table\tNARRATIVE\tx",
             "if\tAPART\tx",
             "for-each\tKEEP\tx",
             "for-each\tDROP\tx"
         }) assertThrows(IllegalStateException.class, () -> parse(entry, self, record + bad), bad);
+    }
+
+    @Test
+    void onlyAKeptCellReadsAttributes() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String cell = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\ttd\tKEEP\tx";
+        String line = "attribute-result\tR000000000001";
+        assertTrue(parse(entry, self, cell, line)
+                .entry("v/one.xsl")
+                .records()
+                .get("R000000000001")
+                .attributeResult());
+        for (String[] bad : new String[][] {
+            {cell, line, line},
+            {line, cell},
+            {cell, line + "\tmore"},
+            {cell.replace("td\tKEEP", "tr\tKEEP"), line},
+            {cell.replace("td\tKEEP", "td\tDROP"), line}
+        }) {
+            var lines = new java.util.ArrayList<>(java.util.List.of(entry, self));
+            lines.addAll(java.util.List.of(bad));
+            assertThrows(IllegalStateException.class, () -> parse(lines.toArray(String[]::new)));
+        }
     }
 
     @Test
