@@ -653,11 +653,11 @@
     <xsl:sequence select="if ($a/ancestor-or-self::* ! fl:own-status(.) = 'nullified') then 'nullified' else fl:own-status($a)"/>
   </xsl:function>
 
-  <!-- As StrictDenied reads it: in any case of letters, without the spaces and invisible characters in it. Withdrawn when one of several says so. -->
+  <!-- As StrictDenied reads it: in any case of letters, without the spaces and invisible characters in it. Withdrawn when one of several says so, else stopped when one does. -->
   <xsl:function name="fl:own-status" as="xs:string">
     <xsl:param name="a" as="element()"/>
     <xsl:variable name="all" select="fl:kids($a, 'statusCode') ! lower-case(replace(string(fl:attr(., 'code')), '[\s\p{Z}\p{Cf}]', ''))"/>
-    <xsl:sequence select="if ($all = 'nullified') then 'nullified' else ($all[. != ''], '')[1]"/>
+    <xsl:sequence select="if ($all = 'nullified') then 'nullified' else if ($all = 'aborted') then 'aborted' else ($all[. != ''], '')[1]"/>
   </xsl:function>
 
   <!--

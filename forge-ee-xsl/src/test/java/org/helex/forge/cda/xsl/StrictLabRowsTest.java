@@ -400,9 +400,10 @@ class StrictLabRowsTest {
     @MethodSource("shared")
     void aResultThatWasBrokenOffSaysSo(String entry) throws Exception {
         String reference = range("1", "5", "g/L");
-        for (String status : List.of("aborted", "completed")) {
-            boolean broken = status.equals("aborted");
-            String said = "<statusCode code=\"" + status + "\"/>";
+        for (String status : List.of("aborted", "completed aborted", "completed")) {
+            boolean broken = status.endsWith("aborted");
+            // Two are not allowed; the older tables read both, and a stopped result must not read as a finished one.
+            String said = "<statusCode code=\"" + status.replace(" ", "\"/><statusCode code=\"") + "\"/>";
             for (String analysis : List.of(
                     analysis("A", "Hemogramm", ONE, part(OWN, reference, said + value("777", "g/L"))),
                     analysis(
