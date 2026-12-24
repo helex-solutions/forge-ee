@@ -385,6 +385,27 @@ class StrictLabRowsTest {
         }
     }
 
+    /**
+     * An analysis that is only ordered says so in place of its value. The word is no value, so it has no mark, also when
+     * the value that it hides is outside its reference (product owner, 2026-12-24).
+     */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void anOrderedAnalysisHasNoMark(String entry) throws Exception {
+        String ordered = "<statusCode code=\"active\"/>", outside = range("1", "9", "g/L"), value = value("777", "g/L");
+        String deeper = code("S", "Osa") + ordered + part(OWN, outside, null, value);
+        for (String analysis : List.of(
+                analysis("A", "Osa", ONE, ordered, part(OWN, outside, value)),
+                analysis("A", "Hemogramm", ONE, part(code("S", "Osa"), outside, value, ordered)),
+                // Two results, which one row could not show: the word can be read whatever they are.
+                analysis("A", "Hemogramm", ONE, part(code("S", "Osa"), outside, value + value("778", "g/L"), ordered)),
+                analysis("A", "Hemogramm", ONE, inside(code("H", "Hemoglobiin"), inside(deeper, ""))))) {
+            String text = String.join("\n", groups(entry, analysis));
+            assertTrue(text.contains("Osa tellitud"), entry + text);
+            assertFalse(text.contains("777") || text.contains("778") || text.contains("(!)"), entry + text);
+        }
+    }
+
     /** The interpretation of a withdrawn result, as "anaemia", is withdrawn too; a remark may say why, and stays. */
     @ParameterizedTest
     @MethodSource("shared")

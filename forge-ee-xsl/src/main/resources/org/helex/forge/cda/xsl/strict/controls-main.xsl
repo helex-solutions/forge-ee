@@ -40,8 +40,8 @@
 
   <!-- Our own words, in the language of the document: Russian, English, else Estonian. -->
   <xsl:variable name="fm:NONE" as="xs:string" select="
-      let $language := lower-case(string((/ns:ClinicalDocument/ns:languageCode/@code)[1]))
-      return if (starts-with($language, 'ru')) then '[не указано]' else if (starts-with($language, 'en')) then '[not recorded]' else '[ei ole märgitud]'"/>
+      let $language := upper-case(normalize-space((/ns:ClinicalDocument/ns:languageCode/@code)[1]))
+      return if ($language = 'RUS') then '[не указано]' else if ($language = 'ENG') then '[not recorded]' else '[ei ole märgitud]'"/>
 
   <!-- The place of a part that cannot be shown: the renderer writes the words and counts it. -->
   <xsl:variable name="fm:UNREADABLE" as="element()"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:variable>

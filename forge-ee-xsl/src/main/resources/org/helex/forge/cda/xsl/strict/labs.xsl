@@ -1303,8 +1303,6 @@
           <xsl:when test="map:contains($fl:STATUS, $status)">
             <xsl:call-template name="fl:status-result">
               <xsl:with-param name="status" select="$status"/>
-              <xsl:with-param name="refs" select="$refs"/>
-              <xsl:with-param name="values" select="$results"/>
             </xsl:call-template>
           </xsl:when>
           <xsl:otherwise>
@@ -1404,8 +1402,6 @@
           <xsl:when test="map:contains($fl:STATUS, $status)">
             <xsl:call-template name="fl:status-result">
               <xsl:with-param name="status" select="$status"/>
-              <xsl:with-param name="refs" select="$refs"/>
-              <xsl:with-param name="values" select="if (exists($part)) then $results else fl:either(fl:values($inner), fl:values($a))"/>
             </xsl:call-template>
           </xsl:when>
           <xsl:otherwise>
@@ -1440,16 +1436,13 @@
   <!--
     A level-1 or level-2 analysis with a status. The script returns [STATUS_TEXT[status]] here, a bare string where its
     template reads {value, normal}, so the published page shows "undefined", flagged abnormal. Shown instead as level 3
-    shows a status: the status text in place of the results. An ordered one is flagged unless the value the level would
-    show is normal against the level's reference values (owner decision, 2026-12-16). A stopped or a cancelled one is
-    never flagged, since the word is no value (product owner, 2026-12-24); a cancelled one does not come here.
+    shows a status: the status text in place of the results (owner decision, 2026-12-16). It is never flagged, since the
+    word is no value, also when a value that it hides is abnormal (product owner, 2026-12-24). A cancelled one does not
+    come here.
   -->
   <xsl:template name="fl:status-result">
     <xsl:param name="status" as="xs:string"/>
-    <xsl:param name="refs" as="element()*"/>
-    <xsl:param name="values" as="element()*"/>
-    <xsl:variable name="v" select="fl:single($values, 'lab results')"/>
-    <fl:result value="{$fl:STATUS($status)}" normal="{$status = 'aborted' or fl:normal($refs, $v)}" bold="false"/>
+    <fl:result value="{$fl:STATUS($status)}" normal="true" bold="false"/>
   </xsl:template>
 
   <xsl:template name="fl:level3">
@@ -1514,7 +1507,7 @@
             <xsl:variable name="v" select="fl:single($results, 'lab results')"/>
             <!-- Without a result there is none to compare. The page flags the empty cell beside a reference; nobody sees it. -->
             <fl:result value="{if (map:contains($fl:STATUS, $status)) then $fl:STATUS($status) else fl:told-value($v)}"
-                normal="{$status = 'aborted' or fl:broken-off($v) or (if (empty($v) and not(map:contains($fl:STATUS, $status))) then empty($refs) else fl:normal($refs, $v))}" bold="false"
+                normal="{map:contains($fl:STATUS, $status) or fl:broken-off($v) or (if (empty($v)) then empty($refs) else fl:normal($refs, $v))}" bold="false"
                 beside="{if (empty($v) or fl:broken-off($v) or map:contains($fl:STATUS, $status)) then '' else fl:beside($refs, $v)}"/>
           </xsl:otherwise>
         </xsl:choose>

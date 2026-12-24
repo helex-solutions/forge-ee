@@ -344,6 +344,36 @@ class StrictStoppedLabTest {
         assertEquals(4, seen.size(), seen + "");
     }
 
+    /** A finished result can have the word as its own text. The page says of it what it says of one with another text. */
+    @Test
+    void aFinishedResultThatReadsLikeAStoppedOneIsNotLost() throws Exception {
+        var documents = StrictAttributeResultsTest.laboratories();
+        var faults = new ConcurrentSkipListSet<String>();
+        var named = new ConcurrentSkipListSet<String>();
+        documents.entrySet().parallelStream().forEach(one -> {
+            String entry = one.getKey();
+            if (entry.endsWith("/main.xsl")) return;
+            String result = TIME + "<value xsi:type=\"ST\">abcdef</value>";
+            for (int version : new int[] {2, 5})
+                for (String shape : List.of(
+                        // In no analysis, a level too deep, and in its row.
+                        "<entry typeCode=\"COMP\"><observation classCode=\"OBS\" moodCode=\"EVN\"><code " + of("Alone")
+                                + "/>" + result + "</observation></entry>",
+                        analysis("Apanel", observation(of("Aone"), observation(ANA, observation(of("Adeep"), result)))),
+                        analysis("Apanel", observation(of("Aone"), observation(ANA, result) + RANGE)))) {
+                    String other =
+                            page(one.getValue(), shape, entry, version).body().text();
+                    String same = page(one.getValue(), shape.replace("abcdef", WORD), entry, version)
+                            .body()
+                            .text();
+                    if (!same.equals(other.replace("abcdef", WORD))) faults.add(entry + version + shape);
+                    if (other.contains("Alone: " + LOST)) named.add(entry);
+                }
+        });
+        assertEquals("", String.join("\n", faults));
+        assertTrue(named.size() > 20, named + "");
+    }
+
     /** How often a page has each of these words more than it has without the statuses. */
     private static List<Integer> said(
             Document document,

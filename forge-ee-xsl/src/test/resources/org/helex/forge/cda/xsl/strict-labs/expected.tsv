@@ -20,11 +20,10 @@
 # absorbed.
 # Every case__defect-X has a part or a correction, and its case__twin-X, absent here, must read the same.
 #
-# A status at level 1 or 2 shows its status text, flagged by the page's own level-3 rule: abnormal
-# if the value the level would show is not normal against its reference values (owner decision 2026-12-16; the
-# page's level-3 rule is captured in case__status-level3-flags). A stopped or a cancelled one is never flagged, at
-# level 3 either (owner decision 2026-12-24).
-case__status-level3-flags	correct	flag: katkestatud => normal; flag: tühistatud => normal
+# A status at level 1 or 2 shows its status text, as the page's own level 3 does (owner decision 2026-12-16), and is
+# never flagged. At level 3 the page flags one, captured in case__status-level3-flags; the module does not either
+# (owner decision 2026-12-24).
+case__status-level3-flags	correct	flag: katkestatud => normal; flag: tühistatud => normal; flag: tellitud => normal
 case__8.0-levels	correct	flag: tühistatud => normal
 case__9.0-levels	correct	flag: tühistatud => normal
 case__answer-8.0-levels	correct	flag: tühistatud => normal
@@ -33,7 +32,7 @@ case__answer-9.0-levels	correct	flag: tühistatud => normal
 case__levels	correct	flag: tühistatud => normal
 case__defect-status-level1	correct	katkestatud normal
 case__defect-status-level2	correct	tühistatud normal
-case__defect-status-flags	correct	tellitud abnormal; katkestatud normal; tellitud abnormal; tühistatud normal; katkestatud normal; katkestatud normal
+case__defect-status-flags	correct	tellitud normal; katkestatud normal; tellitud normal; tühistatud normal; katkestatud normal; katkestatud normal
 # The official lab answer of referral/Vastus_saatekirjale.xml in the pilot frames: MCH, MCHC, Pct nullified, Kaalium aborted.
 case__answer-in-epikriis	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal
 case__answer-in-referral	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal	wrapped 9
@@ -112,7 +111,7 @@ case__defect-nested-once	correct	base: case__twin-nested-once
 case__defect-nested-names	correct	base: case__twin-nested-names
 case__defect-both-kinds	correct	base: case__twin-both-kinds
 case__defect-coded-unit	correct	base: case__twin-coded-unit
-case__defect-nested-status	correct	base: case__twin-nested-status; result: 147 => tellitud; result: 140 => tellitud
+case__defect-nested-status	correct	base: case__twin-nested-status; result: 147 => tellitud; result: 140 => tellitud; flag: tellitud => normal
 # A result in another unit than its reference is not compared and says so; a number written as text is compared; each
 # analysis stands under its own date (owner decisions 2026-12-22, rows 15 to 17).
 # In the published samples one result has 10^9/L and its reference 10*9/L: compared, and both stand on the page.
@@ -167,7 +166,7 @@ case__answer-parameters	correct	reference: 4.0 - 10.0 referentsväärtuse tõlge
 case__birth-sample	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
 # Why an analysis was not done stands at every level, and beside an interpretation.
 case__answer-not-done	correct	remark: Tulemuse tõlgendus: katsuti purunes => Tulemuse tõlgendus: katsuti purunes\nei kehti; added: level 2, aborted => Tulemuse tõlgendus: ei näidata; flag: tühistatud => normal
-case__answer-statuses	correct	results: kvalitatiivne => -; flag: tühistatud => normal
+case__answer-statuses	correct	results: kvalitatiivne => -; flag: tühistatud => normal; flag: tellitud => normal
 case__defect-answer-several	correct	results: 1 => 1 normal, 2 normal, 3 normal; results: 4 => 4 normal, 9 abnormal
 case__defect-answer-sub-value	correct	base: case__twin-answer-sub-value
 case__defect-answer-same-name	correct	base: case__twin-answer-same-name; name: ASAT => ALAT

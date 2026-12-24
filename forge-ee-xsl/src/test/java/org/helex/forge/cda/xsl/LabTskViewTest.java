@@ -284,7 +284,7 @@ class LabTskViewTest {
                 List.of(
                         "# 16.05.2014 | VERI",
                         "1 main cancelled: katkestatud, mmol/L",
-                        "1 main ordered: tellitud (!), mmol/L, 3.5 - 7.5",
+                        "1 main ordered: tellitud, mmol/L, 3.5 - 7.5",
                         "1 main void: tühistatud, mmol/L, 3.5 - 7.5",
                         "1 panel",
                         "2 sub cancelled: katkestatud, mmol/L",
@@ -298,7 +298,7 @@ class LabTskViewTest {
     void aStoppedResultHasNoMark(String version) throws Exception {
         String statuses = string(document(version, "statuses"));
         assertTrue(statuses.contains("<statusCode code=\"active\"/>"));
-        assertTrue(words(bytes(statuses), 0).contains("1 main ordered: tellitud (!), mmol/L, 3.5 - 7.5"));
+        assertTrue(words(bytes(statuses), 0).contains("1 main ordered: tellitud, mmol/L, 3.5 - 7.5"));
         var lines = words(bytes(statuses.replace("code=\"active\"", "code=\"aborted\"")), 0);
         assertTrue(lines.contains("1 main ordered: katkestatud, mmol/L, 3.5 - 7.5"), lines + "");
         // By its own status, in an analysis that was finished.

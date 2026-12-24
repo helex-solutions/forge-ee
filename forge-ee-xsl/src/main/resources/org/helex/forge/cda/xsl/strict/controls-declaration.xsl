@@ -672,7 +672,7 @@
     <xsl:param name="node" as="node()"/>
     <!-- Estonian, Russian and English. -->
     <xsl:param name="words" as="xs:string+"/>
-    <xsl:variable name="language" select="upper-case(string((root($node)/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
+    <xsl:variable name="language" select="upper-case(normalize-space((root($node)/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
     <xsl:sequence select="$words[if ($language = 'RUS') then 2 else if ($language = 'ENG') then 3 else 1]"/>
   </xsl:function>
 
@@ -1003,7 +1003,7 @@
 
   <xsl:template name="forge-not-recorded">
     <xsl:param name="of" as="node()" select="/"/>
-    <xsl:variable name="language" select="upper-case(string(($of/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
+    <xsl:variable name="language" select="upper-case(normalize-space(($of/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
     <xsl:value-of select="if ($language = 'RUS') then '[не указано]'
         else if ($language = 'ENG') then '[not recorded]'
         else '[ei ole märgitud]'"/>

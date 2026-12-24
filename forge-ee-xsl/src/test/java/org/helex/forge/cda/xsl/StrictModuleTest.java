@@ -51,6 +51,30 @@ class StrictModuleTest {
     /** Modules of functions or a parameter alone: they replace no template, and nothing calls them but the renderer's own places. */
     private static final java.util.Set<String> FUNCTIONS = java.util.Set.of("units.xsl", "status.xsl", "nonce.xsl");
 
+    /**
+     * Every module that chooses words of our own by the language of the document reads its code in one way, so that a page
+     * has one language. The names of vocabularies.xsl follow the languages of the published page.
+     */
+    @Test
+    void theLanguageOfTheDocumentIsReadInOneWay() throws Exception {
+        int read = 0;
+        try (var modules =
+                Files.list(Path.of(StrictModuleTest.class.getResource("/").toURI())
+                        .resolve("../../../../src/main/resources/org/helex/forge/cda/xsl/strict"))) {
+            for (Path module :
+                    modules.filter(m -> m.toString().endsWith(".xsl")).toList())
+                for (String line : Files.readAllLines(module)) {
+                    // The second is the text of the published page for a unit of alcohol.
+                    if (!line.contains("languageCode/@code")
+                            || line.contains("//urn:languageCode/@code='")
+                            || module.endsWith("vocabularies.xsl")) continue;
+                    read++;
+                    assertTrue(line.contains("upper-case(normalize-space("), module.getFileName() + line);
+                }
+        }
+        assertTrue(read > 8, read + "");
+    }
+
     /** The words for a status have one table; what the renderer writes itself and what the policy says are the same. */
     @Test
     void theWordsForAStatusAreTheSameEverywhere() throws Exception {
