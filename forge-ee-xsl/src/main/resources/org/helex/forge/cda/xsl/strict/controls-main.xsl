@@ -913,17 +913,24 @@
     <xsl:variable name="medicine" select="fm:substance($s)"/>
     <xsl:sequence select="if ($medicine and not($code/(@displayName | ns:originalText)[normalize-space(.)])) then $medicine else fm:name($code)"/>
   </xsl:function>
-  <!-- What the dental pages say of work, a visit or a finding that is planned or not begun (new), or was begun and not finished. -->
+  <!--
+    What was begun and not finished, and in a dental document also what is paused, planned or not begun (new). The renderer
+    writes the same after the name of an operation, an examination or an analysis before the page is drawn (HTML policy rule
+    34). A stopped medicine was taken. The laboratory table and the preventive treatment of an infection say it themselves.
+  -->
   <xsl:function name="fm:state" as="xs:string">
     <xsl:param name="e" as="element()"/>
     <xsl:variable name="status" select="fs:status($e)"/>
-    <xsl:variable name="words" select="'planeeritud'[$e/@moodCode != 'EVN' or $status = 'new'], 'katkestatud'[$status = 'aborted'], 'peatatud'[$status = ('held', 'suspended')]"/>
-    <xsl:sequence select="if ($fm:DENTAL and exists($words)) then ' (' || string-join($words, ', ') || ')' else ''"/>
+    <xsl:variable name="stopped" as="xs:boolean" select="$status = 'aborted' and ($fm:DENTAL or not($e/self::ns:substanceAdministration or $e/self::ns:supply
+        or fm:section-code($e) = $fm:LABORATORY or $e/ns:code/@code = '171074006'))"/>
+    <xsl:variable name="words" select="'planeeritud'[$fm:DENTAL and ($e/@moodCode != 'EVN' or $status = 'new')], 'katkestatud'[$stopped], 'peatatud'[$fm:DENTAL and $status = ('held', 'suspended')]"/>
+    <xsl:variable name="said" select="$e/(ns:code[1] | ns:value)/(@displayName | ns:originalText)[matches(., '\([^()]*\)\s*$')] ! tokenize(replace(., '^.*\(|\)\s*$', '', 's'), ', ')"/>
+    <xsl:sequence select="$words[not(. = $said)] => string-join(', ') => replace('^(.+)$', ' ($1)')"/>
   </xsl:function>
-  <!-- An operation, an examination or an analysis that is only planned: the renderer wrote the word after its name before the page was drawn (HTML policy rule 34). -->
+  <!-- The words that the renderer wrote after a name, on a page that does not show the name. -->
   <xsl:function name="fm:marked" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="exists($e/ns:code[1]/(@displayName | ns:originalText)[matches(., '\(planeeritud\)\s*$')])"/>
+    <xsl:sequence select="exists($e/ns:code[1]/(@displayName | ns:originalText)[matches(., '\((planeeritud|katkestatud|planeeritud, katkestatud)\)\s*$')])"/>
   </xsl:function>
   <!--
     A laboratory analysis or parameter that was stopped, when no result says so: the renderer writes the word in place of the

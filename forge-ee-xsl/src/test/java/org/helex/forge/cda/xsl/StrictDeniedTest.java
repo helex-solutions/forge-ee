@@ -378,11 +378,17 @@ class StrictDeniedTest {
             statement(cda, "SUR", "DJD20").attr("negationInd", no);
             assertEquals(published, page(cda).body().html(), no);
         }
-        for (String open : new String[] {"completed", "active", "aborted", "held"}) {
+        for (String open : new String[] {"completed", "active", "held"}) {
             Document cda = cda(sample);
             status(statement(cda, "SUR", "DJD20"), open);
             assertEquals(published, page(cda).body().html(), open);
         }
+        // What was stopped has the word after its name (HTML policy rule 34), and nothing else changes.
+        Document stopped = cda(sample);
+        status(statement(stopped, "SUR", "DJD20"), "aborted");
+        String page = page(stopped).body().html();
+        assertEquals(2, page.split(" \\(katkestatud\\)", -1).length, page);
+        assertEquals(published, page.replace(" (katkestatud)", ""));
         for (String mark : new String[] {"true", "1", "TRUE", "cancelled", "nullified", "Cancelled"}) {
             Document cda = cda(sample);
             Element operation = statement(cda, "SUR", "DJD20");

@@ -199,6 +199,10 @@ final class StrictDenied {
         int original = -1;
 
         final StringBuilder originalText = new StringBuilder();
+        /** The place of its first value that has a name. */
+        int valued = -1;
+        /** Whether this is a diagnosis: a value of a list of diseases. */
+        boolean diagnosis;
         /** Whether a result directly in this analysis is only planned. */
         boolean resultPlanned;
         /** Whether its sample has a name, which is that of a parameter in the oldest documents. */
@@ -289,6 +293,12 @@ final class StrictDenied {
                 parent.values.add(element);
             }
             one.value = says(attributes);
+            if (parent != null
+                    && parent.valued < 0
+                    && !value(attributes, "displayName").isBlank()) {
+                parent.valued = element;
+                parent.diagnosis = value(attributes, "codeSystem").startsWith(DISEASES);
+            }
             if (parent != null)
                 parent.named |= !value(attributes, "displayName").isBlank();
         }
@@ -386,7 +396,7 @@ final class StrictDenied {
                     ROWS.contains(path + one.name) && !one.code.equals("ANA")));
             if (substance && above != null && verdict.equals(NOT_GIVEN)) above.substancesNotGiven++;
         }
-        if (!(denied || cancelled || otherwise)) planned(one, above, section, direct);
+        if (!(denied || cancelled || otherwise)) state(one, above, section, direct);
         // The reason counts only when it holds itself.
         if (one.name.equals("observation")
                 && one.code.equals(NOT_DONE)
@@ -400,15 +410,15 @@ final class StrictDenied {
     }
 
     /**
-     * What a page would show as done although it was only planned (HTML policy rule 34): the word that follows its name, by
-     * the place of the element that gives the name.
+     * What a page would show as done although it was only planned, or not finished (HTML policy rule 34): the words that
+     * follow its name, by the place of the element that gives the name. The places in a general page are apart, since that
+     * page lists findings and visits by itself.
      */
     private final Map<Integer, String> named = new HashMap<>();
 
-    /** The same where the code has only an original text. The general page takes that for the name, most others leave it out. */
-    private final Map<Integer, String> unnamed = new HashMap<>();
+    private final Map<Integer, String> namedElsewhere = new HashMap<>();
 
-    private static final String IS_PLANNED = " (planeeritud)";
+    static final String IS_PLANNED = "planeeritud", IS_STOPPED = "katkestatud";
 
     /** The sections of examinations, which also stand as observations; an operation or an analysis is a procedure. */
     private static final Set<String> EXAMINATIONS =
@@ -418,37 +428,63 @@ final class StrictDenied {
     private static final Set<String> TO_COME =
             Set.of("DIR", "DIR_SERVICE", "REF", "BKG", "INT_SUR", "REGIME", "NURSE_SUM");
 
-    private void planned(Open one, Open above, String section, boolean direct) {
-        String mood = StrictHtmlReconstructor.asciiLower(one.mood.strip());
-        boolean planned = one.resultPlanned || !mood.isEmpty() && !mood.equals("evn") || one.status.equals("new");
-        if (!planned || VACCINATIONS.contains(section) || TO_COME.contains(section)) return;
+    /** Findings of which the page shows the name; of any other observation it shows the value. */
+    private static final Set<String> NAMED_FINDINGS = Set.of("OBJFIND");
+
+    /** The lists of diseases, of which the national one of each kind and version has a number of its own below. */
+    private static final String DISEASES = "1.3.6.1.4.1.28284.6.2.1.13.";
+
+    /** The preventive treatment in the notice of an infection, of which the page says itself that it was stopped. */
+    private static final String PREVENTIVE = "171074006";
+
+    private void state(Open one, Open above, String section, boolean direct) {
+        if (VACCINATIONS.contains(section)) return;
         boolean laboratory = LABORATORY.contains(section);
         boolean procedure = one.name.equals("procedure"), observation = one.name.equals("observation");
-        String original = one.originalText.toString();
-        if (laboratory && observation) {
+        String mood = StrictHtmlReconstructor.asciiLower(one.mood.strip());
+        boolean planned =
+                !TO_COME.contains(section) && (!mood.isEmpty() && !mood.equals("evn") || one.status.equals("new"));
+        if (laboratory && observation && (planned || one.resultPlanned)) {
+            boolean nameless = one.code.equals("ANA")
+                    || one.codeName.isBlank() && one.originalText.toString().isBlank();
             // In the oldest documents the sample has the name of the parameter; else a result has that above it.
-            boolean nameless = one.code.equals("ANA") || one.codeName.isBlank() && original.isBlank();
-            if (one.sampled) named.put(one.sample, IS_PLANNED);
+            if (one.sampled) named.put(one.sample, " (" + IS_PLANNED + ")");
             else if (nameless && above != null) above.resultPlanned = true;
             if (nameless) return;
         }
-        if (!procedure && !(observation && (laboratory || direct && EXAMINATIONS.contains(section)))) return;
+        boolean examination = procedure || observation && (laboratory || direct && EXAMINATIONS.contains(section));
+        List<String> words = new ArrayList<>();
+        if (examination && (planned || one.resultPlanned)) words.add(IS_PLANNED);
+        // The laboratory tables say themselves what was stopped.
+        boolean stopped = one.status.equals("aborted") && !laboratory && !one.code.equals(PREVENTIVE);
+        if (stopped) words.add(IS_STOPPED);
+        if (words.isEmpty() || !(examination || observation || one.name.equals("encounter"))) return;
+        // The general page lists the other statements by name with the word, but its table of diagnoses has only the
+        // value.
+        Map<Integer, String> after = examination || one.diagnosis ? named : namedElsewhere;
+        String word = " (" + String.join(", ", words) + ")";
+        if (!examination && observation && !NAMED_FINDINGS.contains(section) && one.valued >= 0) {
+            after.put(one.valued, word);
+            return;
+        }
         if (one.coded < 0) return;
         // Of pathology, from document version 7 on, the page has only the name in the list of services. So has the
         // summary for a provider of each examination that is an observation.
         if (observation && Set.of("PAT_PROC", "PROC").contains(section))
-            for (Integer translation : one.translated) named.put(translation, IS_PLANNED);
+            for (Integer translation : one.translated) after.put(translation, word);
         // Of what was done during a colonoscopy the page has only how.
         if (procedure && !direct && section.equals("KOLO") && one.method >= 0) {
-            named.put(one.method, IS_PLANNED);
+            after.put(one.method, word);
             return;
         }
+        String original = one.originalText.toString();
         // Some pages show the original text only where it differs from the name, so equal ones stay equal.
-        if (!one.codeName.isBlank() || original.isBlank()) named.put(one.coded, IS_PLANNED);
-        else unnamed.put(one.coded, IS_PLANNED);
+        if (!one.codeName.isBlank() || original.isBlank()) after.put(one.coded, word);
+        // Most pages leave out an original text; the general page takes it for the name.
+        else namedElsewhere.put(one.coded, word);
         if (one.original >= 0
                 && (one.codeName.isBlank() && !original.isBlank()
-                        || alike(one.codeName).equals(alike(original)))) named.put(one.original, IS_PLANNED);
+                        || alike(one.codeName).equals(alike(original)))) after.put(one.original, word);
     }
 
     private static String alike(String text) {
@@ -461,7 +497,7 @@ final class StrictDenied {
         if (entry.modules().contains("strict/dental.xsl")
                 || entry.modules().contains("strict/controls-resuscitation.xsl")) return Map.of();
         if (entry.modules().stream().anyMatch(m -> m.startsWith("strict/controls-main"))) return Map.copyOf(named);
-        Map<Integer, String> all = new HashMap<>(unnamed);
+        Map<Integer, String> all = new HashMap<>(namedElsewhere);
         all.putAll(named);
         return all;
     }

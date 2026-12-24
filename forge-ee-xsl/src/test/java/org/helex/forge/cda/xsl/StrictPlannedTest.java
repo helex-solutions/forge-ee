@@ -14,6 +14,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -50,7 +51,7 @@ class StrictPlannedTest {
                 .getBytes(StandardCharsets.UTF_8));
     }
 
-    private static Document page(Document cda) {
+    static Document page(Document cda) {
         return Jsoup.parse(
                 CdaStylesheets.renderStrict(cda.outerHtml().getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS)
                         .html());
@@ -104,64 +105,68 @@ class StrictPlannedTest {
      * Every operation, examination and analysis of every sample at once, each with a name of its own. Each name that the
      * page has is followed by the word at least once, no other name is, and nothing else on the page changes.
      */
+    static Set<String> faults(String how, String word, Predicate<Element> which, Set<String> entries) throws Exception {
+        var faults = new ConcurrentSkipListSet<String>();
+        samples().parallelStream().forEach(sample -> {
+            try {
+                var done = parsed(sample.cda());
+                var all = examinations(done).stream().filter(which).toList();
+                if (all.isEmpty()) return;
+                int number = 0;
+                for (Element e : all) {
+                    String name = "Zq" + ++number + "qZ";
+                    Element code = e.selectFirst("> code");
+                    name(code, name);
+                    if (code != null) code.select("> translation").forEach(t -> name(t, name + "t"));
+                    name(e.selectFirst("> methodCode"), name + "m");
+                }
+                var planned = parsed(done.outerHtml().getBytes(StandardCharsets.UTF_8));
+                examinations(planned).stream().filter(which).forEach(e -> {
+                    if (how.equals("INT")) e.attr("moodCode", how);
+                    else status(e, how);
+                });
+                var before = parts(done);
+                var after = parts(planned);
+                String page = String.join("\n", before), marked = String.join("\n", after);
+                String at = sample.entry() + " " + sample.name() + " " + how + ": ";
+                // These pages have words of their own beside a name: the text of the work, how often, without
+                // success.
+                boolean own = sample.entry().matches(".*/(hamba.*|elustamine)\\.xsl");
+                for (int i = 1; i <= number; i++) {
+                    if (!page.matches("(?s).*Zq" + i + "qZ.*")) continue;
+                    entries.add(sample.entry());
+                    if (!Pattern.compile("Zq" + i + "qZ[tm]?"
+                                    + (own ? "\\b[^\n]*[( ]" + word : Pattern.quote(" (" + word + ")")))
+                            .matcher(marked)
+                            .find())
+                        faults.add(
+                                at + "no word after " + all.get(i - 1).normalName() + " in " + section(all.get(i - 1)));
+                    if (!own
+                            && Pattern.compile("Zq" + i + "qZ(?![tm\\d]|" + Pattern.quote(" (" + word + ")") + ")")
+                                    .matcher(marked)
+                                    .find()) faults.add(at + "a name without the word, " + section(all.get(i - 1)));
+                }
+                if (Pattern.compile("Zq\\d+qZ[^Z;\n]*" + word + "[^Z;\n]*" + word)
+                        .matcher(marked)
+                        .find()) faults.add(at + "the word twice");
+                var rest = new ArrayList<>(before);
+                after.forEach(
+                        part -> rest.remove(part.replace(" (" + word + ")", "").replace(", " + word + ")", ")")));
+                // Of what was stopped the page of a resuscitation has the word at the end of the item, after the facts.
+                if (!rest.isEmpty() && !(own && how.equals("aborted"))) faults.add(at + "gone " + rest);
+                if (!sample.entry().endsWith("main.xsl") && !own && before.size() != after.size())
+                    faults.add(at + "more parts");
+            } catch (Exception ex) {
+                faults.add(sample.entry() + " " + sample.name() + " " + ex);
+            }
+        });
+        return faults;
+    }
+
     @Test
     void onEveryPageAPlannedExaminationHasTheWordAfterItsName() throws Exception {
-        var faults = new ConcurrentSkipListSet<String>();
         var entries = new ConcurrentSkipListSet<String>();
-        for (String how : List.of("INT", "new"))
-            samples().parallelStream().forEach(sample -> {
-                try {
-                    var done = parsed(sample.cda());
-                    var all = examinations(done);
-                    if (all.isEmpty()) return;
-                    int number = 0;
-                    for (Element e : all) {
-                        String name = "Zq" + ++number + "qZ";
-                        Element code = e.selectFirst("> code");
-                        name(code, name);
-                        if (code != null) code.select("> translation").forEach(t -> name(t, name + "t"));
-                        name(e.selectFirst("> methodCode"), name + "m");
-                    }
-                    var planned = parsed(done.outerHtml().getBytes(StandardCharsets.UTF_8));
-                    examinations(planned).forEach(e -> {
-                        if (how.equals("INT")) e.attr("moodCode", how);
-                        else status(e, how);
-                    });
-                    var before = parts(done);
-                    var after = parts(planned);
-                    String page = String.join("\n", before), marked = String.join("\n", after);
-                    String at = sample.entry() + " " + sample.name() + " " + how + ": ";
-                    // These pages have words of their own beside a name: the text of the work, how often, without
-                    // success.
-                    boolean own = sample.entry().matches(".*/(hamba.*|elustamine)\\.xsl");
-                    for (int i = 1; i <= number; i++) {
-                        if (!page.matches("(?s).*Zq" + i + "qZ.*")) continue;
-                        entries.add(sample.entry());
-                        if (!Pattern.compile("Zq" + i + "qZ[tm]?"
-                                        + (own ? "\\b[^\n]*[( ]planeeritud\\)" : Pattern.quote(WORD)))
-                                .matcher(marked)
-                                .find())
-                            faults.add(at + "no word after " + all.get(i - 1).normalName() + " in "
-                                    + section(all.get(i - 1)));
-                        if (!own
-                                && Pattern.compile("Zq" + i + "qZ(?![tm\\d]|" + Pattern.quote(WORD) + ")")
-                                        .matcher(marked)
-                                        .find()) faults.add(at + "a name without the word, " + section(all.get(i - 1)));
-                    }
-                    if (Pattern.compile("Zq\\d+qZ[^Z;\n]*planeeritud[^Z;\n]*planeeritud")
-                            .matcher(marked)
-                            .find()) faults.add(at + "the word twice");
-                    var rest = new ArrayList<>(before);
-                    after.forEach(part -> rest.remove(part.replace(WORD, "").replace(", planeeritud)", ")")));
-                    if (!rest.isEmpty()) faults.add(at + "gone " + rest);
-                    if (!sample.entry().endsWith("main.xsl")
-                            && !sample.entry().endsWith("elustamine.xsl")
-                            && before.size() != after.size()) faults.add(at + "more parts");
-                } catch (Exception ex) {
-                    faults.add(sample.entry() + " " + sample.name() + " " + ex);
-                }
-            });
-        assertEquals(Set.of(), faults);
+        for (String how : List.of("INT", "new")) assertEquals(Set.of(), faults(how, "planeeritud", e -> true, entries));
         // Every version of every page but these four, whose documents have no operation, examination or analysis.
         var left = new TreeSet<String>();
         samples().forEach(sample -> left.add(sample.entry()));
@@ -250,7 +255,7 @@ class StrictPlannedTest {
         throw new AssertionError(name);
     }
 
-    private static Document sample(String entry, String section) throws Exception {
+    static Document sample(String entry, String section) throws Exception {
         for (var sample : samples())
             if (sample.entry().equals(entry)) {
                 var cda = parsed(sample.cda());
@@ -263,13 +268,13 @@ class StrictPlannedTest {
         return examinationsOf(cda, section).stream().findFirst().orElse(null);
     }
 
-    private static List<Element> examinationsOf(Document cda, String section) {
+    static List<Element> examinationsOf(Document cda, String section) {
         return cda.select("section:has(> code[code=" + section + "]) > entry > *").stream()
                 .filter(StrictPlannedTest::holds)
                 .toList();
     }
 
-    private static String surgery(String entry, Consumer<Element> change) throws Exception {
+    static String surgery(String entry, Consumer<Element> change) throws Exception {
         var cda = sample(entry, "SUR");
         Element surgery = first(cda, "SUR");
         surgery.selectFirst("> code")
