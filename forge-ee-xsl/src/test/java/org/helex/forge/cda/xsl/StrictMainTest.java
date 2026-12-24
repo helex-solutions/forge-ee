@@ -921,6 +921,63 @@ class StrictMainTest {
         }
     }
 
+    /**
+     * One country by its code alone and one by its name alone may be the same, and nobody can tell. Both are named, and a
+     * country with a code and another name keeps its consent, as on the certificates.
+     */
+    @Test
+    void anUnclearDecisionNamesItsCountryAndLeavesTheOthers() throws Exception {
+        String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
+        String code = "<code code=\"AT\"/>",
+                name = "<code displayName=\"Austria\"/>",
+                both = "<code code=\"AT\" displayName=\"Austria\"/>";
+        String others = decision("64292-6", "<code code=\"FR\" displayName=\"Prantsusmaa\"/>", "false", dates)
+                + decision("64292-6", "<code code=\"IT\" displayName=\"Itaalia\"/>", "false", dates);
+        for (String entry : List.of("4.0/main.xsl", "5.1/main.xsl", "6.0/main.xsl")) {
+            for (String[] pair : new String[][] {
+                {code, name, "AT", "Austria"},
+                {name, code, "Austria", "AT"},
+                {code, both, "AT", "Austria"},
+                {both, name.replace("Austria", " AUSTRIA\u00a0"), "Austria", "AUSTRIA"},
+                {both, code.replace("AT", " at "), "Austria", "at"}
+            })
+                for (boolean first : new boolean[] {true, false}) {
+                    String consent = decision("64292-6", pair[0], "false", dates),
+                            refusal = decision("64292-6", pair[1], "true", dates);
+                    Page page = render(
+                            entry,
+                            changed(
+                                    CONSENT,
+                                    "(?s)<entry .*</entry>",
+                                    first ? consent + others + refusal : refusal + others + consent));
+                    String where = entry + " " + pair[0] + pair[1] + page.page() + page.rest();
+                    var lines = List.of("Riik: " + pair[2] + " " + WORDS, "Riik: " + pair[3] + " " + WORDS);
+                    assertEquals(first ? lines : List.of(lines.get(1), lines.get(0)), said(page), where);
+                    for (String country : List.of("Prantsusmaa", "Itaalia"))
+                        assertTrue(page.page().contains("Riik: " + country + " Kehtivuse algus"), where);
+                    // The text of the document, after the page, has them as it did.
+                    assertFalse(page.page().matches("(?is).*Riik: (Austria|AT)?\\s*Kehtivuse.*"), where);
+                }
+            // A country without a name or a code: nobody can tell for which country the refusal is.
+            Page page = render(
+                    entry,
+                    changed(
+                            CONSENT,
+                            "(?s)<entry .*</entry>",
+                            others + decision("64292-6", "<code nullFlavor=\"UNK\"/>", "true", dates)));
+            assertEquals(
+                    List.of("Riik: Prantsusmaa " + WORDS, "Riik: Itaalia " + WORDS, "Otsus: " + WORDS),
+                    said(page),
+                    entry);
+        }
+    }
+
+    private static List<String> said(Page page) {
+        return page.html().select("td:not(:has(td)), li").eachText().stream()
+                .filter(text -> text.matches("(?s)(Riik|Otsus): .*\\Q" + WORDS + "\\E"))
+                .toList();
+    }
+
     private static List<String> withdrawn(String code, String party, String more) {
         return Stream.of("cancelled", "nullified", "obsolete", "\u00a0Cancelled ")
                 .map(status -> decision(code, party, "true", "<statusCode code=\"" + status + "\"/>" + more))

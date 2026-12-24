@@ -337,7 +337,8 @@
   </xsl:function>
   <!--
     Whether two entries decide on one matter: for the same country or institution, or by the same act when one of them names none.
-    When they do not agree, nobody can tell which of them holds. An act without a code may be on anything.
+    When they do not agree, nobody can tell which of them holds. An act without a code may be on anything. Of two countries
+    one of which has its code alone and the other its name alone nobody can tell either, as on the certificates.
   -->
   <xsl:function name="fm:same-matter" as="xs:boolean">
     <xsl:param name="a" as="element()"/>
@@ -346,11 +347,19 @@
     <xsl:variable name="code-b" select="$b/ns:act/ns:code/@code/normalize-space(.)"/>
     <xsl:variable name="for-a" select="fm:parties($a)"/>
     <xsl:variable name="for-b" select="fm:parties($b)"/>
-    <xsl:sequence select="if (exists($for-a) and exists($for-b)) then $for-a = $for-b else $code-a = $code-b or empty($code-a) or empty($code-b)"/>
+    <xsl:variable name="named-a" select="fm:party-names($a)"/>
+    <xsl:variable name="named-b" select="fm:party-names($b)"/>
+    <xsl:sequence select="if (exists(($for-a, $named-a)) and exists(($for-b, $named-b))) then $for-a = $for-b or $named-a = $named-b
+            or empty(($for-a, $named-b)) or empty(($for-b, $named-a)) else $code-a = $code-b or empty($code-a) or empty($code-b)"/>
   </xsl:function>
   <xsl:function name="fm:parties" as="xs:string*">
     <xsl:param name="entry" as="element()"/>
     <xsl:sequence select="$entry//ns:participantRole/(ns:code/@code | ns:id/@extension)/upper-case(normalize-space(.))[. != '']"/>
+  </xsl:function>
+  <!-- A name as a reader sees it: capitals, kinds of space and marks that do not show make no other name. -->
+  <xsl:function name="fm:party-names" as="xs:string*">
+    <xsl:param name="entry" as="element()"/>
+    <xsl:sequence select="$entry//ns:participantRole/ns:code/@displayName/lower-case(normalize-space(replace(normalize-unicode(., 'NFKC'), '\p{Cf}', '')))[. != '']"/>
   </xsl:function>
   <!-- What an entry says itself. -->
   <xsl:function name="fm:own-decision" as="xs:string">
@@ -399,9 +408,10 @@
     <xsl:variable name="written" select="substring(root($act)/ns:ClinicalDocument/ns:effectiveTime/(@value, ns:low/@value)[1], 1, 8)"/>
     <xsl:sequence select="if ($end = '') then '' else (if (substring($end, 1, 8) lt $written) then ' (kehtis kuni ' else ' (kehtiv kuni ') || fm:time($end) || ')'"/>
   </xsl:function>
+  <!-- A country without a name has its code, as on the certificates. -->
   <xsl:function name="fm:countries" as="xs:string">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="string-join(($e//ns:participantRole/ns:code/@displayName)[normalize-space(.)] ! normalize-space(.), ', ')"/>
+    <xsl:sequence select="string-join($e//ns:participantRole/ns:code/(@displayName, @code)[normalize-space(.)][1] ! normalize-space(.), ', ')"/>
   </xsl:function>
 
   <!--
