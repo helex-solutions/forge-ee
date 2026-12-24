@@ -51,6 +51,29 @@ class StrictModuleTest {
     /** Modules of functions or a parameter alone: they replace no template, and nothing calls them but the renderer's own places. */
     private static final java.util.Set<String> FUNCTIONS = java.util.Set.of("units.xsl", "status.xsl", "nonce.xsl");
 
+    /** The words for a status have one table; what the renderer writes itself and what the policy says are the same. */
+    @Test
+    void theWordsForAStatusAreTheSameEverywhere() throws Exception {
+        String table = new String(
+                CdaStylesheets.class.getResourceAsStream("strict/status.xsl").readAllBytes(), StandardCharsets.UTF_8);
+        String policy = Files.readString(
+                Path.of(System.getProperty("forge.cda.reference")).resolveSibling("HTML-POLICY.md"));
+        var row = Pattern.compile("'([^']+)': map\\{\\s*'ENG': '([^']+)',\\s*'RUS': '([^']+)'\\}")
+                .matcher(table);
+        int rows = 0;
+        for (; row.find(); rows++) {
+            assertTrue(
+                    policy.contains("| `" + row.group(1) + "` | `" + row.group(2) + "` | `" + row.group(3) + "` |"),
+                    row.group());
+            if (row.group(1).equals(StrictParts.Words.EST.stopped)) {
+                assertEquals(StrictParts.Words.ENG.stopped, row.group(2));
+                assertEquals(StrictParts.Words.RUS.stopped, row.group(3));
+            }
+        }
+        assertEquals(table.split("'RUS':", -1).length - 1, rows);
+        assertTrue(table.contains("'" + StrictParts.Words.EST.stopped + "': map{"));
+    }
+
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");
     private static final Pattern REFUSAL =
             Pattern.compile("error\\(QName\\('urn:forge-strict', 'forge:UNSAFE_FIDELITY'\\), '[^']+'\\)");
@@ -96,7 +119,9 @@ class StrictModuleTest {
     private static void onlyFunctions(Path file) throws Exception {
         var module = org.jsoup.Jsoup.parse(Files.readString(file), "", org.jsoup.parser.Parser.xmlParser());
         for (var e : module.firstElementChild().children())
-            assertTrue(e.normalName().matches("xsl:(function|variable|param)"), file + " " + e.normalName());
+            assertTrue(
+                    e.normalName().matches("xsl:(function|variable|param)") || e.is("[href=status.xsl]"),
+                    file + " " + e.normalName());
         // A small copy of the document that a function reads itself is no element of a page.
         for (var e : module.getAllElements())
             if (e != module

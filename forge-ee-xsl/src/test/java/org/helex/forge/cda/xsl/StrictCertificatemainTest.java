@@ -1750,6 +1750,21 @@ class StrictCertificatemainTest {
                 assertEquals(1, count(page, AS_WRITTEN + " Annan nõusoleku"), page);
             }
         }
+        // The line above the text follows the document, as the words do.
+        String withheld =
+                xml.replace(consent, consent + consent.replaceFirst("<entry\\b", "<entry negationInd=\"true\""));
+        for (String[] one : new String[][] {
+            {"ENG", "[cannot be processed] The text is shown as it is in the document. "},
+            {"RUS", "[не может быть обработано] Текст показан так, как он записан в документе. "}
+        }) {
+            String page = strict(replaced(
+                            withheld.getBytes(StandardCharsets.UTF_8),
+                            "(<languageCode code=)\"[^\"]*\"",
+                            "$1\"" + one[0] + "\""))
+                    .body()
+                    .text();
+            assertTrue(page.contains(one[1]) && !page.contains(AS_WRITTEN), page);
+        }
         // One names the country by its code and the other by its name: nobody can say that they are not the same.
         var place = java.util.regex.Pattern.compile("(?s)(<participantRole\\b.*?<code )[^>]*?/>")
                 .matcher(consent);

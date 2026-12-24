@@ -326,6 +326,11 @@ public final class CdaStylesheets {
                 input.denied().unanswered(entry),
                 verdicts,
                 stopped,
+                // The general page still looks for the Estonian word.
+                (entry.modules().stream().anyMatch(m -> m.startsWith("strict/controls-main"))
+                                ? StrictParts.Words.EST
+                                : StrictParts.Words.of(input.language()))
+                        .stopped,
                 denied.isEmpty() ? Set.of() : StrictDenied.literals(entry),
                 input.lost(),
                 signs);

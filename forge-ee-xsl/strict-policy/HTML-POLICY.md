@@ -151,6 +151,21 @@ This is deliberately conservative; it may remove presentation or semantics and m
 20. **A part that cannot be shown gives way, not the document** (decided 2026-12-22).
     - A reader needs the rest of a document even when one part of it cannot be shown faithfully. So where a rule of this policy says that something "fails `UNSAFE_FIDELITY`", and it has a place in the body of the page, the *unprocessable words* stand in the place of the smallest part that holds the whole problem. Unsafe or uncertain output still fails closed, for that part.
     - The words are `[ei saa töödelda]`, `[cannot be processed]` or `[не может быть обработано]`: Russian for the `languageCode` `RUS`, English for `ENG`, Estonian for any other and for none. Above the page's own text stands one line, however many parts there are: `Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].`, `Parts of this document could not be processed. They are marked [cannot be processed].` or `Часть этого документа не удалось обработать. Такие места отмечены текстом [не может быть обработано].` A page without a replaced part has no such line.
+    - What a page says of an entry that is no finished fact follows the language of the document in the same way. `strict/status.xsl` is the one place for these words. The English and Russian forms are proposed until a native reader has seen them:
+
+      | Estonian | English | Russian |
+      |---|---|---|
+      | `tühistatud` | `cancelled` | `отменено` |
+      | `katkestatud` | `stopped` | `прервано` |
+      | `peatatud` | `suspended` | `приостановлено` |
+      | `planeeritud` | `planned` | `запланировано` |
+      | `tellitud` | `ordered` | `заказано` |
+      | `veel üks tulemus, katkestatud` | `another result, stopped` | `ещё один результат, прервано` |
+      | `Tekst on esitatud nii, nagu see on dokumendis.` | `The text is shown as it is in the document.` | `Текст показан так, как он записан в документе.` |
+      | `Selles jaotises on katkestatud analüüs.` | `This section has a stopped analysis.` | `В этом разделе есть прерванный анализ.` |
+      | `Selles jaotises on eitatud või tühistatud kanne.` | `This section has a denied or cancelled entry.` | `В этом разделе есть отрицаемая или отменённая запись.` |
+
+      The laboratory tables and the declarations use the forms. The general page, the dental pages and the ambulance card still have the Estonian words.
     - Nothing of a replaced part is in the output: no text, no element, no attribute but the valid `rowspan` and `colspan` of a cell, which keep the other cells under their headings. An abnormal mark goes with its value.
     - **The smallest part** is a cell, a list item, a paragraph, a heading or a preformatted text, never less: half a sentence can say the opposite of the whole one. A problem in an inline element therefore takes the part round it. A cell that holds a table, list, paragraph, heading or preformatted text belongs to the layout and is not such a part. There, and in a text outside all of these, the part is the text between two blocks. A denied statement (rule 32) takes less where a cell, an item, a paragraph or such a text has several lines: only its own lines, those between two `br`, when another line holds something else.
     - **A larger part** gives way when the problem is larger: a table for a span no cell can have, for anything wrong with its structure and for text beside its cells; a table or a list for an attribute on it; a row for a problem of its own, unless one of its cells reaches into the next row, then the table. A control that is not certain gives way alone, beside its label.

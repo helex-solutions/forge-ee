@@ -910,7 +910,7 @@
             </xsl:if>
             <!-- The text can still name the country and the dates of a consent that has the words (provisional, for the clinical owner). -->
             <xsl:if test="$whole and exists($marked) and ends-with(forge:type(.), '.270') and normalize-space(string-join(urn:text))">
-              <tr><td>Tekst on esitatud nii, nagu see on dokumendis.</td></tr>
+              <tr><td><xsl:value-of select="fs:word('Tekst on esitatud nii, nagu see on dokumendis.', .)"/></td></tr>
             </xsl:if>
             <tr>
               <td>

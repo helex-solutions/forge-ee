@@ -18,9 +18,12 @@
     xmlns:urn="urn:hl7-org:v3"
     xmlns:fu="urn:forge-strict:units"
     xmlns:verdict="urn:forge-strict"
+    xmlns:fs="urn:forge-strict:status"
     xmlns:ext="urn:hl7-EE-DL-Ext:v1"
     xmlns:map="http://www.w3.org/2005/xpath-functions/map"
     exclude-result-prefixes="#all">
+
+  <xsl:import href="status.xsl"/>
 
   <!--
     What stands after a result that is not compared with its reference, because their units differ (decided by the
@@ -50,10 +53,10 @@
       'ENG': 'date [not recorded]; the table shows the date of the document.',
       'RUS': 'дата [не указана]; в таблице стоит дата документа.'}"/>
 
-  <!-- What stands in place of a stopped result, as in the newer tables. -->
+  <!-- What stands in place of a stopped result, as in the newer tables; fs:word gives it in the language of the document. -->
   <xsl:variable name="fu:STOPPED" as="xs:string" select="'katkestatud'"/>
   <!-- The same for a result beside a finished one of that name. Proposed for the clinical owner's approval. -->
-  <xsl:variable name="fu:ANOTHER" as="xs:string" select="'veel üks tulemus, ' || $fu:STOPPED"/>
+  <xsl:variable name="fu:ANOTHER" as="xs:string" select="'veel üks tulemus, katkestatud'"/>
 
   <!-- ===== What the page shows ===== -->
 
@@ -267,7 +270,7 @@
   -->
   <xsl:function name="fu:says-stopped" as="xs:boolean">
     <xsl:param name="result" as="element()*"/>
-    <xsl:sequence select="$result/urn:value ! fu:trim(.) = $fu:STOPPED"/>
+    <xsl:sequence select="$result/urn:value ! (fu:trim(.) = fs:word($fu:STOPPED, .)) = true()"/>
   </xsl:function>
 
   <!--
@@ -280,7 +283,7 @@
     <xsl:sequence select="distinct-values($sections/urn:entry//(urn:procedure | urn:observation)[fu:stopped(.)][not(fu:no-fact(.))]
         [not(fu:says-stopped((if (self::urn:procedure) then urn:entryRelationship/urn:observation[urn:code/@code = 'ANA'][empty(fu:sample-name(.))] else .)
           /(. | urn:entryRelationship/urn:observation) except $lost))]
-        ! (fu:title(.) || (if (fu:beside-finished(., $sections)) then $fu:ANOTHER else $fu:STOPPED)))"/>
+        ! (fu:title(.) || fs:word(if (fu:beside-finished(., $sections)) then $fu:ANOTHER else $fu:STOPPED, .)))"/>
   </xsl:function>
 
   <!--

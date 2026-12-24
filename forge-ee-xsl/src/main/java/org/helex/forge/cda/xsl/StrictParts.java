@@ -52,25 +52,31 @@ final class StrictParts {
     enum Words {
         EST(
                 "[ei saa töödelda]",
-                "Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda]."),
+                "Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].",
+                "katkestatud"),
         ENG(
                 "[cannot be processed]",
-                "Parts of this document could not be processed. They are marked [cannot be processed]."),
+                "Parts of this document could not be processed. They are marked [cannot be processed].",
+                "stopped"),
         RUS(
                 "[не может быть обработано]",
-                "Часть этого документа не удалось обработать. Такие места отмечены текстом [не может быть обработано].");
+                "Часть этого документа не удалось обработать. Такие места отмечены текстом [не может быть обработано].",
+                "прервано");
 
         final String part;
         final String topLine;
+        /** What stands in place of a stopped result; {@code strict/status.xsl} has the same word. */
+        final String stopped;
 
-        Words(String part, String topLine) {
+        Words(String part, String topLine, String stopped) {
             this.part = part;
             this.topLine = topLine;
+            this.stopped = stopped;
         }
 
         /** Russian for {@code RUS}, English for {@code ENG}, in upper or lower case; Estonian for all else. */
         static Words of(String languageCode) {
-            String code = languageCode == null ? "" : StrictHtmlReconstructor.asciiLower(languageCode);
+            String code = languageCode == null ? "" : StrictHtmlReconstructor.asciiLower(languageCode.strip());
             return code.equals("rus") ? RUS : code.equals("eng") ? ENG : EST;
         }
     }

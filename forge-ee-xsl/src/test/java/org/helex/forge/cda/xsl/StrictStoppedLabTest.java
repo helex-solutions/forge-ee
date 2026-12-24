@@ -239,6 +239,63 @@ class StrictStoppedLabTest {
             }
     }
 
+    /** The words for a status follow the document, also where the renderer writes them; its general page has none yet. */
+    @Test
+    void theWordsFollowTheLanguageOfTheDocument() throws Exception {
+        var documents = StrictAttributeResultsTest.laboratories();
+        String finished = observation(ANA, number(88351));
+        String shapes = SHAPES
+                + analysis("Iboth", observation(of("Ione"), finished + observation(ANA, STOP)))
+                + analysis("Jay", STOP.replace("aborted", "nullified") + finished)
+                + analysis("Kay", STOP.replace("aborted", "active") + observation(ANA, ""));
+        String plain = shapes.replaceAll("<statusCode[^>]*>", "");
+        var forms = java.util.Map.of(
+                "ENG", List.of("stopped", "another result, stopped", "cancelled", "ordered"),
+                " eng ", List.of("stopped", "another result, stopped", "cancelled", "ordered"),
+                "RUS", List.of("прервано", "ещё один результат, прервано", "отменено", "заказано"),
+                "FIN", List.of(WORD, "veel üks tulemus, " + WORD, "tühistatud", "tellitud"));
+        var faults = new ConcurrentSkipListSet<String>();
+        var seen = new ConcurrentSkipListSet<String>();
+        documents.entrySet().parallelStream().forEach(one -> {
+            String entry = one.getKey();
+            if (entry.endsWith("/main.xsl")) return;
+            for (int version : new int[] {2, 5}) {
+                var expected = said(one.getValue(), "EST", shapes, plain, entry, version, forms.get("FIN"));
+                for (int i = 0; i < 4; i++)
+                    if (expected.get(i) > 0) seen.add(forms.get("FIN").get(i));
+                forms.forEach((language, words) -> {
+                    var said = said(one.getValue(), language, shapes, plain, entry, version, words);
+                    if (!said.equals(expected)) faults.add(entry + version + language + said + expected);
+                    if (language.equals("FIN")) return;
+                    said = said(one.getValue(), language, shapes, plain, entry, version, forms.get("FIN"));
+                    if (!said.equals(List.of(0, 0, 0, 0))) faults.add(entry + version + language + " Estonian " + said);
+                });
+            }
+        });
+        assertEquals("", String.join("\n", faults));
+        assertEquals(4, seen.size(), seen + "");
+    }
+
+    /** How often a page has each of these words more than it has without the statuses. */
+    private static List<Integer> said(
+            Document document,
+            String language,
+            String shapes,
+            String plain,
+            String entry,
+            int version,
+            List<String> words) {
+        var copy = document.clone();
+        copy.select("ClinicalDocument > languageCode").remove();
+        copy.selectFirst("ClinicalDocument > effectiveTime")
+                .after("<languageCode code=\"" + language + "\"></languageCode>");
+        String with = page(copy, shapes, entry, version).body().text();
+        String without = page(copy, plain, entry, version).body().text();
+        return words.stream()
+                .map(word -> with.split(word, -1).length - without.split(word, -1).length)
+                .toList();
+    }
+
     /** One entry for each way in which the older tables compare. */
     private static final List<String> TABLES =
             List.of("4.0/epikriis.xsl", "5.2/epikriis.xsl", "5.2/vastusSaatekirjale.xsl", "7.0/ambulatoorne.xsl");

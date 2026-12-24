@@ -55,6 +55,7 @@
     xmlns:urn="urn:hl7-org:v3"
     xmlns:fl="urn:forge-strict:labs"
     xmlns:fu="urn:forge-strict:units"
+    xmlns:fs="urn:forge-strict:status"
     xmlns:forge="urn:forge-strict"
     xmlns:map="http://www.w3.org/2005/xpath-functions/map"
     xmlns:array="http://www.w3.org/2005/xpath-functions/array"
@@ -92,7 +93,7 @@
   <xsl:variable name="fl:remark-columns" as="xs:integer" select="if ($fl:time-column) then 4 else 3"/>
   <xsl:variable name="fl:NBSP" as="xs:string" select="'&#xA0;'"/>
   <xsl:variable name="fl:STATUS" as="map(xs:string, xs:string)"
-      select="map{'aborted': 'katkestatud', 'active': 'tellitud', 'nullified': 'tühistatud'}"/>
+      select="map{'aborted': fs:word('katkestatud', /), 'active': fs:word('tellitud', /), 'nullified': fs:word('tühistatud', /)}"/>
   <!-- JavaScript's StrWhiteSpaceChar: TAB SP NBSP ZWNBSP, Zs, and the line terminators (VT and FF cannot occur in XML). -->
   <xsl:variable name="fl:JSWS" as="xs:string"
       select="concat('[', codepoints-to-string((9, 10, 13, 32, 160, 5760, 8192 to 8202, 8232, 8233, 8239, 8287, 12288, 65279)), ']')"/>
