@@ -1031,8 +1031,7 @@ class StrictMainTest {
                 Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", consents + other));
                 assertTrue(page.page().contains("Riik: Itaalia Kehtivuse algus"), entry + " " + other + page.page());
             }
-            // A consent that is only prepared does not make the name known: its code is that of a consent under another
-            // name.
+            // A consent that is only prepared says which code the name has: that of a consent under another name.
             String prepared = decision(
                     "64292-6",
                     "<code code=\"FR\" displayName=\"France\"/>",
@@ -1041,7 +1040,8 @@ class StrictMainTest {
             Page open =
                     render(entry, changed(CONSENT, "(?s)<entry .*</entry>", consents + prepared + refusals.getLast()));
             assertTrue(said(open).contains("Riik: Prantsusmaa " + WORDS), entry + open.page());
-            assertFalse(open.page().contains("Kehtivuse algus"), entry + open.page());
+            assertTrue(open.page().contains("Riik: Itaalia Kehtivuse algus"), entry + open.page());
+            assertFalse(open.page().contains("Riik: Prantsusmaa Kehtivuse"), entry + open.page());
             // A consent for it is no refusal.
             Page page = render(
                     entry,
@@ -1051,6 +1051,97 @@ class StrictMainTest {
                             consents + decision("64292-6", "<code displayName=\"France\"/>", "false", dates)));
             assertEquals(List.of(), said(page), entry);
         }
+    }
+
+    /**
+     * Which consents a refusal takes back when the entries name one country by several names or codes. Each entry is its decision,
+     * code and name; then the names of the consents that have the words, and of those that keep their dates.
+     */
+    static final List<List<String>> REFUSED_COUNTRIES = List.of(
+            // Another entry says which code the refused name has, whatever its own status.
+            List.of("yes FR Prantsusmaa, yes AT Austria, yes FR France, no - France", "Prantsusmaa France", "Austria"),
+            List.of("yes FR Prantsusmaa, yes AT Austria, new FR France, no - France", "Prantsusmaa", "Austria"),
+            List.of("yes FR Prantsusmaa, yes AT Austria, cancelled FR France, no - France", "Prantsusmaa", "Austria"),
+            List.of("yes AT Austria, new FR France, no - France", "", "Austria"),
+            // Two codes for one name: it may be either.
+            List.of(
+                    "yes FR Prantsusmaa, yes XF Gallia, yes AT Austria, new FR France, new XF France, no - France",
+                    "Prantsusmaa Gallia",
+                    "Austria"),
+            // The other way round: the refusal has a code, and its name has another one elsewhere.
+            List.of("yes XF Gallia, yes AT Austria, new XF France, no FR France", "Gallia", "Austria"),
+            // The code of the refusal has a second name, and that name has a second code.
+            List.of(
+                    "yes XF Gallia, yes AT Austria, new FR Prantsusmaa, new XF Prantsusmaa, no FR -",
+                    "Gallia",
+                    "Austria"),
+            // A consent in words alone: nobody says which code it has, or another entry does.
+            List.of("yes - Prantsusmaa, yes AT Austria, new FR France, no - France", "Prantsusmaa", "Austria"),
+            List.of("yes - Itaalia, new IT Itaalia, yes AT Austria, new FR France, no - France", "", "Itaalia Austria"),
+            // No entry has a code for the refused name, so it may be that of any consent under another name.
+            List.of("yes FR Prantsusmaa, yes AT Austria, new - France, no - France", "Prantsusmaa Austria", ""),
+            // Unless a valid consent has it, which is then the refused one.
+            List.of("yes AT Austria, yes - Gallia, yes - France, no - France", "France Gallia", "Austria"),
+            // Whoever withdrew the refusal has none.
+            List.of(
+                    "yes FR Prantsusmaa, yes AT Austria, yes FR France, gone - France",
+                    "",
+                    "Prantsusmaa Austria France"));
+
+    static void refusedCountries(
+            String where,
+            java.util.function.Function<String, String> page,
+            java.util.function.BinaryOperator<String> entry) {
+        for (List<String> shape : REFUSED_COUNTRIES) {
+            var entries = new java.util.ArrayList<String>();
+            for (String one : shape.getFirst().split(", ")) {
+                String[] said = one.split(" ");
+                String code = "<code"
+                        + (said[1].equals("-") ? "" : " code=\"" + said[1] + "\"")
+                        + (said[2].equals("-") ? "" : " displayName=\"" + said[2] + "\"") + "/>";
+                entries.add(entry.apply(said[0], code));
+            }
+            for (List<String> order : List.of(entries, entries.reversed())) {
+                String text = page.apply(String.join("", order));
+                for (String name : shape.get(1).split(" "))
+                    if (!name.isEmpty()) {
+                        assertTrue(text.contains("Riik: " + name + " " + WORDS), where + " " + shape + text);
+                        assertFalse(text.contains("Riik: " + name + " Kehtivuse"), where + " " + shape + text);
+                    }
+                for (String name : shape.get(2).split(" "))
+                    if (!name.isEmpty())
+                        assertTrue(text.contains("Riik: " + name + " Kehtivuse algus"), where + " " + shape + text);
+            }
+        }
+    }
+
+    static String statusOf(String decision) {
+        return switch (decision) {
+            case "new" -> "<statusCode code=\"new\"/>";
+            case "cancelled", "gone" -> "<statusCode code=\"cancelled\"/>";
+            default -> "<statusCode code=\"completed\"/>";
+        };
+    }
+
+    /** One country can have several names and codes in a document: a refusal takes back every consent that may be for it. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.1", "6.0"})
+    void aRefusalIsForItsCountryUnderAnyNameOrCode(String version) {
+        refusedCountries(
+                version,
+                entries -> {
+                    try {
+                        return render(version + "/main.xsl", changed(CONSENT, "(?s)<entry .*</entry>", entries))
+                                .page();
+                    } catch (Exception e) {
+                        throw new IllegalStateException(e);
+                    }
+                },
+                (decision, code) -> decision(
+                        "64292-6",
+                        code,
+                        List.of("no", "gone").contains(decision) ? "true" : "false",
+                        statusOf(decision) + "<effectiveTime><low value=\"20110322\"/></effectiveTime>"));
     }
 
     /** A character that does not show makes no other country of a code. */
