@@ -88,12 +88,16 @@ class StrictDeniedTextTest {
     }
 
     /** Every text of the document has a sign of its section, by which the page is asked what it has above the first one. */
-    @Test
-    void everyPageSaysItAboveEachTextThatItShows() throws Exception {
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void everyPageSaysItAboveEachTextThatItShows(boolean plain) throws Exception {
         var wrong = new ConcurrentSkipListSet<String>();
         Set<String> seen = new ConcurrentSkipListSet<>();
         pages().parallelStream().filter(p -> !saysItItself(p.entry())).forEach(sample -> {
             Document cda = read(sample);
+            // The words of a cell can stand in it alone.
+            if (plain)
+                cda.select("section > text th > *, section > text td > *").unwrap();
             int number = 0;
             for (Element section : cda.select("section:has(> entry)")) {
                 number++;
@@ -158,11 +162,18 @@ class StrictDeniedTextTest {
 
     /** The sentence would push the first cell of the table aside, so it stands above the table. */
     @ParameterizedTest
-    @ValueSource(strings = {"8.0/saatekiri.xsl", "9.0/saatekiri.xsl"})
-    void aTableOfTheTextStaysAsItIs(String entry) throws Exception {
+    @CsvSource({
+        "8.0/saatekiri.xsl, false",
+        "9.0/saatekiri.xsl, false",
+        "8.0/saatekiri.xsl, true",
+        "9.0/saatekiri.xsl, true"
+    })
+    void aTableOfTheTextStaysAsItIs(String entry, boolean plain) throws Exception {
         String name = entry.startsWith("9") ? "analuusile" : "ANALYSIS";
         Document cda = cda(entry, name);
         String table = "table:has(th:contains(Analüüsi nimetus))";
+        // The words of a cell can stand in it alone.
+        if (plain) cda.select("text th > *, text td > *").unwrap();
         Element before = page(cda).select(table).last();
         deny(section(cda, "ANA"));
         Document page = page(cda);
@@ -196,19 +207,24 @@ class StrictDeniedTextTest {
         for (Element line : page.select("li")) assertTrue(line.hasText(), page.text());
     }
 
-    /** What the page answers itself is not withheld: the patient does not snore. */
-    @Test
-    void anAnswerThatThePageGivesIsNoDenial() throws Exception {
+    /** What the page answers itself is not withheld: the patient does not snore, or nobody recorded whether. */
+    @ParameterizedTest
+    @CsvSource({"negationInd, true", "nullFlavor, UNK"})
+    void anAnswerThatThePageGivesIsNoDenial(String mark, String value) throws Exception {
+        Set<String> seen = new ConcurrentSkipListSet<>();
         for (var sample : pages()) {
-            if (saysItItself(sample.entry())) continue;
+            if (saysItItself(sample.entry()) || seen.contains(sample.entry())) continue;
             Document cda = read(sample);
             List<Element> answers = cda.select("section:has(> code[code=OBJFIND]) observation:has(> code[code=SNOR])");
             if (answers.isEmpty()) continue;
-            answers.forEach(answer -> answer.attr("negationInd", "true"));
+            answers.forEach(answer -> answer.removeAttr("negationInd")
+                    .attr(mark, value)
+                    .select("> value")
+                    .remove());
             assertFalse(page(cda).text().contains(AS_WRITTEN), sample.entry());
-            return;
+            seen.add(sample.entry());
         }
-        fail("no sample has such an answer");
+        assertTrue(seen.containsAll(List.of("9.0/tsk_t.xsl", "9.0/ambulatoorne.xsl")), seen.toString());
     }
 
     /** The text of a section over others can tell what theirs do. */
