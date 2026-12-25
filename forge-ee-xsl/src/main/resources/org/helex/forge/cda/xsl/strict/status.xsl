@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  How the modules read the status of an entry, and what they say of it.
+  How the modules read the status of an entry, and what they say of it; and which country a refusal is for.
 
   The status: in any case of letters, and without the spaces and the
   invisible characters in it, a no-break space too. An entry can have several; each counts, so what one of them withdraws does not hold.
@@ -33,6 +33,39 @@
   <xsl:function name="fs:decided" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
     <xsl:sequence select="(every $status in fs:status($act) satisfies $status = ('completed', 'active')) and not(fs:unknown($act))"/>
+  </xsl:function>
+
+  <!--
+    Whether a consent to share data across the border may be for a country that is refused: France beside FR, Prantsusmaa. The
+    page has no list of countries, so the document must say it. All the entries that have a name or a code of the refused
+    country, whatever their status, say what other names and codes it has, and so on (fs:country). A refused country
+    without any code, under a name that no valid consent has ($valid), can be that of each consent; and a consent without
+    any code can be for each refused one.
+  -->
+  <xsl:function name="fs:may-be-refused" as="xs:boolean">
+    <xsl:param name="consent" as="element()*"/>
+    <xsl:param name="refusal" as="element()*"/>
+    <xsl:param name="valid" as="element()*"/>
+    <xsl:param name="all" as="element()*"/>
+    <xsl:sequence select="some $refused in $refusal[exists(fs:signs(.))] satisfies (
+        let $country := fs:country(fs:signs($refused), $all) return
+          not($country ! starts-with(., 'code ') = true() or $valid/fs:signs(.) = $country)
+          or (some $given in $consent[exists(fs:signs(.))] satisfies (
+            let $own := fs:country(fs:signs($given), $all) return $own = $country or not($own ! starts-with(., 'code ') = true()))))"/>
+  </xsl:function>
+  <xsl:function name="fs:country" as="xs:string*">
+    <xsl:param name="signs" as="xs:string*"/>
+    <xsl:param name="all" as="element()*"/>
+    <xsl:variable name="more" select="distinct-values(($signs, $all[fs:signs(.) = $signs]/fs:signs(.)))"/>
+    <xsl:sequence select="if (count($more) = count(distinct-values($signs))) then $more else fs:country($more, $all)"/>
+  </xsl:function>
+  <!-- The code and the name of a country as a reader sees them: capitals, kinds of space and marks that do not show make no other one. -->
+  <xsl:function name="fs:signs" as="xs:string*">
+    <xsl:param name="code" as="element()"/>
+    <xsl:for-each select="$code/(@code | @displayName)">
+      <xsl:variable name="text" select="lower-case(normalize-space(replace(normalize-unicode(., 'NFKC'), '\p{Cf}', '')))"/>
+      <xsl:sequence select="if ($text = '') then () else (if (name() = 'code') then 'code ' else 'name ') || $text"/>
+    </xsl:for-each>
   </xsl:function>
 
   <!--

@@ -1796,7 +1796,44 @@ class StrictCertificatemainTest {
         return acts.getBytes(StandardCharsets.UTF_8);
     }
 
-    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (rule 30). */
+    /** One country can have several names and codes in a document, as on the main page. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void aRefusalIsForItsCountryUnderAnyNameOrCode(String version) throws Exception {
+        String xml = new String(
+                replaced(
+                        sample(version, SHARING + "valisriigis-4.0"),
+                        "(?s)<list>.*</list>",
+                        "<list><item><content>Luban</content></item></list>"),
+                StandardCharsets.UTF_8);
+        var entry = java.util.regex.Pattern.compile("(?s)<entry\\b(?:(?!</entry>).)*Austria.*?</entry>")
+                .matcher(xml);
+        assertTrue(entry.find());
+        String consent = entry.group().replaceAll("<statusCode\\b[^>]*/>", "");
+        assertTrue(consent.contains("negationInd=\"false\"") && consent.contains("<effectiveTime"), consent);
+        StrictMainTest.refusedCountries(
+                version,
+                entries -> {
+                    String all = xml.replaceAll(
+                            "(?s)<entry\\b.*</entry>", java.util.regex.Matcher.quoteReplacement(entries));
+                    try {
+                        return page(all.getBytes(StandardCharsets.UTF_8));
+                    } catch (Exception e) {
+                        throw new IllegalStateException(e);
+                    }
+                },
+                (decision, code) -> consent.replaceFirst(
+                                "(?s)(<participantRole\\b[^>]*>.*?)<code\\b[^>]*displayName=\"Austria\"[^>]*/>",
+                                "$1" + code)
+                        .replaceFirst("<effectiveTime\\b", StrictMainTest.statusOf(decision) + "<effectiveTime")
+                        .replace(
+                                "negationInd=\"false\"",
+                                List.of("no", "gone").contains(decision)
+                                        ? "negationInd=\"true\""
+                                        : "negationInd=\"false\""));
+    }
+
+    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (log 110). */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
     void aRefusalForACountryThatNoConsentNamesLeavesNoConsent(String version) throws Exception {

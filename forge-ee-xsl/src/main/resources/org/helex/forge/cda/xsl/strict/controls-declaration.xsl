@@ -556,26 +556,10 @@
     <xsl:sequence select="$act/@negationInd = 'false' and (some $other in
         $act/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[forge:may-refuse(.)
             or forge:denied-entry(ancestor::urn:entry[1])][not(forge:gone(.))]
-        satisfies forge:one-place(forge:places($act), forge:places($other)) or forge:is-for-an-unknown-country($other) or forge:may-be-its-country($act, $other))"/>
-  </xsl:function>
-  <!-- Whether an act names a country only in words that no consent has: France beside FR, Prantsusmaa. Nobody can tell which
-       consent it means (HTML policy rule 30). -->
-  <xsl:function name="forge:is-for-an-unknown-country" as="xs:boolean">
-    <xsl:param name="act" as="element()"/>
-    <xsl:variable name="consents" select="$act/ancestor::urn:structuredBody//urn:act[@negationInd = 'false'][not(forge:void(.) or forge:denied-entry(ancestor::urn:entry[1]))]"/>
-    <xsl:sequence select="ends-with(forge:type($act), '.270')
-        and exists(forge:places($act)[name() = 'displayName'][not(../@code[forge:same(.) != ''])][not(forge:same(.) = $consents/forge:places(.)[name() = 'displayName']/forge:same(.))])"/>
-  </xsl:function>
-  <!-- Whether a consent names its country only in words, and the code of another act may be that of this country under another
-       name: France beside FR, Prantsusmaa (HTML policy rule 30). An act that has the same name with a code says which country it is. -->
-  <xsl:function name="forge:may-be-its-country" as="xs:boolean">
-    <xsl:param name="consent" as="element()"/>
-    <xsl:param name="other" as="element()"/>
-    <xsl:variable name="places" select="forge:places($other)"/>
-    <xsl:variable name="codes" select="$places[name() = 'code']/forge:same(.)"/>
-    <xsl:sequence select="ends-with(forge:type($consent), '.270') and exists($codes)
-        and (some $name in forge:places($consent)[name() = 'displayName'][not(../@code[forge:same(.) != ''])]/forge:same(.)[not(. = $places[name() = 'displayName']/forge:same(.))]
-          satisfies (let $known := $consent/ancestor::urn:structuredBody//urn:participantRole/urn:code[@displayName/forge:same(.) = $name]/@code/forge:same(.)[. != ''] return empty($known) or $known = $codes))"/>
+        satisfies forge:one-place(forge:places($act), forge:places($other)) or ends-with(forge:type($act), '.270')
+          and fs:may-be-refused(forge:places($act)/parent::urn:code, forge:places($other)/parent::urn:code,
+            $act/ancestor::urn:structuredBody//urn:act[@negationInd = 'false'][not(forge:void(.) or forge:denied-entry(ancestor::urn:entry[1]))]/forge:places(.)/parent::urn:code,
+            $act/ancestor::urn:structuredBody//urn:participantRole/urn:code))"/>
   </xsl:function>
   <!-- One that has its code alone and one that has its name alone may be the same: the page has no list to tell. -->
   <xsl:function name="forge:one-place" as="xs:boolean">
