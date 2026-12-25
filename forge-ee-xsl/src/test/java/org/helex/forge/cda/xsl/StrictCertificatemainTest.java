@@ -1833,7 +1833,7 @@ class StrictCertificatemainTest {
                                         : "negationInd=\"false\""));
     }
 
-    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (log 110). */
+    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (rule 30). */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
     void aRefusalForACountryThatNoConsentNamesLeavesNoConsent(String version) throws Exception {

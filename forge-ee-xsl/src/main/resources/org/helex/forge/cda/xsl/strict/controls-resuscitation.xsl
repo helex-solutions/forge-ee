@@ -1044,7 +1044,7 @@
         <xsl:if test="$text">
           <p><b><xsl:value-of select="$fr:TEXT"/></b>:</p>
           <!-- The text of a section over others tells what theirs do. -->
-          <xsl:if test=".//ns:entry//*[fr:denied(.)]"><p><xsl:value-of select="if (.//ns:entry//*[fr:refused(.)]) then $fr:DENIED-HERE else (), $fr:AS-WRITTEN"/></p></xsl:if>
+          <xsl:if test=".//ns:entry//*[fr:denied(.) or @forge:verdict = 'unknown']"><p><xsl:value-of select="if (.//ns:entry//*[fr:refused(.)]) then $fr:DENIED-HERE else (), $fr:AS-WRITTEN"/></p></xsl:if>
           <xsl:for-each select="$text"><div><xsl:apply-templates mode="fr:text"/></div></xsl:for-each>
         </xsl:if>
       </xsl:if>

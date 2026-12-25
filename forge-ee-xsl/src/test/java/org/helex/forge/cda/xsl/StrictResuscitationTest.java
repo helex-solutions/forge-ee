@@ -383,6 +383,27 @@ class StrictResuscitationTest {
         }
     }
 
+    /** What the document knows nothing of is not denied, but its text can tell more than it, of a procedure as well. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "9.0"})
+    void theTextOfASectionWithAnUnknownEntrySaysSo(String version) throws Exception {
+        String line = "Tekst: Tekst on esitatud nii, nagu see on dokumendis. ";
+        int kinds = 0;
+        for (String code : List.of("ALL", "IMM", "STPROC", "DRUG", "EMCALL", "INJURY", "AMBULANCEPROC", "REJECT")) {
+            Document cda = Jsoup.parse(sample(), "", Parser.xmlParser());
+            cda.outputSettings().prettyPrint(false);
+            Element section = cda.selectFirst("section:has(> code[code=" + code + "])");
+            section.select("> entry > *").attr("nullFlavor", "UNK");
+            String page = whole(cda.outerHtml(), version).body().text();
+            String text = section.selectFirst("> text").text();
+            String start = text.substring(0, Math.min(12, text.length()));
+            assertTrue(page.contains(line + start), code + " " + start + ": " + page);
+            assertFalse(page.contains(TEXT_OF_DENIED), code);
+            kinds++;
+        }
+        assertEquals(8, kinds);
+    }
+
     @Test
     void theTextOfASectionKeepsItsLinesAndCells() throws Exception {
         String text =

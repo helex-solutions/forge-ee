@@ -1307,6 +1307,9 @@
     <!-- Every line of it, also one that the page has or an entry says. -->
     <xsl:param name="whole" as="xs:boolean" select="false()"/>
     <xsl:variable name="denied" select="exists(ns:entry//*[fm:is-statement(.)][fm:withheld(.)][not(fm:is-no(.))][fm:cancelled(.) or not(fm:unanswered(.))] | ns:entry//ns:criterion[fm:is-unknown-criterion(.)])"/>
+    <!-- What the document knows nothing of, or a consent that is not in force yet, is neither denied nor cancelled. -->
+    <xsl:variable name="refused" select="exists(ns:entry//*[fm:is-statement(.)][fm:withheld(.)][not(fm:is-no(.))][fm:cancelled(.) or not(fm:unanswered(.))]
+        [fm:cancelled(.) or fm:unrelated(.) or fm:not-given(.) or not(fm:own-mark(.)) and not(fm:is-end(.)) and fm:negation(.) = 'true' or not(fm:unknown(.) or fm:is-undecided(.) or fm:is-no-will(.))])"/>
     <xsl:variable name="entries" as="map(*)*" select="ns:entry ! fm:said(.)"/>
     <!-- Which entries say these words, by their number. -->
     <xsl:variable name="by-words" as="map(xs:string, xs:integer*)">
@@ -1350,7 +1353,7 @@
       </xsl:for-each-group>
     </xsl:variable>
     <xsl:sequence select="$lost[$whole]"/>
-    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.)) and ($denied or not(map:contains($shown, 'whole')))"><li><b>Tekst</b><xsl:value-of select="if ($denied) then ': ' || $fm:TEXT-OF-DENIED else if (ns:code[1]/@code = $fm:LABORATORY and (ns:entry//ns:observation[fm:is-stopped(.)] or ns:entry//*[fm:stopped-unsaid(.)])) then ': ' || $fm:TEXT-OF-STOPPED else ''"/><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
+    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.)) and ($denied or not(map:contains($shown, 'whole')))"><li><b>Tekst</b><xsl:value-of select="if ($refused) then ': ' || $fm:TEXT-OF-DENIED else if ($denied) then ': ' || $fm:AS-WRITTEN else if (ns:code[1]/@code = $fm:LABORATORY and (ns:entry//ns:observation[fm:is-stopped(.)] or ns:entry//*[fm:stopped-unsaid(.)])) then ': ' || $fm:TEXT-OF-STOPPED else ''"/><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
   </xsl:template>
 
   <!--

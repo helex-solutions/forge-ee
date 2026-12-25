@@ -845,7 +845,11 @@ class StrictMainTest {
             for (var way : ways.entrySet()) {
                 Page page = render(entry, changed(will, act, "$1" + way.getValue()));
                 assertTrue(page.rest().contains(name + ": " + WORDS), entry + " " + way.getKey() + page.rest());
-                assertTrue(page.rest().contains(DENIED), entry + " " + way.getKey());
+                // Only what was cancelled is called so. In every other way nobody knows, and the text stands as it is.
+                boolean cancelled = List.of("cancelled", "nullified").contains(way.getKey());
+                assertEquals(cancelled, page.rest().contains(DENIED), entry + " " + way.getKey());
+                assertTrue(
+                        page.rest().contains(DENIED.substring(DENIED.indexOf("Tekst on"))), entry + " " + way.getKey());
             }
             for (String clear : List.of("completed", "active", " Active ")) {
                 Page page = render(entry, changed(will, act, "$1" + sure + "<statusCode code=\"" + clear + "\"/>"));
@@ -1199,6 +1203,46 @@ class StrictMainTest {
                         code,
                         List.of("no", "gone").contains(decision) ? "true" : "false",
                         statusOf(decision) + "<effectiveTime><low value=\"20110322\"/></effectiveTime>"));
+    }
+
+    /** A consent that is not in force yet, or of which nobody knows whether it is, is neither denied nor cancelled. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.1", "8.0", "9.0"})
+    void aConsentThatIsNotInForceIsNotCalledDenied(String version) throws Exception {
+        String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
+        String written = "Tekst: " + DENIED.substring(DENIED.indexOf("Tekst on"));
+        for (String status : List.of("code=\"new\"", "code=\"kehtib\"", "nullFlavor=\"UNK\"", "code=\"cancelled\"")) {
+            String consent = decision(
+                    "64292-6",
+                    "<code code=\"IT\" displayName=\"Itaalia\"/>",
+                    "false",
+                    "<statusCode " + status + "/>" + dates);
+            String page = render(version + "/main.xsl", changed(CONSENT, "(?s)<entry .*</entry>", consent))
+                    .html()
+                    .body()
+                    .text();
+            boolean denied = status.contains("cancelled");
+            assertEquals(denied, page.contains("Tekst: " + DENIED), status + page);
+            assertEquals(!denied, page.contains(written), status + page);
+        }
+    }
+
+    /** The same holds for what the document knows nothing of. */
+    @ParameterizedTest
+    @ValueSource(strings = {"5.1", "9.0"})
+    void theTextOfAnUnknownEntryIsNotCalledDenied(String version) throws Exception {
+        for (String mark : List.of("nullFlavor=\"UNK\"", "negationInd=\"true\"")) {
+            String page = render(
+                            version + "/main.xsl",
+                            changed(BIRTH, "(<entry\\b[^>]*>\\s*<(?:observation|act|procedure)\\b)", "$1 " + mark))
+                    .html()
+                    .body()
+                    .text();
+            assertTrue(
+                    page.contains("Tekst: " + DENIED.substring(DENIED.indexOf("Tekst on"))) == mark.startsWith("null"),
+                    page);
+            assertEquals(mark.startsWith("neg"), page.contains(DENIED), page);
+        }
     }
 
     /** A character that does not show makes no other country of a code. */

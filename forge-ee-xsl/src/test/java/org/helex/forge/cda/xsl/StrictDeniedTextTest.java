@@ -91,19 +91,22 @@ class StrictDeniedTextTest {
 
     /** Every text of the document has a sign of its section, by which the page is asked what it has above the first one. */
     @ParameterizedTest
-    @ValueSource(booleans = {false, true})
-    void everyPageSaysItAboveEachTextThatItShows(boolean plain) throws Exception {
+    @ValueSource(strings = {"as it is", "plain cells", "inline"})
+    void everyPageSaysItAboveEachTextThatItShows(String shape) throws Exception {
         var wrong = new ConcurrentSkipListSet<String>();
         Set<String> seen = new ConcurrentSkipListSet<>();
         pages().parallelStream().filter(p -> !saysItItself(p.entry())).forEach(sample -> {
             Document cda = read(sample);
             // The words of a cell can stand in it alone.
-            if (plain)
+            if (shape.equals("plain cells"))
                 cda.select("section > text th > *, section > text td > *").unwrap();
             int number = 0;
             for (Element section : cda.select("section:has(> entry)")) {
                 number++;
                 deny(section);
+                // A page can write the content in a line of its own.
+                if (shape.equals("inline"))
+                    section.select("> text").forEach(text -> text.html("<content>" + text.text() + "</content>"));
                 for (Element text : section.select("> text"))
                     for (TextNode part : text.selectXpath("descendant-or-self::*/text()", TextNode.class))
                         if (!part.isBlank()) part.text(part.getWholeText() + " Qx" + number + "z ");
@@ -124,15 +127,21 @@ class StrictDeniedTextTest {
             }
         });
         assertEquals("", String.join("\n", wrong));
-        assertTrue(
-                seen.containsAll(List.of(
-                        "9.0/epikriis.xsl",
-                        "9.0/saatekiri.xsl",
-                        "9.0/tsk_t.xsl",
-                        "9.0/hambakaart.xsl",
-                        "9.0/synniepikriis.xsl",
-                        "9.0/immuniseerimiseTeatis.xsl")),
-                seen.toString());
+        // Some pages draw nothing but the lists or the tables of a text.
+        if (shape.equals("inline"))
+            assertTrue(
+                    seen.containsAll(List.of("9.0/oendusepikriis.xsl", "9.0/tsk_t.xsl", "9.0/hambakaart.xsl")),
+                    seen.toString());
+        else
+            assertTrue(
+                    seen.containsAll(List.of(
+                            "9.0/epikriis.xsl",
+                            "9.0/saatekiri.xsl",
+                            "9.0/tsk_t.xsl",
+                            "9.0/hambakaart.xsl",
+                            "9.0/synniepikriis.xsl",
+                            "9.0/immuniseerimiseTeatis.xsl")),
+                    seen.toString());
     }
 
     /** What the document knows nothing of is neither denied nor cancelled, but the text can tell more than it. */
@@ -182,6 +191,27 @@ class StrictDeniedTextTest {
         assertEquals(before.outerHtml(), page.select(table).last().outerHtml());
         assertEquals(1, count(page.text(), DENIED));
         assertTrue(page.text().indexOf(DENIED) < page.text().indexOf("Analüüsi nimetus"));
+    }
+
+    /** The page draws the findings from the entries, and of their text only what stands outside its lists. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0/tsk_t.xsl", "8.1/tsk_t.xsl", "8.2/tsk_t.xsl", "9.0/tsk_t.xsl"})
+    void noSentenceStandsWhereThePageHasNoText(String entry) throws Exception {
+        Document cda = cda(entry);
+        Element text = section(cda, "OBJFIND").selectFirst("> text");
+        deny(section(cda, "OBJFIND"));
+        text.html("<list><item>loendi rida</item></list>");
+        String page = page(cda).text();
+        assertFalse(page.contains("loendi rida") || page.contains(AS_WRITTEN), page);
+        for (String shown :
+                List.of("lihtne tekst", "<content>lihtne tekst</content>", "<paragraph>lihtne tekst</paragraph>")) {
+            text.html(shown + "<list><item>loendi rida</item></list>");
+            page = page(cda).text();
+            if (page.contains("lihtne tekst")) assertTrue(page.contains(DENIED + " lihtne tekst"), shown + page);
+            assertEquals(page.contains("lihtne tekst") ? 1 : 0, count(page, DENIED), shown + page);
+        }
+        text.html("lihtne tekst");
+        assertTrue(page(cda).text().contains(DENIED + " lihtne tekst"));
     }
 
     /** The description of the state of health has the summary of a stay among the summaries and again below the visit. */
