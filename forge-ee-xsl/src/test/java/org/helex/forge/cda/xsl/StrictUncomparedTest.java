@@ -82,6 +82,28 @@ class StrictUncomparedTest {
                 new Pair(text("positiivne"), NEGATIVE, "positiivne" + MARK)));
     }
 
+    /** A known limit: the script of 8.0 to 9.0 never marks a text of the type ED, and the older tables do. */
+    @Test
+    void aTextOfTheTypeEdBesideWordsReadsAsPublished() throws Exception {
+        var documents = StrictAttributeResultsTest.laboratories();
+        var wrong = new ArrayList<String>();
+        var tables = new TreeSet<String>();
+        for (String entry : documents.keySet()) {
+            if (entry.endsWith("/main.xsl") || !entry.matches("[4589].*")) continue;
+            for (String said : List.of("positiivne", "1+")) {
+                var pair = new Pair("<value xsi:type=\"ED\">" + said + "</value>", NEGATIVE, "");
+                Element row = row(documents.get(entry).clone(), entry, pair);
+                if (row == null) continue;
+                tables.add(entry);
+                List<String> cells = row.select("> td").eachText();
+                if (!cells.contains(entry.matches("[45].*") ? said + MARK : said)) wrong.add(entry + ": " + cells);
+            }
+        }
+        assertEquals("", String.join("\n", wrong));
+        assertTrue(tables.stream().anyMatch(t -> t.startsWith("5")), tables.toString());
+        assertTrue(tables.stream().anyMatch(t -> t.startsWith("9")), tables.toString());
+    }
+
     /** Bounds beside two bounds: shown always, and compared when they are closed and wholly inside or outside. */
     @Test
     void boundsBesideTwoBounds() throws Exception {
