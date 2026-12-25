@@ -19,19 +19,20 @@
     <xsl:sequence select="$entry/Q{urn:hl7-org:v3}statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', ''))"/>
   </xsl:function>
 
+  <!-- A status is there, but it is given as unknown or has no code: what it says otherwise, in words, nobody reads. -->
   <xsl:function name="fs:unknown" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="exists($act/Q{urn:hl7-org:v3}statusCode/@nullFlavor)"/>
+    <xsl:sequence select="exists($act/Q{urn:hl7-org:v3}statusCode[@nullFlavor or not(@code)])"/>
   </xsl:function>
 
   <!--
     Whether a decision counts by its status: finished, in force, or nothing said of it. Any other one, also a word that nobody
-    knows, or a status that the document itself calls unknown (nullFlavor), leaves the decision open: a consent that is only
+    knows, or a status that is unknown or has no code, leaves the decision open: a consent that is only
     prepared (new) is none.
   -->
   <xsl:function name="fs:decided" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="(every $status in fs:status($act) satisfies $status = ('', 'completed', 'active')) and not(fs:unknown($act))"/>
+    <xsl:sequence select="(every $status in fs:status($act) satisfies $status = ('completed', 'active')) and not(fs:unknown($act))"/>
   </xsl:function>
 
   <!--

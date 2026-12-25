@@ -792,11 +792,19 @@ class StrictMainTest {
                 assertFalse(page.page().contains("Otsus: nõusolek"), page.page());
                 assertTrue(page.page().contains("Riik: Austria " + WORDS), version + " " + status + page.page());
             }
-            Page unknown = render(
-                    version + "/main.xsl",
-                    changed(CONSENT, "<statusCode code=\"completed\"(/>)", "<statusCode nullFlavor=\"UNK\"$1"));
-            assertFalse(unknown.page().contains("Otsus: nõusolek"), unknown.page());
-            assertTrue(unknown.page().contains("Riik: Austria " + WORDS), version + unknown.page());
+            for (String status : List.of(
+                    "<statusCode nullFlavor=\"UNK\"/>",
+                    "<statusCode>new</statusCode>",
+                    "<statusCode displayName=\"new\"/>",
+                    "<statusCode code=\"\"/>",
+                    "<statusCode/>")) {
+                Page unknown =
+                        render(version + "/main.xsl", changed(CONSENT, "<statusCode code=\"completed\"(/>)", status));
+                assertFalse(unknown.page().contains("Otsus: nõusolek"), status + unknown.page());
+                assertTrue(unknown.page().contains("Riik: Austria " + WORDS), version + status + unknown.page());
+            }
+            Page silent = render(version + "/main.xsl", changed(CONSENT, "<statusCode code=\"completed\"(/>)", ""));
+            assertFalse(silent.page().contains(WORDS), silent.page());
             Page page = render(version + "/main.xsl", changed(CONSENT, "completed(\"/>)", "active$1"));
             assertFalse(page.page().contains(WORDS), page.page());
             assertEquals(version.equals("5.1"), page.page().contains("Otsus: nõusolek"), page.page());
@@ -1060,6 +1068,17 @@ class StrictMainTest {
                 Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", consents + other));
                 assertTrue(page.page().contains("Riik: Itaalia Kehtivuse algus"), entry + " " + other + page.page());
             }
+            // A consent that is only prepared does not make the name known: its code is that of a consent under another
+            // name.
+            String prepared = decision(
+                    "64292-6",
+                    "<code code=\"FR\" displayName=\"France\"/>",
+                    "false",
+                    "<statusCode code=\"new\"/>" + dates);
+            Page open =
+                    render(entry, changed(CONSENT, "(?s)<entry .*</entry>", consents + prepared + refusals.getLast()));
+            assertTrue(said(open).contains("Riik: Prantsusmaa " + WORDS), entry + open.page());
+            assertFalse(open.page().contains("Kehtivuse algus"), entry + open.page());
             // A consent for it is no refusal.
             Page page = render(
                     entry,
@@ -1164,7 +1183,9 @@ class StrictMainTest {
                         more + "<entryRelationship><observation><statusCode code=\"cancelled\"/></observation>"
                                 + "</entryRelationship>")));
         for (String unknown : List.of(
-                "<statusCode nullFlavor=\"UNK\"/>", "<statusCode code=\"cancelled\"/><statusCode nullFlavor=\"UNK\"/>"))
+                "<statusCode nullFlavor=\"UNK\"/>",
+                "<statusCode>cancelled</statusCode>",
+                "<statusCode code=\"cancelled\"/><statusCode nullFlavor=\"UNK\"/>"))
             ways.add(decision(code, party, "true", unknown + more));
         for (String status : List.of("aborted", "held", "suspended", "new", "kehtib"))
             ways.add(decision(code, party, "true", "<statusCode code=\"" + status + "\"/>" + more));

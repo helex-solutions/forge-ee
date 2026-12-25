@@ -1036,9 +1036,19 @@ class StrictCertificatemainTest {
             shapes.put(
                     "statuses that do not agree",
                     replaced(bare, act, "$1<statusCode code=\"completed\"/><statusCode code=\"new\"/>"));
-            // The document says that the status is unknown; that is not the same as saying nothing of it.
-            for (String unknown : List.of("nullFlavor=\"UNK\"", "code=\"completed\" nullFlavor=\"NI\""))
-                shapes.put(unknown, replaced(bare, act, "$1<statusCode " + unknown + "/>"));
+            // The document says that the status is unknown, or has one without a code; that is not the same as saying
+            // nothing.
+            for (String unknown : List.of(
+                    "nullFlavor=\"UNK\"",
+                    "code=\"completed\" nullFlavor=\"NI\"",
+                    "displayName=\"new\"",
+                    "code=\"\"",
+                    "code=\"\u00a0\"",
+                    "")) shapes.put("a status with " + unknown, replaced(bare, act, "$1<statusCode " + unknown + "/>"));
+            shapes.put("a status in words", replaced(bare, act, "$1<statusCode>new</statusCode>"));
+            shapes.put(
+                    "a second status without a code",
+                    replaced(bare, act, "$1<statusCode code=\"completed\"/><statusCode/>"));
             // Planned or asked for, not given.
             for (String mood : List.of("INT", "RQO"))
                 shapes.put(mood, replaced(consent, act, "<act moodCode=\"" + mood + "\" negationInd=\"false\">"));
@@ -1086,7 +1096,7 @@ class StrictCertificatemainTest {
                     .replace("<statusCode code=\"completed\"/>", "");
             String expected = page(bare.getBytes(StandardCharsets.UTF_8));
             assertFalse(expected.contains(WORDS), expected);
-            for (String status : List.of("completed", "active", " Completed\u00a0", "ACTIVE", ""))
+            for (String status : List.of("completed", "active", " Completed\u00a0", "ACTIVE"))
                 assertEquals(
                         expected,
                         page(replaced(
@@ -1217,6 +1227,9 @@ class StrictCertificatemainTest {
                     open.replaceFirst(
                             "(</code>|<code [^>]*/>)", "$1<effectiveTime><high " + end + "/></effectiveTime>"));
         out.put("unknown status", open.replaceFirst("(</code>|<code [^>]*/>)", "$1<statusCode nullFlavor=\"UNK\"/>"));
+        out.put(
+                "a status in words",
+                open.replaceFirst("(</code>|<code [^>]*/>)", "$1<statusCode>cancelled</statusCode>"));
         out.put(
                 "cancelled, and unknown",
                 open.replaceFirst(
