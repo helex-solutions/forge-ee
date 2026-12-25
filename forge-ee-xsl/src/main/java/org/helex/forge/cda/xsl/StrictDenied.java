@@ -105,6 +105,12 @@ final class StrictDenied {
         return READ.contains(kind) && !kind.section().equals("REASON") && !SAID_UNKNOWN.contains(kind.code());
     }
 
+    /** What a dental page answers with "ei": whether the teeth are intact, seen by X-ray and put in order. */
+    private static final Set<Read> DENTAL_READ = Set.of(
+            new Read("DENTCLINOBS", "observation", "163151002"),
+            new Read("DENTCLINOBS", "observation", "251333000"),
+            new Read("SUM", "observation", "90910008"));
+
     /** That an examination was not done; with a reason, some pages have a table for it that says so. */
     private static final String NOT_DONE = "416237000";
 
@@ -617,8 +623,13 @@ final class StrictDenied {
                                 m.startsWith("strict/controls-main") || m.equals("strict/controls-resuscitation.xsl")))
             return texts;
         Set<Integer> givingWay = givingWay(entry).keySet();
+        boolean dental = entry.modules().contains("strict/dental.xsl");
         for (Statement s : statements) {
-            boolean read = s.byTrue() && !s.otherwise() && s.status() == null && READ.contains(s.kind());
+            boolean read = s.byTrue()
+                    && !s.otherwise()
+                    && s.status() == null
+                    && (READ.contains(s.kind()) || dental && DENTAL_READ.contains(s.kind()));
+            if (dental && read) continue;
             if (s.unanswered() || !givingWay.contains(s.element()) && !(ownWay(entry, s) && !read)) continue;
             for (Open section : sections.get(s.element()))
                 if (section.text >= 0) texts.merge(section.text, !s.verdict().equals(UNKNOWN), Boolean::logicalOr);

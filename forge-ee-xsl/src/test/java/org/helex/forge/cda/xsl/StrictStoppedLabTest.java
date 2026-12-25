@@ -488,10 +488,13 @@ class StrictStoppedLabTest {
         copy.select("ClinicalDocument > languageCode").remove();
         copy.selectFirst("ClinicalDocument > effectiveTime")
                 .after("<languageCode code=\"" + language + "\"></languageCode>");
+        // The sentence above the text of a section has a word of its own for what was cancelled.
         String with = page(copy, shapes, entry, version).body().text();
+        for (var said : StrictParts.Words.values()) with = with.replace(said.deniedHere, "");
+        String page = with;
         String without = page(copy, plain, entry, version).body().text();
         return words.stream()
-                .map(word -> with.split(word, -1).length - without.split(word, -1).length)
+                .map(word -> page.split(word, -1).length - without.split(word, -1).length)
                 .toList();
     }
 
