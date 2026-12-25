@@ -19,6 +19,21 @@
     <xsl:sequence select="$entry/Q{urn:hl7-org:v3}statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', ''))"/>
   </xsl:function>
 
+  <xsl:function name="fs:unknown" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="exists($act/Q{urn:hl7-org:v3}statusCode/@nullFlavor)"/>
+  </xsl:function>
+
+  <!--
+    Whether a decision counts by its status: finished, in force, or nothing said of it. Any other one, also a word that nobody
+    knows, or a status that the document itself calls unknown (nullFlavor), leaves the decision open: a consent that is only
+    prepared (new) is none.
+  -->
+  <xsl:function name="fs:decided" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="(every $status in fs:status($act) satisfies $status = ('', 'completed', 'active')) and not(fs:unknown($act))"/>
+  </xsl:function>
+
   <!--
     What a page says of an entry that is no finished fact, by the Estonian words. The one place for all modules; StrictParts
     has the words that the renderer writes itself, and a test holds the two equal. The English and Russian forms are
