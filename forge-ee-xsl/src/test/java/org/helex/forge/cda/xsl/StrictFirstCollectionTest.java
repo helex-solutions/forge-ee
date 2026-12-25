@@ -276,7 +276,9 @@ class StrictFirstCollectionTest {
         assertFalse(page(html).contains(right), page(html));
         assertTrue(page(html).contains("Õigus esitada isikuandmeid jah"), page(html));
         assertTrue(rest(html).contains(right + ": " + WORDS), rest(html));
-        assertTrue(rest(html).contains("Selles jaotises on eitatud või tühistatud kanne."), rest(html));
+        // It is neither denied nor cancelled, but the text gives it all the same.
+        assertTrue(rest(html).contains("Tekst: Tekst on esitatud nii, nagu see on dokumendis."), rest(html));
+        assertFalse(rest(html).contains("Selles jaotises on eitatud või tühistatud kanne."), rest(html));
     }
 
     /** A table in the text of a section is a table on the page. */
