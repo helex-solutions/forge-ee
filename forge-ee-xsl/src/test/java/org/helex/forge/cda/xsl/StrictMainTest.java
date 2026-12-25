@@ -1075,6 +1075,25 @@ class StrictMainTest {
                     "yes XF Gallia, yes AT Austria, new FR Prantsusmaa, new XF Prantsusmaa, no FR -",
                     "Gallia",
                     "Austria"),
+            // The link goes over several entries.
+            List.of(
+                    "yes XF Gallia, yes AT Austria, new XF Prantsusmaa, new FR Prantsusmaa, new FR France, no - France",
+                    "Gallia",
+                    "Austria"),
+            // Codes of two and of three letters, or of digits, are of different lists: they do not tell two countries
+            // apart.
+            List.of("yes FR Prantsusmaa, yes AT Austria, no FRA France, no - France", "Prantsusmaa Austria", ""),
+            List.of("yes FR Prantsusmaa, yes AUT Austria, no FRA France", "Prantsusmaa", "Austria"),
+            List.of("yes FRA Prantsusmaa, yes AT Austria, no FR France", "Prantsusmaa", "Austria"),
+            List.of("yes FR Prantsusmaa, yes 040 Austria, no 250 France", "Prantsusmaa", "Austria"),
+            // Two codes of one list do, and so does a link from one list to the other.
+            List.of("yes FR France, no AT Austria, no - Austria", "", "France"),
+            List.of("yes FR Prantsusmaa, yes AT Austria, new FR France, no FRA France", "Prantsusmaa", "Austria"),
+            // A code that is given as unknown (?) says no country.
+            List.of("yes FR Prantsusmaa, yes AT Austria, no DE? Saksamaa", "Prantsusmaa Austria", ""),
+            List.of("yes FR Prantsusmaa, yes AT Austria, new DE? France, no - France", "Prantsusmaa Austria", ""),
+            List.of("yes FR? Prantsusmaa, yes AT Austria, no DE Saksamaa", "Prantsusmaa", "Austria"),
+            List.of("yes FR Prantsusmaa, yes FR? France, yes AT Austria, no - France", "Prantsusmaa France", "Austria"),
             // A consent in words alone: nobody says which code it has, or another entry does.
             List.of("yes - Prantsusmaa, yes AT Austria, new FR France, no - France", "Prantsusmaa", "Austria"),
             List.of("yes - Itaalia, new IT Itaalia, yes AT Austria, new FR France, no - France", "", "Itaalia Austria"),
@@ -1097,7 +1116,8 @@ class StrictMainTest {
             for (String one : shape.getFirst().split(", ")) {
                 String[] said = one.split(" ");
                 String code = "<code"
-                        + (said[1].equals("-") ? "" : " code=\"" + said[1] + "\"")
+                        + (said[1].equals("-") ? "" : " code=\"" + said[1].replace("?", "") + "\"")
+                        + (said[1].endsWith("?") ? " nullFlavor=\"UNK\"" : "")
                         + (said[2].equals("-") ? "" : " displayName=\"" + said[2] + "\"") + "/>";
                 entries.add(entry.apply(said[0], code));
             }
