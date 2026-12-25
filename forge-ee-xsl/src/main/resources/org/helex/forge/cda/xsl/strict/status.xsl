@@ -40,7 +40,8 @@
     page has no list of countries, so the document must say it. All the entries that have a name or a code of the refused
     country, whatever their status, say what other names and codes it has, and so on (fs:country). A refused country
     without any code, under a name that no valid consent has ($valid), can be that of each consent; and a consent without
-    any code can be for each refused one.
+    any code can be for each refused one. Two codes that differ are two countries only when they are of one list (fs:list): FR
+    and AT are, FR and FRA may be one. A refused country that is given as unknown beside its code can be any.
   -->
   <xsl:function name="fs:may-be-refused" as="xs:boolean">
     <xsl:param name="consent" as="element()*"/>
@@ -48,10 +49,23 @@
     <xsl:param name="valid" as="element()*"/>
     <xsl:param name="all" as="element()*"/>
     <xsl:sequence select="some $refused in $refusal[exists(fs:signs(.))] satisfies (
-        let $country := fs:country(fs:signs($refused), $all) return
-          not($country ! starts-with(., 'code ') = true() or $valid/fs:signs(.) = $country)
+        let $country := fs:country(fs:signs($refused), $all), $codes := fs:codes($country, $all) return
+          exists($refused/@nullFlavor) and fs:signs($refused) ! starts-with(., 'code ') = true()
+          or empty($codes) and not($valid/fs:signs(.) = $country)
           or (some $given in $consent[exists(fs:signs(.))] satisfies (
-            let $own := fs:country(fs:signs($given), $all) return $own = $country or not($own ! starts-with(., 'code ') = true()))))"/>
+            let $own := fs:country(fs:signs($given), $all), $its := fs:codes($own, $all) return
+              $own = $country or empty($its) or exists($codes) and not($its ! fs:list(.) = $codes ! fs:list(.)))))"/>
+  </xsl:function>
+  <!-- The codes of a country that the document does not give as unknown (nullFlavor). -->
+  <xsl:function name="fs:codes" as="xs:string*">
+    <xsl:param name="country" as="xs:string*"/>
+    <xsl:param name="all" as="element()*"/>
+    <xsl:sequence select="$all[not(@nullFlavor)]/fs:signs(.)[starts-with(., 'code ')][. = $country]"/>
+  </xsl:function>
+  <!-- The list that a code is of: that of two letters, that of three, or another one. -->
+  <xsl:function name="fs:list" as="xs:integer">
+    <xsl:param name="code" as="xs:string"/>
+    <xsl:sequence select="if (matches($code, '^code [a-z]{2,3}$')) then string-length($code) else 0"/>
   </xsl:function>
   <xsl:function name="fs:country" as="xs:string*">
     <xsl:param name="signs" as="xs:string*"/>
