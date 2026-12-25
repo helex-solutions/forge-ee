@@ -125,6 +125,10 @@ class StrictMainEntriesTest {
                     // A date that does not exist is on the published page and is words on the strict one.
                     text = text.replaceAll(
                             "\\d\\d\\.(1[3-9]|[2-9]\\d)\\.\\d{4}( \\d\\d:[\\d:]+)?|\\[ei saa töödelda\\]", "?");
+                    // The sentence above the text of a section with such an entry.
+                    text = text.replace(StrictParts.Words.EST.deniedHere, "")
+                            .replace(StrictParts.Words.EST.asWritten, "")
+                            .trim();
                     // Words that the strict page has for a vocabulary that was never published.
                     text = text.replaceAll(" ?\\((UNK|NA|NI)\\)", "")
                             .replace("Ei ole riiklikult määratletud", "")
@@ -134,7 +138,7 @@ class StrictMainEntriesTest {
                     for (int c = column; c < column + wide; c++) top.putIfAbsent(c, text);
                     // A heading of the entry itself goes with it; the published page of 4.0 has bare numbers for
                     // labels.
-                    if (heading.matches(".*(" + SIGNS + ").*|\\d{1,3}")) heading = "";
+                    if (heading.matches(".*(" + SIGNS + ").*|\\d{1,3}|\\?")) heading = "";
                     if (!text.isEmpty() && (signed || !mine || down > 1) && !text.matches(".*(" + SIGNS + ").*"))
                         found.merge(heading + " | " + text, 1, Integer::sum);
                     column += wide;
@@ -326,6 +330,11 @@ class StrictMainEntriesTest {
                             // A cell with several entries has lost the one.
                             added.removeIf(cell -> mixed.stream().anyMatch(text -> within(cell, text)));
                             var lost = more(cells(whole, false), cells(page, true));
+                            // The words stand in the cells that had something of the entry, and in no others.
+                            if (added.stream()
+                                            .filter(cell -> cell.endsWith(" | ?"))
+                                            .count()
+                                    <= mixed.size() + lost.size()) added.removeIf(cell -> cell.endsWith(" | ?"));
                             // Without its only dose all of a vaccination is withheld.
                             String all = page.text(),
                                     itself = (substance(e) ? e.parent().parent() : e).outerHtml();

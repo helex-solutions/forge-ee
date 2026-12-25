@@ -73,7 +73,9 @@ class StrictDeniedTextTest {
     private static void deny(Element section) {
         for (Element entry : section.select("> entry"))
             for (Element statement : entry.children())
-                if (StrictDenied.STATEMENTS.contains(statement.tagName())) statement.attr("negationInd", "true");
+                if (StrictDenied.STATEMENTS.contains(statement.tagName())
+                        // Whether the teeth were put in order: a dental page writes the no itself.
+                        && statement.select("> code[code=90910008]").isEmpty()) statement.attr("negationInd", "true");
     }
 
     private static int count(String text, String part) {
@@ -205,6 +207,17 @@ class StrictDeniedTextTest {
         Document page = page(cda);
         assertEquals(1, count(page.text(), DENIED), page.text());
         for (Element line : page.select("li")) assertTrue(line.hasText(), page.text());
+    }
+
+    /** The published dental documents deny that the teeth are intact, and the page says so: nothing is withheld. */
+    @Test
+    void noPublishedDocumentHasTheSentence() throws Exception {
+        var wrong = new ConcurrentSkipListSet<String>();
+        pages().parallelStream().forEach(sample -> {
+            Document page = page(read(sample));
+            if (page.text().contains(AS_WRITTEN)) wrong.add(sample.entry() + " " + sample.name());
+        });
+        assertEquals(Set.of(), wrong);
     }
 
     /** What the page answers itself is not withheld: the patient does not snore, or nobody recorded whether. */
