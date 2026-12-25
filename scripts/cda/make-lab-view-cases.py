@@ -156,6 +156,8 @@ TEXT_REFERENCE = [('ED', rng('<value xsi:type="ED">vt markust</value>'), rng(ivl
                   ('ST', rng('<value xsi:type="ST">vt markust</value>'), rng(ivl('136', '145'), 'vt markust')),
                   ('CD', rng('<value xsi:type="CD" code="N" displayName="norm"/>'), rng(ivl('136', '145'), 'norm'))]
 CODED = rng('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>')
+# The page marks every number beside a code. The module does so only when the name of the code has a digit.
+CODED_RANGE = rng('<value xsi:type="CD" code="N" displayName="tase 1"/>')
 SAID = [('tühi', NA), ('väärtuseta', NA), ('muu', rng(ivl('136', '145'), 'muu')), ('teadmata', NA), ('tekst', rng(ivl('136', '145'), 'vt markust'))]
 
 OWN = [('tekst', '<value xsi:type="ST">vt allpool</value>'), ('ühikuta', '<value xsi:type="INT" value="140"/>'),
@@ -201,6 +203,11 @@ def bounds(low, high):
 def ratio(numerator, denominator, one='', other=''):
     return (f'<value xsi:type="RTO"><numerator value="{numerator}" unit="{one}"/><denominator value="{denominator}"'
             f' unit="{other}"/></value>').replace(' unit=""', '')
+
+
+def beside_words(v, unit='', said='3.5 - 7.5'):
+    """Drawn with the words for a result that is not compared, beside a reference written as text."""
+    return ana(text(v + ' [võrdlemata]', unit), rng(text=said))
 
 
 FIO2 = rng(ivl('3.5', '7.5', unit='%'))
@@ -254,7 +261,7 @@ UNITS += [
     # What says nothing, or is no quantity, is not compared by its unit, and there is nothing to add to it.
     ('tulemuseta', ana('<value xsi:type="PQ" unit="g/L"/>', NA), ana('<value xsi:type="PQ" unit="g/L"/>', rng('<value xsi:type="CD" code="N" displayName="136 - 145 mmol/L"/>'))),
     ('kood', ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', NA),
-     ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', rng('<value xsi:type="CD" code="N" displayName="136 - 145"/>'))),
+     beside_words('negatiivne', said='136 - 145')),
 ]
 
 
@@ -265,18 +272,13 @@ def in_words(said):
 IN_WORDS = in_words('3.5 - 7.5')
 
 
-def beside_words(v, unit='', said='3.5 - 7.5'):
-    """Drawn with the words for a result that is not compared, beside a reference written as text."""
-    return ana(text(v + ' [võrdlemata]', unit), rng(text=said))
-
-
 TEXTS = [
     ('üle', ana(apart('21.0', '%'), FIO2), marked('21.0', '%', '3.5 - 7.5')),
     ('normis', ana(apart('5.0', '%'), FIO2), unmarked('5.0', '%', '3.5 - 7.5')),
     ('tühikutega', ana(apart(' 21.0 ', '%'), FIO2), marked('21.0', '%', '3.5 - 7.5')),
     ('teine ühik', ana(apart('21.0', 'g/L'), FIO2), uncompared('21.0', 'g/L', '3.5 - 7.5 %')),
-    ('sõna', ana(apart('negatiivne', '%'), FIO2), ana(text('negatiivne', '%'), rng(text='3.5 - 7.5'))),
-    ('sõna teises ühikus', ana(apart('negatiivne', 'g/L'), FIO2), ana(text('negatiivne', 'g/L'), rng(text='3.5 - 7.5 %'))),
+    ('sõna', ana(apart('negatiivne', '%'), FIO2), beside_words('negatiivne', '%')),
+    ('sõna teises ühikus', ana(apart('negatiivne', 'g/L'), FIO2), beside_words('negatiivne', 'g/L', '3.5 - 7.5 %')),
     ('ühikuta', ana(text('21.0'), FIO2), marked('21.0', '', '3.5 - 7.5')),
     ('märgiga', ana(text('-1'), FIO2), marked('-1', '', '3.5 - 7.5')),
     ('ühik samas', ana(text('21.0', '%'), FIO2), marked('21.0', '%', '3.5 - 7.5')),
@@ -300,7 +302,7 @@ TEXTS = [
     ('kõva tühik arvus', ana('<value xsi:type="PQ" value="4&#xA0;5"/>'), ana('<value xsi:type="PQ" value="4 5"/>')),
     ('kitsas tühik', ana(text('4&#x2009;5'), FIO2), unread('4&#x2009;5')),
     ('nähtamatu', ana(text('4&#x200B;5'), FIO2), unread('4&#x200B;5')),
-    ('lõpmatus', ana(text('INF'), FIO2), unmarked('INF', '', '3.5 - 7.5')),
+    ('lõpmatus', ana(text('INF'), FIO2), beside_words('INF')),
     # A reference written as text is compared when it is certain what it means, and else says that it is not.
     ('sõnades', ana(pq('5.0', '%'), IN_WORDS), unmarked('5.0', '%', '3.5 - 7.5')),
     ('sõnades väljas', ana(pq('9.5', '%'), IN_WORDS), marked('9.5', '%', '3.5 - 7.5')),
@@ -311,12 +313,15 @@ TEXTS = [
     ('sõnades ja alla', ana(text('&lt;5'), IN_WORDS), beside_words('&lt;5')),
     ('sõnades tulemuseta', ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS), ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS)),
     ('alla tekstväärtusega', ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>')),
-     ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>'))),
+     beside_words('&lt;5', said='vt markust')),
     ('alla tekstiga', ana(text('&lt;5'), rng(text='vt markust')), ana(text('&lt;5'), rng(text='vt markust'))),
     ('tekst viitena', ana(text('21.0'), rng(text='vt markust')), ana(text('21.0'), rng(text='vt markust'))),
 ]
 def own_alone(own):
-    """One of OWN beside its range, which one of them is not compared with."""
+    """One of OWN beside its range, which only the number is compared with."""
+    words = re.search('displayName="([^"]*)"|>([^<]+)<', own)
+    if words:
+        return beside_words(words[1] or words[2], said='136 - 145')
     return uncompared('4.0', 'g/L', '136 - 145 mmol/L') if own == pq('4.0', 'g/L') else ana(own, NA)
 
 
@@ -365,7 +370,7 @@ VALUES = [
                                    rng('<value xsi:type="IVL_RTO"><numerator><high value="1" inclusive="true"/></numerator>'
                                        '<denominator><high value="40"/></denominator></value>'))),
     proc('text-value', ana('<value xsi:type="ST">kollakas, hägune</value>', rng('<value xsi:type="ED">läbipaistev</value>'))),
-    proc('ed-value', ana('<value xsi:type="ED">vaata kirjeldust</value>', rng(ivl('1', '2')))),
+    proc('ed-value', ana('<value xsi:type="ED">vaata kirjeldust</value>', CODED)),
     proc('reference-text-only', ana(pq('4'), rng(text='vanuse järgi'))),
     proc('reference-and-text', ana(pq('4'), rng(ivl('1', '5'), text='täiskasvanu'))),
     proc('no-reference', ana(pq('4'))),
@@ -571,7 +576,7 @@ DEFECTS = {
                             [proc('date only', ana(pq('1')), time='201405160000', sample='201405160000'),
                              proc('Hemoglobiin', ana(pq('125', 'g/L'), rng(ivl('130', '180', unit='g/L'), 'mehed')))]),
     # Interval results against a two-sided range: corrected when wholly inside, flagged (as the page does) when wholly
-    # outside, refused when open or crossing a bound. Each twin is wholly outside, which the page already flags.
+    # outside, not compared when open or crossing a bound. Each twin is wholly outside, which the page already flags.
     'defect-interval-open': ([proc('open interval', ana(ivl(high='0.5', unit=''), rng(ivl('1', '20'))))],
                              [proc('open interval', ana(ivl(low='0.1', high='0.5', unit=''), rng(ivl('1', '20'))))]),
     'defect-interval-crossing': ([proc('crossing interval', ana(ivl(low='5', high='25', unit=''), rng(ivl('1', '20'))))],
@@ -727,8 +732,8 @@ DEFECTS = {
          culture(antibiotic('kolm', ana(pq('5'))), antibiotic('kolm', ana(pq('90', 'mg/dL'))))]),
     # The analysis has a coded reference and the one of the result says nothing: the page marks the number by it.
     'defect-nested-coded-reference': (
-        sum((nested(name, ana(pq('147'), ref), CODED) for name, ref in NO_REFERENCE), []),
-        sum((flat(name, ana(pq('147'), CODED.replace('<value', f'<text>{text}</text><value') if text else CODED))
+        sum((nested(name, ana(pq('147'), ref), CODED_RANGE) for name, ref in NO_REFERENCE), []),
+        sum((flat(name, ana(pq('147'), CODED_RANGE.replace('<value', f'<text>{text}</text><value') if text else CODED_RANGE))
              for (name, _), text in zip(NO_REFERENCE, ('', '', 'muu', '', 'vt markust'))), [])),
     # A result of the analysis that is no number, or has no unit, does not take the range away from a deeper one.
     'defect-nested-own-text': (
@@ -847,7 +852,7 @@ DEFECTS = {
                                  proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
                                  culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
                                          antibiotic('mitu', ana(ref=NA + rng(text='mehed'))))],
-                                [proc('viide', ana(pq('7'), rng('<value xsi:type="ED">viis kuni kümme</value>'))),
+                                [proc('viide', ana(pq('7'), rng('<value xsi:type="CD" code="N" displayName="viis kuni 10"/>'))),
                                  proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">viis kuni kümme</value>'))),
                                  culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">viis kuni kümme</value>'))),
                                          antibiotic('mitu', ana(ref=rng(ivl('136', '145'), 'mehed'))))]),
@@ -946,7 +951,7 @@ cases['twin-prefix-ext'] = cases['values']
 cases['part-nullified'] = doc([proc('tühine', ana(pq('125'), rng(ivl('120', '160')) + rng(ivl('130', '180'))),
                                     status='nullified')], 'a cancelled analysis with two references')
 cases['type-empty-prefix'] = doc([proc('empty type prefix', ana('<value xsi:type=":ED">vaata kirjeldust</value>',
-                                                                  rng(ivl('1', '2'))))], 'xsi:type=":ED"')
+                                                                  CODED))], 'xsi:type=":ED"')
 
 # The referral answers' own lab script and template (strict/labs-answer.xsl), the same in 8.0, 8.1 and 9.0.
 A81 = frame('referral/Vastus_saatekirjale.xml')

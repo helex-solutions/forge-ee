@@ -484,14 +484,24 @@ final class StrictInstrumenter {
                 "string(" + UNITS + "other-units($referents[1], $andmed) or " + UNITS + "in-words($referents[1])"
                         + " or " + UNITS + "other-reference($andmed) or " + UNITS + "says-stopped($andmed/..)"
                         + " or " + UNITS + "uncertain($referents[1], $andmed)"
+                        + " or " + UNITS + "uncompared($referents[1], $andmed)"
                         + (numbers ? " or " + UNITS + "no-comparison($referents[1], $andmed)" : "") + ")");
         site.getParentNode().insertBefore(apart, choose);
         outsideTwoBounds(choose, record);
         String otherUnits = "$forge-apart = 'true'";
+        // The page knows no bounds as a result beside two bounds. Wholly outside they are abnormal, wholly inside not.
+        String place = "not(" + otherUnits + ") and " + UNITS + "place($referents[1], $andmed) = ";
         writeWhen(
                 choose,
-                "not(" + otherUnits + ") and ($forge-apart != 'false' or " + UNCOMPARED + ")",
+                "not(" + otherUnits + " or " + place + "('inside', 'outside')) and ($forge-apart != 'false' or "
+                        + UNCOMPARED + ")",
                 "$" + NONCE_PARAM);
+        Element mark = (Element) instructions(choose, "if").get(0).cloneNode(true);
+        mark.setAttribute("test", place + "'outside'");
+        Element placed = site.getOwnerDocument().createElementNS(XSL, "xsl:when");
+        placed.setAttribute("test", place + "('inside', 'outside')");
+        placed.appendChild(mark);
+        choose.insertBefore(placed, choose.getFirstChild());
         // Numbers in two units are not compared (rule 28).
         Element unmarked = site.getOwnerDocument().createElementNS(XSL, "xsl:when");
         unmarked.setAttribute("test", otherUnits);

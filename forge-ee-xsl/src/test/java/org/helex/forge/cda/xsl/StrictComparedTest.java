@@ -69,8 +69,8 @@ class StrictComparedTest {
             new Case(number("5.9"), bounds(null, "5,1"), UNCOMPARED),
             new Case(number("5.9"), bounds(null, "5.1"), MARKED),
             new Case("<value>3.2</value>", bounds("3,5", "5.1"), UNCOMPARED),
-            new Case("<value>mitteleitav</value>", bounds("3,5", "5.1"), PLAIN),
-            new Case("<value>mitteleitav</value>", bounds("3.5", "5.1"), PLAIN),
+            new Case("<value>mitteleitav</value>", bounds("3,5", "5.1"), UNCOMPARED),
+            new Case("<value>mitteleitav</value>", bounds("3.5", "5.1"), UNCOMPARED),
             // The page has no case for two bounds of which neither is inclusive.
             new Case(number("4.0"), bounds("ex 3.5", "ex 5.1"), PLAIN),
             new Case(number("3.2"), bounds("ex 3.5", "ex 5.1"), MARKED),
@@ -87,8 +87,9 @@ class StrictComparedTest {
             new Case(number("88200"), bounds("no 88100", "ex 88200"), MARKED),
             new Case(number("88100"), bounds("no 88100", "88200"), MARKED),
             new Case(number("3.2"), bounds("ex 3.5", "5.1"), MARKED),
-            // An interval beside two bounds, a number beside a ratio and a ratio beside bounds.
-            new Case("<value><high value=\"2\"/></value>", bounds("3.5", "5.1"), REFUSED),
+            // An open result beside two bounds; StrictUncomparedTest has the closed ones.
+            new Case("<value><high value=\"2\"/></value>", bounds("3.5", "5.1"), UNCOMPARED),
+            // A number beside a ratio and a ratio beside bounds.
             new Case(number("80"), ratio("40"), REFUSED),
             new Case(ratio("80"), bounds("3.5", null), REFUSED));
 
@@ -128,7 +129,9 @@ class StrictComparedTest {
                                 .selectFirst("value")
                                 .hasAttr("value")
                         ? c.value().replaceAll(".*value=\"([^\"]*)\"/>", "$1")
-                        : Jsoup.parse(c.value()).text();
+                        : c.value().contains("<high")
+                                ? "<2"
+                                : Jsoup.parse(c.value()).text();
                 outcome = Jsoup.parse(html).select("td, span").eachText().contains(shown + " (!)") ? MARKED : PLAIN;
                 if (outcome.equals(PLAIN)
                         && !Jsoup.parse(html).select("td, span").eachText().contains(shown)) outcome = "not shown";

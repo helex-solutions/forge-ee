@@ -470,7 +470,8 @@
       </xsl:when>
       <xsl:when test="exists(fl:attr($r, 'displayName'))"><xsl:sequence select="fl:attr($r, 'displayName')"/></xsl:when>
       <xsl:when test="exists(fl:kids($r, 'text'))"><xsl:sequence select="fl:first-text(fl:kids($r, 'text'))"/></xsl:when>
-      <xsl:when test="fl:type-is($r, 'ED') or fl:in-words($r)"><xsl:sequence select="fl:text($r)"/></xsl:when>
+      <!-- The page shows a text only with the type ED, so a result stands beside an empty cell. -->
+      <xsl:when test="fl:type-is($r, 'ED') or fl:written($r)"><xsl:sequence select="fl:text($r)"/></xsl:when>
       <xsl:otherwise><xsl:sequence select="''"/></xsl:otherwise>
     </xsl:choose>
   </xsl:function>
@@ -516,7 +517,7 @@
             <xsl:variable name="lo" select="(fl:first-attr($low, 'value'), '')[1]"/>
             <xsl:variable name="hi" select="(fl:first-attr($high, 'value'), '')[1]"/>
             <xsl:choose>
-              <xsl:when test="empty(($v/@*[name() = ('value', 'displayName', 'code')])) and (exists(fl:kids($v, 'low')) or exists(fl:kids($v, 'high')))">
+              <xsl:when test="fl:interval-beside-range($ref, $v)">
                 <!-- The page compares the interval's text as NaN and flags it whatever its values. Correction. -->
                 <xsl:sequence select="fl:interval-in-range($v, $low, $high)"/>
               </xsl:when>
@@ -590,21 +591,19 @@
   </xsl:function>
 
   <!--
-    Correction: an interval result (low and high) against a two-sided range. Normal when every value the interval
-    allows is inside the range, abnormal when none is (as the page flags it), refused when it crosses a bound. An open
-    interval (only low or only high) is refused. Inclusive as the script reads it: inclusive="true".
+    Correction: an interval result against a two-sided range. Normal when every value the interval allows is inside the
+    range, abnormal when none is (as the page flags it), and nothing when it crosses a bound or is open, with only a low or
+    only a high: fl:beside then says that it is not compared (product owner, 2026-12-24). A bound without a number that can
+    be read is refused. Inclusive as the script reads it: inclusive="true".
   -->
-  <xsl:function name="fl:interval-in-range" as="xs:boolean">
+  <xsl:function name="fl:interval-in-range" as="xs:boolean?">
     <xsl:param name="v" as="element()"/>
     <xsl:param name="low" as="element()*"/>
     <xsl:param name="high" as="element()*"/>
     <xsl:variable name="vlow" select="fl:kids($v, 'low')"/>
     <xsl:variable name="vhigh" select="fl:kids($v, 'high')"/>
-    <xsl:if test="not(fl:first-has($vlow, 'value') and fl:first-has($vhigh, 'value'))">
-      <xsl:sequence select="fl:refuse('an open interval result against a two-sided range')"/>
-    </xsl:if>
-    <xsl:variable name="rl" select="fl:dec($vlow)"/>
-    <xsl:variable name="rh" select="fl:dec($vhigh)"/>
+    <xsl:variable name="rl" select="if (exists($vlow)) then fl:dec($vlow) else ()"/>
+    <xsl:variable name="rh" select="if (exists($vhigh)) then fl:dec($vhigh) else ()"/>
     <xsl:variable name="l" select="fl:dec($low)"/>
     <xsl:variable name="h" select="fl:dec($high)"/>
     <xsl:variable name="rli" select="fl:inclusive($vlow)"/>
@@ -613,8 +612,7 @@
     <xsl:variable name="hi" select="fl:inclusive($high)"/>
     <xsl:variable name="inside" select="($rl gt $l or ($rl = $l and ($li or not($rli)))) and ($rh lt $h or ($rh = $h and ($hi or not($rhi))))"/>
     <xsl:variable name="outside" select="$rh lt $l or ($rh = $l and not($rhi and $li)) or $rl gt $h or ($rl = $h and not($rli and $hi))"/>
-    <xsl:sequence select="if ($inside) then true() else if ($outside) then false()
-                          else fl:refuse('an interval result crosses a bound of a two-sided range')"/>
+    <xsl:sequence select="if (empty($rl) or empty($rh)) then () else if ($inside) then true() else if ($outside) then false() else ()"/>
   </xsl:function>
 
   <!--
@@ -663,11 +661,13 @@
 
   <!--
     Whether a result was broken off by its own status, in an analysis that was not. It says so in place of its value, as the
-    analysis does (product owner, 2026-12-23), without a mark (2026-12-24); the results beside it stay.
+    analysis does (product owner, 2026-12-23), without a mark (2026-12-24); the results beside it stay. The published samples
+    keep a result in an observation of its own inside another one without a name, whose status counts for it too. A
+    parameter has a name and says it itself.
   -->
   <xsl:function name="fl:broken-off" as="xs:boolean">
     <xsl:param name="v" as="element()?"/>
-    <xsl:sequence select="exists($v) and fl:own-status($v/..) = 'aborted'"/>
+    <xsl:sequence select="exists($v) and ($v/.. | $v/ancestor::*[local-name() = 'observation'][fl:kids(., 'code')[fl:attr(., 'code') = 'ANA']]) ! fl:own-status(.) = 'aborted'"/>
   </xsl:function>
   <xsl:function name="fl:told-value" as="xs:string">
     <xsl:param name="v" as="element()?"/>
@@ -745,7 +745,16 @@
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="ref" as="element()?" select="fu:read-reference($reference, $v)"/>
     <xsl:sequence select="if (fl:other-units($ref, $v)) then $fl:other-unit
-        else if (exists(fl:own-texts($reference, $v)) or fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)) then $fl:uncompared else ''"/>
+        else if (exists(fl:own-texts($reference, $v)) or fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)
+          or fu:number-beside-words($ref, $v) or fu:words-beside-number($ref, $v) or fl:interval-beside-range($ref, $v) and empty(fl:interval-in-range($v, fl:kids($ref, 'low'), fl:kids($ref, 'high')))) then $fl:uncompared else ''"/>
+  </xsl:function>
+
+  <!-- Whether a result is given as bounds and its reference has two of them. -->
+  <xsl:function name="fl:interval-beside-range" as="xs:boolean">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="exists(fl:kids($ref, 'low')) and exists(fl:kids($ref, 'high')) and exists((fl:kids($v, 'low'), fl:kids($v, 'high')))
+        and empty($v/@*[name() = ('value', 'displayName', 'code')])"/>
   </xsl:function>
 
   <!--

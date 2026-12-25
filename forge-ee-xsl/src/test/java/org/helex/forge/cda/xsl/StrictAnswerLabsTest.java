@@ -303,7 +303,7 @@ class StrictAnswerLabsTest {
             {"<value>150,5</value>", "150,5 (!)"},
             {"<value>140,5</value>", "140,5"},
             {"<value>&lt;5</value>", "<5 [võrdlemata]"},
-            {"<value>negatiivne</value>", "negatiivne (!)"}, // As published.
+            {"<value>negatiivne</value>", "negatiivne [võrdlemata]"},
         };
         for (String[] c : cases) {
             Document page =

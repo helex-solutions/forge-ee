@@ -1,5 +1,5 @@
 {
- "chrome": "Google Chrome 159.0.8154.112",
+ "chrome": "Google Chrome 159.0.8154.113",
  "blocks": [
   {
    "drawn": true,
@@ -482,8 +482,8 @@
        ],
        "unit": null,
        "reference": {
-        "text": "1 - 2",
-        "raw": "1 - 2\n"
+        "text": "negatiivne",
+        "raw": "negatiivne\n"
        },
        "time": {
         "text": "16.05.2014 10:30",

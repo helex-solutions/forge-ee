@@ -550,7 +550,7 @@ class LabTskViewTest {
                 "<5,mmol/L,<5 [võrdlemata]",
                 "1 000,mmol/L,1 000 [võrdlemata]",
                 "<5,g/L,<5 [võrdlemata: erinev ühik]",
-                "neg,mmol/L,neg",
+                "neg,mmol/L,neg [võrdlemata]",
                 "21.0,g/L,21.0 [võrdlemata: erinev ühik]"
             })
     void aNumberWrittenAsTextIsCompared(String text, String unit, String shown) throws Exception {
@@ -732,7 +732,7 @@ class LabTskViewTest {
             List<String> lines = LabTskTable.lines(LabTskTable.strict(page(cda)));
             String line =
                     lines.stream().filter(l -> l.contains("147")).findFirst().orElseThrow();
-            assertTrue(line.contains("147 (!), mmol/L, negatiivne"), lines.toString());
+            assertTrue(line.contains("147 [võrdlemata], mmol/L, negatiivne"), lines.toString());
             if (told != null) assertTrue(lines.toString().contains(told), lines.toString());
         }
     }

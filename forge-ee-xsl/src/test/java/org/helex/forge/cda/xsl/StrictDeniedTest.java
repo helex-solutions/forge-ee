@@ -526,6 +526,13 @@ class StrictDeniedTest {
                     finding.attr("nullFlavor", "UNK");
                     assertTrue(!text(cda).contains("PAHKLUUD"), entry + " " + file.getFileName());
                     assertTrue(text(cda).contains("[ei ole märgitud]"), entry + " " + file.getFileName());
+                    // The words follow the language of the document, however its code is written.
+                    int before = text(cda).split("\\[ei ole märgitud]", -1).length;
+                    cda.selectFirst("ClinicalDocument > languageCode").attr("code", " eng ");
+                    assertTrue(text(cda).contains("[not recorded]"), entry + " " + file.getFileName());
+                    assertTrue(
+                            text(cda).split("\\[ei ole märgitud]", -1).length < before,
+                            entry + " " + file.getFileName());
                     seen.add(entry);
                     return;
                 } catch (Exception ex) {

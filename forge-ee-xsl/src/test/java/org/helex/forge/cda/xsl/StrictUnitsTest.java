@@ -133,7 +133,7 @@ class StrictUnitsTest {
                     range("3.5", "7.5", "%"),
                     "21.0 g/L" + DIFFERENT,
                     "3.5 - 7.5 %"),
-            new Case(text("negatiivne", "g/L"), range("3.5", "7.5", "%"), "negatiivne", "3.5 - 7.5 %"),
+            new Case(text("negatiivne", "g/L"), range("3.5", "7.5", "%"), "negatiivne" + UNCOMPARED, "3.5 - 7.5 %"),
             // A comma is a decimal sign, but not where it can mean a thousand.
             new Case(text("9,5", "%"), range("3.5", "7.5", "%"), "9,5 (!)", "3.5 - 7.5 %"),
             new Case(text("3,5", "%"), range("3.5", "7.5", "%"), "3,5", "3.5 - 7.5 %"),
@@ -146,7 +146,8 @@ class StrictUnitsTest {
             new Case(text("1 000", null), range("3.5", "7.5", "%"), "1 000" + UNCOMPARED, "3.5 - 7.5 %"),
             new Case(text("&lt;5", "g/L"), range("3.5", "7.5", "%"), "<5 g/L" + DIFFERENT, "3.5 - 7.5 %"),
             // Beside a text the page compares the two as texts.
-            new Case(text("&lt;5", null), "<value xsi:type=\"ED\">vt markust</value>", "<5 (!)", "vt markust"),
+            new Case(text("&lt;5", null), "<value xsi:type=\"ED\">vt markust</value>", "<5" + UNCOMPARED, "vt markust"),
+            new Case(text("5 ml", null), "<value xsi:type=\"ED\">vt markust</value>", "5 ml (!)", "vt markust"),
             // A reference written as text; StrictLabRowsTest has the texts that are certain and those that are not.
             new Case(number("5.0", "%"), IN_WORDS, "5.0 %", "3.5 - 7.5"),
             new Case(number("9.5", ""), IN_WORDS, "9.5 (!)", "3.5 - 7.5"),
@@ -154,7 +155,7 @@ class StrictUnitsTest {
             new Case(text("&lt;5", null), IN_WORDS, "<5" + UNCOMPARED, "3.5 - 7.5"),
             new Case(text("4\u00A05", null), range("3.5", "7.5", "%"), "4~5" + UNCOMPARED, "3.5 - 7.5 %"),
             new Case(text("4\u200B5", null), range("3.5", "7.5", "%"), "4|5" + UNCOMPARED, "3.5 - 7.5 %"),
-            new Case(text("INF", null), range("3.5", "7.5", "%"), "INF", "3.5 - 7.5 %"));
+            new Case(text("INF", null), range("3.5", "7.5", "%"), "INF" + UNCOMPARED, "3.5 - 7.5 %"));
 
     private static final String CODED = "<value xsi:type=\"CD\" code=\"POS\" displayName=\"positiivne\"/>";
 
@@ -282,7 +283,7 @@ class StrictUnitsTest {
                         List.of(
                                 new Case(number("150.1", "mmol/L"), upper, "150.1 (!)", "<=140.5 mmol/L"),
                                 new Case(number("140.5", "mmol/L"), upper, "140.5", "<=140.5 mmol/L"),
-                                new Case(CODED, range("3.5", "7.5", "%"), "positiivne", "3.5 - 7.5 %"),
+                                new Case(CODED, range("3.5", "7.5", "%"), "positiivne" + UNCOMPARED, "3.5 - 7.5 %"),
                                 new Case(CODED, coded("POS"), "positiivne", "negatiivne"),
                                 new Case(CODED, coded("NEG"), "positiivne" + UNCOMPARED, "negatiivne"),
                                 new Case(text("5", null), coded("NEG"), "5" + UNCOMPARED, "negatiivne"),
