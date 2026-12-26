@@ -1059,12 +1059,12 @@ class StrictMainTest {
                     Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", all));
                     assertEquals(
                             Set.of(
-                                    "Riik: Prantsusmaa (FR), algus 22.03.2011 " + WORDS,
-                                    "Riik: Itaalia (IT), algus 22.03.2011 " + WORDS,
+                                    "Riik: Prantsusmaa (FR), 22.03.2011 – " + WORDS,
+                                    "Riik: Itaalia (IT), 22.03.2011 – " + WORDS,
                                     "Riik: Gallia [Kood puudub] " + WORDS),
                             said(page).stream()
                                     // One of the refusals has no begin.
-                                    .map(line -> line.replace("Gallia, algus 22.03.2011 ", "Gallia "))
+                                    .map(line -> line.replace("Gallia, 22.03.2011 – ", "Gallia "))
                                     .collect(java.util.stream.Collectors.toSet()),
                             entry + " " + refusal);
                     assertFalse(page.page().contains("Kehtivuse algus"), entry + " " + refusal + page.page());
@@ -1161,11 +1161,20 @@ class StrictMainTest {
             List.of("yes - Gallia, yes AT Austria, no FR France", "Gallia!", "Austria"),
             List.of("yes - Gallia, yes AT Austria, new IT Gallia, no FR France", "", "Gallia Austria"),
             List.of("yes AT Austria, yes - Gallia, yes - France, no - France", "France Gallia!", "Austria"),
-            // A refusal for one may be for any, unless a valid consent has the same name without a code.
+            // A refusal for one may be for any, also when a consent has the same name: it may have another name for
+            // another one.
             List.of("yes FR Prantsusmaa, yes AT Austria, no - Gallia", "Prantsusmaa+ Austria+", ""),
             List.of("yes FR Prantsusmaa, yes 040 Austria, no FR-75 Gallia", "Prantsusmaa+ Austria+", ""),
             List.of("yes FR Prantsusmaa, yes AT Austria, no FR1 -", "Prantsusmaa+ Austria+", ""),
-            List.of("yes - Gallia, yes AT Austria, no - Gallia", "Gallia!", "Austria"),
+            List.of("yes - Gallia, yes AT Austria, no - Gallia", "Gallia! Austria+", ""),
+            List.of("yes - Gallia, yes FR Prantsusmaa, no - Gallia", "Gallia! Prantsusmaa+", ""),
+            // An entry with its code, which the list has, says which one it is.
+            List.of("yes - Gallia, yes AT Austria, new FR Gallia, no - Gallia", "Gallia", "Austria"),
+            // Saint Martin is one island with two countries.
+            List.of("yes SX -, yes MF -, yes AT Austria, no - Saint-Martin", "SX+ MF+ Austria+", ""),
+            List.of("yes AT Austria, yes - Prantsusmaa, no MF Saint-Martin", "", "Austria Prantsusmaa"),
+            // Codes that are not of ISO 3166-1, but usual.
+            List.of("yes GB -, yes GR -, yes XK -, yes AT Austria, no UK -, no EL -, no XKX -", "GB GR XK", "Austria"),
             // Whoever withdrew the refusal has none.
             List.of(
                     "yes FR Prantsusmaa, yes AT Austria, yes FR France, gone - France",
@@ -1196,7 +1205,7 @@ class StrictMainTest {
                                 one.equals(name)
                                         ? text.contains("Riik: " + name + " " + WORDS)
                                         : text.matches("(?s).*Riik: " + name
-                                                + "( \\([^)]+\\))?, algus \\d\\d\\.\\d\\d\\.\\d{4}[^\\[]*"
+                                                + "( \\([^)]+\\))?, \\d\\d\\.\\d\\d\\.\\d{4}[^\\[]*"
                                                 + (one.endsWith("!") ? "\\[Kood puudub] " : "")
                                                 + java.util.regex.Pattern.quote(WORDS) + ".*"),
                                 where + " " + shape + text);
@@ -1242,7 +1251,7 @@ class StrictMainTest {
     @Test
     void aCodeOfAnotherCodeSystemIsNoCountry() throws Exception {
         String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
-        String kept = " Kehtivuse algus", unknown = ", algus 22.03.2011 [Kood puudub] " + WORDS;
+        String kept = " Kehtivuse algus", unknown = ", 22.03.2011 – [Kood puudub] " + WORDS;
         for (String[] one : new String[][] {
             {"code=\"IT\" codeSystem=\"1.2.3\"", "Riik: IT" + unknown},
             {"code=\"IT\" codeSystem=\"1.2.3\" displayName=\"Gallia\"", "Riik: Gallia (IT)" + unknown},
@@ -1296,6 +1305,29 @@ class StrictMainTest {
                         "(?s)<entry .*</entry>",
                         consent + decision("64292-6", germany + second + "<code code=\"IT\"/>", "true", dates)));
         assertTrue(page.page().contains("Riik: Prantsusmaa Kehtivuse algus"), page.page());
+    }
+
+    /** The dates of a withheld consent stand without a word: the side of the dash says which one is the beginning, and which the end. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.1", "6.0"})
+    void theDatesOfAWithheldConsentHaveADash(String version) throws Exception {
+        String low = "<low value=\"20110322\"/>", high = "<high value=\"20250401\"/>";
+        for (String[] one : new String[][] {
+            {low + high, ", 22.03.2011 – 01.04.2025 "}, {low, ", 22.03.2011 – "}, {high, ", – 01.04.2025 "}, {"", " "}
+        }) {
+            Page page = render(
+                    version + "/main.xsl",
+                    changed(
+                            CONSENT,
+                            "(?s)<entry .*</entry>",
+                            decision(
+                                            "64292-6",
+                                            "<code code=\"FR\" displayName=\"Prantsusmaa\"/>",
+                                            "false",
+                                            one[0].isEmpty() ? "" : "<effectiveTime>" + one[0] + "</effectiveTime>")
+                                    + decision("64292-6", "<code displayName=\"Gallia\"/>", "true", "")));
+            assertTrue(page.page().contains("Riik: Prantsusmaa (FR)" + one[1] + WORDS), one[0] + page.page());
+        }
     }
 
     /** Nothing speaks against a consent for a country that the list does not have: it stays, and a line names its country. */

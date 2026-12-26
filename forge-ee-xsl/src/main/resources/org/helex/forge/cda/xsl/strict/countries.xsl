@@ -5,7 +5,8 @@
   The list: a row for each country with its codes of ISO 3166-1, of two letters, three letters and digits, and its names. The names in
   Estonian, English and Russian, the long and the short form, are those of Unicode CLDR 48 (NOTICE), which gives Kosovo the
   user-assigned codes XK, XKK and 983. A row with + has other usual, older or longer names of a country; these are our own
-  additions. A name that more than one country has, such as Congo, is not here, and neither are the codes for users, for an unknown
+  additions, and so are the codes behind the +, which are usual but not of ISO 3166-1. A name that more than one country has, such as
+  Congo, is not here, nor are the names that CLDR gives MF: Saint Martin is also the island, of which SX is a part. And neither are the codes for users, for an unknown
   country and for international waters. A copy, so that a page needs no other place.
 -->
 <xsl:stylesheet version="3.0"
@@ -101,20 +102,16 @@
 
   <!--
     Whether a consent may be for a country that is refused. It is, when both are one country, by the list or by the entries of the
-    document. A consent for a country that nobody knows may be for each refused one. A refusal for such a country may be for each
-    consent, unless it has a name alone that a valid consent has too ($valid): then it is for that one. And a refusal whose code is
-    given as unknown can be for any.
+    document. A consent for a country that nobody knows may be for each refused one. A refusal for such a country, or one whose code
+    is given as unknown, may be for each consent, also when one of them has the same name: a country can have several.
   -->
   <xsl:function name="fc:may-be-refused" as="xs:boolean">
     <xsl:param name="consent" as="element()*"/>
     <xsl:param name="refusal" as="element()*"/>
-    <xsl:param name="valid" as="element()*"/>
     <xsl:param name="all" as="element()*"/>
     <xsl:sequence select="some $refused in $refusal[exists(fc:signs(.))] satisfies (
         let $country := fc:country(fc:signs($refused), $all) return
-          fc:in-doubt($refused)
-          or not(fc:is-known($refused, $all)) and (
-            $all[not(@nullFlavor)]/fc:signs(.)[starts-with(., 'code ')] = $country or not($valid/fc:signs(.) = $country))
+          fc:in-doubt($refused) or not(fc:is-known($refused, $all))
           or (some $given in $consent[exists(fc:signs(.))] satisfies (
             fc:country(fc:signs($given), $all) = $country or not(fc:is-known($given, $all)))))"/>
   </xsl:function>
@@ -123,6 +120,15 @@
   <xsl:function name="fc:names-none" as="xs:boolean">
     <xsl:param name="roles" as="element()*"/>
     <xsl:sequence select="some $role in $roles satisfies empty($role/*:code/fc:signs(.))"/>
+  </xsl:function>
+
+  <!-- The dates of a withheld consent, without words: the side of the dash says which is the beginning, and which the end. -->
+  <xsl:function name="fc:period" as="xs:string?">
+    <xsl:param name="low" as="xs:string?"/>
+    <xsl:param name="high" as="xs:string?"/>
+    <xsl:if test="exists(($low, $high))">
+      <xsl:sequence select="string-join(($low, '&#x2013;', $high), ' ')"/>
+    </xsl:if>
   </xsl:function>
 
   <!-- A country with all that the document says of it: Gallia (XF). -->
@@ -274,7 +280,7 @@
     MC MCO 492|Monaco|Монако
     MD MDA 498|Moldova|Молдова
     ME MNE 499|Montenegro|Черногория
-    MF MAF 663|Saint-Martin|St. Martin|Сен-Мартен
+    MF MAF 663|
     MG MDG 450|Madagaskar|Madagascar|Мадагаскар
     MH MHL 584|Marshalli Saared|Marshall Islands|Маршалловы о-ва
     MK MKD 807|Põhja-Makedoonia|North Macedonia|Северная Македония
@@ -407,9 +413,10 @@
     FM +|Federated States of Micronesia
     FO +|Фарерские острова
     FR +|Prantsuse Vabariik|French Republic
-    GB +|Suurbritannia|Suurbritannia ja Põhja-Iiri Ühendkuningriik|Great Britain|United Kingdom of Great Britain and Northern Ireland|Соединенное Королевство
+    GB + UK|Suurbritannia|Suurbritannia ja Põhja-Iiri Ühendkuningriik|Great Britain|United Kingdom of Great Britain and Northern Ireland|Соединенное Королевство
     GS +|Южная Георгия и Южные Сандвичевы острова
     HM +|острова Херд и Макдональд
+    GR + EL|
     IE +|Iiri Vabariik|Republic of Ireland
     IM +|остров Мэн
     IR +|Islamic Republic of Iran
@@ -422,7 +429,7 @@
     LT +|Leedu Vabariik|Republic of Lithuania
     LV +|Läti Vabariik|Republic of Latvia
     MD +|Moldova Vabariik|Republic of Moldova|Молдавия
-    MF +|Saint Martin
+    MF +|Saint Martin (French part)
     MH +|Маршалловы острова
     MK +|Makedoonia|Macedonia|Republic of North Macedonia|Македония
     MM +|Birma|Burma|Мьянма|Бирма
@@ -450,7 +457,7 @@
     VG +|Виргинские острова (Великобритания)
     VI +|Виргинские острова (США)
     VN +|Viet Nam
-    XK +|Kosovo Vabariik|Republic of Kosovo|Республика Косово
+    XK + XKX|Kosovo Vabariik|Republic of Kosovo|Республика Косово
     ZA +|ЮАР
   </xsl:variable>
 

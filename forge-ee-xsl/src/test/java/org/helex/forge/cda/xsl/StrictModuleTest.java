@@ -118,14 +118,17 @@ class StrictModuleTest {
         var once = new java.util.HashSet<String>();
         int countries = 0;
         for (String line : new String(module.openStream().readAllBytes(), StandardCharsets.UTF_8).split("\n")) {
-            var row = Pattern.compile("^ {4}([A-Z]{2})( [A-Z]{3} \\d{3}| \\+)\\|(.+)$")
+            var row = Pattern.compile("^ {4}([A-Z]{2})( [A-Z]{3} \\d{3}| \\+)( [A-Z]{2,3})?\\|(.*)$")
                     .matcher(line);
             if (!row.matches()) continue;
             // A row with + has other usual names for a country of the list.
             boolean more = row.group(2).equals(" +");
             if (more) assertTrue(once.contains(row.group(1)), line);
             else countries++;
-            for (String code : more ? new String[0] : (row.group(1) + row.group(2)).split(" ")) {
+            String codes = more ? "" : row.group(1) + row.group(2);
+            if (row.group(3) != null) codes += row.group(3);
+            for (String code : codes.trim().split(" ")) {
+                if (code.isEmpty()) continue;
                 assertTrue(once.add(code), line);
                 all.append("<code row='")
                         .append(code)
@@ -134,7 +137,8 @@ class StrictModuleTest {
                         .append(" '/>");
                 expected.add(code + "|land " + row.group(1));
             }
-            for (String name : row.group(3).split("\\|")) {
+            for (String name : row.group(4).split("\\|")) {
+                if (name.isEmpty()) continue;
                 assertTrue(once.add(name.toLowerCase(java.util.Locale.ROOT)), line);
                 String text = name.replace("'", "&apos;");
                 all.append("<code row='").append(text).append("' displayName=' ");
@@ -170,7 +174,15 @@ class StrictModuleTest {
             expected.add(one[1] + "|land " + one[1]);
         }
         // Names of more than one country say none.
-        for (String name : List.of("Kongo", "Congo", "Korea", "Virgin Islands")) {
+        for (String name : List.of(
+                "Kongo",
+                "Congo",
+                "Korea",
+                "Virgin Islands",
+                "Saint Martin",
+                "St. Martin",
+                "Saint-Martin",
+                "Сен-Мартен")) {
             all.append("<code row='")
                     .append(name)
                     .append("' displayName='")
@@ -185,8 +197,9 @@ class StrictModuleTest {
                         new javax.xml.transform.stream.StreamSource(new java.io.StringReader(all + "</all>")),
                         new javax.xml.transform.stream.StreamResult(said));
         assertEquals(expected, said.toString().lines().toList());
-        for (String code : List.of("GB", "GBR", "826", "United Kingdom", "Ühendkuningriik"))
-            assertTrue(expected.contains(code + "|land GB"), code);
+        for (String code :
+                List.of("GB|land GB", "826|land GB", "UK|land GB", "EL|land GR", "XKX|land XK", "MF|land MF"))
+            assertTrue(expected.contains(code), code);
     }
 
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");

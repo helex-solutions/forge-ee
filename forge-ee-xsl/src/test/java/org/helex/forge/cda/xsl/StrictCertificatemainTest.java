@@ -1865,11 +1865,9 @@ class StrictCertificatemainTest {
                 String page = page(xml.replace(consent, both).getBytes(StandardCharsets.UTF_8));
                 for (String country : List.of("Austria", "Prantsusmaa", "Itaalia"))
                     assertTrue(
-                            page.matches(
-                                    "(?s).*Riik: " + country + " \\([A-Z]+\\), algus [^\\[]+\\Q" + WORDS + "\\E.*"),
+                            page.matches("(?s).*Riik: " + country + " \\([A-Z]+\\), \\d[^\\[]+\\Q" + WORDS + "\\E.*"),
                             country + page);
-                assertTrue(
-                        page.matches("(?s).*Riik: Gallia, algus [^\\[]+\\[Kood puudub] \\Q" + WORDS + "\\E.*"), page);
+                assertTrue(page.matches("(?s).*Riik: Gallia, \\d[^\\[]+\\[Kood puudub] \\Q" + WORDS + "\\E.*"), page);
                 assertEquals(0, count(page, "Kehtivuse algus:"), page);
             }
         // A code, or a name that a consent has, says which one it is. Whoever withdrew the refusal has none.
@@ -1881,6 +1879,28 @@ class StrictCertificatemainTest {
             String page = page(xml.replace(consent, consent + other).getBytes(StandardCharsets.UTF_8));
             for (String country : List.of("Prantsusmaa", "Itaalia"))
                 assertEquals(1, count(page, "Riik: " + country + " Kehtivuse algus:"), other + page);
+        }
+    }
+
+    /** The dates of a withheld consent stand without a word, as on the main page. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void theDatesOfAWithheldConsentHaveADash(String version) throws Exception {
+        String xml = new String(sample(version, SHARING + "valisriigis-4.0"), StandardCharsets.UTF_8);
+        var entry = java.util.regex.Pattern.compile("(?s)<entry\\b(?:(?!</entry>).)*Austria.*?</entry>")
+                .matcher(xml);
+        assertTrue(entry.find());
+        String consent = entry.group();
+        String refusal = consent.replace("negationInd=\"false\"", "negationInd=\"true\"")
+                .replaceFirst("<code\\b[^>]*displayName=\"Austria\"[^>]*/>", "<code displayName=\"Gallia\"/>");
+        String low = "<low value=\"20110322\"/>", high = "<high value=\"20250401\"/>";
+        for (String[] one : new String[][] {
+            {low + high, ", 22.03.2011 – 01.04.2025 "}, {low, ", 22.03.2011 – "}, {high, ", – 01.04.2025 "}
+        }) {
+            String dated = consent.replaceFirst(
+                    "(?s)<effectiveTime\\b.*?</effectiveTime>", "<effectiveTime>" + one[0] + "</effectiveTime>");
+            String page = page(xml.replace(consent, dated + refusal).getBytes(StandardCharsets.UTF_8));
+            assertTrue(page.contains("Riik: Austria (AT)" + one[1] + WORDS), one[0] + page);
         }
     }
 
@@ -1996,7 +2016,7 @@ class StrictCertificatemainTest {
                         no.endsWith(same)
                                 ? page.contains("Riik: Oesterreich " + WORDS)
                                 : page.matches(
-                                        "(?s).*Riik: Oesterreich, algus [^\\[]+\\[Kood puudub] \\Q" + WORDS + "\\E.*"),
+                                        "(?s).*Riik: Oesterreich, \\d[^\\[]+\\[Kood puudub] \\Q" + WORDS + "\\E.*"),
                         page);
                 for (String country : List.of("Prantsusmaa", "Itaalia"))
                     assertEquals(1, count(page, "Riik: " + country + " Kehtivuse algus:"), page);

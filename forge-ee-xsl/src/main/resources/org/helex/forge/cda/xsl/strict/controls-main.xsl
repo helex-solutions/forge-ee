@@ -323,7 +323,7 @@
         or (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies (if ($own = 'true') then fm:own-decision($other) = 'false' else fm:may-refuse($other)))
         or $own = 'false' and fm:is-consent(root($entry)/ns:ClinicalDocument)
           and (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:may-refuse(.)] satisfies fc:names-none($other//ns:participantRole) or fc:may-be-refused($entry//ns:participantRole/ns:code, $other//ns:participantRole/ns:code,
-            $entry/ancestor::ns:structuredBody//ns:entry[fm:own-decision(.) = 'false']//ns:participantRole/ns:code, $entry/ancestor::ns:structuredBody//ns:participantRole/ns:code))) then 'unclear' else $own"/>
+            $entry/ancestor::ns:structuredBody//ns:participantRole/ns:code))) then 'unclear' else $own"/>
   </xsl:function>
   <!-- Any act that is not marked as a consent throughout, unless each act of the entry was withdrawn. -->
   <xsl:function name="fm:may-refuse" as="xs:boolean">
@@ -433,9 +433,9 @@
     <xsl:param name="dates" as="xs:boolean"/>
     <xsl:variable name="codes" select="$entry//ns:participantRole/ns:code"/>
     <xsl:variable name="time" select="$entry/ns:act[1]/ns:effectiveTime"/>
-    <xsl:variable name="moments" as="xs:string*" select="if (not($dates)) then () else (
-        $time/ns:low[1]/@value[fm:is-moment(.)] ! (fs:word('algus', $entry) || ' ' || fm:time(.)),
-        $time/ns:high[1]/@value[fm:is-moment(.)] ! (fs:word('lõpp', $entry) || ' ' || fm:time(.)))"/>
+    <xsl:variable name="moments" as="xs:string?" select="if (not($dates)) then () else fc:period(
+        $time[1]/ns:low[1]/@value[fm:is-moment(.)] ! fm:time(.),
+        $time[1]/ns:high[1]/@value[fm:is-moment(.)] ! fm:time(.))"/>
     <xsl:variable name="body" select="$entry/ancestor::ns:structuredBody"/>
     <xsl:variable name="all" select="$body//ns:participantRole/ns:code"/>
     <xsl:variable name="unknown" select="exists(if (fm:may-refuse($entry)) then fc:unsaid($codes, $all) else fc:unknown($codes, $all))"/>

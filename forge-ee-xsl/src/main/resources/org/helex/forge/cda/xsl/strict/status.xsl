@@ -47,8 +47,6 @@
       'planeeritud': map{'ENG': 'planned', 'RUS': 'запланировано'},
       'tellitud': map{'ENG': 'ordered', 'RUS': 'заказано'},
       'Kood puudub': map{'ENG': 'Coding missing', 'RUS': 'Код отсутствует'},
-      'algus': map{'ENG': 'from', 'RUS': 'начало'},
-      'lõpp': map{'ENG': 'until', 'RUS': 'окончание'},
       'veel üks tulemus, katkestatud': map{'ENG': 'another result, stopped', 'RUS': 'ещё один результат, прервано'},
       'Tekst on esitatud nii, nagu see on dokumendis.': map{
         'ENG': 'The text is shown as it is in the document.',
