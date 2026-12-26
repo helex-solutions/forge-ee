@@ -1101,12 +1101,12 @@ class StrictMainTest {
                     Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", all));
                     assertEquals(
                             Set.of(
-                                    "Riik: Prantsusmaa (FR), 22.03.2011 – " + WORDS,
-                                    "Riik: Itaalia (IT), 22.03.2011 – " + WORDS,
+                                    "Riik: Prantsusmaa (FR), alates 22.03.2011 " + WORDS,
+                                    "Riik: Itaalia (IT), alates 22.03.2011 " + WORDS,
                                     "Riik: Gallia [Kood puudub] " + WORDS),
                             said(page).stream()
                                     // One of the refusals has no begin.
-                                    .map(line -> line.replace("Gallia, 22.03.2011 – ", "Gallia "))
+                                    .map(line -> line.replace("Gallia, alates 22.03.2011 ", "Gallia "))
                                     .collect(java.util.stream.Collectors.toSet()),
                             entry + " " + refusal);
                     assertFalse(page.page().contains("Kehtivuse algus"), entry + " " + refusal + page.page());
@@ -1247,7 +1247,7 @@ class StrictMainTest {
                                 one.equals(name)
                                         ? text.contains("Riik: " + name + " " + WORDS)
                                         : text.matches("(?s).*Riik: " + name
-                                                + "( \\([^)]+\\))?, \\d\\d\\.\\d\\d\\.\\d{4}[^\\[]*"
+                                                + "( \\([^)]+\\))?, (alates )?\\d\\d\\.\\d\\d\\.\\d{4}[^\\[]*"
                                                 + (one.endsWith("!") ? "\\[Kood puudub] " : "")
                                                 + java.util.regex.Pattern.quote(WORDS) + ".*"),
                                 where + " " + shape + text);
@@ -1293,7 +1293,7 @@ class StrictMainTest {
     @Test
     void aCodeOfAnotherCodeSystemIsNoCountry() throws Exception {
         String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
-        String kept = " Kehtivuse algus", unknown = ", 22.03.2011 – [Kood puudub] " + WORDS;
+        String kept = " Kehtivuse algus", unknown = ", alates 22.03.2011 [Kood puudub] " + WORDS;
         for (String[] one : new String[][] {
             {"code=\"IT\" codeSystem=\"1.2.3\"", "Riik: IT" + unknown},
             {"code=\"IT\" codeSystem=\"1.2.3\" displayName=\"Gallia\"", "Riik: Gallia (IT)" + unknown},
@@ -1349,13 +1349,16 @@ class StrictMainTest {
         assertTrue(page.page().contains("Riik: Prantsusmaa Kehtivuse algus"), page.page());
     }
 
-    /** The dates of a withheld consent stand without a word: the side of the dash says which one is the beginning, and which the end. */
+    /** The dates of a withheld consent stand on its line: a dash between two, and a word before one alone, so that nobody takes an end for a beginning. */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.1", "6.0"})
-    void theDatesOfAWithheldConsentHaveADash(String version) throws Exception {
+    void theDatesOfAWithheldConsentStandOnItsLine(String version) throws Exception {
         String low = "<low value=\"20110322\"/>", high = "<high value=\"20250401\"/>";
         for (String[] one : new String[][] {
-            {low + high, ", 22.03.2011 – 01.04.2025 "}, {low, ", 22.03.2011 – "}, {high, ", – 01.04.2025 "}, {"", " "}
+            {low + high, ", 22.03.2011 – 01.04.2025 "},
+            {low, ", alates 22.03.2011 "},
+            {high, ", kuni 01.04.2025 "},
+            {"", " "}
         }) {
             Page page = render(
                     version + "/main.xsl",
@@ -1369,6 +1372,34 @@ class StrictMainTest {
                                             one[0].isEmpty() ? "" : "<effectiveTime>" + one[0] + "</effectiveTime>")
                                     + decision("64292-6", "<code displayName=\"Gallia\"/>", "true", "")));
             assertTrue(page.page().contains("Riik: Prantsusmaa (FR)" + one[1] + WORDS), one[0] + page.page());
+        }
+    }
+
+    /** The word before one date is in the language of the document; an unreadable beginning stands like a missing one. */
+    @Test
+    void theWordBeforeOneDateFollowsTheLanguage() throws Exception {
+        for (String[] one : new String[][] {
+            {"EST", "<low value=\"20110322\"/>", "alates 22.03.2011 "},
+            {"ENG", "<low value=\"20110322\"/>", "from 22.03.2011 "},
+            {"ENG", "<high value=\"20250401\"/>", "until 01.04.2025 "},
+            {"RUS", "<low value=\"20110322\"/>", "с 22.03.2011 "},
+            {"RUS", "<high value=\"20250401\"/>", "до 01.04.2025 "},
+            {"EST", "<low value=\"abc\"/><high value=\"20250401\"/>", "kuni 01.04.2025 "}
+        }) {
+            String cda = changed(
+                    CONSENT,
+                    "(?s)<entry .*</entry>",
+                    decision(
+                                    "64292-6",
+                                    "<code code=\"FR\" displayName=\"Prantsusmaa\"/>",
+                                    "false",
+                                    "<effectiveTime>" + one[1] + "</effectiveTime>")
+                            + decision("64292-6", "<code displayName=\"Gallia\"/>", "true", ""));
+            String page = render(
+                            "4.0/main.xsl",
+                            cda.replaceFirst("<languageCode [^>]*/>", "<languageCode code=\"" + one[0] + "\"/>"))
+                    .page();
+            assertTrue(page.contains("Riik: Prantsusmaa (FR), " + one[2] + "["), one[0] + one[1] + page);
         }
     }
 

@@ -435,7 +435,7 @@
     <xsl:variable name="time" select="$entry/ns:act[1]/ns:effectiveTime"/>
     <xsl:variable name="moments" as="xs:string?" select="if (not($dates)) then () else fc:period(
         $time[1]/ns:low[1]/@value[fm:is-moment(.)] ! fm:time(.),
-        $time[1]/ns:high[1]/@value[fm:is-moment(.)] ! fm:time(.))"/>
+        $time[1]/ns:high[1]/@value[fm:is-moment(.)] ! fm:time(.), fs:word('alates', $entry), fs:word('kuni', $entry))"/>
     <xsl:variable name="body" select="$entry/ancestor::ns:structuredBody"/>
     <xsl:variable name="all" select="$body//ns:participantRole/ns:code"/>
     <xsl:variable name="unknown" select="exists(if (fm:may-refuse($entry)) then fc:unsaid($codes, $all) else fc:unknown($codes, $all))"/>

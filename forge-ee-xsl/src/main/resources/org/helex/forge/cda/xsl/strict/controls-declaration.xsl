@@ -582,7 +582,7 @@
     <xsl:variable name="act" select="$node/descendant-or-self::urn:act[1]"/>
     <xsl:variable name="moments" as="xs:string?" select="if (not($dates)) then () else fc:period(
         $act/urn:effectiveTime[1]/urn:low[1]/@value[matches(., '^\d{8}')] ! forge:date(.),
-        $act[forge:end(.) != ''][not(forge:unread-end(.))] ! forge:date(forge:end(.)))"/>
+        $act[forge:end(.) != ''][not(forge:unread-end(.))] ! forge:date(forge:end(.)), fs:word('alates', $node), fs:word('kuni', $node))"/>
     <xsl:variable name="all" select="forge:all-countries($node)"/>
     <xsl:variable name="unknown" select="exists(if ($act/forge:refuses(.) = true()) then fc:unsaid($codes, $all) else fc:unknown($codes, $all))"/>
     <xsl:if test="$unknown or $dates and exists($codes/fc:signs(.)) and $act/@negationInd = 'false' and not(forge:void($act) or forge:denied-entry($act/ancestor::urn:entry[1]))

@@ -15,9 +15,9 @@ resource	1.0/0.9/main.xsl	1.0/0.9/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96
 resource	1.0/0.9/main.xsl	1.0/0.9/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/0.9/main.xsl	1.0/0.9/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/0.9/main.xsl	1.0/0.9/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/0.9/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	1.0/0.9/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	1.0/0.9/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	1.0/0.9/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	1.0/0.9/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	1.0/0.9/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 module	1.0/0.9/main.xsl	strict/controls-main.xsl
 select	1.0/0.9/main.xsl	id	mainTable
 entry	1.0/0.91/main.xsl	pilot	general stylesheet of the documents without a stylesheet of their own; strict shows a denied or cancelled entry as no fact and lists after the page what it leaves out (HTML policy rule 30); limits: only the structured body is compared, no sample exists for the types 18, 22 to 27, 29 to 33, 35, 82 and 83; PROPOSED 2026-12-23 for the clinical owner's approval
@@ -35,9 +35,9 @@ resource	1.0/0.91/main.xsl	1.0/0.91/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e
 resource	1.0/0.91/main.xsl	1.0/0.91/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/0.91/main.xsl	1.0/0.91/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/0.91/main.xsl	1.0/0.91/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/0.91/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	1.0/0.91/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	1.0/0.91/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	1.0/0.91/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	1.0/0.91/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	1.0/0.91/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 module	1.0/0.91/main.xsl	strict/controls-main.xsl
 select	1.0/0.91/main.xsl	id	mainTable
 entry	1.0/1.0/main.xsl	pilot	general stylesheet of the documents without a stylesheet of their own; strict shows a denied or cancelled entry as no fact and lists after the page what it leaves out (HTML policy rule 30); limits: only the structured body is compared, no sample exists for the types 18, 22 to 27, 29 to 33, 35, 82 and 83; PROPOSED 2026-12-23 for the clinical owner's approval
@@ -55,9 +55,9 @@ resource	1.0/1.0/main.xsl	1.0/1.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96
 resource	1.0/1.0/main.xsl	1.0/1.0/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/1.0/main.xsl	1.0/1.0/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/1.0/main.xsl	1.0/1.0/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/1.0/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	1.0/1.0/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	1.0/1.0/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	1.0/1.0/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	1.0/1.0/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	1.0/1.0/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 module	1.0/1.0/main.xsl	strict/controls-main.xsl
 select	1.0/1.0/main.xsl	id	mainTable
 entry	2.0/main.xsl	pilot	general stylesheet of the documents without a stylesheet of their own; strict shows a denied or cancelled entry as no fact and lists after the page what it leaves out (HTML policy rule 30); limits: only the structured body is compared, no sample exists for the types 18, 22 to 27, 29 to 33, 35, 82 and 83; PROPOSED 2026-12-23 for the clinical owner's approval
@@ -85,9 +85,9 @@ resource	2.0/main.xsl	2.0/referralAnswer.xsl	4bfdb8f558e2818d89d3e7a7fe2c4ee559f
 resource	2.0/main.xsl	2.0/stat.xsl	df1161fd09bc47c4aa9b88b735f235b0b55f07e22800e481330036f3122ec1e8
 resource	2.0/main.xsl	2.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8fe734f8c035cb4009a359039d53fd620
 resource	2.0/main.xsl	2.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
-resource	2.0/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	2.0/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	2.0/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	2.0/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	2.0/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	2.0/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 preline	2.0/main.xsl	class	text_content
 module	2.0/main.xsl	strict/controls-main.xsl
 select	2.0/main.xsl	id	mainTable
@@ -121,9 +121,9 @@ resource	3.0/main.xsl	3.0/stat.xsl	df1161fd09bc47c4aa9b88b735f235b0b55f07e22800e
 resource	3.0/main.xsl	3.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8fe734f8c035cb4009a359039d53fd620
 resource	3.0/main.xsl	3.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	3.0/main.xsl	3.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
-resource	3.0/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	3.0/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	3.0/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	3.0/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	3.0/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	3.0/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 preline	3.0/main.xsl	class	text_content
 module	3.0/main.xsl	strict/controls-main.xsl
 select	3.0/main.xsl	id	mainTable
@@ -137,9 +137,9 @@ resource	4.0/certificatemain.xsl	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	4.0/certificatemain.xsl	4.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	4.0/certificatemain.xsl	4.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	4.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	4.0/certificatemain.xsl	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e
-resource	4.0/certificatemain.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	4.0/certificatemain.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	4.0/certificatemain.xsl	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a
+resource	4.0/certificatemain.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	4.0/certificatemain.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	4.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	4.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 module	4.0/certificatemain.xsl	strict/controls-health-certificate.xsl
@@ -147,7 +147,7 @@ select	4.0/certificatemain.xsl	id	mainTable
 entry	4.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, and a document with one that has none is refused (HTML policy rule 26); the lab table leaves out an analysis whose result is not a number, such as a text or a code, without a word, as the page does; a lab result has its unit after its number where its reference does not show the same, and is not compared with a reference in another unit, which it says; with one written as text it is compared where that is certain, as 3.5 - 7.5, and else says that it is not (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	4.0/epikriis.xsl	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e
 resource	4.0/epikriis.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	4.0/epikriis.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	4.0/epikriis.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	4.0/epikriis.xsl	class	regular-checkbox
 hide	4.0/epikriis.xsl	class	div_show_only_in_print
 hide	4.0/epikriis.xsl	class	show_table_row_in_print
@@ -288,9 +288,9 @@ resource	4.0/main.xsl	4.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	4.0/main.xsl	4.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	4.0/main.xsl	4.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	4.0/main.xsl	4.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	4.0/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	4.0/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	4.0/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	4.0/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	4.0/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	4.0/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	4.0/main.xsl	strict/vocabularies-4.0.xsl	71a54e2721a4ae8020a514bdcfdb0a22465a2fce09d74dbdba86ed28c5eb8db1
 resource	4.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 preline	4.0/main.xsl	class	text_content
@@ -307,9 +307,9 @@ resource	5.0/certificatemain.xsl	5.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.0/certificatemain.xsl	5.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.0/certificatemain.xsl	5.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.0/certificatemain.xsl	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e
-resource	5.0/certificatemain.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	5.0/certificatemain.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	5.0/certificatemain.xsl	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a
+resource	5.0/certificatemain.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	5.0/certificatemain.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	5.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	5.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 module	5.0/certificatemain.xsl	strict/controls-health-certificate.xsl
@@ -317,7 +317,7 @@ select	5.0/certificatemain.xsl	id	mainTable
 entry	5.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, and a document with one that has none is refused (HTML policy rule 26); a lab result has its unit after its number where its reference does not show the same, and is not compared with a reference in another unit, which it says; with one written as text it is compared where that is certain, as 3.5 - 7.5, and else says that it is not (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	5.0/epikriis.xsl	5.0/epikriis.xsl	ee468abf6c3b463ced71b2b8986b018ede0a9a3db9561c9997d803b18cdddf33
 resource	5.0/epikriis.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	5.0/epikriis.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	5.0/epikriis.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	5.0/epikriis.xsl	id	print-select
 hide	5.0/epikriis.xsl	class	show-in-print
 hide	5.0/epikriis.xsl	class	show-text-in-print
@@ -447,9 +447,9 @@ resource	5.0/main.xsl	5.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.0/main.xsl	5.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.0/main.xsl	5.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.0/main.xsl	5.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.0/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	5.0/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	5.0/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	5.0/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	5.0/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	5.0/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	5.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.0/main.xsl	5.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.0/main.xsl	class	text_content
@@ -459,7 +459,7 @@ select	5.0/main.xsl	id	mainTable
 entry	5.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1.1 and 1.2 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, and a document with one that has none is refused (HTML policy rule 26); a lab result has its unit after its number where its reference does not show the same, and is not compared with a reference in another unit, which it says; with one written as text it is compared where that is certain, as 3.5 - 7.5, and else says that it is not (HTML policy rule 28), for the clinical owner's approval; a lab result that the table does not read is named after it with the unprocessable words (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	5.0/vastusSaatekirjale.xsl	5.0/vastusSaatekirjale.xsl	ca5d1b846bce0a28cfa46d9886b7297284fab984d1105c287d9b656c052f4ae8
 resource	5.0/vastusSaatekirjale.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	5.0/vastusSaatekirjale.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	5.0/vastusSaatekirjale.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	5.0/vastusSaatekirjale.xsl	class	div_show_only_in_print
 hide	5.0/vastusSaatekirjale.xsl	class	hidden
 hide	5.0/vastusSaatekirjale.xsl	class	regular-checkbox
@@ -527,7 +527,7 @@ select	5.0/vastusSaatekirjale.xsl	id-prefix	div_uuring_
 entry	5.1/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 4 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, and a document with one that has none is refused (HTML policy rule 26); a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25); a lab result has its unit after its number where its reference does not show the same, and is not compared with a reference in another unit, which it says; with one written as text it is compared where that is certain, as 3.5 - 7.5, and else says that it is not (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	5.1/ambulatoorne.xsl	5.1/ambulatoorne.xsl	3e3df5c360c314b326db229c8752fff0d10eb5df92413a903b8ee5b38d745b38
 resource	5.1/ambulatoorne.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	5.1/ambulatoorne.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	5.1/ambulatoorne.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	5.1/ambulatoorne.xsl	class	show-in-print
 hide	5.1/ambulatoorne.xsl	class	show-text-in-print
 hide	5.1/ambulatoorne.xsl	class	show-cell-in-print
@@ -617,9 +617,9 @@ resource	5.1/certificatemain.xsl	5.1/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.1/certificatemain.xsl	5.1/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.1/certificatemain.xsl	5.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.1/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.1/certificatemain.xsl	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e
-resource	5.1/certificatemain.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	5.1/certificatemain.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	5.1/certificatemain.xsl	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a
+resource	5.1/certificatemain.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	5.1/certificatemain.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	5.1/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	5.1/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 module	5.1/certificatemain.xsl	strict/controls-health-certificate.xsl
@@ -627,7 +627,7 @@ select	5.1/certificatemain.xsl	id	mainTable
 entry	5.1/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, and a document with one that has none is refused (HTML policy rule 26); a lab result has its unit after its number where its reference does not show the same, and is not compared with a reference in another unit, which it says; with one written as text it is compared where that is certain, as 3.5 - 7.5, and else says that it is not (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	5.1/epikriis.xsl	5.1/epikriis.xsl	ee468abf6c3b463ced71b2b8986b018ede0a9a3db9561c9997d803b18cdddf33
 resource	5.1/epikriis.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	5.1/epikriis.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	5.1/epikriis.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	5.1/epikriis.xsl	id	print-select
 hide	5.1/epikriis.xsl	class	show-in-print
 hide	5.1/epikriis.xsl	class	show-text-in-print
@@ -701,10 +701,10 @@ select	5.1/epikriis.xsl	id-prefix	print-
 entry	5.1/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	5.1/hambakaart.xsl	5.1/hambakaart.xsl	76bfa0f44512ac343bcd58b099f78b62d414ce089d6e970c46b1b376cc953e04
 resource	5.1/hambakaart.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	5.1/hambakaart.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
+resource	5.1/hambakaart.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
 resource	5.1/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
-resource	5.1/hambakaart.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	5.1/hambakaart.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	5.1/hambakaart.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	5.1/hambakaart.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 hide	5.1/hambakaart.xsl	class	show-in-print
 hide	5.1/hambakaart.xsl	class	hide-in-browser
 hide	5.1/hambakaart.xsl	id	print-version-part
@@ -756,10 +756,10 @@ select	5.1/hambakaart.xsl	id-prefix	status-tooth-
 entry	5.1/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	5.1/hambastaatus.xsl	5.1/hambastaatus.xsl	f8a6e7126d93cbe727e2a21c41f1fd59c3a80d7c4fcc7f97976d482a60a29f53
 resource	5.1/hambastaatus.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	5.1/hambastaatus.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
+resource	5.1/hambastaatus.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
 resource	5.1/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
-resource	5.1/hambastaatus.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	5.1/hambastaatus.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	5.1/hambastaatus.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	5.1/hambastaatus.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 hide	5.1/hambastaatus.xsl	class	show-in-print
 hide	5.1/hambastaatus.xsl	class	show-row-in-print
 hide	5.1/hambastaatus.xsl	id	print-select
@@ -905,9 +905,9 @@ resource	5.1/main.xsl	5.1/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.1/main.xsl	5.1/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.1/main.xsl	5.1/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.1/main.xsl	5.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.1/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	5.1/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	5.1/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	5.1/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	5.1/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	5.1/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	5.1/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.1/main.xsl	5.1/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.1/main.xsl	class	text_content
@@ -917,7 +917,7 @@ select	5.1/main.xsl	id	mainTable
 entry	5.1/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1.1 and 1.2 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, and a document with one that has none is refused (HTML policy rule 26); a lab result has its unit after its number where its reference does not show the same, and is not compared with a reference in another unit, which it says; with one written as text it is compared where that is certain, as 3.5 - 7.5, and else says that it is not (HTML policy rule 28), for the clinical owner's approval; a lab result that the table does not read is named after it with the unprocessable words (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	5.1/vastusSaatekirjale.xsl	5.1/vastusSaatekirjale.xsl	ca5d1b846bce0a28cfa46d9886b7297284fab984d1105c287d9b656c052f4ae8
 resource	5.1/vastusSaatekirjale.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	5.1/vastusSaatekirjale.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	5.1/vastusSaatekirjale.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	5.1/vastusSaatekirjale.xsl	class	div_show_only_in_print
 hide	5.1/vastusSaatekirjale.xsl	class	hidden
 hide	5.1/vastusSaatekirjale.xsl	class	regular-checkbox
@@ -985,7 +985,7 @@ select	5.1/vastusSaatekirjale.xsl	id-prefix	div_uuring_
 entry	5.2/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 4 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, and a document with one that has none is refused (HTML policy rule 26); a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25); a lab result has its unit after its number where its reference does not show the same, and is not compared with a reference in another unit, which it says; with one written as text it is compared where that is certain, as 3.5 - 7.5, and else says that it is not (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	5.2/ambulatoorne.xsl	5.2/ambulatoorne.xsl	93935c6b4e15c2f816acea32543beb43161f06146e2fbf9f0537a1ca23e51978
 resource	5.2/ambulatoorne.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	5.2/ambulatoorne.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	5.2/ambulatoorne.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	5.2/ambulatoorne.xsl	class	show-in-print
 hide	5.2/ambulatoorne.xsl	class	show-text-in-print
 hide	5.2/ambulatoorne.xsl	class	show-cell-in-print
@@ -1075,9 +1075,9 @@ resource	5.2/certificatemain.xsl	5.2/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.2/certificatemain.xsl	5.2/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.2/certificatemain.xsl	5.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.2/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.2/certificatemain.xsl	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e
-resource	5.2/certificatemain.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	5.2/certificatemain.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	5.2/certificatemain.xsl	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a
+resource	5.2/certificatemain.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	5.2/certificatemain.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	5.2/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	5.2/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 module	5.2/certificatemain.xsl	strict/controls-health-certificate.xsl
@@ -1085,7 +1085,7 @@ select	5.2/certificatemain.xsl	id	mainTable
 entry	5.2/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, and a document with one that has none is refused (HTML policy rule 26); a lab result has its unit after its number where its reference does not show the same, and is not compared with a reference in another unit, which it says; with one written as text it is compared where that is certain, as 3.5 - 7.5, and else says that it is not (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	5.2/epikriis.xsl	5.2/epikriis.xsl	3c5015b23f482e2467ed390b46eb22f15aef8daea1e396a70d32069bf761afef
 resource	5.2/epikriis.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	5.2/epikriis.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	5.2/epikriis.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	5.2/epikriis.xsl	id	print-select
 hide	5.2/epikriis.xsl	class	show-in-print
 hide	5.2/epikriis.xsl	class	show-text-in-print
@@ -1215,9 +1215,9 @@ resource	5.2/main.xsl	5.2/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.2/main.xsl	5.2/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.2/main.xsl	5.2/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.2/main.xsl	5.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.2/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	5.2/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	5.2/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	5.2/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	5.2/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	5.2/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	5.2/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.2/main.xsl	5.2/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.2/main.xsl	class	text_content
@@ -1227,7 +1227,7 @@ select	5.2/main.xsl	id	mainTable
 entry	5.2/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1.1 and 1.2 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, and a document with one that has none is refused (HTML policy rule 26); a lab result has its unit after its number where its reference does not show the same, and is not compared with a reference in another unit, which it says; with one written as text it is compared where that is certain, as 3.5 - 7.5, and else says that it is not (HTML policy rule 28), for the clinical owner's approval; a lab result that the table does not read is named after it with the unprocessable words (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	5.2/vastusSaatekirjale.xsl	5.2/vastusSaatekirjale.xsl	42d404b331b2809616e6c93ab6628bfa2f01fa93e283e11ccad89920abc770c4
 resource	5.2/vastusSaatekirjale.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	5.2/vastusSaatekirjale.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	5.2/vastusSaatekirjale.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	5.2/vastusSaatekirjale.xsl	class	div_show_only_in_print
 hide	5.2/vastusSaatekirjale.xsl	class	hidden
 hide	5.2/vastusSaatekirjale.xsl	class	regular-checkbox
@@ -1295,7 +1295,7 @@ select	5.2/vastusSaatekirjale.xsl	id-prefix	div_uuring_
 entry	6.0/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 8 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result has its unit after its number where its reference does not show the same, and says when its reference is in another one (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	6.0/ambulatoorne.xsl	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b
 resource	6.0/ambulatoorne.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	6.0/ambulatoorne.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	6.0/ambulatoorne.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	6.0/ambulatoorne.xsl	class	show-in-print
 hide	6.0/ambulatoorne.xsl	class	show-text-in-print
 hide	6.0/ambulatoorne.xsl	class	show-cell-in-print
@@ -1401,9 +1401,9 @@ resource	6.0/certificatemain.xsl	6.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	6.0/certificatemain.xsl	6.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	6.0/certificatemain.xsl	6.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	6.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	6.0/certificatemain.xsl	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e
-resource	6.0/certificatemain.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	6.0/certificatemain.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	6.0/certificatemain.xsl	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a
+resource	6.0/certificatemain.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	6.0/certificatemain.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	6.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	6.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 module	6.0/certificatemain.xsl	strict/controls-health-certificate.xsl
@@ -1411,7 +1411,7 @@ select	6.0/certificatemain.xsl	id	mainTable
 entry	6.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 7 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result has its unit after its number where its reference does not show the same, and says when its reference is in another one (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	6.0/epikriis.xsl	6.0/epikriis.xsl	cceea85e1a391f8c0dbbcf4c465dbf62c56c955f6d423eca66714afba22919e2
 resource	6.0/epikriis.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	6.0/epikriis.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	6.0/epikriis.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	6.0/epikriis.xsl	id	print-select
 hide	6.0/epikriis.xsl	class	show-in-print
 hide	6.0/epikriis.xsl	class	show-text-in-print
@@ -1501,10 +1501,10 @@ select	6.0/epikriis.xsl	id-prefix	print-
 entry	6.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	6.0/hambakaart.xsl	6.0/hambakaart.xsl	ce2b7566e4ddf6ad2b6e2a437521686668371a7af68e0bd56c013ef48dcad3ae
 resource	6.0/hambakaart.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	6.0/hambakaart.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
+resource	6.0/hambakaart.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
 resource	6.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
-resource	6.0/hambakaart.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	6.0/hambakaart.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	6.0/hambakaart.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	6.0/hambakaart.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 hide	6.0/hambakaart.xsl	class	show-in-print
 hide	6.0/hambakaart.xsl	class	hide-in-browser
 hide	6.0/hambakaart.xsl	id	print-version-part
@@ -1556,10 +1556,10 @@ select	6.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	6.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	6.0/hambastaatus.xsl	6.0/hambastaatus.xsl	f8a6e7126d93cbe727e2a21c41f1fd59c3a80d7c4fcc7f97976d482a60a29f53
 resource	6.0/hambastaatus.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	6.0/hambastaatus.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
+resource	6.0/hambastaatus.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
 resource	6.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
-resource	6.0/hambastaatus.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	6.0/hambastaatus.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	6.0/hambastaatus.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	6.0/hambastaatus.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 hide	6.0/hambastaatus.xsl	class	show-in-print
 hide	6.0/hambastaatus.xsl	class	show-row-in-print
 hide	6.0/hambastaatus.xsl	id	print-select
@@ -1785,9 +1785,9 @@ resource	6.0/main.xsl	6.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	6.0/main.xsl	6.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	6.0/main.xsl	6.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	6.0/main.xsl	6.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	6.0/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	6.0/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	6.0/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	6.0/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	6.0/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	6.0/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	6.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	6.0/main.xsl	6.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	6.0/main.xsl	class	text_content
@@ -1797,7 +1797,7 @@ select	6.0/main.xsl	id	mainTable
 entry	6.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result has its unit after its number where its reference does not show the same, and says when its reference is in another one (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; changed 2026-12-23: the whole purpose of the referral from a footnote, where the published page leaves parts out (HTML policy rule 33)
 resource	6.0/saatekiri.xsl	6.0/saatekiri.xsl	37cda497a4f5fd87d5369a0dddc667c8922868c085146e9941677577cdfda4e1
 resource	6.0/saatekiri.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	6.0/saatekiri.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	6.0/saatekiri.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	6.0/saatekiri.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	6.0/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	6.0/saatekiri.xsl	id	print-select
@@ -1907,7 +1907,7 @@ select	6.0/saatekiri.xsl	id-prefix	print-
 entry	6.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 6 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result that the table does not read is named after it with the unprocessable words (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); the unit of a result stands after its number where the reference does not show the same, and a result in another unit says so (HTML policy rule 28); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval
 resource	6.0/vastusSaatekirjale.xsl	6.0/vastusSaatekirjale.xsl	353028d7dd08ecad8bd20cccd240933aad1aa60941a3e309832e5a78d211efb9
 resource	6.0/vastusSaatekirjale.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	6.0/vastusSaatekirjale.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	6.0/vastusSaatekirjale.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	6.0/vastusSaatekirjale.xsl	class	show-in-print
 hide	6.0/vastusSaatekirjale.xsl	class	show-text-in-print
 hide	6.0/vastusSaatekirjale.xsl	class	show-cell-in-print
@@ -1982,9 +1982,9 @@ resource	6.1/certificatemain.xsl	6.1/willhealthcare.xsl	9d560234d0e43cec93eabde3
 resource	6.1/certificatemain.xsl	6.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	6.1/certificatemain.xsl	6.1/willhealthcare_record_sharing.xsl	a2e9c9174eee7fa60c859710235feb42741a6e2701f1b8832b1235d117e8cb87
 resource	6.1/certificatemain.xsl	strict/controls-declaration-6.1.xsl	a5ef826cee32af33b3fc2a2ecf0fbc7c903878fbdda9738766b0fccdf2fcc47e
-resource	6.1/certificatemain.xsl	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e
-resource	6.1/certificatemain.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	6.1/certificatemain.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	6.1/certificatemain.xsl	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a
+resource	6.1/certificatemain.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	6.1/certificatemain.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	6.1/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	6.1/certificatemain.xsl	strict/controls-declaration-6.1.xsl
 module	6.1/certificatemain.xsl	strict/controls-health-certificate.xsl
@@ -1992,13 +1992,13 @@ select	6.1/certificatemain.xsl	id	mainTable
 entry	6.1/elustamine.xsl	pilot	ambulance card with the resuscitation card, single-file version; the same stylesheet in 6.1 to 9.0 but for its output setting. No published sample names it, so it is compared on the ambulance card that the standard publishes for 8.0. A module gives every measurement a column, puts paralysis, the witness of the arrest and the date of a handover right, has one shock, pacing, state and blood pressure where the page would mix two, dates the times of another day, and shows after the page what it leaves out; known limits: the text of a section stands there whole, also when it says what the entries say or have denied; the page writes the print time, which the strict page leaves out; changed 2026-12-23: the result of the visit has [ei saa töödelda] for what may be a refusal of further help, also one that only the text of a section with the code REJECT tells of, and nothing for one that is denied, stopped, replaced or unknown; beside a valid refusal one that is not clear stands in the list after the page alone; a denied diastolic pressure is [ei saa töödelda] and in a state a pressure without its first or second number [ei ole märgitud] there; one that only the title of a section of another code tells of has [ei saa töödelda] in the result of the visit too; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	6.1/elustamine.xsl	6.1/elustamine.xsl	5e390fbd4c87457bb2a62db7aee84389500071286e6ee23b1e7da9d758689e3d
 resource	6.1/elustamine.xsl	strict/controls-resuscitation.xsl	b38a9a69a5d96dc8c573e2001c9228ed3cadc04a5d42e5854fe41cfa2197a1a9
-resource	6.1/elustamine.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	6.1/elustamine.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 module	6.1/elustamine.xsl	strict/controls-resuscitation.xsl
 select	6.1/elustamine.xsl	id	print-valjaprindi-aeg
 entry	6.1/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result has its unit after its number where its reference does not show the same, and says when its reference is in another one (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; changed 2026-12-23: the whole purpose of the referral from a footnote, where the published page leaves parts out (HTML policy rule 33)
 resource	6.1/saatekiri.xsl	6.1/saatekiri.xsl	d216dd21929014a9148669c0b66a535a83a8239f91350a318024c9bd132f1551
 resource	6.1/saatekiri.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	6.1/saatekiri.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	6.1/saatekiri.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	6.1/saatekiri.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	6.1/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	6.1/saatekiri.xsl	id	print-select
@@ -2110,7 +2110,7 @@ resource	6.1/tsk.xsl	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824c
 resource	6.1/tsk.xsl	strict/repair-tsk-6.1.xsl	dc8f147c1ca934af8ce5b15eab53ddddf96dc9017ca428b3a420801b30cf92a0
 resource	6.1/tsk.xsl	strict/controls-tsk-units.xsl	bf6cc398fb01cd00da9152f9b8096a9ba34b911f09464909475c6256f3e87c73
 resource	6.1/tsk.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	6.1/tsk.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	6.1/tsk.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	6.1/tsk.xsl	strict/controls-tsk-colonoscopy.xsl	ca6b34f6fc99e5bd7f1a2dbb7b36612ae79f15760e0f4851910951251155b06b
 resource	6.1/tsk.xsl	strict/controls-tsk-operations.xsl	bac4854026235bd06d3c99b657c72108855c1018b24c9a32cd0fcd9aadfeba9c
 resource	6.1/tsk.xsl	strict/controls-tsk-findings.xsl	1bab6bdcbcbca94e93715ef9202cc5202661b12fe7b50e03c9d209b8aea9629d
@@ -2204,7 +2204,7 @@ select	6.1/tsk.xsl	id-prefix	print-
 entry	7.0/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 8 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result has its unit after its number where its reference does not show the same, and says when its reference is in another one (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	7.0/ambulatoorne.xsl	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa
 resource	7.0/ambulatoorne.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	7.0/ambulatoorne.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	7.0/ambulatoorne.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	7.0/ambulatoorne.xsl	class	show-in-print
 hide	7.0/ambulatoorne.xsl	class	show-text-in-print
 hide	7.0/ambulatoorne.xsl	class	show-cell-in-print
@@ -2311,9 +2311,9 @@ resource	7.0/certificatemain.xsl	7.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	7.0/certificatemain.xsl	7.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	7.0/certificatemain.xsl	7.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	7.0/certificatemain.xsl	7.0/willhealthcare_record_sharing.xsl	a2e9c9174eee7fa60c859710235feb42741a6e2701f1b8832b1235d117e8cb87
-resource	7.0/certificatemain.xsl	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e
-resource	7.0/certificatemain.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	7.0/certificatemain.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	7.0/certificatemain.xsl	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a
+resource	7.0/certificatemain.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	7.0/certificatemain.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	7.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	7.0/certificatemain.xsl	strict/controls-declaration.xsl
 module	7.0/certificatemain.xsl	strict/controls-health-certificate.xsl
@@ -2321,13 +2321,13 @@ select	7.0/certificatemain.xsl	id	mainTable
 entry	7.0/elustamine.xsl	pilot	ambulance card with the resuscitation card, single-file version; the same stylesheet in 6.1 to 9.0 but for its output setting. No published sample names it, so it is compared on the ambulance card that the standard publishes for 8.0. A module gives every measurement a column, puts paralysis, the witness of the arrest and the date of a handover right, has one shock, pacing, state and blood pressure where the page would mix two, dates the times of another day, and shows after the page what it leaves out; known limits: the text of a section stands there whole, also when it says what the entries say or have denied; the page writes the print time, which the strict page leaves out; changed 2026-12-23: the result of the visit has [ei saa töödelda] for what may be a refusal of further help, also one that only the text of a section with the code REJECT tells of, and nothing for one that is denied, stopped, replaced or unknown; beside a valid refusal one that is not clear stands in the list after the page alone; a denied diastolic pressure is [ei saa töödelda] and in a state a pressure without its first or second number [ei ole märgitud] there; one that only the title of a section of another code tells of has [ei saa töödelda] in the result of the visit too; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	7.0/elustamine.xsl	7.0/elustamine.xsl	3a03abf0340b94d0c696c3629f47117dc296688e1d5ab189b5612609dc88fe69
 resource	7.0/elustamine.xsl	strict/controls-resuscitation.xsl	b38a9a69a5d96dc8c573e2001c9228ed3cadc04a5d42e5854fe41cfa2197a1a9
-resource	7.0/elustamine.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	7.0/elustamine.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 module	7.0/elustamine.xsl	strict/controls-resuscitation.xsl
 select	7.0/elustamine.xsl	id	print-valjaprindi-aeg
 entry	7.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 7 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result has its unit after its number where its reference does not show the same, and says when its reference is in another one (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; a lab result written as attributes, which the older lab table leaves out, stands in its cell with its unit (HTML policy rule 21), for the clinical owner's approval
 resource	7.0/epikriis.xsl	7.0/epikriis.xsl	414de2765dfa04178304240c98300e99fcdc88c9a979ac00e2f6bc238e3f345b
 resource	7.0/epikriis.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	7.0/epikriis.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	7.0/epikriis.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	7.0/epikriis.xsl	id	print-select
 hide	7.0/epikriis.xsl	class	show-in-print
 hide	7.0/epikriis.xsl	class	show-text-in-print
@@ -2418,10 +2418,10 @@ select	7.0/epikriis.xsl	id-prefix	print-
 entry	7.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	7.0/hambakaart.xsl	7.0/hambakaart.xsl	23a7805d5e11c80971e4da025d2568030a540f84f18f6b148e781b495f478b09
 resource	7.0/hambakaart.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	7.0/hambakaart.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
+resource	7.0/hambakaart.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
 resource	7.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
-resource	7.0/hambakaart.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	7.0/hambakaart.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	7.0/hambakaart.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	7.0/hambakaart.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 hide	7.0/hambakaart.xsl	class	show-in-print
 hide	7.0/hambakaart.xsl	class	hide-in-browser
 hide	7.0/hambakaart.xsl	id	print-version-part
@@ -2473,10 +2473,10 @@ select	7.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	7.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	7.0/hambastaatus.xsl	7.0/hambastaatus.xsl	7279540d5d494da1d87ed38828c02d4f3186d4816adfd19a54e0e18b41b29419
 resource	7.0/hambastaatus.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	7.0/hambastaatus.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
+resource	7.0/hambastaatus.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
 resource	7.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
-resource	7.0/hambastaatus.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	7.0/hambastaatus.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	7.0/hambastaatus.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	7.0/hambastaatus.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 hide	7.0/hambastaatus.xsl	class	show-in-print
 hide	7.0/hambastaatus.xsl	class	show-row-in-print
 hide	7.0/hambastaatus.xsl	id	print-select
@@ -2703,9 +2703,9 @@ resource	7.0/main.xsl	7.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e
 resource	7.0/main.xsl	7.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	7.0/main.xsl	7.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	7.0/main.xsl	strict/controls-main-7.0.xsl	c7d7a9818d64e6046f8b0d575e44458996e3f3c8c42a3b9e7c0efed4dbd455e7
-resource	7.0/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	7.0/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	7.0/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	7.0/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	7.0/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	7.0/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	7.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	7.0/main.xsl	7.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	7.0/main.xsl	class	text_content
@@ -2715,7 +2715,7 @@ select	7.0/main.xsl	id	mainTable
 entry	7.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result has its unit after its number where its reference does not show the same, and says when its reference is in another one (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; changed 2026-12-23: the whole purpose of the referral from a footnote, where the published page leaves parts out (HTML policy rule 33)
 resource	7.0/saatekiri.xsl	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55
 resource	7.0/saatekiri.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	7.0/saatekiri.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	7.0/saatekiri.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	7.0/saatekiri.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	7.0/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	7.0/saatekiri.xsl	id	print-select
@@ -2855,7 +2855,7 @@ entry	7.0/tsk.xsl	pilot	description of the state of health (TSK), single-file ve
 resource	7.0/tsk.xsl	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527
 resource	7.0/tsk.xsl	strict/controls-tsk-units.xsl	bf6cc398fb01cd00da9152f9b8096a9ba34b911f09464909475c6256f3e87c73
 resource	7.0/tsk.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	7.0/tsk.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	7.0/tsk.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	7.0/tsk.xsl	strict/controls-tsk-colonoscopy.xsl	ca6b34f6fc99e5bd7f1a2dbb7b36612ae79f15760e0f4851910951251155b06b
 resource	7.0/tsk.xsl	strict/controls-tsk-operations.xsl	bac4854026235bd06d3c99b657c72108855c1018b24c9a32cd0fcd9aadfeba9c
 resource	7.0/tsk.xsl	strict/controls-tsk-findings.xsl	1bab6bdcbcbca94e93715ef9202cc5202661b12fe7b50e03c9d209b8aea9629d
@@ -2948,7 +2948,7 @@ select	7.0/tsk.xsl	id-prefix	print-
 entry	7.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 6 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result that the table does not read is named after it with the unprocessable words (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); the unit of a result stands after its number where the reference does not show the same, and a result in another unit says so (HTML policy rule 28); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval
 resource	7.0/vastusSaatekirjale.xsl	7.0/vastusSaatekirjale.xsl	39c8b925887de89e8547399e3804fb803775975528f8e8c203d1af7dc02ad48f
 resource	7.0/vastusSaatekirjale.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	7.0/vastusSaatekirjale.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	7.0/vastusSaatekirjale.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	7.0/vastusSaatekirjale.xsl	class	show-in-print
 hide	7.0/vastusSaatekirjale.xsl	class	show-text-in-print
 hide	7.0/vastusSaatekirjale.xsl	class	show-cell-in-print
@@ -3032,7 +3032,7 @@ resource	8.0/ambulatoorne.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc2
 resource	8.0/ambulatoorne.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
 resource	8.0/ambulatoorne.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.0/ambulatoorne.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.0/ambulatoorne.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.0/ambulatoorne.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	8.0/ambulatoorne.xsl	class	show-in-print
 hide	8.0/ambulatoorne.xsl	class	show-text-in-print
 hide	8.0/ambulatoorne.xsl	class	show-cell-in-print
@@ -3144,9 +3144,9 @@ resource	8.0/certificatemain.xsl	8.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	8.0/certificatemain.xsl	8.0/willhealthcare.xsl	85ca07ddd31a0385c434b50d13020e8a3773bb01594eb3cea426b46c64000cc9
 resource	8.0/certificatemain.xsl	8.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	8.0/certificatemain.xsl	8.0/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	8.0/certificatemain.xsl	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e
-resource	8.0/certificatemain.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	8.0/certificatemain.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	8.0/certificatemain.xsl	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a
+resource	8.0/certificatemain.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	8.0/certificatemain.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	8.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	8.0/certificatemain.xsl	strict/controls-declaration.xsl
 module	8.0/certificatemain.xsl	strict/controls-health-certificate.xsl
@@ -3154,7 +3154,7 @@ select	8.0/certificatemain.xsl	id	mainTable
 entry	8.0/elustamine.xsl	pilot	ambulance card with the resuscitation card, single-file version; the same stylesheet in 6.1 to 9.0 but for its output setting. No published sample names it, so it is compared on the ambulance card that the standard publishes for 8.0. A module gives every measurement a column, puts paralysis, the witness of the arrest and the date of a handover right, has one shock, pacing, state and blood pressure where the page would mix two, dates the times of another day, and shows after the page what it leaves out; known limits: the text of a section stands there whole, also when it says what the entries say or have denied; the page writes the print time, which the strict page leaves out; changed 2026-12-23: the result of the visit has [ei saa töödelda] for what may be a refusal of further help, also one that only the text of a section with the code REJECT tells of, and nothing for one that is denied, stopped, replaced or unknown; beside a valid refusal one that is not clear stands in the list after the page alone; a denied diastolic pressure is [ei saa töödelda] and in a state a pressure without its first or second number [ei ole märgitud] there; one that only the title of a section of another code tells of has [ei saa töödelda] in the result of the visit too; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/elustamine.xsl	8.0/elustamine.xsl	3a03abf0340b94d0c696c3629f47117dc296688e1d5ab189b5612609dc88fe69
 resource	8.0/elustamine.xsl	strict/controls-resuscitation.xsl	b38a9a69a5d96dc8c573e2001c9228ed3cadc04a5d42e5854fe41cfa2197a1a9
-resource	8.0/elustamine.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.0/elustamine.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 module	8.0/elustamine.xsl	strict/controls-resuscitation.xsl
 select	8.0/elustamine.xsl	id	print-valjaprindi-aeg
 entry	8.0/epikriis.xsl	pilot	classification carried over from 8.1/epikriis.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14); a lab result is not compared with a reference in another unit and says so, stands under its own day, also when the results of one analysis are of several days, under [ei ole märgitud] when the document gives none and under the unprocessable words when nobody can tell it (decided 2026-12-23), and is compared also when it is a number written as text; with a reference written as text it is compared where that is certain, as 3.5 - 7.5, and else says that it is not (HTML policy rule 28); one in no analysis, or on a procedure or in a section inside the laboratory section, is named after the table with these words (PROVENANCE-AND-FIDELITY.md, lab corrections 15 to 17), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval
@@ -3172,7 +3172,7 @@ resource	8.0/epikriis.xsl	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25
 resource	8.0/epikriis.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
 resource	8.0/epikriis.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.0/epikriis.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.0/epikriis.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.0/epikriis.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	8.0/epikriis.xsl	class	show-in-print
 hide	8.0/epikriis.xsl	class	show-text-in-print
 hide	8.0/epikriis.xsl	class	show-cell-in-print
@@ -3268,10 +3268,10 @@ select	8.0/epikriis.xsl	id-prefix	print-
 entry	8.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	8.0/hambakaart.xsl	8.0/hambakaart.xsl	e62b9b1689023980308a8725c09b0874e702bf6ef2343603b2d2d7f666690b0f
 resource	8.0/hambakaart.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	8.0/hambakaart.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
+resource	8.0/hambakaart.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
 resource	8.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
-resource	8.0/hambakaart.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	8.0/hambakaart.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	8.0/hambakaart.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	8.0/hambakaart.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 hide	8.0/hambakaart.xsl	class	show-in-print
 hide	8.0/hambakaart.xsl	class	hide-in-browser
 hide	8.0/hambakaart.xsl	id	print-version-part
@@ -3323,10 +3323,10 @@ select	8.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	8.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	8.0/hambastaatus.xsl	8.0/hambastaatus.xsl	7279540d5d494da1d87ed38828c02d4f3186d4816adfd19a54e0e18b41b29419
 resource	8.0/hambastaatus.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	8.0/hambastaatus.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
+resource	8.0/hambastaatus.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
 resource	8.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
-resource	8.0/hambastaatus.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	8.0/hambastaatus.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	8.0/hambastaatus.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	8.0/hambastaatus.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 hide	8.0/hambastaatus.xsl	class	show-in-print
 hide	8.0/hambastaatus.xsl	class	show-row-in-print
 hide	8.0/hambastaatus.xsl	id	print-select
@@ -3553,9 +3553,9 @@ resource	8.0/main.xsl	8.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e
 resource	8.0/main.xsl	8.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	8.0/main.xsl	8.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	8.0/main.xsl	strict/controls-main-7.0.xsl	c7d7a9818d64e6046f8b0d575e44458996e3f3c8c42a3b9e7c0efed4dbd455e7
-resource	8.0/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	8.0/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	8.0/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	8.0/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	8.0/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	8.0/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	8.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	8.0/main.xsl	8.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	8.0/main.xsl	class	text_content
@@ -3679,7 +3679,7 @@ resource	8.0/saatekiri.xsl	8.0/common/templates/obj_leid-template.xsl	ef8bf9653a
 resource	8.0/saatekiri.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/saatekiri.xsl	8.0/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
 resource	8.0/saatekiri.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.0/saatekiri.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.0/saatekiri.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.0/saatekiri.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
 resource	8.0/saatekiri.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.0/saatekiri.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
@@ -3844,7 +3844,7 @@ resource	8.0/tsk.xsl	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe
 resource	8.0/tsk.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
 resource	8.0/tsk.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.0/tsk.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.0/tsk.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.0/tsk.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.0/tsk.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
 resource	8.0/tsk.xsl	strict/controls-tsk-colonoscopy.xsl	ca6b34f6fc99e5bd7f1a2dbb7b36612ae79f15760e0f4851910951251155b06b
 resource	8.0/tsk.xsl	strict/controls-tsk-operations.xsl	bac4854026235bd06d3c99b657c72108855c1018b24c9a32cd0fcd9aadfeba9c
@@ -3944,7 +3944,7 @@ resource	8.0/tsk_t.xsl	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb
 resource	8.0/tsk_t.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
 resource	8.0/tsk_t.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.0/tsk_t.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.0/tsk_t.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.0/tsk_t.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.0/tsk_t.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
 resource	8.0/tsk_t.xsl	strict/controls-tsk-t-8.0.xsl	cb5e557e8dffb11cab5d045c6129e4e0c9325b9bd0837d1fd0e948aaf27dad01
 resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	d51b51f4e9439a8d62b2b7fc331a0307c6726cfd4ceaacee7db4d261411ea0e8
@@ -4031,7 +4031,7 @@ select	8.0/tsk_t.xsl	id-prefix	print-
 entry	8.0/vastusSaatekirjale.xsl	pilot	classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on published samples
 resource	8.0/vastusSaatekirjale.xsl	8.0/vastusSaatekirjale.xsl	028ce16541dac5f4dfa2f1c38ed323913630df729b4f34dfe0ee3176c569ff8e
 resource	8.0/vastusSaatekirjale.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.0/vastusSaatekirjale.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.0/vastusSaatekirjale.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	d8f59cb3192a69c307e3759db575c4005913cd63eb2c6960ff2561c4edac81f3
 resource	8.0/vastusSaatekirjale.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	258d3aca85a751afe8e4522658dafe72576c010d3cab7a221e93af2fec6b63a9
@@ -4122,7 +4122,7 @@ resource	8.1/ambulatoorne.xsl	8.1/common/templates/obj_leid-template.xsl	ef8bf96
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/ambulatoorne.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.1/ambulatoorne.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.1/ambulatoorne.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.1/ambulatoorne.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	8.1/ambulatoorne.xsl	class	show-in-print
 hide	8.1/ambulatoorne.xsl	class	show-text-in-print
 hide	8.1/ambulatoorne.xsl	class	show-cell-in-print
@@ -4238,7 +4238,7 @@ resource	8.1/epikriis.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595
 resource	8.1/epikriis.xsl	8.1/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
 resource	8.1/epikriis.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.1/epikriis.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.1/epikriis.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.1/epikriis.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	8.1/epikriis.xsl	class	show-in-print
 hide	8.1/epikriis.xsl	class	show-text-in-print
 hide	8.1/epikriis.xsl	class	show-cell-in-print
@@ -4444,7 +4444,7 @@ resource	8.1/paevaravi.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da
 resource	8.1/paevaravi.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/paevaravi.xsl	8.1/paevaravi.xsl	6310959b9e2d3be2fe5f121557bc72db6081b38065e187562b3b215eb7810345
 resource	8.1/paevaravi.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.1/paevaravi.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.1/paevaravi.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.1/paevaravi.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 hide	8.1/paevaravi.xsl	class	show-in-print
 hide	8.1/paevaravi.xsl	class	show-text-in-print
@@ -4556,7 +4556,7 @@ resource	8.1/saatekiri.xsl	8.1/common/templates/obj_leid-template.xsl	ef8bf9653a
 resource	8.1/saatekiri.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/saatekiri.xsl	8.1/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
 resource	8.1/saatekiri.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.1/saatekiri.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.1/saatekiri.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.1/saatekiri.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.1/saatekiri.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	8.1/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
@@ -4700,7 +4700,7 @@ resource	8.1/synniepikriis.xsl	8.1/common/templates/generic-analysis-template.xs
 resource	8.1/synniepikriis.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/synniepikriis.xsl	8.1/synniepikriis.xsl	6256c8c860a7697f748da22a6fec353b1ac88c98535a151b3d74978b727cc048
 resource	8.1/synniepikriis.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.1/synniepikriis.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.1/synniepikriis.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.1/synniepikriis.xsl	strict/labs-birth.xsl	63aa4b93fac0b66999531cf3686db967259860c99bf2f2323ba7c5d3f6efc7cf
 resource	8.1/synniepikriis.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.1/synniepikriis.xsl	strict/controls-withheld.xsl	258d3aca85a751afe8e4522658dafe72576c010d3cab7a221e93af2fec6b63a9
@@ -4796,7 +4796,7 @@ resource	8.1/tsk.xsl	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42b
 resource	8.1/tsk.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
 resource	8.1/tsk.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.1/tsk.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.1/tsk.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.1/tsk.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.1/tsk.xsl	strict/controls-tsk-colonoscopy.xsl	ca6b34f6fc99e5bd7f1a2dbb7b36612ae79f15760e0f4851910951251155b06b
 resource	8.1/tsk.xsl	strict/controls-tsk-operations.xsl	bac4854026235bd06d3c99b657c72108855c1018b24c9a32cd0fcd9aadfeba9c
 resource	8.1/tsk.xsl	strict/controls-tsk-findings.xsl	1bab6bdcbcbca94e93715ef9202cc5202661b12fe7b50e03c9d209b8aea9629d
@@ -4897,7 +4897,7 @@ resource	8.1/tsk_t.xsl	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929f
 resource	8.1/tsk_t.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
 resource	8.1/tsk_t.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.1/tsk_t.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.1/tsk_t.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.1/tsk_t.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	d51b51f4e9439a8d62b2b7fc331a0307c6726cfd4ceaacee7db4d261411ea0e8
 hide	8.1/tsk_t.xsl	id	print-select
 hide	8.1/tsk_t.xsl	class	show-in-print
@@ -4985,7 +4985,7 @@ select	8.1/tsk_t.xsl	id-prefix	print-
 entry	8.1/vastusSaatekirjale.xsl	pilot	classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on published samples
 resource	8.1/vastusSaatekirjale.xsl	8.1/vastusSaatekirjale.xsl	0d7e9d6e32e8b0ad645f26cbb4cc46889f2a1f4489dfc8ff284ee2735d9b27e2
 resource	8.1/vastusSaatekirjale.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.1/vastusSaatekirjale.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.1/vastusSaatekirjale.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.1/vastusSaatekirjale.xsl	strict/labs-answer.xsl	d8f59cb3192a69c307e3759db575c4005913cd63eb2c6960ff2561c4edac81f3
 resource	8.1/vastusSaatekirjale.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.1/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	258d3aca85a751afe8e4522658dafe72576c010d3cab7a221e93af2fec6b63a9
@@ -5068,9 +5068,9 @@ resource	8.2/certificatemain.xsl	8.2/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	8.2/certificatemain.xsl	8.2/willhealthcare.xsl	85ca07ddd31a0385c434b50d13020e8a3773bb01594eb3cea426b46c64000cc9
 resource	8.2/certificatemain.xsl	8.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	8.2/certificatemain.xsl	8.2/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	8.2/certificatemain.xsl	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e
-resource	8.2/certificatemain.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	8.2/certificatemain.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	8.2/certificatemain.xsl	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a
+resource	8.2/certificatemain.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	8.2/certificatemain.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	8.2/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	8.2/certificatemain.xsl	strict/controls-declaration.xsl
 module	8.2/certificatemain.xsl	strict/controls-health-certificate.xsl
@@ -5192,7 +5192,7 @@ resource	8.2/saatekiri.xsl	8.2/common/templates/obj_leid-template.xsl	ef8bf9653a
 resource	8.2/saatekiri.xsl	8.2/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.2/saatekiri.xsl	8.2/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
 resource	8.2/saatekiri.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.2/saatekiri.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.2/saatekiri.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.2/saatekiri.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.2/saatekiri.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	8.2/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
@@ -5328,7 +5328,7 @@ resource	8.2/tsk.xsl	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42b
 resource	8.2/tsk.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
 resource	8.2/tsk.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.2/tsk.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.2/tsk.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.2/tsk.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.2/tsk.xsl	strict/controls-tsk-colonoscopy.xsl	ca6b34f6fc99e5bd7f1a2dbb7b36612ae79f15760e0f4851910951251155b06b
 resource	8.2/tsk.xsl	strict/controls-tsk-operations.xsl	bac4854026235bd06d3c99b657c72108855c1018b24c9a32cd0fcd9aadfeba9c
 resource	8.2/tsk.xsl	strict/controls-tsk-findings.xsl	1bab6bdcbcbca94e93715ef9202cc5202661b12fe7b50e03c9d209b8aea9629d
@@ -5429,7 +5429,7 @@ resource	8.2/tsk_t.xsl	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929f
 resource	8.2/tsk_t.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
 resource	8.2/tsk_t.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	8.2/tsk_t.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	8.2/tsk_t.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	8.2/tsk_t.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	d51b51f4e9439a8d62b2b7fc331a0307c6726cfd4ceaacee7db4d261411ea0e8
 hide	8.2/tsk_t.xsl	id	print-select
 hide	8.2/tsk_t.xsl	class	show-in-print
@@ -5532,7 +5532,7 @@ resource	9.0/ambulatoorne.xsl	9.0/common/templates/obj_leid-template.xsl	ef8bf96
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/ambulatoorne.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	9.0/ambulatoorne.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	9.0/ambulatoorne.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	9.0/ambulatoorne.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	9.0/ambulatoorne.xsl	class	show-in-print
 hide	9.0/ambulatoorne.xsl	class	show-text-in-print
 hide	9.0/ambulatoorne.xsl	class	show-cell-in-print
@@ -5646,9 +5646,9 @@ resource	9.0/certificatemain.xsl	9.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	9.0/certificatemain.xsl	9.0/willhealthcare.xsl	b4dea38f920f29d5f3192ae7f259872feb6057c323408bbe5694ef40ca373a8b
 resource	9.0/certificatemain.xsl	9.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	9.0/certificatemain.xsl	9.0/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	9.0/certificatemain.xsl	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e
-resource	9.0/certificatemain.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	9.0/certificatemain.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	9.0/certificatemain.xsl	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a
+resource	9.0/certificatemain.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	9.0/certificatemain.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	9.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	9.0/certificatemain.xsl	strict/controls-declaration.xsl
 module	9.0/certificatemain.xsl	strict/controls-health-certificate.xsl
@@ -5656,7 +5656,7 @@ select	9.0/certificatemain.xsl	id	mainTable
 entry	9.0/elustamine.xsl	pilot	ambulance card with the resuscitation card, single-file version; the same stylesheet in 6.1 to 9.0 but for its output setting. No published sample names it, so it is compared on the ambulance card that the standard publishes for 8.0. A module gives every measurement a column, puts paralysis, the witness of the arrest and the date of a handover right, has one shock, pacing, state and blood pressure where the page would mix two, dates the times of another day, and shows after the page what it leaves out; known limits: the text of a section stands there whole, also when it says what the entries say or have denied; the page writes the print time, which the strict page leaves out; changed 2026-12-23: the result of the visit has [ei saa töödelda] for what may be a refusal of further help, also one that only the text of a section with the code REJECT tells of, and nothing for one that is denied, stopped, replaced or unknown; beside a valid refusal one that is not clear stands in the list after the page alone; a denied diastolic pressure is [ei saa töödelda] and in a state a pressure without its first or second number [ei ole märgitud] there; one that only the title of a section of another code tells of has [ei saa töödelda] in the result of the visit too; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/elustamine.xsl	9.0/elustamine.xsl	3a03abf0340b94d0c696c3629f47117dc296688e1d5ab189b5612609dc88fe69
 resource	9.0/elustamine.xsl	strict/controls-resuscitation.xsl	b38a9a69a5d96dc8c573e2001c9228ed3cadc04a5d42e5854fe41cfa2197a1a9
-resource	9.0/elustamine.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	9.0/elustamine.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 module	9.0/elustamine.xsl	strict/controls-resuscitation.xsl
 select	9.0/elustamine.xsl	id	print-valjaprindi-aeg
 entry	9.0/epikriis.xsl	pilot	classification carried over from 8.1/epikriis.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14); a lab result is not compared with a reference in another unit and says so, stands under its own day, also when the results of one analysis are of several days, under [ei ole märgitud] when the document gives none and under the unprocessable words when nobody can tell it (decided 2026-12-23), and is compared also when it is a number written as text; with a reference written as text it is compared where that is certain, as 3.5 - 7.5, and else says that it is not (HTML policy rule 28); one in no analysis, or on a procedure or in a section inside the laboratory section, is named after the table with these words (PROVENANCE-AND-FIDELITY.md, lab corrections 15 to 17), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval
@@ -5673,7 +5673,7 @@ resource	9.0/epikriis.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595
 resource	9.0/epikriis.xsl	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
 resource	9.0/epikriis.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	9.0/epikriis.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	9.0/epikriis.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	9.0/epikriis.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 hide	9.0/epikriis.xsl	class	show-in-print
 hide	9.0/epikriis.xsl	class	show-text-in-print
 hide	9.0/epikriis.xsl	class	show-cell-in-print
@@ -5771,10 +5771,10 @@ select	9.0/epikriis.xsl	id-prefix	print-
 entry	9.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; no sample is published for 9.0; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	9.0/hambakaart.xsl	9.0/hambakaart.xsl	e62b9b1689023980308a8725c09b0874e702bf6ef2343603b2d2d7f666690b0f
 resource	9.0/hambakaart.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	9.0/hambakaart.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
+resource	9.0/hambakaart.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
 resource	9.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
-resource	9.0/hambakaart.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	9.0/hambakaart.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	9.0/hambakaart.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	9.0/hambakaart.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 hide	9.0/hambakaart.xsl	class	show-in-print
 hide	9.0/hambakaart.xsl	class	hide-in-browser
 hide	9.0/hambakaart.xsl	id	print-version-part
@@ -5826,10 +5826,10 @@ select	9.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	9.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; no sample is published for 9.0; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	9.0/hambastaatus.xsl	9.0/hambastaatus.xsl	7279540d5d494da1d87ed38828c02d4f3186d4816adfd19a54e0e18b41b29419
 resource	9.0/hambastaatus.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	9.0/hambastaatus.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
+resource	9.0/hambastaatus.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
 resource	9.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
-resource	9.0/hambastaatus.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	9.0/hambastaatus.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	9.0/hambastaatus.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	9.0/hambastaatus.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 hide	9.0/hambastaatus.xsl	class	show-in-print
 hide	9.0/hambastaatus.xsl	class	show-row-in-print
 hide	9.0/hambastaatus.xsl	id	print-select
@@ -6056,9 +6056,9 @@ resource	9.0/main.xsl	9.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e
 resource	9.0/main.xsl	9.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	9.0/main.xsl	9.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	9.0/main.xsl	strict/controls-main-7.0.xsl	c7d7a9818d64e6046f8b0d575e44458996e3f3c8c42a3b9e7c0efed4dbd455e7
-resource	9.0/main.xsl	strict/controls-main.xsl	676459a2be93a5963c220c87748ab49bc09f9b24c78d66c08e18530194056a83
-resource	9.0/main.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
-resource	9.0/main.xsl	strict/countries.xsl	1468526b637344f3bc7d5307f8a5ea3291dbe38cda36101761929e306692e437
+resource	9.0/main.xsl	strict/controls-main.xsl	31d38b70a2e6e835d3a800fea017464a757bbeafe2b8f57e9944c2df3d596dba
+resource	9.0/main.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
+resource	9.0/main.xsl	strict/countries.xsl	13491bdc4d6636f7d622b1dda62d10a27d3aab5b5d42852ce5bad8bba95545dd
 resource	9.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	9.0/main.xsl	9.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	9.0/main.xsl	class	text_content
@@ -6178,7 +6178,7 @@ resource	9.0/paevaravi.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da
 resource	9.0/paevaravi.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/paevaravi.xsl	9.0/paevaravi.xsl	fef29ced0e96ec53f6681f6c1f153d490cea640fb2acd7bda0cccfbe1736fe4a
 resource	9.0/paevaravi.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	9.0/paevaravi.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	9.0/paevaravi.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	9.0/paevaravi.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 hide	9.0/paevaravi.xsl	class	show-in-print
 hide	9.0/paevaravi.xsl	class	show-text-in-print
@@ -6292,7 +6292,7 @@ resource	9.0/saatekiri.xsl	9.0/common/templates/obj_leid-template.xsl	ef8bf9653a
 resource	9.0/saatekiri.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/saatekiri.xsl	9.0/saatekiri.xsl	56bdc9e792b088141a166d2a710a48cfca74780772e8fcba9129b81d0a89d1eb
 resource	9.0/saatekiri.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	9.0/saatekiri.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	9.0/saatekiri.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	9.0/saatekiri.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	9.0/saatekiri.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	9.0/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
@@ -6466,7 +6466,7 @@ resource	9.0/synniepikriis.xsl	9.0/common/templates/generic-analysis-template.xs
 resource	9.0/synniepikriis.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/synniepikriis.xsl	9.0/synniepikriis.xsl	6256c8c860a7697f748da22a6fec353b1ac88c98535a151b3d74978b727cc048
 resource	9.0/synniepikriis.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	9.0/synniepikriis.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	9.0/synniepikriis.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	9.0/synniepikriis.xsl	strict/labs-birth.xsl	63aa4b93fac0b66999531cf3686db967259860c99bf2f2323ba7c5d3f6efc7cf
 resource	9.0/synniepikriis.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	9.0/synniepikriis.xsl	strict/controls-withheld.xsl	258d3aca85a751afe8e4522658dafe72576c010d3cab7a221e93af2fec6b63a9
@@ -6564,7 +6564,7 @@ resource	9.0/tsk.xsl	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42b
 resource	9.0/tsk.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
 resource	9.0/tsk.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	9.0/tsk.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	9.0/tsk.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	9.0/tsk.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	9.0/tsk.xsl	strict/controls-tsk-colonoscopy.xsl	ca6b34f6fc99e5bd7f1a2dbb7b36612ae79f15760e0f4851910951251155b06b
 resource	9.0/tsk.xsl	strict/controls-tsk-operations.xsl	bac4854026235bd06d3c99b657c72108855c1018b24c9a32cd0fcd9aadfeba9c
 resource	9.0/tsk.xsl	strict/controls-tsk-findings.xsl	1bab6bdcbcbca94e93715ef9202cc5202661b12fe7b50e03c9d209b8aea9629d
@@ -6665,7 +6665,7 @@ resource	9.0/tsk_t.xsl	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929f
 resource	9.0/tsk_t.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
 resource	9.0/tsk_t.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	9.0/tsk_t.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	9.0/tsk_t.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	9.0/tsk_t.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	d51b51f4e9439a8d62b2b7fc331a0307c6726cfd4ceaacee7db4d261411ea0e8
 hide	9.0/tsk_t.xsl	id	print-select
 hide	9.0/tsk_t.xsl	class	show-in-print
@@ -6753,7 +6753,7 @@ select	9.0/tsk_t.xsl	id-prefix	print-
 entry	9.0/vastusSaatekirjale.xsl	pilot	classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on published samples
 resource	9.0/vastusSaatekirjale.xsl	9.0/vastusSaatekirjale.xsl	0d7e9d6e32e8b0ad645f26cbb4cc46889f2a1f4489dfc8ff284ee2735d9b27e2
 resource	9.0/vastusSaatekirjale.xsl	strict/units.xsl	df04c249d2af236c3016b8eefea9b0f3f40e409ca9ec6bae4a6b7aa57b97bc8b
-resource	9.0/vastusSaatekirjale.xsl	strict/status.xsl	44b3af338719e95240281316aa63f755542fe45da96378e1b794f343c2708e3e
+resource	9.0/vastusSaatekirjale.xsl	strict/status.xsl	afb54ddef98dc5a4a2a9cb17e302ce730ef20e60116bf168c663119d42c0de0a
 resource	9.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	d8f59cb3192a69c307e3759db575c4005913cd63eb2c6960ff2561c4edac81f3
 resource	9.0/vastusSaatekirjale.xsl	strict/labs.xsl	b5aee25504abe929b28283f966e13d664ff745f07df9ce3f208d18e802ca8b1a
 resource	9.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	258d3aca85a751afe8e4522658dafe72576c010d3cab7a221e93af2fec6b63a9
@@ -6957,15 +6957,15 @@ record	R9431a7504741	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4
 record	R0f4fc0830900	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/th[1]	th	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
 record	Rf6a5e378d861	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/thead[1]	thead	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
 record	R859274d1cda5	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/tr[1]	tr	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
-record	Rf0aad9066a00	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
-record	Rabf666577912	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[2]	input	CONTROL	answer of the health declaration
-record	R17dd55a6c886	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
-record	Rd6b4fffaae15	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[2]	input	CONTROL	answer of the health declaration
-record	R2be014eaa916	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/input[1]	input	CONTROL	answer of the health declaration
-record	R31fcf9ce431f	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/input[2]	input	CONTROL	answer of the health declaration
-record	R5039dccb0f57	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
-record	Rc20f1f7848a6	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
-record	Rfb79d40f2ff9	strict/controls-declaration.xsl	9234cd3868b214b1b5551c0569fbc07ce6c31650cc606f337ff724320890df1e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/input[1]	input	CONTROL	answer of the health declaration
+record	Rf0aad9066a00	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
+record	Rabf666577912	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[2]	input	CONTROL	answer of the health declaration
+record	R17dd55a6c886	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
+record	Rd6b4fffaae15	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[2]	input	CONTROL	answer of the health declaration
+record	R2be014eaa916	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/input[1]	input	CONTROL	answer of the health declaration
+record	R31fcf9ce431f	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/input[2]	input	CONTROL	answer of the health declaration
+record	R5039dccb0f57	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
+record	Rc20f1f7848a6	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
+record	Rfb79d40f2ff9	strict/controls-declaration.xsl	e70f7f136ec6509db3170ea0eced9e0b72cc31c4b88e9658c74b3de9fe77e85a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/input[1]	input	CONTROL	answer of the health declaration
 record	R6e44935cc314	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/table[1]	table	KEEP	clinical blood count of a health certificate; the page marks no abnormal result, which a note before the table says (HTML policy rule 14)
 record	R04fa11a2695d	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[2]	td	KEEP	a result of the clinical blood count; the note before the table is about it
 record	Re3cc6ff2e331	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata

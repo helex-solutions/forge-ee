@@ -122,13 +122,14 @@
     <xsl:sequence select="some $role in $roles satisfies empty($role/*:code/fc:signs(.))"/>
   </xsl:function>
 
-  <!-- The dates of a withheld consent, without words: the side of the dash says which is the beginning, and which the end. -->
+  <!-- The dates of a withheld consent: a dash between two, and before one alone the word that says whether it is the beginning or the
+       end. A dash after it would read as if the other end were what cannot be processed. -->
   <xsl:function name="fc:period" as="xs:string?">
     <xsl:param name="low" as="xs:string?"/>
     <xsl:param name="high" as="xs:string?"/>
-    <xsl:if test="exists(($low, $high))">
-      <xsl:sequence select="string-join(($low, '&#x2013;', $high), ' ')"/>
-    </xsl:if>
+    <xsl:param name="from" as="xs:string"/>
+    <xsl:param name="until" as="xs:string"/>
+    <xsl:sequence select="if (exists($low) and exists($high)) then $low || ' &#x2013; ' || $high else ($low ! ($from || ' ' || .), $high ! ($until || ' ' || .))"/>
   </xsl:function>
 
   <!-- A country with all that the document says of it: Gallia (XF). -->
