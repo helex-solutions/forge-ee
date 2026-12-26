@@ -248,12 +248,8 @@ class StrictHalfRatioTest {
                     List<String> cells = cells(entry, table.getValue(), result[0], want[0]);
                     if (cells == null) continue;
                     seen.add(entry);
-                    // The tables that go by the day have never shown the text beside a value before 8.0.
-                    boolean without = want[0].startsWith("<text>")
-                            && entry.matches("[4-7].*")
-                            && !entry.matches(".*/(main|tsk|vastusSaatekirjale).xsl");
                     String said = result[1] + (compares ? result[2] : "");
-                    if (!cells.contains(without ? UNREADABLE : want[1]) || !cells.contains(said))
+                    if (!cells.contains(want[1]) || !cells.contains(said))
                         wrong.add(entry + " " + want[0] + " wants " + want[1] + " and " + said + ": " + cells);
                 }
         }

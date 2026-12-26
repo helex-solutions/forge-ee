@@ -966,7 +966,20 @@
     <xsl:sequence select="fu:says($v) and not(fu:says-stopped($v/..))
         and (fu:number-beside-words($reference, $v) or fu:words-beside-number($reference, $v) or fu:place($reference, $v) = ''
           or fu:half-ratio($reference) and fu:measured($v)
+          or fu:beside-text-alone($v)
           or fu:other-range(($v/.., $v/../../..)/self::urn:observation/urn:referenceRange/urn:observationRange))"/>
+  </xsl:function>
+
+  <!--
+    Whether the reference is a text and nothing else, and the result says something else. The page does not read the text, so
+    it marks nothing. The same words need none.
+  -->
+  <xsl:function name="fu:beside-text-alone" as="xs:boolean">
+    <xsl:param name="v" as="element()"/>
+    <xsl:variable name="ranges" select="$v/../../../self::urn:observation/urn:referenceRange/urn:observationRange"/>
+    <xsl:variable name="texts" select="$ranges/urn:text ! lower-case(normalize-space(fu:trim(string(.))))[. != '']"/>
+    <xsl:sequence select="exists($texts) and not($ranges/urn:value ! fu:says(.) = true())
+        and not($texts = (string($v), $v/@displayName) ! lower-case(normalize-space(fu:trim(.))))"/>
   </xsl:function>
 
   <!--
@@ -1118,6 +1131,21 @@
     <xsl:variable name="numbers" select="function($one as xs:string) as xs:string {
         string-join(tokenize($one, ' ') ! (if (. castable as xs:decimal) then string(xs:decimal(.)) else .), ' ')}"/>
     <xsl:sequence select="if (empty($each)) then '' else if ($each = '&#xFFFD;' or count(distinct-values($each ! $numbers(.))) gt 1) then () else $each[1]"/>
+  </xsl:function>
+
+  <!-- Whether these are several references that say something, and not the same. Half a ratio says nothing that can be read. -->
+  <xsl:function name="fu:several" as="xs:boolean">
+    <xsl:param name="references" as="element()*"/>
+    <xsl:sequence select="count(distinct-values($references[fu:says(.)][not(fu:half-ratio(.))] ! (fu:reference-key(.) || fu:trim((.//@unit)[1])))) gt 1"/>
+  </xsl:function>
+
+  <!-- The words of a reference, after its bounds; a sign between two numbers, as in "3 - 9 g/L; 4 - 8". -->
+  <xsl:function name="fu:reference-words" as="xs:string">
+    <xsl:param name="texts" as="element()*"/>
+    <xsl:param name="after" as="element()*"/>
+    <xsl:variable name="words" select="distinct-values($texts ! normalize-space(fu:trim(string(.)))[. != ''])"/>
+    <xsl:sequence select="if (empty($words)) then ''
+        else (if ($after ! fu:says(.) = true() and (matches($words[1], '^[^\p{L}]*[0-9]') or not($texts[normalize-space(.) != ''][1]/.. intersect $after/..))) then '; ' else ' ') || string-join($words, '; ')"/>
   </xsl:function>
 
   <!-- A reference that its table leaves empty: a ratio, a name or a number without bounds. -->

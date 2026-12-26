@@ -120,9 +120,13 @@ final class StrictInstrumenter {
             + " if (number($b/@value) = number($b/@value)) then string(number($b/@value)) else $b/@value),"
             + " normalize-space($v)), '|')";
 
+    /** The words of a reference, which stand beside its bounds; white space is no difference. */
+    private static final String REFERENCE_WORDS =
+            "normalize-space(string-join(urn:referenceRange/urn:observationRange/urn:text, ' '))";
+
     /** The same with one text for every reference that says nothing. */
     private static final String REFERENCE_OR_NONE =
-            "(" + REFERENCE + " ! (if (translate(., '|', '') = '') then '' else .))";
+            "(" + REFERENCE + " ! (if (translate(., '|', '') = '') then '' else .) || '#' || " + REFERENCE_WORDS + ")";
 
     /**
      * The analyses of one row in the table of {@code epikriis.xsl} 4.0. It asks for the same bounds, so an analysis without
@@ -281,7 +285,7 @@ final class StrictInstrumenter {
             wholePurpose(root);
             signTheResult(root);
             if (signTheReference(root)) titleTheDays(root);
-        }
+        } else if (!units.isEmpty()) wordsOfTheReference(root);
         wordsForDenied(root);
         catchRefusals(root);
         // Those of the answers have no date to go by, and so no record.
@@ -602,6 +606,7 @@ final class StrictInstrumenter {
         for (Element call : instructions(root, "call-template"))
             if ("Referents".equals(call.getAttribute("name")) && ".".equals(passed(call, "ref")))
                 readableFirst((Element) call.getParentNode());
+        wordsOfTheReference(root);
         // A copy, since the words stand in an element.
         for (Element written : instructions(root, "value-of"))
             if (written.getAttribute("select").equals("$spec") && hasTheReference(written))
@@ -612,14 +617,76 @@ final class StrictInstrumenter {
 
     private static final String HALF = UNITS + "half-ratio(.)";
 
+    /**
+     * The words of a reference beside its bounds, and alone where it has nothing else: the template writes a value alone.
+     * Where the page writes one range after the other, as in the first row of an analysis in an answer, it has them already
+     * in some cells, and not for a range without a value.
+     */
+    private static void wordsOfTheReference(Element root) {
+        for (Element template : instructions(root, "template"))
+            if ("Referents".equals(template.getAttribute("name"))) {
+                List<Element> params = instructions(template, "param");
+                Element words = instruction(template, "param", "name", REFERENCE_TEXTS);
+                words.setAttribute("select", "()");
+                template.insertBefore(words, nextElement(params.get(params.size() - 1)));
+                Element half = instructions(template, "if").stream()
+                        .filter(i -> "$forge-half".equals(i.getAttribute("test")))
+                        .findFirst()
+                        .orElse(null);
+                template.insertBefore(
+                        instruction(
+                                template,
+                                "value-of",
+                                "select",
+                                "if (" + UNITS + "several($ref)) then '' else " + UNITS + "reference-words($"
+                                        + REFERENCE_TEXTS + ", $ref)"),
+                        half);
+            }
+        for (Element call : instructions(root, "call-template")) {
+            if (!"Referents".equals(call.getAttribute("name"))) continue;
+            String ref = passed(call, "ref");
+            if (ref.endsWith("urn:observationRange/urn:value")) {
+                Element words = instruction(call, "with-param", "name", REFERENCE_TEXTS);
+                words.setAttribute("select", ref.replaceFirst("urn:value$", "urn:text"));
+                call.appendChild(words);
+            } else if (".".equals(ref)
+                    && call.getParentNode() instanceof Element loop
+                    && loop.getAttribute("select").contains("urn:observationRange/urn:value")) {
+                String each = loop.getAttribute("select");
+                String ranges =
+                        each.substring(0, each.indexOf("urn:observationRange/urn:value")) + "urn:observationRange";
+                if (instructions(loop, "if").stream()
+                        .noneMatch(i -> i.getAttribute("test").startsWith("../urn:text"))) {
+                    Element words =
+                            condition(loop, "../urn:text and . is (../urn:value[not(" + HALF + ")], ../urn:value)[1]");
+                    words.appendChild(instruction(loop, "value-of", "select", "../urn:text"));
+                    words.appendChild(loop.getOwnerDocument().createElement("br"));
+                    loop.insertBefore(words, loop.getFirstChild());
+                }
+                loop.getParentNode()
+                        .insertBefore(
+                                instruction(
+                                        loop,
+                                        "value-of",
+                                        "select",
+                                        UNITS + "reference-words(" + ranges + "[empty(urn:value)]/urn:text, " + ranges
+                                                + "/urn:value)"),
+                                loop.getNextSibling());
+            }
+        }
+    }
+
+    private static final String REFERENCE_TEXTS = "forge-texts";
+
     /** The template writes what is no half ratio, and then the words for one that is. */
     private static void wordsAfterTheReference(Element template) {
         List<Element> params = instructions(template, "param");
         Node after = nextElement(params.get(params.size() - 1));
         Element half = instruction(template, "variable", "name", "forge-half");
-        half.setAttribute("select", "exists($ref[" + HALF + "])");
+        // Several references with a value too: the template writes the bounds of one and nothing of the other.
+        half.setAttribute("select", "exists($ref[" + HALF + "]) or " + UNITS + "several($ref)");
         Element whole = instruction(template, "variable", "name", "ref");
-        whole.setAttribute("select", "$ref[not(" + HALF + ")]");
+        whole.setAttribute("select", "if (" + UNITS + "several($ref)) then () else $ref[not(" + HALF + ")]");
         template.insertBefore(half, after);
         template.insertBefore(whole, after);
         Element words = condition(template, "$forge-half");
