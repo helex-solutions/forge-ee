@@ -766,7 +766,7 @@ final class StrictInstrumenter {
         sayNumbersAlone(cell);
         replaceIn(cell, GENERAL_REFERENCE, GENERAL_REFERENCE + "[not(" + MAIN + "is-half(.))]");
         String half = "exists(" + GENERAL_REFERENCE + "[" + MAIN + "is-half(.)])",
-                told = "(" + GENERAL_RANGE + " ! " + MAIN + "is-told(.)) = true()";
+                told = "exists(" + GENERAL_RANGE + "[" + MAIN + "is-told(.)])";
         writeWhen(value, half + " and not(" + told + ")", "$" + NONCE_PARAM);
         Element beside = condition(cell, half + " and " + told);
         beside.appendChild(space(cell));
@@ -800,6 +800,13 @@ final class StrictInstrumenter {
                 "test",
                 "exists(" + GENERAL_RESULT + ") and empty(" + GENERAL_RESULT + "[not(@fm-empty)])");
         empty.appendChild(instruction(cell, "value-of", "select", "$" + MAIN + "NONE"));
+        // One that says more than that nothing is known, or another place has the result.
+        Element more = instruction(
+                cell,
+                "when",
+                "test",
+                empty.getAttribute("test") + " and exists(" + GENERAL_RESULT + "[@fm-empty = 'part'])");
+        more.appendChild(place(cell.getOwnerDocument()));
         // Half a ratio beside another result: the page writes them as one, and the other one stands.
         Element half = instruction(
                 cell,
@@ -810,6 +817,7 @@ final class StrictInstrumenter {
         Element choose = kinds.get(0);
         choose.insertBefore(half, choose.getFirstChild());
         choose.insertBefore(empty, half);
+        choose.insertBefore(more, empty);
     }
 
     /** In the tests and the values of a cell, only the numbers that are there. */
@@ -1013,10 +1021,17 @@ final class StrictInstrumenter {
         otherwise.appendChild(site);
     }
 
+    private static final String NOTHING_KNOWN = UNITS + "empty-result(%s) and " + UNITS + "not-recorded(%s)";
+
     private static void wordsWhenEmptyOrHalf(Element choose, String values) {
-        Element empty = instruction(choose, "when", "test", UNITS + "empty-result(" + values + ")");
-        empty.appendChild(instruction(choose, "value-of", "select", UNITS + "none(/*)"));
-        Element half = instruction(choose, "when", "test", UNITS + "half-result(" + values + ")");
+        Element empty = instruction(choose, "when", "test", NOTHING_KNOWN.formatted(values, values));
+        // Of a value itself: the root of a copy that the page has made is no document with a language.
+        empty.appendChild(instruction(choose, "value-of", "select", UNITS + "none((" + values + ")[1])"));
+        Element half = instruction(
+                choose,
+                "when",
+                "test",
+                UNITS + "empty-result(" + values + ") or " + UNITS + "half-result(" + values + ")");
         half.appendChild(place(choose.getOwnerDocument()));
         choose.appendChild(empty);
         choose.appendChild(half);
@@ -2111,9 +2126,16 @@ final class StrictInstrumenter {
                     "count((" + of + ")[" + SOMETHING + "]) > 1",
                     "values would run together or be mixed");
             // Results of this time, and none of them says anything.
-            Element none = instruction(cell, "if", "test", UNITS + "empty-result(" + of + ")");
-            none.appendChild(instruction(cell, "value-of", "select", UNITS + "none(/*)"));
+            Element none = instruction(cell, "if", "test", NOTHING_KNOWN.formatted(of, of));
+            none.appendChild(instruction(cell, "value-of", "select", UNITS + "none((" + of + ")[1])"));
+            Element part = instruction(
+                    cell,
+                    "if",
+                    "test",
+                    UNITS + "empty-result(" + of + ") and not(" + UNITS + "not-recorded(" + of + "))");
+            part.appendChild(place(cell.getOwnerDocument()));
             cell.appendChild(none);
+            cell.appendChild(part);
         });
     }
 

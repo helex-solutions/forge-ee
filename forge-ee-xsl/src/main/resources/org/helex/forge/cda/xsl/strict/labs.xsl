@@ -715,6 +715,12 @@
     <xsl:sequence select="exists($values) and empty(fl:said($holders)) and not(map:contains($fl:STATUS, $status)) and not($values ! fl:broken-off(.) = true())"/>
   </xsl:function>
 
+  <!-- Whether it is certain that they have none: no other reason, and no text beside the empty value. -->
+  <xsl:function name="fl:not-recorded" as="xs:boolean">
+    <xsl:param name="holders" as="element()*"/>
+    <xsl:sequence select="fu:says-unknown(fl:kids($holders, 'value')) and not($holders[exists(fl:kids(., 'value'))] ! fl:kids(., 'text') ! normalize-space(.) != '')"/>
+  </xsl:function>
+
   <xsl:function name="fl:says" as="xs:boolean">
     <xsl:param name="v" as="element()?"/>
     <xsl:sequence select="exists($v) and (normalize-space($v) != ''
@@ -760,20 +766,24 @@
     <xsl:param name="reference" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="known" select="fl:beside-known($reference, $v)"/>
-    <xsl:sequence select="if ($known = '' and fl:says($v) and (fu:unknown-limit($reference) or fl:beside-half($reference)) and fl:normal($reference, $v)) then $fl:uncompared else $known"/>
+    <xsl:sequence select="if ($known = '' and fl:says($v) and (fu:unknown-limit($reference) or fl:beside-half($reference, $v)) and fl:normal($reference, $v)) then $fl:uncompared else $known"/>
   </xsl:function>
 
-  <!-- Whether half a ratio stands beside this reference: a limit that nobody can read. -->
+  <!-- Whether half a ratio stands beside this reference, or in place of one: a limit that nobody can read. -->
   <xsl:function name="fl:beside-half" as="xs:boolean">
     <xsl:param name="reference" as="element()?"/>
-    <xsl:sequence select="exists(fl:kids(fl:ranges($reference/../../..), 'value')[fu:half-ratio(.)])"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="exists(fl:kids(fl:ranges(if (exists($reference)) then $reference/../../.. else ($v/.., $v/../../..)), 'value')[fu:half-ratio(.)])"/>
   </xsl:function>
+
   <!-- The ranges to read: without those that have half a ratio alone, unless there is no other. -->
   <xsl:function name="fl:readable" as="element()*">
     <xsl:param name="ranges" as="element()*"/>
-    <xsl:variable name="others" select="$ranges[not(exists(fl:kids(., 'value')[fu:half-ratio(.)])) or exists(fl:kids(., 'value')[not(fu:half-ratio(.))][fu:says(.)])
+    <xsl:variable name="halves" select="$ranges[exists(fl:kids(., 'value')[fu:half-ratio(.)])]"/>
+    <!-- An empty range beside half a ratio is no other one. -->
+    <xsl:variable name="others" select="$ranges[exists(fl:kids(., 'value')[not(fu:half-ratio(.))][fu:says(.)])
         or normalize-space((fl:first-text(fl:kids(., 'text')), '')[1]) != '']"/>
-    <xsl:sequence select="if (exists($others)) then $others else $ranges"/>
+    <xsl:sequence select="if (empty($halves)) then $ranges else if (exists($others)) then $others else $halves[1]"/>
   </xsl:function>
 
   <xsl:function name="fl:beside-known" as="xs:string">
@@ -1353,6 +1363,7 @@
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
           <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="true" bold="false"/></xsl:when>
+          <xsl:when test="fl:empty-result(($ana, $inner), $status) and not(fl:not-recorded(($ana, $inner)))"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="fl:empty-result(($ana, $inner), $status)"><fl:result value="{$fl:NONE}" normal="true" bold="false" none="true"/></xsl:when>
           <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="map:contains($fl:STATUS, $status)">
@@ -1456,6 +1467,7 @@
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
           <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="true" bold="false"/></xsl:when>
+          <xsl:when test="fl:empty-result(($a, $inner), $status) and not(fl:not-recorded(($a, $inner)))"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="fl:empty-result(($a, $inner), $status)"><fl:result value="{$fl:NONE}" normal="true" bold="false" none="true"/></xsl:when>
           <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="map:contains($fl:STATUS, $status)">
@@ -1564,6 +1576,7 @@
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
           <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="true" bold="false"/></xsl:when>
+          <xsl:when test="fl:empty-result($inner, $status) and not(fl:not-recorded($inner))"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="fl:empty-result($inner, $status)"><fl:result value="{$fl:NONE}" normal="true" bold="false" none="true"/></xsl:when>
           <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:otherwise>
