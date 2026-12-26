@@ -71,6 +71,8 @@ class StrictStoppedStatementsTest {
         assertEquals(List.of("Coding missing", "Код отсутствует"), table.remove("Kood puudub"));
         assertEquals(List.of("from", "с"), table.remove("alates"));
         assertEquals(List.of("until", "до"), table.remove("kuni"));
+        // Beside a result whose range is not the normal one.
+        table.put("[võrdlemata]", List.of("[not compared]", "[не сравнивалось]"));
         var faults = new ConcurrentSkipListSet<String>();
         var seen = new ConcurrentSkipListSet<String>();
         // Three documents of each page. The certificates have a published page for each language.
