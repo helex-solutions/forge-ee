@@ -2,6 +2,7 @@ package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Files;
@@ -64,7 +65,10 @@ class StrictStoppedStatementsTest {
         var row = Pattern.compile("(?m)^ +\\| `([^`]+)` \\| `([^`]+)` \\| `([^`]+)` \\|$")
                 .matcher(policy);
         while (row.find()) table.put(row.group(1), List.of(row.group(2), row.group(3)));
-        assertEquals(9, table.size(), table.toString());
+        assertEquals(12, table.size(), table.toString());
+        // The words of the line for a country have tests of their own. They are too short to be sought in a whole page:
+        // one is a single Russian letter.
+        for (String word : List.of("Kood puudub", "alates", "kuni")) assertNotNull(table.remove(word), word);
         var faults = new ConcurrentSkipListSet<String>();
         var seen = new ConcurrentSkipListSet<String>();
         // Three documents of each page. The certificates have a published page for each language.

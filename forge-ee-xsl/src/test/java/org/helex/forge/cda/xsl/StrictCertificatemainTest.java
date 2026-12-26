@@ -1975,11 +1975,14 @@ class StrictCertificatemainTest {
             else assertEquals(1, count(page, one[1]), page);
             // In the language of the document.
             if (one[1] != null)
-                assertTrue(
-                        page(changed.replaceFirst("<languageCode\\b[^>]*/>", "<languageCode code=\"ENG\"/>")
-                                        .getBytes(StandardCharsets.UTF_8))
-                                .contains("[Coding missing]"),
-                        version);
+                for (String[] word : new String[][] {{"ENG", "[Coding missing]"}, {"RUS", "[Код отсутствует]"}})
+                    assertTrue(
+                            page(changed.replaceFirst(
+                                                    "<languageCode\\b[^>]*/>",
+                                                    "<languageCode code=\"" + word[0] + "\"/>")
+                                            .getBytes(StandardCharsets.UTF_8))
+                                    .contains(word[1]),
+                            version + " " + word[0]);
         }
     }
 
