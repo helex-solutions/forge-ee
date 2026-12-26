@@ -1,0 +1,109 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014",
+      "raw": "16.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "unknown",
+        "raw": "unknown"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "<5",
+        "raw": " <5\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "empty",
+        "raw": "empty"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3",
+          "raw": "3"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "<6",
+        "raw": " <6\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "beyond",
+        "raw": "beyond"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "<7",
+        "raw": " <7\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

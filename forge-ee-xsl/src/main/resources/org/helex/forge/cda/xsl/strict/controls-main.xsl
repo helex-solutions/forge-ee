@@ -1185,6 +1185,15 @@
     <xsl:sequence select="$value/@codeSystem = '1.3.6.1.4.1.28284.6.2.1.220.1'"/>
   </xsl:function>
 
+  <!--
+    The sign of an interval with one end, "<" or ">=", and nothing for one with two. An end belongs to it only when it says
+    so, as in the laboratory tables: the same value stands in both on one page.
+  -->
+  <xsl:function name="fm:sign" as="xs:string">
+    <xsl:param name="ends" as="element()*"/>
+    <xsl:sequence select="if (count($ends) != 1) then '' else (if ($ends/self::ns:low) then '>' else '&lt;') || (if ($ends/@inclusive = 'true') then '=' else '')"/>
+  </xsl:function>
+
   <!-- What an element says itself and in its parts, without the statements within: text and the keys of its tags. -->
   <xsl:function name="fm:facts" as="map(*)*">
     <xsl:param name="e" as="element()"/>
@@ -1220,13 +1229,13 @@
         </xsl:when>
         <xsl:when test="fm:has($e/@value)"><xsl:sequence select="map{'text': fm:number($e), 'keys': fm:number-keys($e)}"/></xsl:when>
         <xsl:when test="$e/ns:numerator and $e/ns:denominator">
-          <xsl:sequence select="map{'text': string-join($e/(ns:numerator, ns:denominator) ! (if (ns:low or ns:high) then string-join((ns:low, ns:high) ! fm:number(.), ' - ') else fm:number(.)), ' / '),
+          <xsl:sequence select="map{'text': fm:sign($e/ns:numerator/(ns:low, ns:high)[fm:has(@value)]) || string-join($e/(ns:numerator, ns:denominator) ! (if (ns:low or ns:high) then string-join((ns:low, ns:high)[fm:has(@value)] ! fm:number(.), ' - ') else fm:number(.)), ' / '),
               'keys': fm:number-keys($e/(ns:numerator, ns:denominator)/(self::*, ns:low, ns:high))}[$e//@value[fm:has(.)]]"/>
         </xsl:when>
         <xsl:when test="fm:is-impossible($e)"><xsl:sequence select="map{'text': $fm:UNREADABLE, 'keys': ()}"/></xsl:when>
         <xsl:when test="$ends">
           <xsl:sequence select="map{'text': if (count($ends) = 2) then string-join($ends ! fm:number(.), ' - ')
-              else (if ($ends/self::ns:low) then (if ($ends/@inclusive = 'false') then '>' else '>=') else if ($ends/@inclusive = 'false') then '&lt;' else '&lt;=') || fm:number($ends),
+              else fm:sign($ends) || fm:number($ends),
               'keys': fm:number-keys($ends)}"/>
         </xsl:when>
         <xsl:when test="$name = 'value' and fm:has($e/@code) or $name = map:keys($fm:labels) and fm:has($e/@code)"><xsl:sequence select="map{'text': string($e/@code), 'keys': ()}"/></xsl:when>
@@ -1380,7 +1389,8 @@
       </xsl:for-each-group>
     </xsl:variable>
     <xsl:sequence select="$lost[$whole]"/>
-    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.)) and ($denied or not(map:contains($shown, 'whole')))"><li><b>Tekst</b><xsl:value-of select="if ($refused) then ': ' || $fm:TEXT-OF-DENIED else if ($denied) then ': ' || $fm:AS-WRITTEN else if (ns:code[1]/@code = $fm:LABORATORY and (ns:entry//ns:observation[fm:is-stopped(.)] or ns:entry//*[fm:stopped-unsaid(.)])) then ': ' || $fm:TEXT-OF-STOPPED else ''"/><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
+    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.)) and ($denied or not(map:contains($shown, 'whole')))"><li><b>Tekst</b><xsl:value-of select="if ($refused) then ': ' || $fm:TEXT-OF-DENIED else if ($denied) then ': ' || $fm:AS-WRITTEN else if (ns:code[1]/@code = $fm:LABORATORY and (ns:entry//ns:observation[fm:is-stopped(.)] or ns:entry//*[fm:stopped-unsaid(.)])) then ': ' || $fm:TEXT-OF-STOPPED
+        else if (exists(ns:entry//*[fm:is-statement(.)][fm:unanswered(.)])) then ': ' || $fm:AS-WRITTEN else ''"/><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
   </xsl:template>
 
   <!--

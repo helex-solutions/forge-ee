@@ -242,14 +242,20 @@ class StrictPilotTest {
         }
     }
 
-    /** The older epicrises mark an abnormal lab result only by the colour of a class their stylesheet computes. */
+    /**
+     * The older epicrises mark an abnormal lab result only by the colour of a class their stylesheet computes. That of
+     * 4.0 leaves out a result given as bounds, {@code >500} beside {@code <41}, which is certainly outside (rule 24).
+     */
     @Test
     void anAbnormalLabResultOfAnOlderEpicrisisIsMarkedInText() throws Exception {
         byte[] sample = read("readable/EPICRISIS_INPATIENT_V8.xml");
         for (String version : new String[] {"4.0", "5.0", "5.1", "5.2"}) {
             String entry = version + "/epikriis.xsl";
-            int marked =
-                    compareMarks(entry, naming(sample, entry), ".abnormal-analysis-value, .abnormal_analysis_value");
+            int marked = compareMarks(
+                    entry,
+                    naming(sample, entry),
+                    ".abnormal-analysis-value, .abnormal_analysis_value",
+                    version.equals("4.0") ? new String[] {">500"} : new String[0]);
             assertEquals(version.equals("4.0") ? 3 : 5, marked, entry);
         }
     }

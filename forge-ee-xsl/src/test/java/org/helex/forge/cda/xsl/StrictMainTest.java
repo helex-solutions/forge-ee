@@ -298,6 +298,48 @@ class StrictMainTest {
         assertEquals(0, page.parts());
     }
 
+    /** The page can say that an answer is unknown, and the text of the section still give one. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.1", "8.0", "9.0"})
+    void theTextBesideAnUnknownAnswerIsSaidToBeThatOfTheDocument(String version) throws Exception {
+        String told = "Tekst on esitatud nii, nagu see on dokumendis.", yes = "enne AIDSi haigestumist: Jah";
+        String unknown = changed(
+                AIDS,
+                "(<entry>\\s*<observation classCode=\"OBS\" moodCode=\"EVN\") negationInd=\"false\"(>\\s*<code code=\"416234007\")",
+                "$1 nullFlavor=\"UNK\"$2");
+        String rest = render(version + "/main.xsl", unknown).rest();
+        assertTrue(rest.contains("ravi: " + NONE), rest);
+        assertTrue(rest.contains("Tekst: " + told) && rest.indexOf(told) < rest.indexOf(yes), rest);
+        assertFalse(rest.contains(DENIED), "nothing is denied here");
+        assertFalse(render(version + "/main.xsl", sample(AIDS)).rest().contains(told), "the answer is known");
+    }
+
+    /** In the list a value has the sign of the document, also a ratio. */
+    @ParameterizedTest
+    @CsvSource({"true, <=5, <=1 / 40", "false, <5, <1 / 40", "'', <5, <1 / 40"})
+    void theListKeepsTheSignOfAValue(String inclusive, String number, String ratio) throws Exception {
+        String end = "<high value=\"%s\"" + (inclusive.isEmpty() ? "" : " inclusive=\"" + inclusive + "\"") + "/>";
+        String value = "<value xsi:type=\"IVL_PQ\">" + end.formatted(5) + "</value>";
+        String titre = "<value><numerator>" + end.formatted(1) + "</numerator><denominator>" + end.formatted(40)
+                + "</denominator></value>";
+        var values = new java.util.ArrayList<>(List.of(new String[] {value, number}, new String[] {titre, ratio}));
+        // An end without a number has no dash: "- 1" would read as less than nothing.
+        for (String none : List.of("<low nullFlavor=\"NINF\"/>", "<low nullFlavor=\"UNK\"/>", "<low value=\"\"/>"))
+            values.add(new String[] {titre.replace("<high", none + "<high"), ratio});
+        for (String[] one : values) {
+            String rest = render(
+                            "8.0/main.xsl",
+                            changed(
+                                    AIDS,
+                                    "<observation classCode=\"OBS\" moodCode=\"EVN\">(\\s*)<code code=\"420945005\"",
+                                    "<observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"Qq\" displayName=\"Qname\"/>"
+                                            + one[0]
+                                            + "</observation></entry><entry><observation classCode=\"OBS\" moodCode=\"EVN\">$1<code code=\"420945005\""))
+                    .rest();
+            assertTrue(rest.contains("Qname: " + one[1] + " "), rest);
+        }
+    }
+
     /** The page writes yes or no itself, and knows only the words "true" and "false". */
     @ParameterizedTest
     @CsvSource({"1, Ei", "true, Ei", "0, Jah"})
