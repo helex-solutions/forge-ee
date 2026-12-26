@@ -1,6 +1,7 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -17,6 +18,7 @@ import org.junit.jupiter.api.Test;
  */
 class StrictUncomparedTest {
 
+    private static final String UNREADABLE = "[ei saa töödelda]";
     private static final String NOT = " [võrdlemata]", MARK = " (!)";
     private static final String NEGATIVE = text("negatiivne"),
             BY_AGE = text("vanusest sõltuv"),
@@ -326,13 +328,87 @@ class StrictUncomparedTest {
                 assertCells(least, plain, ">=1:40", "1:" + result[0] + result[1], "[589].*");
             }
         }
-        // Without a number in one of its parts a ratio has no known limit at all.
-        assertCells(
-                ratio(end("high", 1, "true"), "<high nullFlavor=\"UNK\"/>"),
-                "<value><numerator value=\"1\"/><denominator value=\"20\"/></value>",
-                "",
-                "1:20" + NOT,
-                "[589].*");
+    }
+
+    /**
+     * A ratio with a number in one part alone has no limit that can be read. The cell of the reference says so, and is
+     * neither empty nor a bare sign; the result was not compared, whether the other part has an end or none.
+     */
+    @Test
+    void aRatioWithANumberInOnePartAloneIsNoLimit() throws Exception {
+        String titre = "<value><numerator value=\"1\"/><denominator value=\"20\"/></value>";
+        for (String side : List.of("low", "high")) {
+            String number = end(side, 17, "true");
+            for (String other : List.of("<" + side + " nullFlavor=\"UNK\"/>", "<" + side + " value=\"\"/>", ""))
+                for (String reference : List.of(ratio(number, other), ratio(other, number))) {
+                    assertCells(reference, titre, UNREADABLE, "1:20" + NOT, "[5-9].*");
+                    assertCells(reference, number("5"), UNREADABLE, "5" + NOT, "[5-9].*");
+                }
+        }
+        assertCells(ratio(end("low", 17, "true"), end("high", 17, "true")), titre, UNREADABLE, "1:20" + NOT, "[5-9].*");
+    }
+
+    /** The table of the general page compares nothing, so only its reference changes; the result stands as it is. */
+    @Test
+    void theGeneralPageDoesNotLoseARatioWithANumberInOnePartAlone() throws Exception {
+        String titre = "<value><numerator value=\"1\"/><denominator value=\"20\"/></value>";
+        var wants = new ArrayList<String[]>();
+        for (String side : List.of("low", "high")) {
+            String number = end(side, 17, "true");
+            for (String other : List.of("<" + side + " nullFlavor=\"UNK\"/>", "<" + side + " value=\"\"/>", "")) {
+                wants.add(new String[] {ratio(number, other), UNREADABLE});
+                wants.add(new String[] {ratio(other, number), UNREADABLE});
+            }
+            // The other limit is complete, and this one has a number in one part alone. The page reads no interval
+            // whose
+            // lower end is above its upper one.
+            String stray = end(side, side.equals("low") ? 1 : 40, "true");
+            String full = side.equals("low") ? "high" : "low", sign = side.equals("low") ? "<=" : ">=";
+            for (String other : List.of("<" + side + " nullFlavor=\"UNK\"/>", "<" + side + " value=\"\"/>", "")) {
+                String one = end(full, 1, "true"), forty = end(full, 40, "true");
+                wants.add(new String[] {ratio(stray + one, other + forty), sign + "1:40"});
+                wants.add(new String[] {ratio(other + one, stray + forty), sign + "1:40"});
+            }
+        }
+        wants.add(new String[] {ratio(end("low", 17, "true"), end("high", 17, "true")), UNREADABLE});
+        wants.add(new String[] {"<value><numerator value=\"1\"/><denominator value=\"40\"/></value>", "1:40"});
+        var documents = StrictAttributeResultsTest.laboratories();
+        var wrong = new ArrayList<String>();
+        var pages = new TreeSet<String>();
+        for (String entry : documents.keySet()) {
+            if (!entry.endsWith("/main.xsl")) continue;
+            for (String[] one : wants)
+                for (String[] result : new String[][] {{titre, "1:20"}, {number("5"), "5"}}) {
+                    Element row = row(documents.get(entry).clone(), entry, new Pair(result[0], one[0], ""));
+                    // The page draws the table for some documents, and lists the results of the others.
+                    if (row == null) continue;
+                    pages.add(entry);
+                    List<String> cells = row.select("> td").eachText();
+                    if (!cells.contains(one[1]) || !cells.contains(result[1]))
+                        wrong.add(entry + " " + one[0] + " wants " + one[1] + " and " + result[1] + ": " + cells);
+                }
+        }
+        assertEquals("", String.join("\n", wrong));
+        assertEquals("[5.1/main.xsl, 5.2/main.xsl, 9.0/main.xsl]", pages.toString());
+        for (String version : List.of("5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"))
+            try (var module =
+                    CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + version + "/commonBlocks.xsl")) {
+                assertNotNull(StrictInstrumenter.generalReference(module.readAllBytes()), version);
+            }
+    }
+
+    /** Beside a complete limit a number in one part alone is a limit that is not known, and takes no sign from it. */
+    @Test
+    void aCompleteLimitOfARatioKeepsItsSign() throws Exception {
+        String both = end("low", 1, "true") + end("high", 1, "true");
+        for (String[] one : new String[][] {{"high", "<=1:40", "80"}, {"low", ">=1:40", "20"}})
+            for (String[] result : new String[][] {{"40", NOT}, {one[2], MARK}})
+                assertCells(
+                        ratio(both, end(one[0], 40, "true")),
+                        "<value><numerator value=\"1\"/><denominator value=\"" + result[0] + "\"/></value>",
+                        one[1],
+                        "1:" + result[0] + result[1],
+                        "[5-9].*");
     }
 
     private static String ratio(String numerator, String denominator) {

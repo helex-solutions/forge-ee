@@ -322,7 +322,11 @@ class StrictMainTest {
         String value = "<value xsi:type=\"IVL_PQ\">" + end.formatted(5) + "</value>";
         String titre = "<value><numerator>" + end.formatted(1) + "</numerator><denominator>" + end.formatted(40)
                 + "</denominator></value>";
-        for (String[] one : new String[][] {{value, number}, {titre, ratio}}) {
+        var values = new java.util.ArrayList<>(List.of(new String[] {value, number}, new String[] {titre, ratio}));
+        // An end without a number has no dash: "- 1" would read as less than nothing.
+        for (String none : List.of("<low nullFlavor=\"NINF\"/>", "<low nullFlavor=\"UNK\"/>", "<low value=\"\"/>"))
+            values.add(new String[] {titre.replace("<high", none + "<high"), ratio});
+        for (String[] one : values) {
             String rest = render(
                             "8.0/main.xsl",
                             changed(

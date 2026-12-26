@@ -278,6 +278,8 @@ final class StrictInstrumenter {
             wholePurpose(root);
             signTheResult(root);
             signTheReference(root);
+            if (instructions(root, "value-of").stream()
+                    .anyMatch(e -> e.getAttribute("select").equals(UNITS + "refuse-half($ref)"))) titleTheDays(root);
         }
         wordsForDenied(root);
         catchRefusals(root);
@@ -566,11 +568,11 @@ final class StrictInstrumenter {
 
     /**
      * The sign or the dash of a reference goes with a number: beside an empty one the page writes {@code - 9}, and of a
-     * ratio with a number in one part alone {@code <=}.
+     * ratio with a number in one part alone {@code <=}. Such a ratio has no limit that can be read, and its cell says so.
      */
     private static void signTheReference(Element root) {
         for (Element template : instructions(root, "template"))
-            if ("Referents".equals(template.getAttribute("name")))
+            if ("Referents".equals(template.getAttribute("name"))) {
                 for (String kind : List.of("when", "if", "value-of"))
                     for (Element one : instructions(template, kind)) {
                         String name = "value-of".equals(kind) ? "select" : "test";
@@ -585,6 +587,62 @@ final class StrictInstrumenter {
                                                                 + "/@value[normalize-space(.)]]"
                                                         : ""))));
                     }
+                // The table of 4.0 has the number, with nothing after it: "<=1:".
+                if (writes(template, "$ref/@displayName"))
+                    for (Element one : instructions(template, "value-of"))
+                        if (one.getAttribute("select").equals("$ref")) writeAfter(one, UNITS + "refuse-half($ref)");
+            }
+    }
+
+    private static final String GENERAL_REFERENCE = "urn:observation/urn:referenceRange/urn:observationRange/urn:value";
+
+    private static final Pattern END_OF_GENERAL_RATIO = Pattern.compile(
+            Pattern.quote(GENERAL_REFERENCE) + "/urn:(?:numerator|denominator)/urn:(?:low|high)/@value");
+
+    /**
+     * The laboratory table of the general page, with the same rule for a ratio. The page lists what it leaves out, so
+     * nothing else changes in its shared modules. It does not have the functions of the other tables, so the test stands
+     * here: a number at an end, no end with one in both parts, and no plain ratio.
+     *
+     * @return the module, or null when it does not draw that table
+     */
+    static Document generalReference(byte[] module) throws IOException, SAXException {
+        Document doc = parse(module);
+        boolean draws = false;
+        for (Element value : instructions(doc.getDocumentElement(), "value-of")) {
+            if (!value.getAttribute("select").equals(GENERAL_REFERENCE)
+                    || !(value.getParentNode() instanceof Element cell)
+                    || !writes(cell, GENERAL_REFERENCE + "/urn:numerator/")) continue;
+            for (String kind : List.of("when", "value-of"))
+                for (Element one : instructions(cell, kind)) {
+                    String name = "value-of".equals(kind) ? "select" : "test";
+                    one.setAttribute(
+                            name,
+                            END_OF_GENERAL_RATIO
+                                    .matcher(one.getAttribute(name))
+                                    .replaceAll(end -> java.util.regex.Matcher.quoteReplacement(
+                                            end.group() + "[normalize-space(.)]")));
+                }
+            String parts = "$forge-r/(urn:numerator | urn:denominator)", said = "[normalize-space(@value) != '']";
+            writeWhen(
+                    value,
+                    "some $forge-r in " + GENERAL_REFERENCE + " satisfies (exists(" + parts + "/(urn:low | urn:high)"
+                            + said + ") and count(" + parts + said + ") < 2 and count(" + parts + "[urn:low" + said
+                            + "]) < 2 and count(" + parts + "[urn:high" + said + "]) < 2)",
+                    "$" + NONCE_PARAM);
+            draws = true;
+        }
+        return draws ? doc : null;
+    }
+
+    /** The cells of the days have the reference of their row as a title. */
+    private static void titleTheDays(Element in) {
+        for (Node n = in.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e) {
+                if ("td".equals(e.getLocalName()) && "{$spec}".equals(e.getAttribute("title")) && inARow(e))
+                    e.setAttribute("title", "{" + UNITS + "title($spec, $" + SHOWN + ")}");
+                titleTheDays(e);
+            }
     }
 
     private static final String OF_THE_ROW = "forge-results";

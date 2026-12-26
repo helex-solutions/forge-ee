@@ -464,6 +464,7 @@
     <xsl:variable name="eq" select="if (fl:inclusive($low) or fl:inclusive($high) or fl:inclusive($nh) or fl:inclusive($nl)) then '=' else ''"/>
     <xsl:choose>
       <xsl:when test="empty($r)"><xsl:sequence select="''"/></xsl:when>
+      <xsl:when test="fu:half-ratio($r)"><xsl:sequence select="fl:refuse('a ratio without a limit that can be read')"/></xsl:when>
       <xsl:when test="exists($low) and exists($high)">
         <xsl:sequence select="(fl:first-attr($low, 'value'), '')[1] || $after-low || ' - ' || (fl:first-attr($high, 'value'), '')[1]"/>
       </xsl:when>
@@ -1153,13 +1154,16 @@
   <!--
     The results of a row, or one that stands for the unprocessable words. Without a reference that can be shown nobody
     can say that a result is normal, and one without a mark reads as normal. Beside the word for a cancelled one there is nothing to compare.
+    Beside a ratio without a limit that can be read every result says itself that it was not compared, and so it stands.
   -->
   <xsl:function name="fl:judged" as="element(fl:result)*">
     <xsl:param name="results" as="element(fl:result)*"/>
     <xsl:param name="reference" as="xs:string?"/>
     <xsl:param name="status" as="xs:string"/>
+    <xsl:param name="refs" as="element()*"/>
     <xsl:choose>
-      <xsl:when test="exists($results[normalize-space(@value) != '']) and empty($reference) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
+      <xsl:when test="exists($results[normalize-space(@value) != '']) and empty($reference) and $status != 'nullified'
+          and not(exists($refs[fu:half-ratio(.)]) and (every $r in $results satisfies normalize-space($r/@beside) != ''))"><fl:result unshown="true"/></xsl:when>
       <xsl:otherwise><xsl:sequence select="$results"/></xsl:otherwise>
     </xsl:choose>
   </xsl:function>
@@ -1345,7 +1349,7 @@
             then fl:notes($told ! fl:first-text(fl:kids(., 'text')))
             else fl:shared-notes((fl:first-text(fl:kids($ana, 'text')), fl:first-text(fl:kids($inner, 'text')), '')[1], ($ana, $inner) ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
-      <xsl:sequence select="fl:judged($shown, $reference, $status)"/>
+      <xsl:sequence select="fl:judged($shown, $reference, $status, $refs)"/>
       <xsl:for-each select="if ($children) then fl:sub-analyses($p) else ()">
         <xsl:call-template name="fl:level2"><xsl:with-param name="a" select="."/></xsl:call-template>
       </xsl:for-each>
@@ -1440,7 +1444,7 @@
         <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
             else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], $inner ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
-      <xsl:sequence select="fl:judged($shown, $reference, $status)"/>
+      <xsl:sequence select="fl:judged($shown, $reference, $status, $refs)"/>
       <xsl:for-each select="if ($children) then fl:path($a, 'entryRelationship/procedure') else ()">
         <xsl:call-template name="fl:level3"><xsl:with-param name="a" select="."/></xsl:call-template>
       </xsl:for-each>
@@ -1541,7 +1545,7 @@
         <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
             else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], $inner ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
-      <xsl:sequence select="fl:judged($shown, $reference, $status)"/>
+      <xsl:sequence select="fl:judged($shown, $reference, $status, $refs)"/>
     </fl:row>
   </xsl:template>
 

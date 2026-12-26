@@ -809,12 +809,40 @@
 
   <!--
     Whether a reference has a limit that is not known: an end without a number that does not say "no lower limit" or "no
-    upper limit". It is not the same as an end that is left out. Of a reference without any number nothing is asked.
+    upper limit". It is not the same as an end that is left out. Of a reference without any number nothing is asked. An end
+    of a ratio is a number in both of its parts, so with one in a single part it is not known either.
   -->
   <xsl:function name="fu:unknown-limit" as="xs:boolean">
     <xsl:param name="ref" as="element()?"/>
     <xsl:sequence select="fu:measured($ref) and (some $end in ($ref, $ref/urn:numerator, $ref/urn:denominator)/(urn:low | urn:high)
-        satisfies normalize-space($end/@value) = '' and not(normalize-space($end/@nullFlavor) = (if ($end/self::urn:low) then 'NINF' else 'PINF')))"/>
+        satisfies normalize-space($end/@value) = '' and not(normalize-space($end/@nullFlavor) = (if ($end/self::urn:low) then 'NINF' else 'PINF')))
+        or (some $side in ('low', 'high') satisfies count($ref/(urn:numerator, urn:denominator)[*[local-name() = $side]/normalize-space(@value) != '']) = 1)"/>
+  </xsl:function>
+
+  <!--
+    Whether a ratio has a number at an end, but no end with one in both of its parts: no limit can be read from it. Its cell
+    says so, since an empty one would say that there is no reference.
+  -->
+  <xsl:function name="fu:half-ratio" as="xs:boolean">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:variable name="parts" select="$ref/(urn:numerator, urn:denominator)"/>
+    <xsl:sequence select="exists($parts/(urn:low | urn:high)[normalize-space(@value) != '']) and count($parts[normalize-space(@value) != '']) lt 2
+        and (every $side in ('low', 'high') satisfies count($parts[*[local-name() = $side]/normalize-space(@value) != '']) lt 2)"/>
+  </xsl:function>
+
+  <!--
+    The reference as the title of a day. A title that cannot be shown takes the result with it, as no result beside such a
+    reference can be called normal. Beside a half ratio the result itself says that it was not compared, and it stands.
+  -->
+  <xsl:function name="fu:title" as="xs:string">
+    <xsl:param name="title" as="item()*"/>
+    <xsl:param name="references" as="element()*"/>
+    <xsl:sequence select="if (count($references) = 1 and fu:half-ratio($references)) then '' else string-join($title ! string(.), ' ')"/>
+  </xsl:function>
+
+  <xsl:function name="fu:refuse-half" as="xs:string">
+    <xsl:param name="references" as="element()*"/>
+    <xsl:sequence select="if (some $ref in $references satisfies fu:half-ratio($ref)) then fu:refuse('a ratio without a limit that can be read') else ''"/>
   </xsl:function>
 
   <!-- The same of the reference that a result is compared with, or of its own, which the older tables do not read. -->

@@ -202,7 +202,11 @@ final class StrictRender {
                     boolean entryModule = path.equals(entry.name());
                     // The published ones without a record too: any of them may write a word of its own (rule 32). The
                     // general page lists what it leaves out, so there the first of several can stay.
-                    if (records.isEmpty() && (path.startsWith("strict/") || listsTheRest && !entryModule)) return null;
+                    if (records.isEmpty() && path.startsWith("strict/")) return null;
+                    if (records.isEmpty() && listsTheRest && !entryModule) {
+                        var changed = StrictInstrumenter.generalReference(bytes);
+                        return changed == null ? null : new DOMSource(changed, systemId);
+                    }
                     return new DOMSource(StrictInstrumenter.instrument(bytes, records, entryModule, true), systemId);
                 },
                 () -> failure.denied = true);

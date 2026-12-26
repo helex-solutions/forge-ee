@@ -1202,7 +1202,7 @@
         </xsl:when>
         <xsl:when test="fm:has($e/@value)"><xsl:sequence select="map{'text': fm:number($e), 'keys': fm:number-keys($e)}"/></xsl:when>
         <xsl:when test="$e/ns:numerator and $e/ns:denominator">
-          <xsl:sequence select="map{'text': fm:sign($e/ns:numerator/(ns:low, ns:high)[fm:has(@value)]) || string-join($e/(ns:numerator, ns:denominator) ! (if (ns:low or ns:high) then string-join((ns:low, ns:high) ! fm:number(.), ' - ') else fm:number(.)), ' / '),
+          <xsl:sequence select="map{'text': fm:sign($e/ns:numerator/(ns:low, ns:high)[fm:has(@value)]) || string-join($e/(ns:numerator, ns:denominator) ! (if (ns:low or ns:high) then string-join((ns:low, ns:high)[fm:has(@value)] ! fm:number(.), ' - ') else fm:number(.)), ' / '),
               'keys': fm:number-keys($e/(ns:numerator, ns:denominator)/(self::*, ns:low, ns:high))}[$e//@value[fm:has(.)]]"/>
         </xsl:when>
         <xsl:when test="fm:is-impossible($e)"><xsl:sequence select="map{'text': $fm:UNREADABLE, 'keys': ()}"/></xsl:when>
