@@ -911,8 +911,8 @@
     <xsl:variable name="of" select="function($side as element()?) as xs:string {
         ($n/*[name() = $side/name()]/@value, $side/@value)[1] || (if (fu:ratio($v)) then ':' || $v/urn:denominator[1]/*[name() = $side/name()]/@value else '')}"/>
     <xsl:variable name="sign" select="function($side as element()?) as xs:string { if ($side/@inclusive = 'true') then '=' else '' }"/>
-    <xsl:variable name="low" select="$n/urn:low[@value]"/>
-    <xsl:variable name="high" select="$n/urn:high[@value]"/>
+    <xsl:variable name="low" select="$n/urn:low[normalize-space(@value) != '']"/>
+    <xsl:variable name="high" select="$n/urn:high[normalize-space(@value) != '']"/>
     <xsl:sequence select="if (count(($values except $values/.. ! fu:unit-holders(.))[fu:says(.)]) gt 1)
         then fu:refuse('several results in one cell')
         else if (exists($said)) then $said

@@ -551,8 +551,13 @@ final class StrictInstrumenter {
                                 .replace(" ", "")
                                 .equals("$andmed/urn:numerator/urn:" + end + "/@inclusive='true'")
                         && nextElement(sign) instanceof Element written
-                        && written.getAttribute("select").equals("$andmed/urn:" + end + "/@value"))
+                        && written.getAttribute("select").equals("$andmed/urn:" + end + "/@value")) {
                     sign.setAttribute("test", "$andmed/urn:" + end + "/@inclusive='true'");
+                    // Its sign goes with a value: beside an empty one the page writes "<=5 >".
+                    if (sign.getParentNode() instanceof Element whole
+                            && whole.getAttribute("test").equals(written.getAttribute("select")))
+                        whole.setAttribute("test", written.getAttribute("select") + "[normalize-space(.)]");
+                }
     }
 
     private static final String OF_THE_ROW = "forge-results";

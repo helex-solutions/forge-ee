@@ -386,11 +386,21 @@
     <xsl:sequence select="if (count($set) gt 1) then fl:refuse('several ' || $what || ' where the script reads one') else $set"/>
   </xsl:function>
 
+  <!--
+    Correction row 23: the ends of an interval that have a value. One without, as HL7 writes "no lower limit"
+    (nullFlavor="NINF"), is none, as in the older tables; the script counts it and compares with no number.
+  -->
+  <xsl:function name="fl:end" as="element()*">
+    <xsl:param name="set" as="element()*"/>
+    <xsl:param name="step" as="xs:string"/>
+    <xsl:sequence select="fl:kids($set, $step)[exists(fl:attr(., 'value'))]"/>
+  </xsl:function>
+
   <!-- resultValue -->
   <xsl:function name="fl:result-value" as="xs:string">
     <xsl:param name="v" as="element()?"/>
-    <xsl:variable name="high" select="fl:kids($v, 'high')"/>
-    <xsl:variable name="low" select="fl:kids($v, 'low')"/>
+    <xsl:variable name="high" select="fl:end($v, 'high')[normalize-space(fl:attr(., 'value')) != '']"/>
+    <xsl:variable name="low" select="fl:end($v, 'low')[normalize-space(fl:attr(., 'value')) != '']"/>
     <xsl:variable name="num" select="fl:kids($v, 'numerator')"/>
     <xsl:variable name="den" select="fl:kids($v, 'denominator')"/>
     <xsl:choose>
@@ -407,11 +417,11 @@
       <xsl:when test="fl:first-has($num, 'value') and fl:first-has($den, 'value')">
         <xsl:sequence select="fl:first-attr($num, 'value') || ':' || fl:first-attr($den, 'value')"/>
       </xsl:when>
-      <xsl:when test="exists(fl:kids($num, 'high')) and exists(fl:kids($den, 'high'))">
+      <xsl:when test="exists(fl:end(($num, $den), 'high')) and exists(fl:kids($num, 'high')) and exists(fl:kids($den, 'high'))">
         <xsl:sequence select="'&lt;' || (if (fl:inclusive(fl:kids($num, 'high'))) then '=' else '')
                               || (fl:first-attr(fl:kids($num, 'high'), 'value'), '')[1] || ':' || (fl:first-attr(fl:kids($den, 'high'), 'value'), '')[1]"/>
       </xsl:when>
-      <xsl:when test="exists(fl:kids($num, 'low')) and exists(fl:kids($den, 'low'))">
+      <xsl:when test="exists(fl:end(($num, $den), 'low')) and exists(fl:kids($num, 'low')) and exists(fl:kids($den, 'low'))">
         <xsl:sequence select="'&gt;' || (if (fl:inclusive(fl:kids($num, 'low'))) then '=' else '')
                               || (fl:first-attr(fl:kids($num, 'low'), 'value'), '')[1] || ':' || (fl:first-attr(fl:kids($den, 'low'), 'value'), '')[1]"/>
       </xsl:when>
@@ -429,7 +439,7 @@
     <xsl:param name="beside" as="xs:string"/>
     <xsl:variable name="numbers" select="exists($r) and fl:measured($r) and exists((fl:kids($r, 'low'), fl:kids($r, 'high'), fl:kids($r, 'numerator')))"/>
     <xsl:variable name="ends" select="if (fl:ratio($r)) then () else fl:ends($r)"/>
-    <xsl:variable name="each" select="$numbers and exists(fl:kids($r, 'low')) and exists(fl:kids($r, 'high')) and count(distinct-values($ends)) gt 1"/>
+    <xsl:variable name="each" select="$numbers and exists(fl:end($r, 'low')) and exists(fl:end($r, 'high')) and count(distinct-values($ends)) gt 1"/>
     <xsl:variable name="unit" select="if ($numbers) then fl:unit-of($r) else ''"/>
     <xsl:variable name="added" select="if ($each) then ' ' || $ends[last()]
         else if ($unit = '' or fl:trim($beside) = ('', $unit) or fl:trim($beside) = '1' and fl:pure-number($unit)) then '' else ' ' || $unit"/>
@@ -441,12 +451,12 @@
     <xsl:param name="r" as="element()?"/>
     <!-- What stands after the lower one of two bounds. -->
     <xsl:param name="after-low" as="xs:string"/>
-    <xsl:variable name="low" select="fl:kids($r, 'low')"/>
-    <xsl:variable name="high" select="fl:kids($r, 'high')"/>
+    <xsl:variable name="low" select="fl:end($r, 'low')"/>
+    <xsl:variable name="high" select="fl:end($r, 'high')"/>
     <xsl:variable name="num" select="fl:kids($r, 'numerator')"/>
     <xsl:variable name="den" select="fl:kids($r, 'denominator')"/>
-    <xsl:variable name="nl" select="fl:kids($num, 'low')"/>
-    <xsl:variable name="nh" select="fl:kids($num, 'high')"/>
+    <xsl:variable name="nl" select="fl:end($num, 'low')"/>
+    <xsl:variable name="nh" select="fl:end($num, 'high')"/>
     <xsl:variable name="dl" select="fl:kids($den, 'low')"/>
     <xsl:variable name="dh" select="fl:kids($den, 'high')"/>
     <xsl:variable name="eq" select="if (fl:inclusive($low) or fl:inclusive($high) or fl:inclusive($nh) or fl:inclusive($nl)) then '=' else ''"/>
@@ -494,8 +504,8 @@
     <xsl:param name="v" as="element()?"/>
     <!-- "3.5 - 7.5" in one text has bounds like any other reference (HTML policy rule 28). -->
     <xsl:variable name="ref" as="element()?" select="fu:read-reference(fl:single($refs, 'reference values'), $v)"/>
-    <xsl:variable name="low" select="fl:kids($ref, 'low')"/>
-    <xsl:variable name="high" select="fl:kids($ref, 'high')"/>
+    <xsl:variable name="low" select="fl:end($ref, 'low')"/>
+    <xsl:variable name="high" select="fl:end($ref, 'high')"/>
     <xsl:variable name="rnum" select="fl:kids($ref, 'numerator')"/>
     <xsl:variable name="rden" select="fl:kids($ref, 'denominator')"/>
     <xsl:variable name="vden" select="fl:kids($v, 'denominator')"/>
@@ -507,8 +517,8 @@
         <xsl:variable name="plain" select="fl:plain($v) and fl:measured($ref)"/>
         <xsl:variable name="value" select="if ($plain) then translate(fl:trim(fl:text($v)), ',', '.') else fl:result-value($v)"/>
         <xsl:variable name="candidates" select="if ($plain) then $value else (if (fl:first-has($v, 'value')) then fl:first-attr($v, 'value') else (),
-            if (fl:first-has(fl:kids($v, 'low'), 'value')) then fl:first-attr(fl:kids($v, 'low'), 'value') else (),
-            if (fl:first-has(fl:kids($v, 'high'), 'value')) then fl:first-attr(fl:kids($v, 'high'), 'value') else ())"/>
+            if (fl:first-has(fl:end($v, 'low'), 'value')) then fl:first-attr(fl:end($v, 'low'), 'value') else (),
+            if (fl:first-has(fl:end($v, 'high'), 'value')) then fl:first-attr(fl:end($v, 'high'), 'value') else ())"/>
         <xsl:choose>
           <xsl:when test="fl:type-is($v, 'ED') and not($plain)"><xsl:sequence select="true()"/></xsl:when>
           <!-- Correction row 15: the page compares the bare numbers of two units. -->
@@ -537,28 +547,28 @@
             <xsl:variable name="n" select="fl:highest($candidates)"/>
             <xsl:sequence select="fl:compared-number($hi, exists($candidates)) gt $n or (fl:inclusive($high) and fl:eq-num($hi, $n))"/>
           </xsl:when>
-          <xsl:when test="(exists(fl:kids($rnum, 'high')) and exists(fl:kids($rden, 'high')))
-                          or (exists(fl:kids($rnum, 'low')) and exists(fl:kids($rden, 'low')))
+          <xsl:when test="(exists(fl:end($rnum, 'high')) and exists(fl:end($rden, 'high')))
+                          or (exists(fl:end($rnum, 'low')) and exists(fl:end($rden, 'low')))
                           or (fl:first-has($rnum, 'value') and fl:first-has($rden, 'value'))">
-            <xsl:if test="exists(fl:kids($vden, 'low')) and exists(fl:kids($vden, 'high'))">
+            <xsl:if test="exists(fl:end($vden, 'low')) and exists(fl:end($vden, 'high'))">
               <xsl:sequence select="fl:refuse('an interval ratio result is compared as text')"/>
             </xsl:if>
             <xsl:variable name="dv" select="fl:first-attr($vden, 'value')"/>
             <xsl:choose>
-              <xsl:when test="empty($dv) and (exists(fl:kids($vden, 'high')) or exists(fl:kids($vden, 'low')))">
+              <xsl:when test="empty($dv) and (exists(fl:end($vden, 'high')) or exists(fl:end($vden, 'low')))">
                 <!-- A ratio result given as a bound ("<=1:40"): the page compares NaN and flags it. Correction. -->
                 <xsl:sequence select="fl:ratio-bound-normal($v, $rnum, $rden)"/>
               </xsl:when>
               <xsl:when test="empty($dv)">
                 <xsl:sequence select="fl:refuse('a ratio result without a denominator value is compared as NaN')"/>
               </xsl:when>
-              <xsl:when test="exists(fl:kids($rnum, 'high')) and exists(fl:kids($rden, 'high'))">
-                <xsl:variable name="rd" select="(fl:first-attr(fl:kids($rden, 'high'), 'value'), '')[1]"/>
-                <xsl:sequence select="fl:compared-number($dv, true()) lt fl:compared-number($rd, true()) or (fl:inclusive(fl:kids($rnum, 'high')) and fl:at-bound($rd, $dv))"/>
+              <xsl:when test="exists(fl:end($rnum, 'high')) and exists(fl:end($rden, 'high'))">
+                <xsl:variable name="rd" select="(fl:first-attr(fl:end($rden, 'high'), 'value'), '')[1]"/>
+                <xsl:sequence select="fl:compared-number($dv, true()) lt fl:compared-number($rd, true()) or (fl:inclusive(fl:end($rnum, 'high')) and fl:at-bound($rd, $dv))"/>
               </xsl:when>
-              <xsl:when test="exists(fl:kids($rnum, 'low')) and exists(fl:kids($rden, 'low'))">
-                <xsl:variable name="rd" select="(fl:first-attr(fl:kids($rden, 'low'), 'value'), '')[1]"/>
-                <xsl:sequence select="fl:compared-number($dv, true()) gt fl:compared-number($rd, true()) or (fl:inclusive(fl:kids($rnum, 'low')) and fl:at-bound($rd, $dv))"/>
+              <xsl:when test="exists(fl:end($rnum, 'low')) and exists(fl:end($rden, 'low'))">
+                <xsl:variable name="rd" select="(fl:first-attr(fl:end($rden, 'low'), 'value'), '')[1]"/>
+                <xsl:sequence select="fl:compared-number($dv, true()) gt fl:compared-number($rd, true()) or (fl:inclusive(fl:end($rnum, 'low')) and fl:at-bound($rd, $dv))"/>
               </xsl:when>
               <xsl:otherwise>
                 <xsl:sequence select="fl:compared-number($dv, true()) lt fl:compared-number(fl:first-attr($rden, 'value'), true())"/>
@@ -592,7 +602,7 @@
   <xsl:function name="fl:place" as="xs:string?">
     <xsl:param name="ref" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
-    <xsl:variable name="bounds" select="if (fl:interval-beside-range($ref, $v)) then ($ref, $v)/(fl:kids(., 'low'), fl:kids(., 'high')) else ()"/>
+    <xsl:variable name="bounds" select="if (fl:interval-beside-range($ref, $v)) then ($ref, $v)/(fl:end(., 'low'), fl:end(., 'high')) else ()"/>
     <xsl:sequence select="if (exists($bounds[not(normalize-space(fl:attr(., 'value')) castable as xs:decimal)])) then fl:refuse('a bound that is not a plain number') else fu:place($ref, $v)"/>
   </xsl:function>
 
@@ -608,10 +618,10 @@
     <xsl:param name="rden" as="element()*"/>
     <xsl:variable name="vnum" select="fl:kids($v, 'numerator')"/>
     <xsl:variable name="vden" select="fl:kids($v, 'denominator')"/>
-    <xsl:variable name="way" select="if (exists(fl:kids($vnum, 'high')) and exists(fl:kids($vden, 'high'))) then 'high'
-        else if (exists(fl:kids($vnum, 'low')) and exists(fl:kids($vden, 'low'))) then 'low' else ''"/>
-    <xsl:variable name="ref-way" select="if (exists(fl:kids($rnum, 'high')) and exists(fl:kids($rden, 'high'))) then 'high'
-        else if (exists(fl:kids($rnum, 'low')) and exists(fl:kids($rden, 'low'))) then 'low' else ''"/>
+    <xsl:variable name="way" select="if (exists(fl:end($vnum, 'high')) and exists(fl:end($vden, 'high'))) then 'high'
+        else if (exists(fl:end($vnum, 'low')) and exists(fl:end($vden, 'low'))) then 'low' else ''"/>
+    <xsl:variable name="ref-way" select="if (exists(fl:end($rnum, 'high')) and exists(fl:end($rden, 'high'))) then 'high'
+        else if (exists(fl:end($rnum, 'low')) and exists(fl:end($rden, 'low'))) then 'low' else ''"/>
     <xsl:if test="$way = '' or $way != $ref-way">
       <xsl:sequence select="fl:refuse('a ratio bound result against a reference that is not a bound the same way')"/>
     </xsl:if>
@@ -734,7 +744,7 @@
   <xsl:function name="fl:interval-beside-range" as="xs:boolean">
     <xsl:param name="ref" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
-    <xsl:sequence select="exists(fl:kids($ref, 'low')) and exists(fl:kids($ref, 'high')) and exists((fl:kids($v, 'low'), fl:kids($v, 'high')))
+    <xsl:sequence select="exists(fl:end($ref, 'low')) and exists(fl:end($ref, 'high')) and exists((fl:end($v, 'low'), fl:end($v, 'high')))
         and empty($v/@*[name() = ('value', 'displayName', 'code')])"/>
   </xsl:function>
 

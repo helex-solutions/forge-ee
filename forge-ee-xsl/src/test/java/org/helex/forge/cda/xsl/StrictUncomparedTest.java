@@ -176,6 +176,106 @@ class StrictUncomparedTest {
         assertRead(pairs);
     }
 
+    /** A result with two ends beside one bound: marked as soon as it reaches beyond, on whichever side it begins. */
+    @Test
+    void aResultWithTwoEndsThatCrossesOneBoundIsMarked() throws Exception {
+        String most = value(end("high", 9, "true")),
+                least = value(end("low", 3, "true")),
+                both = value(end("low", 3, "true") + end("high", 9, "true"));
+        var pairs = new ArrayList<Pair>();
+        for (String said : List.of("8 - 12", "1 - 12"))
+            for (String reference : List.of(most, both))
+                pairs.add(new Pair(between(said), reference, said + (reference.equals(most) ? MARK : NOT)));
+        pairs.add(new Pair(between("1 - 5"), least, "1 - 5" + MARK));
+        pairs.add(new Pair(between("1 - 5"), both, "1 - 5" + NOT));
+        pairs.add(new Pair(between("4 - 9"), most, "4 - 9"));
+        pairs.add(new Pair(between("3 - 12"), least, "3 - 12"));
+        assertRead(pairs);
+    }
+
+    private static String between(String said) {
+        String[] ends = said.split(" - ");
+        return value(end("low", Integer.parseInt(ends[0]), "true") + end("high", Integer.parseInt(ends[1]), "true"))
+                .replace(" inclusive=\"true\"", "");
+    }
+
+    /**
+     * An end that is written without a value, as HL7 writes "no lower limit", is no end: the reference reads and compares
+     * like the one bound that it has, and so does a result.
+     */
+    @Test
+    void anEndWithoutAValueIsNoEnd() throws Exception {
+        String nine = end("high", 9, "true"), three = end("low", 3, "true");
+        var pairs = new ArrayList<Pair>();
+        for (String none : List.of(" nullFlavor=\"NINF\"", " nullFlavor=\"UNK\"", "")) {
+            String most = value("<low" + none + "/>" + nine),
+                    least = value(three + "<high" + none.replace("NINF", "PINF") + "/>");
+            for (String number : List.of("5", "9")) pairs.add(new Pair(number(number), most, number));
+            pairs.add(new Pair(text("5"), most, "5"));
+            pairs.add(new Pair(number("12"), most, "12" + MARK));
+            pairs.add(new Pair(value(end("high", 5, "true")), most, "<=5"));
+            pairs.add(new Pair(value(end("low", 5, "true")), most, ">=5" + NOT));
+            pairs.add(new Pair(value(end("low", 10, "true")), most, ">=10" + MARK));
+            pairs.add(new Pair(between("4 - 5"), most, "4 - 5"));
+            pairs.add(new Pair(between("10 - 12"), most, "10 - 12" + MARK));
+            for (String number : List.of("3", "12")) pairs.add(new Pair(number(number), least, number));
+            pairs.add(new Pair(number("2"), least, "2" + MARK));
+            pairs.add(new Pair(value(end("high", 2, "true")), least, "<=2" + MARK));
+            pairs.add(
+                    new Pair(value("<low" + none + "/>" + end("high", 2, "true")), value(three + nine), "<=2" + MARK));
+            pairs.add(new Pair(value("<low" + none + "/>" + end("high", 5, "true")), value(three + nine), "<=5" + NOT));
+        }
+        assertRead(pairs);
+
+        var documents = StrictAttributeResultsTest.laboratories();
+        var wrong = new ArrayList<String>();
+        for (String entry : documents.keySet()) {
+            if (entry.endsWith("/main.xsl")) continue;
+            for (String[] open : new String[][] {
+                {"<low nullFlavor=\"NINF\"/>" + nine, "<=9"}, {three + "<high nullFlavor=\"PINF\"/>", ">=3"}
+            }) {
+                Element row = row(documents.get(entry).clone(), entry, new Pair(number("5"), value(open[0]), ""));
+                if (row != null && !row.select("> td").eachText().contains(open[1]))
+                    wrong.add(entry + ": " + row.text());
+            }
+        }
+        assertEquals("", String.join("\n", wrong));
+    }
+
+    /** The same for a ratio, whose two parts each have the end without a value. */
+    @Test
+    void aRatioIsReadByTheEndThatHasAValue() throws Exception {
+        String least = open("low", 1, 20), most = open("high", 1, 40);
+        var documents = StrictAttributeResultsTest.laboratories();
+        var wrong = new ArrayList<String>();
+        var tables = new TreeSet<String>();
+        for (String entry : documents.keySet()) {
+            // The older tables compare a ratio in another way, or not at all.
+            if (entry.endsWith("/main.xsl") || !entry.matches("[89].*")) continue;
+            for (String[] pair : new String[][] {
+                {least, "", ">=1:20", ""},
+                {least, open("low", 1, 10), ">=1:20", ">=1:10"},
+                {open("high", 1, 20), most, "<=1:20", "<=1:40"},
+                {open("high", 1, 80), most, "<=1:80" + MARK, "<=1:40"}
+            }) {
+                Element row = row(documents.get(entry).clone(), entry, new Pair(pair[0], pair[1], ""));
+                if (row == null) continue;
+                tables.add(entry);
+                List<String> cells = row.select("> td").eachText();
+                if (!cells.contains(pair[2]) || !pair[3].isEmpty() && !cells.contains(pair[3]))
+                    wrong.add(entry + " wants " + pair[2] + " " + pair[3] + ": " + cells);
+            }
+        }
+        assertEquals("", String.join("\n", wrong));
+        assertTrue(tables.size() > 5, tables.toString());
+    }
+
+    private static String open(String side, int numerator, int denominator) {
+        String none = side.equals("low") ? "<high nullFlavor=\"PINF\"/>" : "<low nullFlavor=\"NINF\"/>";
+        return value("<numerator>" + none + end(side, numerator, "true") + "</numerator><denominator>" + none
+                + end(side, denominator, "true") + "</denominator>");
+    }
+
     /** The sign of a result is that of the document in every table, also in those that compare nothing. */
     @Test
     void noTableChangesTheSignOfAResult() throws Exception {
@@ -191,6 +291,10 @@ class StrictUncomparedTest {
                         "<numerator>" + end(way[0], 1, inclusive) + "</numerator><denominator>"
                                 + end(way[0], 40, inclusive) + "</denominator>");
         }
+        // The sign goes with the value, and so not with an end that has none.
+        results.put("<=5 ", "<low nullFlavor=\"NINF\"/>" + end("high", 5, "true"));
+        results.put("<=5  ", "<low value=\"\"/>" + end("high", 5, "true"));
+        results.put(">=5 ", end("low", 5, "true") + "<high value=\" \"/>");
         var documents = new java.util.TreeMap<>(StrictAttributeResultsTest.laboratories());
         // The description of the state of health has the same table and no laboratory section in its samples.
         for (String entry : List.of("6.1/tsk.xsl", "7.0/tsk.xsl"))
@@ -221,10 +325,16 @@ class StrictUncomparedTest {
                     if (row == null) continue;
                     tables.add(entry);
                     // The table of 4.0, which has no form of its own for two ends, writes them as those of a reference.
-                    String said = entry.startsWith("4") && result.getKey().contains(" ") ? "4 - 5" : result.getKey();
+                    String said = entry.startsWith("4")
+                                    && result.getKey().contains("4")
+                                    && !result.getKey().contains(":")
+                            ? "4 - 5"
+                            : result.getKey().strip();
                     List<String> cells = row.select("> td").eachText().stream()
                             .map(c -> c.replace(NOT, "").replace(MARK, ""))
                             .toList();
+                    // Beside bounds a result of which a number is empty can give way as a whole (rule 24).
+                    if (result.getValue().matches(".*value=\" ?\".*") && cells.contains("[ei saa töödelda]")) continue;
                     if (!cells.contains(said)) wrong.add(entry + " " + reference + " wants " + said + ": " + cells);
                 }
         }

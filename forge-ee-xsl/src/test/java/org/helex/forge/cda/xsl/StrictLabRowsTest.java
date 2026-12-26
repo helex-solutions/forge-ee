@@ -453,11 +453,14 @@ class StrictLabRowsTest {
                     entry, reference, "<value><" + open[0] + " value=\"" + open[1] + "\" inclusive=\"true\"/></value>");
             assertTrue(outside.contains("Naatrium " + open[2] + " (!)"), entry + outside);
         }
-        // A bound that is no plain number, or that is there without one, still gives way.
+        // An end without a value is none (HTML policy rule 24): this one ends below the reference, wherever it begins.
+        outside = own(entry, reference, "<value><low nullFlavor=\"UNK\"/><high value=\"5\"/></value>");
+        assertTrue(outside.contains("Naatrium <5 (!)"), entry + outside);
+        // A bound that is no plain number, or an empty one, still gives way.
         for (String bounds : List.of(
                 "<low value=\"2e1\"/><high value=\"250\"/>",
                 "<high value=\"2e1\"/>",
-                "<low nullFlavor=\"UNK\"/><high value=\"5\"/>")) {
+                "<low value=\"\"/><high value=\"5\"/>")) {
             String unread = own(entry, reference, "<value>" + bounds + "</value>");
             assertTrue(unread.contains("Naatrium " + WORDS), entry + bounds + unread);
         }
