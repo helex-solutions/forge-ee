@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 class StrictAttributeResultsTest {
     private static final String WORDS = StrictParts.Words.EST.part;
     private static final String HOLE = "KOHT";
+    private static final String NONE = "[ei ole märgitud]";
 
     /** What the document writes, and the text a reader must find in its cell. */
     private static final Map<String, String> FORMS = forms();
@@ -38,8 +39,8 @@ class StrictAttributeResultsTest {
         forms.put("<value xsi:type=\"CD\" code=\"NEG\" displayName=\"negatiivne\"/>", HOLE);
         forms.put("<value xsi:type=\"IVL_PQ\">\n<low value=\"4\" unit=\"g/L\"/>\n<high value=\"6\"/>\n</value>", HOLE);
         forms.put("<value xsi:type=\"RTO\"><numerator value=\"1\"/><denominator value=\"80\"/></value>", HOLE);
-        forms.put("<value xsi:type=\"PQ\" nullFlavor=\"NI\"/>", "");
-        forms.put("<value xsi:type=\"PQ\" value=\"\" unit=\"g/L\"/>", "");
+        forms.put("<value xsi:type=\"PQ\" nullFlavor=\"NI\"/>", NONE);
+        forms.put("<value xsi:type=\"PQ\" value=\"\" unit=\"g/L\"/>", NONE);
         forms.put("", "");
         return forms;
     }
@@ -204,6 +205,37 @@ class StrictAttributeResultsTest {
                     assertTrue(cells.contains("500") && !cells.contains(WORDS), entry + cells);
                 }
         }
+        assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
+    }
+
+    /** A result without anything in it, in the tables for the oldest versions of a document. */
+    @Test
+    void anEmptyResultSaysThatItIsNotRecorded() throws Exception {
+        var seen = new TreeSet<String>();
+        var wrong = new ArrayList<String>();
+        for (var one : laboratories().entrySet()) {
+            String entry = one.getKey();
+            if (!OLDEST.containsKey(entry)) continue;
+            seen.add(entry);
+            for (String empty : List.of(
+                    "<value xsi:type=\"PQ\" value=\"\"/>",
+                    "<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>",
+                    "<value xsi:type=\"ST\"/>",
+                    "<value xsi:type=\"IVL_PQ\"><low value=\"\"/><high nullFlavor=\"UNK\"/></value>",
+                    "<value xsi:type=\"RTO\"><numerator value=\"\"/><denominator value=\"\"/></value>")) {
+                var cells = cells(strict(versioned(
+                        one.getValue(),
+                        parameter(
+                                "Naatrium",
+                                observation(TIME + empty)
+                                        + observation(LATER + "<value xsi:type=\"PQ\" value=\"7376\"/>")),
+                        entry,
+                        1)));
+                if (!cells.contains("[ei ole märgitud]") || !cells.contains("7376"))
+                    wrong.add(entry + " " + empty + ": " + cells);
+            }
+        }
+        assertEquals("", String.join("\n", wrong));
         assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
     }
 
@@ -664,7 +696,12 @@ class StrictAttributeResultsTest {
             below.append(observation(time.formatted("05") + value));
             // A unit alone is no result, but a line after the older tables names it, for it may be what is left of one.
             if (!form.getKey().contains("value=\"\""))
-                itself.append(parameter("Kaalium " + day, time.formatted("06") + value));
+                // Up to 5.2 the table has no place for a result in the parameter itself, and nobody misses an empty
+                // one.
+                itself.append(parameter(
+                        "Kaalium " + day,
+                        time.formatted("06")
+                                + (twin && form.getValue().equals(NONE) && entry.matches("[45].*") ? "" : value)));
         }
         return versioned(document, parameter("Naatrium", below.toString()) + itself, entry, version);
     }

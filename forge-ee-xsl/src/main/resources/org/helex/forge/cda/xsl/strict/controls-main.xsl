@@ -583,9 +583,35 @@
       <!-- A question without an answer has none that would fill its place. -->
       <xsl:if test="$back and not(@negationInd) and fm:is-statement(.) and fm:own-mark(.)"><xsl:attribute name="negationInd" select="'true'"/></xsl:if>
       <xsl:attribute name="fm-id" select="generate-id()"/>
+      <!-- Said by the document itself: the copy can also lack what is withheld. -->
+      <xsl:if test="fm:is-empty-result(.) and not(fm:is-stopped(..))"><xsl:attribute name="fm-empty" select="'true'"/></xsl:if>
       <xsl:apply-templates mode="#current"/>
     </xsl:copy>
   </xsl:template>
+
+  <!-- Whether a statement has a place for a value and nothing in it: no number, text or code, also not in a bound or a part. -->
+  <xsl:function name="fm:is-empty-result" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="exists($e/self::ns:value/parent::ns:observation) and normalize-space($e) = ''
+        and not($e/descendant-or-self::*/(@value, @code, @displayName) ! normalize-space(.) != '')"/>
+  </xsl:function>
+
+  <!--
+    For the laboratory table of the page. A ratio is whole when both of its parts have a number, or the same end. Of a half
+    one the page writes nothing, or a sign alone.
+  -->
+  <xsl:function name="fm:is-half" as="xs:boolean">
+    <xsl:param name="ratio" as="element()"/>
+    <xsl:variable name="parts" select="$ratio/(ns:numerator, ns:denominator)"/>
+    <xsl:sequence select="exists($parts/descendant-or-self::*/@value[normalize-space(.)]) and count($parts[fm:has(@value)]) lt 2
+        and (every $side in ('low', 'high') satisfies count($parts[*[local-name() = $side][fm:has(@value)]]) lt 2)"/>
+  </xsl:function>
+  <!-- Whether a reference range says something that the page can write: a text, or a value that is no half ratio. -->
+  <xsl:function name="fm:is-told" as="xs:boolean">
+    <xsl:param name="range" as="element()"/>
+    <xsl:sequence select="exists($range/ns:text[normalize-space(.)]) or exists($range/ns:value[not(fm:is-half(.))]
+        [normalize-space(.) or descendant-or-self::*/(@value, @displayName)[normalize-space(.)]])"/>
+  </xsl:function>
 
   <!--
     What is withheld is not in the copy. The page that only tells where such a thing would stand (fm:gaps) has it, of one kind at
@@ -741,11 +767,16 @@
     <xsl:if test="$back = 'withheld'"><xsl:next-match/></xsl:if>
   </xsl:template>
 
-  <!-- An interval whose lower end is above its upper one says nothing. -->
+  <!--
+    An interval whose lower end is above its upper one says nothing. In a part of a ratio an end counts only when the other
+    part has the same one: a half limit does not take the whole one with it.
+  -->
   <xsl:function name="fm:is-impossible" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="($e/ns:low/@value)[1] castable as xs:double and ($e/ns:high/@value)[1] castable as xs:double
-        and string($e/ns:low[1]/@unit) = string($e/ns:high[1]/@unit) and not(fm:is-time($e)) and number($e/ns:low[1]/@value) gt number($e/ns:high[1]/@value)"/>
+        and string($e/ns:low[1]/@unit) = string($e/ns:high[1]/@unit) and not(fm:is-time($e)) and number($e/ns:low[1]/@value) gt number($e/ns:high[1]/@value)
+        and (not($e[self::ns:numerator or self::ns:denominator]) or (every $part in $e/../(ns:numerator, ns:denominator) satisfies
+          fm:has($part/ns:low[1]/@value) and fm:has($part/ns:high[1]/@value)))"/>
   </xsl:function>
   <xsl:template match="ns:structuredBody//*[self::ns:low or self::ns:high][fm:is-impossible(..)]" mode="fm:copy" priority="3">
     <xsl:param name="back" as="xs:string" tunnel="yes" select="''"/>
@@ -1194,6 +1225,23 @@
     <xsl:sequence select="if (count($ends) != 1) then '' else (if ($ends/self::ns:low) then '>' else '&lt;') || (if ($ends/@inclusive = 'true') then '=' else '')"/>
   </xsl:function>
 
+  <!--
+    A ratio, "<=1 / 40" as in the tables, where the sign of the first part is that of both. The second part has its own when
+    the first has none or another one: 1 to at most 20 is not 1 to 20.
+  -->
+  <xsl:function name="fm:ratio" as="xs:string">
+    <xsl:param name="ratio" as="element()"/>
+    <xsl:variable name="signs" select="('numerator', 'denominator') ! (let $part := . return fm:sign($ratio/*[local-name() = $part]/(ns:low, ns:high)[fm:has(@value)]))"/>
+    <xsl:variable name="part" select="function($part as element()?) as xs:string {
+        let $ends := $part/(ns:low, ns:high)[fm:has(@value)] return
+        if (fm:has($part/@value)) then fm:number($part)
+        else if (empty($ends)) then $fm:NONE
+        else if (count($ends) = 2 and number($ends[1]/@value) gt number($ends[2]/@value)) then string-join($ends ! (fm:sign(.) || fm:number(.)), ', ')
+        else string-join($ends ! fm:number(.), ' - ')}"/>
+    <xsl:sequence select="$signs[1] || $part($ratio/ns:numerator[1]) || ' / '
+        || (if (substring($signs[1], 1, 1) = substring($signs[2], 1, 1)) then '' else $signs[2]) || $part($ratio/ns:denominator[1])"/>
+  </xsl:function>
+
   <!-- What an element says itself and in its parts, without the statements within: text and the keys of its tags. -->
   <xsl:function name="fm:facts" as="map(*)*">
     <xsl:param name="e" as="element()"/>
@@ -1228,8 +1276,9 @@
           <xsl:sequence select="map{'text': if (normalize-space($e/@value) = ('true', '1')) then 'Jah' else 'Ei', 'keys': ()}"/>
         </xsl:when>
         <xsl:when test="fm:has($e/@value)"><xsl:sequence select="map{'text': fm:number($e), 'keys': fm:number-keys($e)}"/></xsl:when>
-        <xsl:when test="$e/ns:numerator and $e/ns:denominator">
-          <xsl:sequence select="map{'text': fm:sign($e/ns:numerator/(ns:low, ns:high)[fm:has(@value)]) || string-join($e/(ns:numerator, ns:denominator) ! (if (ns:low or ns:high) then string-join((ns:low, ns:high)[fm:has(@value)] ! fm:number(.), ' - ') else fm:number(.)), ' / '),
+        <xsl:when test="fm:is-empty-result($e)"><xsl:sequence select="map{'text': $fm:NONE, 'keys': ()}"/></xsl:when>
+        <xsl:when test="$e/ns:numerator or $e/ns:denominator">
+          <xsl:sequence select="map{'text': fm:ratio($e),
               'keys': fm:number-keys($e/(ns:numerator, ns:denominator)/(self::*, ns:low, ns:high))}[$e//@value[fm:has(.)]]"/>
         </xsl:when>
         <xsl:when test="fm:is-impossible($e)"><xsl:sequence select="map{'text': $fm:UNREADABLE, 'keys': ()}"/></xsl:when>
@@ -1251,7 +1300,7 @@
         'value', exists($e/self::ns:value/parent::*[fm:is-statement(.)]))"/>
     <!-- The parts, unless they are said already. -->
     <xsl:if test="fm:has-surfaces($e)"><xsl:sequence select="$e/ns:qualifier/ns:value[not(fm:is-surface(.))] ! fm:facts(.)"/></xsl:if>
-    <xsl:if test="not(fm:is-text($e) or $name = ('name', 'addr') or $ends or fm:has-surfaces($e) or $e/ns:numerator)">
+    <xsl:if test="not(fm:is-text($e) or $name = ('name', 'addr') or $ends or fm:has-surfaces($e) or $e/ns:numerator or $e/ns:denominator)">
       <xsl:sequence select="$e/*[not(fm:is-statement(.) or self::ns:originalText or . is fm:kind($e))]
           [not((fm:is-statement($e) or fm:right($e)) and self::ns:code)]
           (: The assessment of a stopped result would read as its value. :)

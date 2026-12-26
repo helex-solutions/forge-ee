@@ -29,7 +29,7 @@
 
   <!-- Set by the renderer for each render: the place of the unprocessable words needs it. -->
   <xsl:param name="forge-strict-nonce"/>
-  <!-- In place of a date that the document does not have, in its language. -->
+  <!-- In place of a date or a result that the document does not have, in its language. -->
   <xsl:variable name="ft:NONE" as="xs:string" select="
       (map{'RUS': '[не указано]', 'ENG': '[not recorded]'}(upper-case(normalize-space((/urn:ClinicalDocument/urn:languageCode/@code)[1]))),
        '[ei ole märgitud]')[1]"/>
@@ -240,7 +240,7 @@
                 <td>
                   <xsl:for-each select="if ($result) then ft:references($result, $parameter) else ft:ranges($parameter)">
                     <xsl:if test="position() gt 1"><br/></xsl:if>
-                    <xsl:for-each select="urn:observationRange/urn:text, urn:observationRange/urn:value">
+                    <xsl:for-each select="urn:observationRange/(urn:text, urn:value[not(fu:half-ratio(.))])">
                       <xsl:variable name="drawn" as="xs:string">
                         <xsl:value-of>
                           <xsl:call-template name="Referents">
@@ -250,12 +250,17 @@
                       </xsl:variable>
                       <xsl:value-of select="ft:drawn(., $drawn)"/>
                       <xsl:value-of select="ft:other-unit(., $unit)"/>
-                    </xsl:for-each>
+                    </xsl:for-each><xsl:if test="urn:observationRange/urn:value[fu:half-ratio(.)]"><xsl:text> </xsl:text><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:if>
                   </xsl:for-each>
                 </td>
                 <!-- Tulemus -->
                 <td>
-                  <xsl:if test="$result">
+                  <!-- An empty result and half a ratio, as in the other tables of these versions. -->
+                  <xsl:if test="not($result) and fu:empty-result(($parameter, $parameter/urn:entryRelationship/urn:observation)/urn:value)">
+                    <xsl:value-of select="$ft:NONE"/>
+                  </xsl:if>
+                  <xsl:if test="$result and fu:half-result($result)"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:if>
+                  <xsl:if test="$result and not(fu:half-result($result))">
                     <xsl:variable name="drawn" as="xs:string">
                       <xsl:value-of>
                         <xsl:call-template name="LaboriVäärtus">

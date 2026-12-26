@@ -233,7 +233,7 @@ class LabTskViewTest {
         var rows = table.select("tr:contains(mmol/L)");
         assertEquals(2, rows.size());
         for (var row : rows) {
-            assertEquals("", row.child(1).text(), row.text());
+            assertEquals("[ei ole märgitud]", row.child(1).text(), row.text());
             assertEquals("3.5 - 7.5", row.child(3).text());
         }
         assertEquals(0, table.select(":containsOwn((!))").size());

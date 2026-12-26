@@ -553,9 +553,8 @@ class StrictCertificatesTest {
                     range("4", "6") + deeper(value("5", "") + range("1", "2")),
                     deeper(range("1", "2")),
                     deeper(deeper(value("5", ""))),
-                    // Drawn as an empty cell, or as a sign alone.
+                    // Drawn as an empty cell.
                     deeper("<value xsi:type=\"IVL_PQ\"><center value=\"5\"/></value>"),
-                    deeper("<value xsi:type=\"RTO\"><numerator value=\"5\"/></value>"),
                     deeper("<value xsi:type=\"PQ\" value=\"\">viis</value>"),
                     deeper(value("5", "") + range("4", "6").replaceAll("<low.*/>", "<center value=\"5\"/>")),
                     deeper(
@@ -602,7 +601,7 @@ class StrictCertificatesTest {
                 List.of("4 - 6 g/L", "5", ""));
         // A parameter without a result keeps the unit that it has, and its reference its own.
         shapes.put(range("4", "6").replace("\"/>", "\" unit=\"mg/L\"/>"), List.of("4 - 6 mg/L", "", ""));
-        shapes.put(deeper("<value xsi:type=\"PQ\" unit=\"g/L\"/>"), List.of("", "", "g/L"));
+        shapes.put(deeper("<value xsi:type=\"PQ\" unit=\"g/L\"/>"), List.of("", "[ei ole märgitud]", "g/L"));
         for (var shape : shapes.entrySet())
             assertEquals(
                     shape.getValue(),

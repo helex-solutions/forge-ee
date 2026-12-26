@@ -415,14 +415,16 @@
         <xsl:sequence select="(if (exists($high)) then ' &lt;' || (if (fl:inclusive($high)) then '=' else '') || (fl:first-attr($high, 'value'), '')[1] else '')
                               || (if (exists($low)) then ' &gt;' || (if (fl:inclusive($low)) then '=' else '') || (fl:first-attr($low, 'value'), '')[1] else '')"/>
       </xsl:when>
-      <xsl:when test="fl:first-has($num, 'value') and fl:first-has($den, 'value')">
+      <!-- The script asks only whether a part is written. An empty one leaves half a ratio, "1:", which has the words. -->
+      <xsl:when test="fl:first-has($num, 'value') and fl:first-has($den, 'value')
+          and normalize-space(fl:first-attr($num, 'value')) != '' and normalize-space(fl:first-attr($den, 'value')) != ''">
         <xsl:sequence select="fl:first-attr($num, 'value') || ':' || fl:first-attr($den, 'value')"/>
       </xsl:when>
-      <xsl:when test="exists(fl:end(($num, $den), 'high')) and exists(fl:kids($num, 'high')) and exists(fl:kids($den, 'high'))">
+      <xsl:when test="normalize-space(fl:first-attr(fl:kids($num, 'high'), 'value')) != '' and normalize-space(fl:first-attr(fl:kids($den, 'high'), 'value')) != ''">
         <xsl:sequence select="'&lt;' || (if (fl:inclusive(fl:kids($num, 'high'))) then '=' else '')
                               || (fl:first-attr(fl:kids($num, 'high'), 'value'), '')[1] || ':' || (fl:first-attr(fl:kids($den, 'high'), 'value'), '')[1]"/>
       </xsl:when>
-      <xsl:when test="exists(fl:end(($num, $den), 'low')) and exists(fl:kids($num, 'low')) and exists(fl:kids($den, 'low'))">
+      <xsl:when test="normalize-space(fl:first-attr(fl:kids($num, 'low'), 'value')) != '' and normalize-space(fl:first-attr(fl:kids($den, 'low'), 'value')) != ''">
         <xsl:sequence select="'&gt;' || (if (fl:inclusive(fl:kids($num, 'low'))) then '=' else '')
                               || (fl:first-attr(fl:kids($num, 'low'), 'value'), '')[1] || ':' || (fl:first-attr(fl:kids($den, 'low'), 'value'), '')[1]"/>
       </xsl:when>
@@ -494,8 +496,12 @@
     <xsl:param name="ranges" as="element()*"/>
     <xsl:param name="beside" as="xs:string"/>
     <xsl:variable name="range" select="fl:single($ranges, 'reference ranges')"/>
-    <xsl:variable name="value" select="fl:reference-value(fl:single(fl:kids($range, 'value'), 'reference values'), $beside)"/>
-    <xsl:sequence select="$value || (if ($value != '') then '&#10;' else '') || (fl:first-text(fl:kids($range, 'text')), '')[1]"/>
+    <!-- Half a ratio has the words after what else the reference says; alone, it is refused here. -->
+    <xsl:variable name="text" select="(fl:first-text(fl:kids($range, 'text')), '')[1]"/>
+    <xsl:variable name="readable" select="fu:readable(fl:kids($range, 'value'))"/>
+    <xsl:variable name="value" select="if (normalize-space($text) != '' and exists($readable) and (every $r in $readable satisfies fu:half-ratio($r))) then ''
+        else fl:reference-value(fl:single($readable, 'reference values'), $beside)"/>
+    <xsl:sequence select="$value || (if ($value != '') then '&#10;' else '') || $text"/>
   </xsl:function>
 
   <!--
@@ -698,6 +704,17 @@
     <xsl:sequence select="fl:kids($a, 'value')[fl:says(.)]"/>
   </xsl:function>
 
+  <!--
+    Whether these observations have a place for a result and nothing in it: the page leaves the cell empty, as if there
+    were no such result, or writes a bare ":". One that was stopped or cancelled says that instead.
+  -->
+  <xsl:function name="fl:empty-result" as="xs:boolean">
+    <xsl:param name="holders" as="element()*"/>
+    <xsl:param name="status" as="xs:string"/>
+    <xsl:variable name="values" select="fl:kids($holders, 'value')"/>
+    <xsl:sequence select="exists($values) and empty(fl:said($holders)) and not(map:contains($fl:STATUS, $status)) and not($values ! fl:broken-off(.) = true())"/>
+  </xsl:function>
+
   <xsl:function name="fl:says" as="xs:boolean">
     <xsl:param name="v" as="element()?"/>
     <xsl:sequence select="exists($v) and (normalize-space($v) != ''
@@ -743,7 +760,20 @@
     <xsl:param name="reference" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="known" select="fl:beside-known($reference, $v)"/>
-    <xsl:sequence select="if ($known = '' and fl:says($v) and fu:unknown-limit($reference) and fl:normal($reference, $v)) then $fl:uncompared else $known"/>
+    <xsl:sequence select="if ($known = '' and fl:says($v) and (fu:unknown-limit($reference) or fl:beside-half($reference)) and fl:normal($reference, $v)) then $fl:uncompared else $known"/>
+  </xsl:function>
+
+  <!-- Whether half a ratio stands beside this reference: a limit that nobody can read. -->
+  <xsl:function name="fl:beside-half" as="xs:boolean">
+    <xsl:param name="reference" as="element()?"/>
+    <xsl:sequence select="exists(fl:kids(fl:ranges($reference/../../..), 'value')[fu:half-ratio(.)])"/>
+  </xsl:function>
+  <!-- The ranges to read: without those that have half a ratio alone, unless there is no other. -->
+  <xsl:function name="fl:readable" as="element()*">
+    <xsl:param name="ranges" as="element()*"/>
+    <xsl:variable name="others" select="$ranges[not(exists(fl:kids(., 'value')[fu:half-ratio(.)])) or exists(fl:kids(., 'value')[not(fu:half-ratio(.))][fu:says(.)])
+        or normalize-space((fl:first-text(fl:kids(., 'text')), '')[1]) != '']"/>
+    <xsl:sequence select="if (exists($others)) then $others else $ranges"/>
   </xsl:function>
 
   <xsl:function name="fl:beside-known" as="xs:string">
@@ -1021,7 +1051,7 @@
     <xsl:variable name="shown" select="fl:reference($ranges, $unit)"/>
     <xsl:variable name="texts" select="fl:notes((fl:ranges($holders) except $ranges) ! (fl:kids(., 'value')[1] ! (fl:attr(., 'displayName'), if (normalize-space(.) = '') then () else fl:text(.))[1],
          fl:first-text(fl:kids(., 'text'))))"/>
-    <xsl:variable name="read" select="fl:single(fl:kids(fl:single($ranges, 'reference ranges'), 'value'), 'reference values')"/>
+    <xsl:variable name="read" select="fl:single(fu:readable(fl:kids(fl:single($ranges, 'reference ranges'), 'value')), 'reference values')"/>
     <xsl:variable name="own" select="if (exists($results) and (every $v in $results satisfies exists(fl:own-texts($read, $v))))
         then fl:notes($results ! fl:own-texts($read, .) ! fl:first-text(.)) else ''"/>
     <xsl:sequence select="if ($own != '') then $own else $shown || (if ($texts = '' or $shown = '' or ends-with($shown, '&#10;')) then '' else '&#10;') || $texts"/>
@@ -1162,7 +1192,7 @@
     <xsl:param name="status" as="xs:string"/>
     <xsl:param name="refs" as="element()*"/>
     <xsl:choose>
-      <xsl:when test="exists($results[normalize-space(@value) != '']) and empty($reference) and $status != 'nullified'
+      <xsl:when test="exists($results[normalize-space(@value) != ''][not(@none)]) and empty($reference) and $status != 'nullified'
           and not(exists($refs[fu:half-ratio(.)]) and (every $r in $results satisfies normalize-space($r/@beside) != ''))"><fl:result unshown="true"/></xsl:when>
       <xsl:otherwise><xsl:sequence select="$results"/></xsl:otherwise>
     </xsl:choose>
@@ -1174,6 +1204,8 @@
     <xsl:param name="level" as="xs:integer"/>
     <xsl:param name="unit" as="xs:string"/>
     <xsl:param name="reference" as="xs:string?"/>
+    <!-- Whether it has half a ratio, which gets the words after what else it says. -->
+    <xsl:param name="half" as="xs:boolean"/>
     <xsl:param name="text" as="xs:string"/>
     <xsl:param name="remark" as="xs:string"/>
     <xsl:param name="part" as="element()?"/>
@@ -1192,6 +1224,7 @@
     <xsl:attribute name="name" select="fl:row-name($a, $part)"/>
     <xsl:attribute name="unit" select="$unit"/>
     <xsl:if test="exists($reference)"><xsl:attribute name="reference" select="$reference"/></xsl:if>
+    <xsl:if test="$half and exists($reference)"><xsl:attribute name="half" select="'true'"/></xsl:if>
     <xsl:variable name="time" as="xs:string?">
       <xsl:try select="fl:first-attr(fl:kids($a, 'effectiveTime'), 'value')[1] ! (if (fu:impossible(.)) then fl:refuse('a day that no calendar has') else ()), fl:date(fl:bmp((fl:first-attr(fl:kids($a, 'effectiveTime'), 'value'), '')[1]), true())">
         <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
@@ -1305,7 +1338,9 @@
     <xsl:variable name="ranges" select="if (exists($read)) then $read?ranges else fl:compared(($ana, $inner)[exists(fl:kids(., 'value'))], $ana, $inner, ())"/>
     <!-- Whose remarks stand in a row of its own: a remark of an analysis without a result is one on all of them. -->
     <xsl:variable name="told" select="($ana, $inner)[. is $part/.. or empty(fl:said(.))]"/>
-    <xsl:variable name="refs" select="fl:kids($ranges, 'value')"/>
+    <xsl:variable name="half" select="exists(fl:kids($ranges, 'value')[fu:half-ratio(.)])"/>
+    <xsl:variable name="ranges" select="fl:readable($ranges)"/>
+    <xsl:variable name="refs" select="fu:readable(fl:kids($ranges, 'value'))"/>
     <xsl:variable name="reference" as="xs:string?">
       <xsl:try select="fl:reference-cell($ranges, $results, $unit)">
         <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
@@ -1317,6 +1352,7 @@
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
           <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="true" bold="false"/></xsl:when>
+          <xsl:when test="fl:empty-result(($ana, $inner), $status)"><fl:result value="{$fl:NONE}" normal="true" bold="false" none="true"/></xsl:when>
           <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="map:contains($fl:STATUS, $status)">
             <xsl:call-template name="fl:status-result">
@@ -1341,6 +1377,7 @@
         <xsl:with-param name="part" select="$part"/>
         <xsl:with-param name="unit" select="$unit"/>
         <xsl:with-param name="reference" select="$reference"/>
+        <xsl:with-param name="half" select="$half"/>
         <xsl:with-param name="text" select="if (exists($part))
             then fl:notes($told ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
             else fl:shared-notes((fl:note-text(fl:path($ana, 'interpretationCode/originalText')), fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1],
@@ -1404,7 +1441,9 @@
     <xsl:variable name="unit" select="if (exists($read)) then $read?unit else (fl:first-attr(fl:kids($inner, 'value'), 'unit'), fl:first-attr($own, 'unit'), '')[1]"/>
     <xsl:variable name="ranges" select="if (exists($read)) then $read?ranges else fl:compared(($inner, $a)[exists(fl:kids(., 'value'))], $inner, $a, ())"/>
     <xsl:variable name="told" select="($a[. is $part/..], $inner)"/>
-    <xsl:variable name="refs" select="fl:kids($ranges, 'value')"/>
+    <xsl:variable name="half" select="exists(fl:kids($ranges, 'value')[fu:half-ratio(.)])"/>
+    <xsl:variable name="ranges" select="fl:readable($ranges)"/>
+    <xsl:variable name="refs" select="fu:readable(fl:kids($ranges, 'value'))"/>
     <xsl:variable name="reference" as="xs:string?">
       <xsl:try select="fl:reference-cell($ranges, $results, $unit)">
         <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
@@ -1416,6 +1455,7 @@
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
           <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="true" bold="false"/></xsl:when>
+          <xsl:when test="fl:empty-result(($a, $inner), $status)"><fl:result value="{$fl:NONE}" normal="true" bold="false" none="true"/></xsl:when>
           <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="map:contains($fl:STATUS, $status)">
             <xsl:call-template name="fl:status-result">
@@ -1439,6 +1479,7 @@
         <xsl:with-param name="part" select="$part"/>
         <xsl:with-param name="unit" select="$unit"/>
         <xsl:with-param name="reference" select="$reference"/>
+        <xsl:with-param name="half" select="$half"/>
         <xsl:with-param name="text" select="if (exists($part)) then fl:notes($told ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
             else fl:shared-notes((fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1], $inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
         <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
@@ -1508,7 +1549,9 @@
     <xsl:variable name="results" select="$read?results"/>
     <xsl:variable name="unit" select="if (exists($read)) then $read?unit else (fl:first-attr(fl:kids($inner, 'value'), 'unit'), '')[1]"/>
     <xsl:variable name="ranges" select="if (exists($read)) then $read?ranges else fl:compared($inner[exists(fl:kids(., 'value'))], $a, $inner, ())"/>
-    <xsl:variable name="refs" select="fl:kids($ranges, 'value')"/>
+    <xsl:variable name="half" select="exists(fl:kids($ranges, 'value')[fu:half-ratio(.)])"/>
+    <xsl:variable name="ranges" select="fl:readable($ranges)"/>
+    <xsl:variable name="refs" select="fu:readable(fl:kids($ranges, 'value'))"/>
     <xsl:variable name="reference" as="xs:string?">
       <xsl:try select="fl:reference-cell($ranges, $results, $unit)">
         <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
@@ -1520,6 +1563,7 @@
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
           <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="true" bold="false"/></xsl:when>
+          <xsl:when test="fl:empty-result($inner, $status)"><fl:result value="{$fl:NONE}" normal="true" bold="false" none="true"/></xsl:when>
           <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:otherwise>
             <xsl:variable name="v" select="fl:single($results, 'lab results')"/>
@@ -1540,6 +1584,7 @@
         <xsl:with-param name="part" select="$part"/>
         <xsl:with-param name="unit" select="$unit"/>
         <xsl:with-param name="reference" select="$reference"/>
+        <xsl:with-param name="half" select="$half"/>
         <xsl:with-param name="text" select="if (exists($part)) then fl:notes($inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
             else fl:shared-notes((fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1], $inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
         <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
@@ -1842,7 +1887,7 @@
         <xsl:otherwise><td colspan="3" class="analyse-result-3"><xsl:sequence select="$results"/></td></xsl:otherwise>
       </xsl:choose>
       <xsl:if test="$shape = 1"><td><xsl:value-of select="fl:out(@unit)"/></td></xsl:if>
-      <xsl:if test="$shape le 2"><td><xsl:apply-templates select="." mode="fl:field"><xsl:with-param name="field" select="@reference"/></xsl:apply-templates></td></xsl:if>
+      <xsl:if test="$shape le 2"><td><xsl:apply-templates select="." mode="fl:field"><xsl:with-param name="field" select="@reference"/></xsl:apply-templates><xsl:if test="@half"><xsl:text> </xsl:text><xsl:call-template name="fl:words"/></xsl:if></td></xsl:if>
       <xsl:if test="$fl:time-column"><td><xsl:apply-templates select="." mode="fl:field"><xsl:with-param name="field" select="@time"/></xsl:apply-templates></td></xsl:if>
     </tr>
     <xsl:variable name="sep" select="if ($level = 1 or $fl:text-label = '' or ends-with($fl:text-label, ' ')) then '' else ' '"/>

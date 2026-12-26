@@ -18,7 +18,8 @@
 # space and has no setting to stop it; a 9.0 pre-line cell shows the wrap. The module breaks a line only where the
 # document does. Never the other way round, and any other count fails, so a document break the module joined is not
 # absorbed.
-# Every case__defect-X has a part or a correction, and its case__twin-X, absent here, must read the same.
+# Every case__defect-X has a part or a correction, and its case__twin-X, absent here, must read the same;
+# two have an empty result besides, named at the end.
 #
 # A status at level 1 or 2 shows its status text, as the page's own level 3 does (owner decision 2026-12-16), and is
 # never flagged. At level 3 the page flags one, captured in case__status-level3-flags; the module does not either
@@ -132,9 +133,9 @@ sample__referral_Saatekiri_ambulatoorsele_vastuvotule	correct	reference: 4.0 - 1
 sample__referral_Saatekiri_e-konsultatsioonile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
 sample__referral_Saatekiri_haiglaravile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
 sample__referral_Saatekiri_oendusabiteenusele	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-case__defect-units	correct	base: case__twin-units
+case__defect-units	correct	base: case__twin-units; flag:  => normal; result:  => [ei ole märgitud]
 case__defect-units-two-bounds	part	bounds in two units	reference: 136 - 145 => 136 mmol/L - 145 g/L; unshown: kaks => result
-case__defect-text-results	correct	base: case__twin-text-results
+case__defect-text-results	correct	base: case__twin-text-results; flag:  => normal; result:  => [ei ole märgitud]
 case__defect-dates	correct	base: case__twin-dates
 case__defect-two-sample-days	part	a result of an unknown day	unshown: 01.04.2014 => date
 case__defect-sub-sample-days	correct	base: case__twin-sub-sample-days
@@ -183,3 +184,9 @@ case__birth-9.0	correct	date:  => [ei ole märgitud]; flag: tühistatud => norma
 case__answer-8.0-specimens	correct	date: Proovimaterjal: , Proovinõu ID: V-3, Võetud: => Proovimaterjal: , Proovinõu ID: V-3, Võetud: [ei ole märgitud]
 case__answer-8.1-specimens	correct	date: Proovimaterjal: , Proovinõu ID: V-3, Võetud: => Proovimaterjal: , Proovinõu ID: V-3, Võetud: [ei ole märgitud]
 case__answer-9.0-specimens	correct	date: Proovimaterjal: , Proovinõu ID: V-3, Võetud: => Proovimaterjal: , Proovinõu ID: V-3, Võetud: [ei ole märgitud]
+#
+# An empty result says so and has no mark (2026-12-26, for the clinical owner's approval). The page flags its empty cell.
+# These two twins have such a row, which is not what they are the twin of.
+case__inclusive-blank	correct	flag:  => normal; result:  => [ei ole märgitud]
+case__twin-units	correct	flag:  => normal; result:  => [ei ole märgitud]
+case__twin-text-results	correct	flag:  => normal; result:  => [ei ole märgitud]

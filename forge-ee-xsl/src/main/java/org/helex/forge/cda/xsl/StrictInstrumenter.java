@@ -155,6 +155,9 @@ final class StrictInstrumenter {
                 or ($forge-bounds = 0 and not($andmed/urn:denominator//@value))))
             """.replaceAll("\\s+", " ").strip();
 
+    /** Whether a result is empty, so that there is nothing to compare. */
+    private static final String NO_RESULT = UNITS + "empty-result(%s)";
+
     /** Two attributes of one element that a page writes side by side. */
     private static final String[][] PAIRS = {{"@value", "@unit"}, {"@code", "@displayName"}};
 
@@ -277,9 +280,7 @@ final class StrictInstrumenter {
         if (emptyDrops) {
             wholePurpose(root);
             signTheResult(root);
-            signTheReference(root);
-            if (instructions(root, "value-of").stream()
-                    .anyMatch(e -> e.getAttribute("select").equals(UNITS + "refuse-half($ref)"))) titleTheDays(root);
+            if (signTheReference(root)) titleTheDays(root);
         }
         wordsForDenied(root);
         catchRefusals(root);
@@ -387,7 +388,7 @@ final class StrictInstrumenter {
         Element loop = site.getOwnerDocument().createElementNS(XSL, "xsl:for-each");
         loop.setAttribute(
                 "select",
-                "let $forge-all := " + row + "[" + RESULT + "[" + SAYS + "]], $forge-list := (("
+                "let $forge-all := " + row + "[" + RESULT + "], $forge-list := (("
                         + (page.isEmpty() ? "." : page) + ")[1], $forge-all), $forge-keys := $forge-list ! " + key
                         + ", $forge-with := $forge-all ! " + key
                         + " return if (empty($forge-all)) then $forge-list else sort("
@@ -499,8 +500,8 @@ final class StrictInstrumenter {
         String place = "not(" + otherUnits + ") and " + UNITS + "place($referents[1], $andmed) = ";
         writeWhen(
                 choose,
-                "not(" + otherUnits + " or " + place + "('inside', 'outside')) and ($forge-apart != 'false' or "
-                        + UNCOMPARED + ")",
+                "not(" + NO_RESULT.formatted("$andmed") + ") and not(" + otherUnits + " or " + place
+                        + "('inside', 'outside')) and ($forge-apart != 'false' or " + UNCOMPARED + ")",
                 "$" + NONCE_PARAM);
         Element mark = (Element) instructions(choose, "if").get(0).cloneNode(true);
         mark.setAttribute("test", place + "'outside'");
@@ -512,6 +513,10 @@ final class StrictInstrumenter {
         Element unmarked = site.getOwnerDocument().createElementNS(XSL, "xsl:when");
         unmarked.setAttribute("test", otherUnits);
         choose.insertBefore(unmarked, choose.getFirstChild());
+        // An empty result has words, and no mark beside them.
+        Element nothing = site.getOwnerDocument().createElementNS(XSL, "xsl:when");
+        nothing.setAttribute("test", NO_RESULT.formatted("$andmed"));
+        choose.insertBefore(nothing, choose.getFirstChild());
         writeTheResult(site);
     }
 
@@ -568,9 +573,13 @@ final class StrictInstrumenter {
 
     /**
      * The sign or the dash of a reference goes with a number: beside an empty one the page writes {@code - 9}, and of a
-     * ratio with a number in one part alone {@code <=}. Such a ratio has no limit that can be read, and its cell says so.
+     * ratio with a number in one part alone {@code <=}. Such a ratio has no limit that can be read: the words stand for
+     * it, after what else the reference says.
+     *
+     * @return whether the days have this reference as their title
      */
-    private static void signTheReference(Element root) {
+    private static boolean signTheReference(Element root) {
+        boolean titles = false;
         for (Element template : instructions(root, "template"))
             if ("Referents".equals(template.getAttribute("name"))) {
                 for (String kind : List.of("when", "if", "value-of"))
@@ -587,22 +596,79 @@ final class StrictInstrumenter {
                                                                 + "/@value[normalize-space(.)]]"
                                                         : ""))));
                     }
-                // The table of 4.0 has the number, with nothing after it: "<=1:".
-                if (writes(template, "$ref/@displayName"))
-                    for (Element one : instructions(template, "value-of"))
-                        if (one.getAttribute("select").equals("$ref")) writeAfter(one, UNITS + "refuse-half($ref)");
+                titles |= writes(template, "$ref/@displayName");
+                wordsAfterTheReference(template);
             }
+        for (Element call : instructions(root, "call-template"))
+            if ("Referents".equals(call.getAttribute("name")) && ".".equals(passed(call, "ref")))
+                readableFirst((Element) call.getParentNode());
+        // A copy, since the words stand in an element.
+        for (Element written : instructions(root, "value-of"))
+            if (written.getAttribute("select").equals("$spec") && hasTheReference(written))
+                written.getParentNode()
+                        .replaceChild(instruction(written, "copy-of", "select", "$spec/node()"), written);
+        return titles;
     }
 
-    private static final String GENERAL_REFERENCE = "urn:observation/urn:referenceRange/urn:observationRange/urn:value";
+    private static final String HALF = UNITS + "half-ratio(.)";
 
-    private static final Pattern END_OF_GENERAL_RATIO = Pattern.compile(
-            Pattern.quote(GENERAL_REFERENCE) + "/urn:(?:numerator|denominator)/urn:(?:low|high)/@value");
+    /** The template writes what is no half ratio, and then the words for one that is. */
+    private static void wordsAfterTheReference(Element template) {
+        List<Element> params = instructions(template, "param");
+        Node after = nextElement(params.get(params.size() - 1));
+        Element half = instruction(template, "variable", "name", "forge-half");
+        half.setAttribute("select", "exists($ref[" + HALF + "])");
+        Element whole = instruction(template, "variable", "name", "ref");
+        whole.setAttribute("select", "$ref[not(" + HALF + ")]");
+        template.insertBefore(half, after);
+        template.insertBefore(whole, after);
+        Element words = condition(template, "$forge-half");
+        words.appendChild(space(template));
+        words.appendChild(place(template.getOwnerDocument()));
+        template.appendChild(words);
+    }
+
+    /** A cell that writes one reference after the other: half a ratio last, and the text of a reference once. */
+    private static void readableFirst(Element loop) {
+        String each = loop.getAttribute("select");
+        if (!"for-each".equals(loop.getLocalName()) || !each.endsWith("urn:value")) return;
+        loop.setAttribute("select", each + "[not(" + HALF + ")], " + each + "[" + HALF + "]");
+        if (loop.getPreviousSibling() instanceof Element guard
+                && guard.getAttribute("test").contains("(" + each + ")"))
+            guard.setAttribute(
+                    "test", guard.getAttribute("test").replace("(" + each + ")", "(" + each + ")[not(" + HALF + ")]"));
+        for (Element text : instructions(loop, "if"))
+            if (text.getAttribute("test").equals("../urn:text"))
+                text.setAttribute("test", "../urn:text and . is (../urn:value[not(" + HALF + ")], ../urn:value)[1]");
+    }
+
+    /** Whether the variable that this instruction writes was read by the template of the reference. */
+    private static boolean hasTheReference(Element written) {
+        for (Node n = written; n instanceof Element e; n = n.getParentNode())
+            for (Node before = e.getPreviousSibling(); before != null; before = before.getPreviousSibling())
+                if (before instanceof Element v
+                        && "variable".equals(v.getLocalName())
+                        && "spec".equals(v.getAttribute("name")))
+                    return instructions(v, "call-template").stream()
+                            .anyMatch(c -> "Referents".equals(c.getAttribute("name")));
+        return false;
+    }
+
+    private static final String GENERAL_RANGE = "urn:observation/urn:referenceRange/urn:observationRange";
+    private static final String GENERAL_REFERENCE = GENERAL_RANGE + "/urn:value";
+    private static final String GENERAL_RESULT = "urn:observation/" + RESULT;
+
+    /** The functions of {@code strict/controls-main.xsl}, which stands beside every page that has this table. */
+    private static final String MAIN = "Q{urn:forge-strict:main}";
+
+    private static final Pattern END_OF_A_LIMIT =
+            Pattern.compile("/urn:value/(?:urn:(?:numerator|denominator)/)?(?:urn:(?:low|high)/)?@value");
 
     /**
-     * The laboratory table of the general page, with the same rule for a ratio. The page lists what it leaves out, so
-     * nothing else changes in its shared modules. It does not have the functions of the other tables, so the test stands
-     * here: a number at an end, no end with one in both parts, and no plain ratio.
+     * The laboratory table of the general page, with the same rules: a number that is empty is none, half a ratio has the
+     * words after what else the reference says, and so has a result without anything in it. The page of 5.0 gets the forms
+     * for a ratio and for bounds that the later ones have. The page lists what it leaves out, so nothing else changes in
+     * its shared modules.
      *
      * @return the module, or null when it does not draw that table
      */
@@ -610,29 +676,117 @@ final class StrictInstrumenter {
         Document doc = parse(module);
         boolean draws = false;
         for (Element value : instructions(doc.getDocumentElement(), "value-of")) {
-            if (!value.getAttribute("select").equals(GENERAL_REFERENCE)
-                    || !(value.getParentNode() instanceof Element cell)
-                    || !writes(cell, GENERAL_REFERENCE + "/urn:numerator/")) continue;
-            for (String kind : List.of("when", "value-of"))
-                for (Element one : instructions(cell, kind)) {
-                    String name = "value-of".equals(kind) ? "select" : "test";
-                    one.setAttribute(
-                            name,
-                            END_OF_GENERAL_RATIO
-                                    .matcher(one.getAttribute(name))
-                                    .replaceAll(end -> java.util.regex.Matcher.quoteReplacement(
-                                            end.group() + "[normalize-space(.)]")));
-                }
-            String parts = "$forge-r/(urn:numerator | urn:denominator)", said = "[normalize-space(@value) != '']";
-            writeWhen(
-                    value,
-                    "some $forge-r in " + GENERAL_REFERENCE + " satisfies (exists(" + parts + "/(urn:low | urn:high)"
-                            + said + ") and count(" + parts + said + ") < 2 and count(" + parts + "[urn:low" + said
-                            + "]) < 2 and count(" + parts + "[urn:high" + said + "]) < 2)",
-                    "$" + NONCE_PARAM);
+            boolean reference = value.getAttribute("select").equals(GENERAL_REFERENCE);
+            if (!reference && !value.getAttribute("select").equals(GENERAL_RESULT)) continue;
+            Element cell = (Element) value.getParentNode();
+            while (XSL.equals(cell.getNamespaceURI())) cell = (Element) cell.getParentNode();
+            if (!"td".equals(cell.getLocalName()) || !writes(cell, "@displayName")) continue;
+            if (reference) generalReferenceCell(cell, value);
+            else generalResultCell(cell);
             draws = true;
         }
         return draws ? doc : null;
+    }
+
+    private static void generalReferenceCell(Element cell, Element value) {
+        Element choose = instructions(cell, "choose").get(0);
+        for (Element name : instructions(choose, "when"))
+            if (name.getAttribute("test").equals(GENERAL_REFERENCE + "/@displayName")
+                    && !writes(cell, GENERAL_REFERENCE + "/urn:numerator/"))
+                ratioForms(choose, name, GENERAL_REFERENCE);
+        // A slip of 5.0, which writes "<=" and no number.
+        replaceIn(cell, "/urn:hith/", "/urn:high/");
+        sayNumbersAlone(cell);
+        replaceIn(cell, GENERAL_REFERENCE, GENERAL_REFERENCE + "[not(" + MAIN + "is-half(.))]");
+        String half = "exists(" + GENERAL_REFERENCE + "[" + MAIN + "is-half(.)])",
+                told = "(" + GENERAL_RANGE + " ! " + MAIN + "is-told(.)) = true()";
+        writeWhen(value, half + " and not(" + told + ")", "$" + NONCE_PARAM);
+        Element beside = condition(cell, half + " and " + told);
+        beside.appendChild(space(cell));
+        beside.appendChild(place(cell.getOwnerDocument()));
+        cell.appendChild(beside);
+    }
+
+    private static void generalResultCell(Element cell) {
+        List<Element> kinds = instructions(cell, "choose");
+        if (kinds.isEmpty()) {
+            Element choose = instruction(cell, "choose", null, null),
+                    other = instruction(cell, "otherwise", null, null);
+            for (Element written : instructions(cell, "value-of")) other.appendChild(written);
+            choose.appendChild(other);
+            cell.insertBefore(choose, cell.getFirstChild());
+            String low = GENERAL_RESULT + "/urn:low/@value", high = GENERAL_RESULT + "/urn:high/@value";
+            Element both = instruction(cell, "when", "test", low + " and " + high);
+            both.appendChild(instruction(cell, "value-of", "select", low));
+            both.appendChild(text(cell, " - "));
+            both.appendChild(instruction(cell, "value-of", "select", high));
+            choose.insertBefore(both, other);
+            choose.insertBefore(limit(cell, GENERAL_RESULT, "low", ">", ""), other);
+            choose.insertBefore(limit(cell, GENERAL_RESULT, "high", "<", ""), other);
+            ratioForms(choose, other, GENERAL_RESULT);
+            kinds = List.of(choose);
+        }
+        sayNumbersAlone(cell);
+        Element empty = instruction(
+                cell,
+                "when",
+                "test",
+                "exists(" + GENERAL_RESULT + ") and empty(" + GENERAL_RESULT + "[not(@fm-empty)])");
+        empty.appendChild(instruction(cell, "value-of", "select", "$" + MAIN + "NONE"));
+        // Half a ratio beside another result: the page writes them as one, and the other one stands.
+        Element half = instruction(
+                cell,
+                "when",
+                "test",
+                "count(" + GENERAL_RESULT + ") = 1 and exists(" + GENERAL_RESULT + "[" + MAIN + "is-half(.)])");
+        half.appendChild(place(cell.getOwnerDocument()));
+        Element choose = kinds.get(0);
+        choose.insertBefore(half, choose.getFirstChild());
+        choose.insertBefore(empty, half);
+    }
+
+    /** In the tests and the values of a cell, only the numbers that are there. */
+    private static void sayNumbersAlone(Element cell) {
+        for (String kind : List.of("when", "value-of"))
+            for (Element one : instructions(cell, kind)) {
+                String name = "value-of".equals(kind) ? "select" : "test";
+                one.setAttribute(
+                        name, END_OF_A_LIMIT.matcher(one.getAttribute(name)).replaceAll("$0[normalize-space(.)]"));
+            }
+    }
+
+    /** The forms for "1:100", "<=1:100" and ">=1:100". */
+    private static void ratioForms(Element choose, Element before, String value) {
+        String numerator = value + "/urn:numerator/@value", denominator = value + "/urn:denominator/@value";
+        Element plain = instruction(choose, "when", "test", numerator + " and " + denominator);
+        plain.appendChild(instruction(choose, "value-of", "select", numerator));
+        plain.appendChild(text(choose, ":"));
+        plain.appendChild(instruction(choose, "value-of", "select", denominator));
+        choose.insertBefore(plain, before);
+        choose.insertBefore(limit(choose, value, "high", "<", "urn:numerator/"), before);
+        choose.insertBefore(limit(choose, value, "low", ">", "urn:numerator/"), before);
+    }
+
+    private static Element limit(Element site, String value, String end, String sign, String part) {
+        String first = value + "/" + part + "urn:" + end + "/@value",
+                second = part.isEmpty() ? null : value + "/urn:denominator/urn:" + end + "/@value";
+        Element when = instruction(site, "when", "test", second == null ? first : first + " and " + second);
+        when.appendChild(text(site, sign));
+        Element inside = condition(site, first.replaceFirst("@value$", "@inclusive='true'"));
+        inside.appendChild(text(site, "="));
+        when.appendChild(inside);
+        when.appendChild(instruction(site, "value-of", "select", first));
+        if (second != null) {
+            when.appendChild(text(site, ":"));
+            when.appendChild(instruction(site, "value-of", "select", second));
+        }
+        return when;
+    }
+
+    private static Element text(Element site, String written) {
+        Element text = instruction(site, "text", null, null);
+        text.setTextContent(written);
+        return text;
     }
 
     /** The cells of the days have the reference of their row as a title. */
@@ -747,6 +901,7 @@ final class StrictInstrumenter {
             throw new IllegalStateException("catalogue record " + record.id() + " writes no result and no unit");
         if (!call) showEveryKind(site, values, record);
         values = values.replace(SAME_BOUNDS_40, SAME_ROW);
+        wordsForNoResult(site, values);
         if (!marksByComparing(site)) {
             writeTheResult(site);
             // A row of its own, or the results of the first answers beside a reference in words.
@@ -767,6 +922,40 @@ final class StrictInstrumenter {
     }
 
     /**
+     * In place of what this instruction writes, words when the result is empty or half a ratio. A loop over the values of a
+     * cell writes them once, before it.
+     */
+    private static void wordsForNoResult(Element site, String values) {
+        Document doc = site.getOwnerDocument();
+        if (values.equals(".")) {
+            Element loop = (Element) site.getParentNode();
+            values = loop.getAttribute("select");
+            Element words = instruction(loop, "choose", null, null);
+            loop.getParentNode().insertBefore(words, loop);
+            wordsWhenEmptyOrHalf(words, values);
+            Element otherwise = instruction(loop, "otherwise", null, null);
+            words.appendChild(otherwise);
+            otherwise.appendChild(loop);
+            return;
+        }
+        Element choose = instruction(site, "choose", null, null);
+        site.getParentNode().insertBefore(choose, site);
+        wordsWhenEmptyOrHalf(choose, values);
+        Element otherwise = doc.createElementNS(XSL, "xsl:otherwise");
+        choose.appendChild(otherwise);
+        otherwise.appendChild(site);
+    }
+
+    private static void wordsWhenEmptyOrHalf(Element choose, String values) {
+        Element empty = instruction(choose, "when", "test", UNITS + "empty-result(" + values + ")");
+        empty.appendChild(instruction(choose, "value-of", "select", UNITS + "none(/*)"));
+        Element half = instruction(choose, "when", "test", UNITS + "half-result(" + values + ")");
+        half.appendChild(place(choose.getOwnerDocument()));
+        choose.appendChild(empty);
+        choose.appendChild(half);
+    }
+
+    /**
      * The table of 4.0 prints only the number of a result, and has no row for one without. It gets a row for each analysis
      * and reference, with a result of any kind.
      */
@@ -780,7 +969,7 @@ final class StrictInstrumenter {
         }
         if (row == null || first == null || !row.getAttribute("test").contains(SAME_BOUNDS_40))
             throw new IllegalStateException("catalogue record " + record.id() + " stands in no row for a result");
-        row.setAttribute("test", row.getAttribute("test").replaceFirst("/@value$", "") + "[" + SAYS + "]");
+        row.setAttribute("test", row.getAttribute("test").replaceFirst("/@value$", ""));
         // The first with this name and reference in the list, which need not stand beside the next.
         first.setAttribute("test", "$param is $paramNodeList" + SAME_ROW + "[1]");
         while (!"template".equals(template.getLocalName())) template = (Element) template.getParentNode();
@@ -790,8 +979,7 @@ final class StrictInstrumenter {
         for (String order : new String[] {
             "index-of($paramNodeList/" + UNITS + "parameter(urn:code), " + UNITS + "parameter(urn:code))[1]",
             "min($data/urn:entry/urn:procedure[urn:code/@code = $procedure/urn:code/@code][urn:entryRelationship/urn:observation"
-                    + SAME_ROW.replace("$param", "current()") + "/" + RESULT + "[" + SAYS
-                    + "]]/urn:effectiveTime/@value/string())"
+                    + SAME_ROW.replace("$param", "current()") + "/" + RESULT + "]/urn:effectiveTime/@value/string())"
         }) {
             Element sort = site.getOwnerDocument().createElementNS(XSL, "xsl:sort");
             sort.setAttribute("select", order);
@@ -973,7 +1161,7 @@ final class StrictInstrumenter {
         String test = when.getAttribute("test"), below = "/urn:entryRelationship/urn:observation";
         if (!test.equals("urn:procedure" + below + "/urn:code/@code='ANA'")) return false;
         Element otherwise = (Element) nextElement(when);
-        String results = "[" + RESULT + "[" + SAYS + "]]", parameters = "[" + UNITS + "parameter(urn:code) != 'ANA']";
+        String results = "[" + RESULT + "]", parameters = "[" + UNITS + "parameter(urn:code) != 'ANA']";
         String all = analyses + below, named = "exists(" + all + parameters + results + ")";
         for (Object[] one : new Object[][] {
             {when, "exists(" + all + NO_PARAMETER + results + ") or " + test + " and not(" + named + ")"},
@@ -1036,7 +1224,9 @@ final class StrictInstrumenter {
         int cells = 0;
         for (Element call : instructions(template, "call-template")) {
             if (!"LaboriVäärtus".equals(call.getAttribute("name"))) continue;
-            Element span = (Element) call.getParentNode(), cell = (Element) span.getParentNode();
+            Element span = (Element) call.getParentNode();
+            while (XSL.equals(span.getNamespaceURI())) span = (Element) span.getParentNode();
+            Element cell = (Element) span.getParentNode();
             Element choose = cell.getOwnerDocument().createElementNS(XSL, "xsl:choose");
             Element when = cell.getOwnerDocument().createElementNS(XSL, "xsl:when");
             Element otherwise = cell.getOwnerDocument().createElementNS(XSL, "xsl:otherwise");
@@ -1827,7 +2017,8 @@ final class StrictInstrumenter {
     /**
      * Of two results of one time the oldest tables show the first, or both as one number: 3 and 500 read as 3500. The
      * words stand there (rule 22), and one that says nothing does not hide the other. This needs no record, so it holds
-     * for every page with such a cell. Returns the tests; {@link #guardOneTime} writes them when the cells are ready.
+     * for every page with such a cell. Returns the results of each cell; {@link #guardOneTime} writes the test when the cells are
+     * ready.
      */
     private static Map<Element, String> resultsOfOneTime(Element root) {
         Map<Element, String> tests = new java.util.LinkedHashMap<>();
@@ -1841,14 +2032,22 @@ final class StrictInstrumenter {
                     .collect(java.util.stream.Collectors.joining(" | "));
             for (Element e : written)
                 e.setAttribute("select", "(" + e.getAttribute("select") + ")[" + SOMETHING + "][1]");
-            tests.put(cell, "count((" + results + ")[" + SOMETHING + "]) > 1");
+            tests.put(cell, results);
         }
         return tests;
     }
 
-    private static void guardOneTime(Map<Element, String> tests) {
-        tests.forEach((cell, test) -> giveWayWhen(
-                (Element) nextElement(cell.getFirstChild(), true), test, "values would run together or be mixed"));
+    private static void guardOneTime(Map<Element, String> results) {
+        results.forEach((cell, of) -> {
+            giveWayWhen(
+                    (Element) nextElement(cell.getFirstChild(), true),
+                    "count((" + of + ")[" + SOMETHING + "]) > 1",
+                    "values would run together or be mixed");
+            // Results of this time, and none of them says anything.
+            Element none = instruction(cell, "if", "test", UNITS + "empty-result(" + of + ")");
+            none.appendChild(instruction(cell, "value-of", "select", UNITS + "none(/*)"));
+            cell.appendChild(none);
+        });
     }
 
     /** Whether there is a character that a reader sees. */

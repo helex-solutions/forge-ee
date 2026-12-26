@@ -57,6 +57,7 @@
     <xsl:param name="level" as="xs:integer"/>
     <xsl:param name="unit" as="xs:string"/>
     <xsl:param name="reference" as="xs:string?"/>
+    <xsl:param name="half" as="xs:boolean"/>
     <xsl:param name="text" as="xs:string"/>
     <xsl:param name="remark" as="xs:string"/>
     <xsl:param name="part" as="element()?"/>
@@ -75,6 +76,7 @@
     <xsl:attribute name="name" select="fl:row-name($a, $part)"/>
     <xsl:attribute name="unit" select="$unit"/>
     <xsl:if test="exists($reference)"><xsl:attribute name="reference" select="$reference"/></xsl:if>
+    <xsl:if test="$half and exists($reference)"><xsl:attribute name="half" select="'true'"/></xsl:if>
     <xsl:attribute name="procedure-text" select="(fl:first-text(fl:kids($a, 'text')), '')[1]"/>
     <!-- As in labs.xsl. -->
     <xsl:attribute name="text" select="if ($text != '' and fl:status($a) = 'nullified') then $fl:STATUS('nullified') else $text"/>
@@ -376,7 +378,7 @@
         <td>
           <xsl:choose>
             <xsl:when test="empty(@reference)"><xsl:call-template name="fl:words"/></xsl:when>
-            <xsl:otherwise><xsl:call-template name="fl:long"><xsl:with-param name="text" select="@reference"/></xsl:call-template></xsl:otherwise>
+            <xsl:otherwise><xsl:call-template name="fl:long"><xsl:with-param name="text" select="@reference"/></xsl:call-template><xsl:if test="@half"><xsl:text> </xsl:text><xsl:call-template name="fl:words"/></xsl:if></xsl:otherwise>
           </xsl:choose>
         </td>
       </xsl:if>
