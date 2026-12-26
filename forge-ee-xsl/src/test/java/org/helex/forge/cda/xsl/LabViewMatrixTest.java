@@ -35,6 +35,25 @@ class LabViewMatrixTest {
     private static final Set<String> SAY = Set.of("ed", "coded", "one", "two");
     private static final Set<String> NUMBERS = Set.of("147", "140", "interval");
 
+    /**
+     * Each result beside each reference that nothing can compare it with (product owner, 2026-12-24): a number or bounds
+     * beside words, and a word or a code beside bounds. The page marks them, strict writes these words instead. The
+     * code is {@code positiivne}.
+     */
+    private static final Set<String> UNCOMPARED = Set.of(
+            "147 beside ed",
+            "147 beside coded",
+            "140 beside ed",
+            "140 beside coded",
+            "interval beside ed",
+            "interval beside coded",
+            "text beside one",
+            "text beside two",
+            "code beside one",
+            "code beside two");
+
+    private static final String NOT_COMPARED = " [võrdlemata]";
+
     @ParameterizedTest
     @ValueSource(ints = {1, 2, 3})
     void noMarkOrReferenceIsLostUnlessTheResultHasItsOwn(int level) throws Exception {
@@ -91,12 +110,20 @@ class LabViewMatrixTest {
             if (!text(strict).startsWith(text(flat))
                     || SAY.contains(decides) && text(strict).isEmpty())
                 failures.add(one.getKey() + ": shows the reference '" + text(strict) + "', not '" + text(flat) + "'");
+            boolean uncompared = UNCOMPARED.contains(id[2] + " beside " + decides);
+            String said = strict.results().get(0).value();
+            if (uncompared && (abnormal || !said.endsWith(NOT_COMPARED)))
+                failures.add(one.getKey() + ": does not say that it was not compared: " + strict);
+            if (!uncompared && said.contains("["))
+                failures.add(one.getKey() + ": says that it was not compared: " + strict);
             if (marked && !abnormal) {
-                // Declared, row 14: the page marks by another reference than the one that decides, or a number by a
-                // text. And a reference that says nothing is none (decided 2026-12-23, HTML policy rule 28).
+                // Declared, row 14: the page marks by another reference than the one that decides, or 140, which is
+                // inside the bounds, by a text. A reference that says nothing is none (decided 2026-12-23, HTML policy
+                // rule 28). And the pairs above, whose cell must have the words.
                 boolean declared = SAY.contains(id[0]) && decides.equals(id[0])
-                        || number && BOUNDS.contains(decides)
-                        || decides.equals("null");
+                        || id[2].equals("140") && BOUNDS.contains(decides)
+                        || decides.equals("null")
+                        || uncompared;
                 if (!declared) failures.add(one.getKey() + ": lost the mark of the page");
                 seen.merge("mark of the page gone, " + id[2] + " by " + decides, 1, Integer::sum);
             } else seen.merge(abnormal == marked ? "marked as the page" : "marked, the page does not", 1, Integer::sum);

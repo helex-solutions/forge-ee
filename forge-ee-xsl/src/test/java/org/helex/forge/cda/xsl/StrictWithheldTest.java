@@ -378,6 +378,41 @@ class StrictWithheldTest {
                 }
     }
 
+    /** An answer to a referral draws no vaccination, so one dose named alone would read as the only one. */
+    @ParameterizedTest
+    @MethodSource("answers")
+    void anAnswerNamesEveryDose(String entry) throws Exception {
+        String selector =
+                "section:has(> code[code=IMM]) > entry > procedure > entryRelationship:has(> substanceAdministration)";
+        for (int version : new int[] {5, 7})
+            for (boolean several : new boolean[] {false, true})
+                for (boolean denied : new boolean[] {false, true}) {
+                    Element first = first("9.0/synniepikriis.xsl", selector);
+                    first.select("substanceAdministration > code").remove();
+                    first.select("manufacturedMaterial > name").remove();
+                    first.selectFirst("manufacturedMaterial")
+                            .prependElement("name")
+                            .text("Vaktsiin 1");
+                    if (several) {
+                        Element second = first.clone();
+                        second.selectFirst("manufacturedMaterial > name").text("Vaktsiin 2");
+                        first.after(second);
+                    }
+                    if (denied) first.selectFirst("substanceAdministration").attr("negationInd", "true");
+                    Element section = first.closest("section");
+                    Document page = changed(
+                            entry,
+                            version,
+                            "structuredBody",
+                            body -> body.appendElement("component").appendChild(section));
+                    // Of a single dose that was given the published page says nothing, and neither does this one.
+                    var named = several
+                            ? List.of("Vaktsiin 1: " + WORDS, "Vaktsiin 2: " + WORDS)
+                            : denied ? List.of("Immuniseerimine 10.05.2014 (Vaktsiin 1): " + WORDS) : List.of();
+                    assertEquals(named, words(page), version + " " + several + " " + denied);
+                }
+    }
+
     /** NA and NI also stand on entries without a value, whose text the page shows. */
     @ParameterizedTest
     @MethodSource("births")

@@ -69,6 +69,7 @@ final class StrictResultTree extends DefaultHandler2 {
     private final StrictCatalogue.Entry entry;
     private final StrictMarkedDocument.Mark mark;
     private final StrictLostMarks.Signs signs;
+    private final List<String> sentences;
     private final int limit;
     private final Element root = new Element("html-result");
     private final List<StrictParts.Problem> problems = new ArrayList<>();
@@ -86,6 +87,7 @@ final class StrictResultTree extends DefaultHandler2 {
     /**
      * @param mark how the document's own parts that cannot be shown are marked in its text, or null when none is
      * @param signs what stands for a mark or a line that a page may lose, or null when none does
+     * @param sentences what stands above the texts of sections, by the number of their sign
      * @param limit the most bytes the result may have; the names and texts alone are never more than it as HTML
      */
     StrictResultTree(
@@ -93,11 +95,13 @@ final class StrictResultTree extends DefaultHandler2 {
             StrictCatalogue.Entry entry,
             StrictMarkedDocument.Mark mark,
             StrictLostMarks.Signs signs,
+            List<String> sentences,
             int limit) {
         this.nonce = nonce;
         this.entry = entry;
         this.mark = mark;
         this.signs = signs;
+        this.sentences = sentences;
         this.limit = limit;
     }
 
@@ -258,6 +262,85 @@ final class StrictResultTree extends DefaultHandler2 {
         if (signs == null) return;
         settle(root, false, false);
         stops();
+        for (Told told : tells) told.write();
+        for (TextNode at : repeated)
+            if (at.parent() instanceof Element line
+                    && line.normalName().equals("li")
+                    && line.childrenSize() == 0
+                    && !line.hasText()) line.remove();
+    }
+
+    /** A sentence above the text of a section: in its line, or before the table that its first cell stands in. */
+    private static final class Told {
+        private final TextNode at;
+        private final Element table;
+        private final String sentence;
+        /** Whether the page draws any of the text. A page can take its start and then draw the entries alone. */
+        private boolean drawn;
+
+        Told(TextNode at, Element table, String sentence) {
+            this.at = at;
+            this.table = table;
+            this.sentence = sentence;
+        }
+
+        void write() {
+            if (!drawn) return;
+            if (table != null) table.before(new Element("div").text(sentence));
+            else {
+                at.before(new TextNode(sentence));
+                at.before(new Element("br"));
+            }
+        }
+    }
+
+    private final List<Told> tells = new ArrayList<>();
+    /** Where the list after the page has it already, some of them alone in a line of that list. */
+    private final List<TextNode> repeated = new ArrayList<>();
+    /** The number of the last text of a section, or -1; and the cell or the page that it stands in. */
+    private int told = -1;
+
+    private Element toldIn;
+    /** The last of the sentences, or null where the page says it itself; and whether its line goes on. */
+    private Told last;
+
+    private boolean near;
+    /** Whether the last sign can be the first of the two at the start of a text. */
+    private boolean twice;
+
+    /**
+     * Notes where the sentence above the text of a section stands. The text has a sign in each of its parts, of which a page
+     * can draw one alone, and two at its start. Another start in another place is the same text once more.
+     */
+    private void tell(char sign, TextNode at) {
+        int which = signs.sections().indexOf(sign);
+        boolean cell = which >= sentences.size();
+        if (cell) which -= sentences.size();
+        boolean same = which == told;
+        boolean start = twice && same && !cell;
+        // A cell of the document that is one on the page: the sentence stands above its table.
+        Element table = cell ? at.parent() instanceof Element parent ? parent.closest("table") : null : null;
+        Element in = table == null ? at.parent() : table.parent();
+        while (in != null && in.parent() != null && !Set.of("td", "th", "body").contains(in.normalName()))
+            in = in.parent();
+        twice = !start && !cell;
+        // Each part of the text has a sign, so one after the start is a part that the page draws.
+        if (same && !start && last != null) last.drawn = true;
+        if (same && (!start || in == toldIn)) return;
+        last = null;
+        near = false;
+        told = which;
+        toldIn = in;
+        String sentence = sentences.get(which);
+        // The list after a dental page says it itself, above the lines of the text.
+        for (Element e = at.parent(); e != null; e = e.parent())
+            if (e.normalName().equals("li") && e.ownText().contains(sentence)) {
+                repeated.add(at);
+                return;
+            }
+        last = new Told(at, table, sentence);
+        near = true;
+        tells.add(last);
     }
 
     private void settle(Element element, boolean inSup, boolean inSub) {
@@ -269,7 +352,7 @@ final class StrictResultTree extends DefaultHandler2 {
                         && !(element.parent() != null
                                 && element.parent().normalName().endsWith("table")));
         if (line) lineEnds();
-        if (line && !local.equals("br")) deleted = false;
+        if (line && !local.equals("br")) deleted = near = false;
         inSup |= local.equals("sup");
         inSub |= local.equals("sub");
         if (element instanceof Named named) settleAttributes(named);
@@ -278,7 +361,7 @@ final class StrictResultTree extends DefaultHandler2 {
             else if (child instanceof TextNode text) settle(text, inSup, inSub);
         }
         if (line) lineEnds();
-        if (line && !local.equals("br")) deleted = false;
+        if (line && !local.equals("br")) deleted = near = false;
     }
 
     /** The page took a text without the mark that it goes on in, and maybe without all that follows. */
@@ -312,7 +395,7 @@ final class StrictResultTree extends DefaultHandler2 {
             StringBuilder out = new StringBuilder();
             for (int at = 0; at < value.length(); at++) {
                 char c = value.charAt(at);
-                if (c == signs.joins()) continue;
+                if (c == signs.joins() || signs.sections().indexOf(c) >= 0) continue;
                 if (c == signs.goesOn()) {
                     if (at + 1 == value.length() || value.charAt(at + 1) != signs.joins()) out.append(mark.part());
                 } else
@@ -335,6 +418,18 @@ final class StrictResultTree extends DefaultHandler2 {
         TextNode part = text;
         StringBuilder out = new StringBuilder();
         for (char c : whole.toCharArray()) {
+            if (signs.sections().indexOf(c) >= 0) {
+                part = divided(part, out.toString());
+                out.setLength(0);
+                tell(c, part);
+                continue;
+            }
+            twice = false;
+            if (near
+                    && !Character.isWhitespace(c)
+                    && !Character.isSpaceChar(c)
+                    && c != signs.line()
+                    && c != signs.joins()) last.drawn = true;
             if (c == signs.line()) {
                 // A module that breaks the lines of a text itself took the sign for one more line.
                 if (out.toString().isBlank()

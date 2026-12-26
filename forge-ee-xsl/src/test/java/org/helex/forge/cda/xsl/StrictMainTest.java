@@ -292,7 +292,7 @@ class StrictMainTest {
                         AIDS,
                         "(<observation[^>]*?)\\s*(?:negationInd=\"[a-z]+\")?(>(?:(?!<observation).)*?code=\"416234007\")",
                         "$1 nullFlavor=\"UNK\"$2"));
-        assertEquals(question, page.row(question));
+        assertEquals(question + " " + NONE, page.row(question));
         assertTrue(page.rest().contains("ravi: " + NONE), page.rest());
         assertFalse(page.rest().contains(DENIED), "nothing is denied here");
         assertEquals(0, page.parts());
@@ -317,9 +317,46 @@ class StrictMainTest {
                         AIDS,
                         MOTHER_TREATED + "(.*?</observation>\\s*</entryRelationship>)",
                         "$1negationInd=\"false\"$2$3<entryRelationship typeCode=\"COMP\">$1negationInd=\"true\"$2$3"));
-        assertEquals(question, page.row(question));
+        assertEquals(question + " " + WORDS, page.row(question));
         assertTrue(page.rest().contains(WORDS), page.rest());
         assertTrue(page.parts() > 0);
+    }
+
+    /** The unit alone in the cell would look like a reference that somebody forgot to fill in. */
+    @ParameterizedTest
+    @ValueSource(strings = {"5.1", "5.2", "9.0"})
+    void aReferenceThatIsImpossibleSaysSoInItsCell(String version) throws Exception {
+        String range = "(<low value=\")4\\.5(\" inclusive=\"true\"/>\\s*<high value=\")6\\.0\"";
+        String cell = "td:matchesOwn(^B-RBC\\W*$) + td";
+        Page before = render(version + "/main.xsl", sample(BIRTH));
+        assertEquals("4.5 - 6.0 10*12/L", before.html().selectFirst(cell).text());
+        Page page = render(version + "/main.xsl", changed(BIRTH, range, "$199$26.0\""));
+        assertFalse(page.html().select(cell).isEmpty());
+        for (Element reference : page.html().select(cell)) assertEquals(WORDS, reference.text());
+        for (Element row : page.html().select("td:matchesOwn(^B-HGB\\W*$) + td"))
+            assertEquals("130 - 180 g/L", row.text(), "the range beside it stays");
+        assertTrue(page.parts() > 0);
+    }
+
+    /** The page has its own words for a missing value, which say that there is no information. There is some. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "9.0"})
+    void aDeniedAllergyIsMarkedInItsRow(String version) throws Exception {
+        String code = "code=\"160244002\"\\s+displayName=\"[^\"]*\"";
+        String start = "<observation classCode=\"OBS\" moodCode=\"EVN\"(>(?:(?!<observation).)*?)" + code;
+        String stated = "code=\"1\" displayName=\"Penitsilliin\"";
+        String row = "tr:not(:has(tr))";
+        String said = "<observation classCode=\"OBS\" moodCode=\"EVN\"";
+        Page fact = render(version + "/main.xsl", changed(SUMMARY, start, said + "$1" + stated));
+        assertTrue(
+                fact.html().select(row).eachText().stream().anyMatch(t -> t.startsWith("Allergia mingi aine suhtes")),
+                fact.page());
+        Page denied = render(version + "/main.xsl", changed(SUMMARY, start, said + " negationInd=\"true\"$1" + stated));
+        assertTrue(
+                denied.html().select(row).eachText().contains(WORDS + " Informatsioon puudub " + WORDS + " " + WORDS),
+                denied.page());
+        assertFalse(denied.html().text().contains("Penitsilliin"));
+        assertTrue(denied.rest().contains("Allergia mingi aine suhtes: " + WORDS), denied.rest());
     }
 
     /** A medicine that was stopped was given; an appointment that was stopped is none. */
@@ -687,7 +724,8 @@ class StrictMainTest {
                             "moodCode=\"EVN\"( negationInd=\"false\">(?:(?!negationInd).)*?displayName=\"Austria\")",
                             "moodCode=\"" + mood + "\"$1"));
         ways.put("unknown", changed(CONSENT, austria, "negationInd=\"false\" nullFlavor=\"UNK\"$1"));
-        for (String status : List.of("aborted", "cancelled", "nullified", "held", "suspended", "obsolete"))
+        for (String status :
+                List.of("aborted", "cancelled", "nullified", "held", "suspended", "obsolete", "new", " New ", "kehtib"))
             ways.put(
                     status,
                     changed(CONSENT, "completed(\"/>(?:(?!completed).)*?displayName=\"Austria\")", status + "$1"));
@@ -745,13 +783,32 @@ class StrictMainTest {
         }
     }
 
-    /** One that is new was made; the lists of the certificates do not doubt it either. */
+    /** One that is only prepared, or whose status nobody knows, is no decision, as on the certificates. */
     @Test
-    void aNewDecisionIsOne() throws Exception {
-        Page page = render("8.0/main.xsl", changed(CONSENT, "completed(\"/>)", "new$1"));
-        assertEquals(List.of(), decisions(page));
-        page = render("5.1/main.xsl", changed(CONSENT, "completed(\"/>)", "new$1"));
-        assertTrue(page.page().contains("Otsus: nõusolek"), page.page());
+    void aNewDecisionIsNone() throws Exception {
+        for (String version : List.of("5.1", "8.0", "9.0")) {
+            for (String status : List.of("new", "kehtib")) {
+                Page page = render(version + "/main.xsl", changed(CONSENT, "completed(\"/>)", status + "$1"));
+                assertFalse(page.page().contains("Otsus: nõusolek"), page.page());
+                assertTrue(page.page().contains("Riik: Austria " + WORDS), version + " " + status + page.page());
+            }
+            for (String status : List.of(
+                    "<statusCode nullFlavor=\"UNK\"/>",
+                    "<statusCode>new</statusCode>",
+                    "<statusCode displayName=\"new\"/>",
+                    "<statusCode code=\"\"/>",
+                    "<statusCode/>")) {
+                Page unknown =
+                        render(version + "/main.xsl", changed(CONSENT, "<statusCode code=\"completed\"(/>)", status));
+                assertFalse(unknown.page().contains("Otsus: nõusolek"), status + unknown.page());
+                assertTrue(unknown.page().contains("Riik: Austria " + WORDS), version + status + unknown.page());
+            }
+            Page silent = render(version + "/main.xsl", changed(CONSENT, "<statusCode code=\"completed\"(/>)", ""));
+            assertFalse(silent.page().contains(WORDS), silent.page());
+            Page page = render(version + "/main.xsl", changed(CONSENT, "completed(\"/>)", "active$1"));
+            assertFalse(page.page().contains(WORDS), page.page());
+            assertEquals(version.equals("5.1"), page.page().contains("Otsus: nõusolek"), page.page());
+        }
     }
 
     private static final String BLOOD =
@@ -779,7 +836,8 @@ class StrictMainTest {
         ways.put("unknown", " moodCode=\"EVN\" negationInd=\"false\" nullFlavor=\"UNK\">");
         for (String mood : List.of("INT", "RQO", "PRMS"))
             ways.put(mood, " moodCode=\"" + mood + "\" negationInd=\"false\">");
-        for (String status : List.of("aborted", "cancelled", "nullified", "held", "suspended", "obsolete", "Obsolete"))
+        for (String status : List.of(
+                "aborted", "cancelled", "nullified", "held", "suspended", "obsolete", "Obsolete", "new", "kehtib"))
             ways.put(status, sure + "<statusCode code=\"" + status + "\"/>");
         ways.put("an act within", sure + "<entryRelationship><act><code code=\"x\"/></act></entryRelationship>");
         ways.put("an end that is no date", sure + "<effectiveTime><high value=\"20271502\"/></effectiveTime>");
@@ -787,9 +845,13 @@ class StrictMainTest {
             for (var way : ways.entrySet()) {
                 Page page = render(entry, changed(will, act, "$1" + way.getValue()));
                 assertTrue(page.rest().contains(name + ": " + WORDS), entry + " " + way.getKey() + page.rest());
-                assertTrue(page.rest().contains(DENIED), entry + " " + way.getKey());
+                // Only what was cancelled is called so. In every other way nobody knows, and the text stands as it is.
+                boolean cancelled = List.of("cancelled", "nullified").contains(way.getKey());
+                assertEquals(cancelled, page.rest().contains(DENIED), entry + " " + way.getKey());
+                assertTrue(
+                        page.rest().contains(DENIED.substring(DENIED.indexOf("Tekst on"))), entry + " " + way.getKey());
             }
-            for (String clear : List.of("completed", "new", "active")) {
+            for (String clear : List.of("completed", "active", " Active ")) {
                 Page page = render(entry, changed(will, act, "$1" + sure + "<statusCode code=\"" + clear + "\"/>"));
                 assertFalse(page.rest().contains(name + ": " + WORDS), entry + " " + clear);
             }
@@ -983,7 +1045,7 @@ class StrictMainTest {
         }
     }
 
-    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (log 110). */
+    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (rule 30). */
     @Test
     void aRefusalForACountryThatNoConsentNamesLeavesNoConsent() throws Exception {
         String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
@@ -1010,6 +1072,17 @@ class StrictMainTest {
                 Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", consents + other));
                 assertTrue(page.page().contains("Riik: Itaalia Kehtivuse algus"), entry + " " + other + page.page());
             }
+            // A consent that is only prepared says which code the name has: that of a consent under another name.
+            String prepared = decision(
+                    "64292-6",
+                    "<code code=\"FR\" displayName=\"France\"/>",
+                    "false",
+                    "<statusCode code=\"new\"/>" + dates);
+            Page open =
+                    render(entry, changed(CONSENT, "(?s)<entry .*</entry>", consents + prepared + refusals.getLast()));
+            assertTrue(said(open).contains("Riik: Prantsusmaa " + WORDS), entry + open.page());
+            assertTrue(open.page().contains("Riik: Itaalia Kehtivuse algus"), entry + open.page());
+            assertFalse(open.page().contains("Riik: Prantsusmaa Kehtivuse"), entry + open.page());
             // A consent for it is no refusal.
             Page page = render(
                     entry,
@@ -1018,6 +1091,157 @@ class StrictMainTest {
                             "(?s)<entry .*</entry>",
                             consents + decision("64292-6", "<code displayName=\"France\"/>", "false", dates)));
             assertEquals(List.of(), said(page), entry);
+        }
+    }
+
+    /**
+     * Which consents a refusal takes back when the entries name one country by several names or codes. Each entry is its decision,
+     * code and name; then the names of the consents that have the words, and of those that keep their dates.
+     */
+    static final List<List<String>> REFUSED_COUNTRIES = List.of(
+            // Another entry says which code the refused name has, whatever its own status.
+            List.of("yes FR Prantsusmaa, yes AT Austria, yes FR France, no - France", "Prantsusmaa France", "Austria"),
+            List.of("yes FR Prantsusmaa, yes AT Austria, new FR France, no - France", "Prantsusmaa", "Austria"),
+            List.of("yes FR Prantsusmaa, yes AT Austria, cancelled FR France, no - France", "Prantsusmaa", "Austria"),
+            List.of("yes AT Austria, new FR France, no - France", "", "Austria"),
+            // Two codes for one name: it may be either.
+            List.of(
+                    "yes FR Prantsusmaa, yes XF Gallia, yes AT Austria, new FR France, new XF France, no - France",
+                    "Prantsusmaa Gallia",
+                    "Austria"),
+            // The other way round: the refusal has a code, and its name has another one elsewhere.
+            List.of("yes XF Gallia, yes AT Austria, new XF France, no FR France", "Gallia", "Austria"),
+            // The code of the refusal has a second name, and that name has a second code.
+            List.of(
+                    "yes XF Gallia, yes AT Austria, new FR Prantsusmaa, new XF Prantsusmaa, no FR -",
+                    "Gallia",
+                    "Austria"),
+            // The link goes over several entries.
+            List.of(
+                    "yes XF Gallia, yes AT Austria, new XF Prantsusmaa, new FR Prantsusmaa, new FR France, no - France",
+                    "Gallia",
+                    "Austria"),
+            // Codes of two and of three letters, or of digits, are of different lists: they do not tell two countries
+            // apart.
+            List.of("yes FR Prantsusmaa, yes AT Austria, no FRA France, no - France", "Prantsusmaa Austria", ""),
+            List.of("yes FR Prantsusmaa, yes AUT Austria, no FRA France", "Prantsusmaa", "Austria"),
+            List.of("yes FRA Prantsusmaa, yes AT Austria, no FR France", "Prantsusmaa", "Austria"),
+            List.of("yes FR Prantsusmaa, yes 040 Austria, no 250 France", "Prantsusmaa", "Austria"),
+            // Two codes of one list do, and so does a link from one list to the other.
+            List.of("yes FR France, no AT Austria, no - Austria", "", "France"),
+            List.of("yes FR Prantsusmaa, yes AT Austria, new FR France, no FRA France", "Prantsusmaa", "Austria"),
+            // A code that is given as unknown (?) says no country.
+            List.of("yes FR Prantsusmaa, yes AT Austria, no DE? Saksamaa", "Prantsusmaa Austria", ""),
+            List.of("yes FR Prantsusmaa, yes AT Austria, new DE? France, no - France", "Prantsusmaa Austria", ""),
+            List.of("yes FR? Prantsusmaa, yes AT Austria, no DE Saksamaa", "Prantsusmaa", "Austria"),
+            List.of("yes FR Prantsusmaa, yes FR? France, yes AT Austria, no - France", "Prantsusmaa France", "Austria"),
+            // A consent in words alone: nobody says which code it has, or another entry does.
+            List.of("yes - Prantsusmaa, yes AT Austria, new FR France, no - France", "Prantsusmaa", "Austria"),
+            List.of("yes - Itaalia, new IT Itaalia, yes AT Austria, new FR France, no - France", "", "Itaalia Austria"),
+            // No entry has a code for the refused name, so it may be that of any consent under another name.
+            List.of("yes FR Prantsusmaa, yes AT Austria, new - France, no - France", "Prantsusmaa Austria", ""),
+            // Unless a valid consent has it, which is then the refused one.
+            List.of("yes AT Austria, yes - Gallia, yes - France, no - France", "France Gallia", "Austria"),
+            // Whoever withdrew the refusal has none.
+            List.of(
+                    "yes FR Prantsusmaa, yes AT Austria, yes FR France, gone - France",
+                    "",
+                    "Prantsusmaa Austria France"));
+
+    static void refusedCountries(
+            String where,
+            java.util.function.Function<String, String> page,
+            java.util.function.BinaryOperator<String> entry) {
+        for (List<String> shape : REFUSED_COUNTRIES) {
+            var entries = new java.util.ArrayList<String>();
+            for (String one : shape.getFirst().split(", ")) {
+                String[] said = one.split(" ");
+                String code = "<code"
+                        + (said[1].equals("-") ? "" : " code=\"" + said[1].replace("?", "") + "\"")
+                        + (said[1].endsWith("?") ? " nullFlavor=\"UNK\"" : "")
+                        + (said[2].equals("-") ? "" : " displayName=\"" + said[2] + "\"") + "/>";
+                entries.add(entry.apply(said[0], code));
+            }
+            for (List<String> order : List.of(entries, entries.reversed())) {
+                String text = page.apply(String.join("", order));
+                for (String name : shape.get(1).split(" "))
+                    if (!name.isEmpty()) {
+                        assertTrue(text.contains("Riik: " + name + " " + WORDS), where + " " + shape + text);
+                        assertFalse(text.contains("Riik: " + name + " Kehtivuse"), where + " " + shape + text);
+                    }
+                for (String name : shape.get(2).split(" "))
+                    if (!name.isEmpty())
+                        assertTrue(text.contains("Riik: " + name + " Kehtivuse algus"), where + " " + shape + text);
+            }
+        }
+    }
+
+    static String statusOf(String decision) {
+        return switch (decision) {
+            case "new" -> "<statusCode code=\"new\"/>";
+            case "cancelled", "gone" -> "<statusCode code=\"cancelled\"/>";
+            default -> "<statusCode code=\"completed\"/>";
+        };
+    }
+
+    /** One country can have several names and codes in a document: a refusal takes back every consent that may be for it. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.1", "6.0"})
+    void aRefusalIsForItsCountryUnderAnyNameOrCode(String version) {
+        refusedCountries(
+                version,
+                entries -> {
+                    try {
+                        return render(version + "/main.xsl", changed(CONSENT, "(?s)<entry .*</entry>", entries))
+                                .page();
+                    } catch (Exception e) {
+                        throw new IllegalStateException(e);
+                    }
+                },
+                (decision, code) -> decision(
+                        "64292-6",
+                        code,
+                        List.of("no", "gone").contains(decision) ? "true" : "false",
+                        statusOf(decision) + "<effectiveTime><low value=\"20110322\"/></effectiveTime>"));
+    }
+
+    /** A consent that is not in force yet, or of which nobody knows whether it is, is neither denied nor cancelled. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.1", "8.0", "9.0"})
+    void aConsentThatIsNotInForceIsNotCalledDenied(String version) throws Exception {
+        String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
+        String written = "Tekst: " + DENIED.substring(DENIED.indexOf("Tekst on"));
+        for (String status : List.of("code=\"new\"", "code=\"kehtib\"", "nullFlavor=\"UNK\"", "code=\"cancelled\"")) {
+            String consent = decision(
+                    "64292-6",
+                    "<code code=\"IT\" displayName=\"Itaalia\"/>",
+                    "false",
+                    "<statusCode " + status + "/>" + dates);
+            String page = render(version + "/main.xsl", changed(CONSENT, "(?s)<entry .*</entry>", consent))
+                    .html()
+                    .body()
+                    .text();
+            boolean denied = status.contains("cancelled");
+            assertEquals(denied, page.contains("Tekst: " + DENIED), status + page);
+            assertEquals(!denied, page.contains(written), status + page);
+        }
+    }
+
+    /** The same holds for what the document knows nothing of. */
+    @ParameterizedTest
+    @ValueSource(strings = {"5.1", "9.0"})
+    void theTextOfAnUnknownEntryIsNotCalledDenied(String version) throws Exception {
+        for (String mark : List.of("nullFlavor=\"UNK\"", "negationInd=\"true\"")) {
+            String page = render(
+                            version + "/main.xsl",
+                            changed(BIRTH, "(<entry\\b[^>]*>\\s*<(?:observation|act|procedure)\\b)", "$1 " + mark))
+                    .html()
+                    .body()
+                    .text();
+            assertTrue(
+                    page.contains("Tekst: " + DENIED.substring(DENIED.indexOf("Tekst on"))) == mark.startsWith("null"),
+                    page);
+            assertEquals(mark.startsWith("neg"), page.contains(DENIED), page);
         }
     }
 
@@ -1051,7 +1275,7 @@ class StrictMainTest {
         assertFalse(page.page().contains("Kehtivuse algus"), page.page());
     }
 
-    /** The other way round only the consent that is named in words alone has the words (log 113). */
+    /** The other way round only the consent that is named in words alone has the words (rule 30). */
     @Test
     void aConsentNamedInWordsDoesNotStandBesideACodeThatMayBeItsCountry() throws Exception {
         String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
@@ -1113,7 +1337,12 @@ class StrictMainTest {
                         "true",
                         more + "<entryRelationship><observation><statusCode code=\"cancelled\"/></observation>"
                                 + "</entryRelationship>")));
-        for (String status : List.of("aborted", "held", "suspended"))
+        for (String unknown : List.of(
+                "<statusCode nullFlavor=\"UNK\"/>",
+                "<statusCode>cancelled</statusCode>",
+                "<statusCode code=\"cancelled\"/><statusCode nullFlavor=\"UNK\"/>"))
+            ways.add(decision(code, party, "true", unknown + more));
+        for (String status : List.of("aborted", "held", "suspended", "new", "kehtib"))
             ways.add(decision(code, party, "true", "<statusCode code=\"" + status + "\"/>" + more));
         return ways;
     }

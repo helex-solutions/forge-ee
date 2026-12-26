@@ -120,7 +120,7 @@ cases = {
     # Read as the page.
     'values': lambda v: named(lab.VALUES, 'remarks', 'coded-match'),
     # 8.0 shows no note, and a "<" in an attribute stops its script: 'note-main' and 'less-than-in-attribute' below.
-    'text': lambda v: lab.TEXT[2:] if v == '8.0' else lab.TEXT,
+    'text': lambda v: lab.TEXT[2:] if v == '8.0' else [lab.TEXT[0].replace('"12"', '"1\u00a02"'), *lab.TEXT[1:]],
     'levels': lambda v: [
         proc('panel', ''.join(below(f'param {i}', ana(pq(str(i * 2)), RANGE)) for i in (1, 2, 4))),
         proc('culture', below(

@@ -1026,9 +1026,29 @@ class StrictCertificatemainTest {
                     "held",
                     "suspended",
                     "obsolete",
+                    "new",
+                    "\u00a0New ",
+                    "normal",
+                    "kehtib",
                     " CANCELLED ",
                     "\u00a0nullified\u202f"))
                 shapes.put(status, replaced(bare, act, "$1<statusCode code=\"" + status + "\"/>"));
+            shapes.put(
+                    "statuses that do not agree",
+                    replaced(bare, act, "$1<statusCode code=\"completed\"/><statusCode code=\"new\"/>"));
+            // The document says that the status is unknown, or has one without a code; that is not the same as saying
+            // nothing.
+            for (String unknown : List.of(
+                    "nullFlavor=\"UNK\"",
+                    "code=\"completed\" nullFlavor=\"NI\"",
+                    "displayName=\"new\"",
+                    "code=\"\"",
+                    "code=\"\u00a0\"",
+                    "")) shapes.put("a status with " + unknown, replaced(bare, act, "$1<statusCode " + unknown + "/>"));
+            shapes.put("a status in words", replaced(bare, act, "$1<statusCode>new</statusCode>"));
+            shapes.put(
+                    "a second status without a code",
+                    replaced(bare, act, "$1<statusCode code=\"completed\"/><statusCode/>"));
             // Planned or asked for, not given.
             for (String mood : List.of("INT", "RQO"))
                 shapes.put(mood, replaced(consent, act, "<act moodCode=\"" + mood + "\" negationInd=\"false\">"));
@@ -1061,6 +1081,29 @@ class StrictCertificatemainTest {
                 assertEquals(1, count(page, "Otsus: " + WORDS), what + ": " + page);
                 assertEquals(other ? 1 : 0, count(page, ": nõusolek"), what + ": " + page);
             }
+        }
+    }
+
+    /** A decision counts when it is finished or in force, or when nothing is said of its status. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aDecisionThatIsFinishedOrInForceStands(String version) throws Exception {
+        var consents = new ArrayList<>(List.of(ORGANS));
+        if (before(version, "7.0")) consents.add(SHARING + "valisriigis-4.0");
+        if (!before(version, "7.0")) consents.add(SHARING + "valisriigis_jah-7.0");
+        for (String name : consents) {
+            String bare = new String(sample(version, name), StandardCharsets.UTF_8)
+                    .replace("<statusCode code=\"completed\"/>", "");
+            String expected = page(bare.getBytes(StandardCharsets.UTF_8));
+            assertFalse(expected.contains(WORDS), expected);
+            for (String status : List.of("completed", "active", " Completed\u00a0", "ACTIVE"))
+                assertEquals(
+                        expected,
+                        page(replaced(
+                                bare.getBytes(StandardCharsets.UTF_8),
+                                "(?s)(<act\\b[^>]*?negationInd=\"false\"[^>]*>)",
+                                "$1<statusCode code=\"" + status + "\"/>")),
+                        version + " " + name + " " + status);
         }
     }
 
@@ -1098,6 +1141,10 @@ class StrictCertificatemainTest {
         for (String doubt : List.of(
                 decision("true", body, "<statusCode code=\"cancelled\"/>"),
                 decision("false", body, "<statusCode code=\"obsolete\"/>"),
+                decision("false", body, "<statusCode code=\"new\"/>"),
+                decision("true", body, "<statusCode code=\"new\"/>"),
+                decision("false", body, "<statusCode nullFlavor=\"UNK\"/>"),
+                decision("true", body, "<statusCode nullFlavor=\"UNK\"/>"),
                 decision("false", body, "").replace("EVN", "INT"),
                 decision("false", body, "").replace("<act ", "<act nullFlavor=\"UNK\" "),
                 decision("false", body, "").replace("negationInd=\"false\"", ""),
@@ -1172,13 +1219,22 @@ class StrictCertificatemainTest {
     private static java.util.Map<String, String> doubtful(String refusal) {
         String open = refusal.replaceAll("<statusCode[^>]*/>|(?s)<effectiveTime\\b.*?</effectiveTime>", "");
         var out = new java.util.LinkedHashMap<String, String>();
-        for (String status : List.of("held", "suspended", "aborted", " Held\u00a0"))
+        for (String status : List.of("held", "suspended", "aborted", " Held\u00a0", "new", "kehtib"))
             out.put(status, open.replaceFirst("(</code>|<code [^>]*/>)", "$1<statusCode code=\"" + status + "\"/>"));
         for (String end : List.of("value=\"2025\"", "value=\"\"", "nullFlavor=\"UNK\"", "value=\"20251399\""))
             out.put(
                     end,
                     open.replaceFirst(
                             "(</code>|<code [^>]*/>)", "$1<effectiveTime><high " + end + "/></effectiveTime>"));
+        out.put("unknown status", open.replaceFirst("(</code>|<code [^>]*/>)", "$1<statusCode nullFlavor=\"UNK\"/>"));
+        out.put(
+                "a status in words",
+                open.replaceFirst("(</code>|<code [^>]*/>)", "$1<statusCode>cancelled</statusCode>"));
+        out.put(
+                "cancelled, and unknown",
+                open.replaceFirst(
+                        "(</code>|<code [^>]*/>)",
+                        "$1<statusCode code=\"cancelled\"/><statusCode nullFlavor=\"UNK\"/>"));
         out.put("nullFlavor", open.replaceFirst("negationInd=", "nullFlavor=\"UNK\" negationInd="));
         out.put("mood", open.replaceFirst("moodCode=\"EVN\"", "moodCode=\"RQO\""));
         out.put("mark", open.replaceFirst("negationInd=\"true\"", "negationInd=\"jah\""));
@@ -1412,7 +1468,8 @@ class StrictCertificatemainTest {
         byte[] first = replaced(sample, completed, "<statusCode code=\"cancelled\"/>");
         String title = "Terviseandmete avamise otsus ";
         String page = marked(first, 1, version);
-        assertTrue(page.contains(title + "70007647 " + WORDS + " 70008641 70004502 Nõusolek"), page);
+        // The text can still name it, so the page says that this is how the document has it.
+        assertTrue(page.contains(title + "70007647 " + WORDS + " 70008641 70004502 " + AS_WRITTEN + " Nõusolek"), page);
         assertWholeText(first, version);
         // Two in doubt, one with a name.
         byte[] two = replaced(
@@ -1421,7 +1478,10 @@ class StrictCertificatemainTest {
                 completed);
         two = replaced(two, "(<id [^>]*extension=\"70008641\"/>)", "$1<code code=\"x\" displayName=\"Asutus\"/>");
         page = marked(two, 2, version);
-        assertTrue(page.contains(title + "Asutus " + WORDS + " 70004502 " + WORDS + " 70007647 Nõusolek"), page);
+        assertTrue(
+                page.contains(
+                        title + "Asutus " + WORDS + " 70004502 " + WORDS + " 70007647 " + AS_WRITTEN + " Nõusolek"),
+                page);
     }
 
     /** Only an institution has a registry number: that of a cross-border declaration would read as a country. */
@@ -1736,7 +1796,44 @@ class StrictCertificatemainTest {
         return acts.getBytes(StandardCharsets.UTF_8);
     }
 
-    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (log 110). */
+    /** One country can have several names and codes in a document, as on the main page. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void aRefusalIsForItsCountryUnderAnyNameOrCode(String version) throws Exception {
+        String xml = new String(
+                replaced(
+                        sample(version, SHARING + "valisriigis-4.0"),
+                        "(?s)<list>.*</list>",
+                        "<list><item><content>Luban</content></item></list>"),
+                StandardCharsets.UTF_8);
+        var entry = java.util.regex.Pattern.compile("(?s)<entry\\b(?:(?!</entry>).)*Austria.*?</entry>")
+                .matcher(xml);
+        assertTrue(entry.find());
+        String consent = entry.group().replaceAll("<statusCode\\b[^>]*/>", "");
+        assertTrue(consent.contains("negationInd=\"false\"") && consent.contains("<effectiveTime"), consent);
+        StrictMainTest.refusedCountries(
+                version,
+                entries -> {
+                    String all = xml.replaceAll(
+                            "(?s)<entry\\b.*</entry>", java.util.regex.Matcher.quoteReplacement(entries));
+                    try {
+                        return page(all.getBytes(StandardCharsets.UTF_8));
+                    } catch (Exception e) {
+                        throw new IllegalStateException(e);
+                    }
+                },
+                (decision, code) -> consent.replaceFirst(
+                                "(?s)(<participantRole\\b[^>]*>.*?)<code\\b[^>]*displayName=\"Austria\"[^>]*/>",
+                                "$1" + code)
+                        .replaceFirst("<effectiveTime\\b", StrictMainTest.statusOf(decision) + "<effectiveTime")
+                        .replace(
+                                "negationInd=\"false\"",
+                                List.of("no", "gone").contains(decision)
+                                        ? "negationInd=\"true\""
+                                        : "negationInd=\"false\""));
+    }
+
+    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (rule 30). */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
     void aRefusalForACountryThatNoConsentNamesLeavesNoConsent(String version) throws Exception {
@@ -1778,7 +1875,7 @@ class StrictCertificatemainTest {
         }
     }
 
-    /** The other way round only the consent that is named in words alone has the words (log 113). */
+    /** The other way round only the consent that is named in words alone has the words (rule 30). */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
     void aConsentNamedInWordsDoesNotStandBesideACodeThatMayBeItsCountry(String version) throws Exception {
@@ -2532,11 +2629,10 @@ class StrictCertificatemainTest {
                 String text = organs ? "Nõusolek rakkude" : "Annan nõusoleku juurdepääsuks minu elektroonilisele";
                 assertEquals(1, count(page, text), what + ": " + page);
                 if (!shape.getKey().equals("a second section"))
-                    assertTrue(page.indexOf(WORDS) < page.indexOf(text), what + ": " + page);
-                else
                     assertTrue(
-                            page.endsWith(WORDS + (organs ? "" : " " + AS_WRITTEN) + " Teine tekst"),
+                            page.indexOf(WORDS) < page.indexOf(AS_WRITTEN) && page.contains(AS_WRITTEN + " " + text),
                             what + ": " + page);
+                else assertTrue(page.endsWith(WORDS + " " + AS_WRITTEN + " Teine tekst"), what + ": " + page);
             }
         }
     }

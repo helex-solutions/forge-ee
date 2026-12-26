@@ -28,7 +28,9 @@ import org.xml.sax.helpers.XMLFilterImpl;
  * which does not look at the status.
  *
  * <p>In a text of a section it also writes the signs of {@link StrictLostMarks}. A text that the document marks as deleted
- * is one of them alone, so no page can draw it, copy it or read it for an entry that refers to it.
+ * is one of them alone, so no page can draw it, copy it or read it for an entry that refers to it. Above the text of a
+ * section with an entry that gives way stands a sentence, so there it writes a sign for that section: at the start of the
+ * text and of each of its paragraphs, items and cells, since a page can take one of them alone.
  */
 final class StrictMarkedDocument extends XMLFilterImpl {
     /**
@@ -77,6 +79,9 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     /** Elements that can hold a text of their own, so one without any gets the mark inside. */
     private static final Set<String> HOLD_TEXT = Set.of("td", "th", "item", "paragraph", "caption", "content", "text");
 
+    private static final Set<String> CELLS = Set.of("td", "th", "caption");
+    private static final Set<String> LINES = Set.of("paragraph", "list", "item", "content");
+
     private final Mark mark;
     private final Map<Integer, Boolean> elements;
     private final Map<Integer, Boolean> denied;
@@ -89,6 +94,13 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private final Predicate<String> selected;
     private final StrictLostMarks.Places lost;
     private final StrictLostMarks.Signs signs;
+    private final Map<Integer, Integer> texts;
+    /** The number of the section whose text is open, or -1; and how many cells of it are open. */
+    private int section = -1;
+
+    private int cells;
+    /** Whether the next text has the sign before it. */
+    private boolean due;
     /** The open elements, by their place in the document. */
     private final java.util.Deque<Integer> ordinals = new java.util.ArrayDeque<>();
     /** The open mark whose text can be written raised or lowered, or -1; and whether it is raised. */
@@ -140,6 +152,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         this.selected = selected;
         this.lost = marked.lost();
         this.signs = marked.signs();
+        this.texts = marked.texts();
     }
 
     @Override
@@ -162,6 +175,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             sections.push(String.valueOf(attributes.getValue("", "code")));
         }
         open.push(localName);
+        if (section >= 0 && CELLS.contains(localName)) cells++;
         if (halted > 0 || statement == 0 && stopped.containsKey(ordinal)) {
             if (halted++ == 0) {
                 word = stopped.get(ordinal);
@@ -194,6 +208,11 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         Boolean group = elements.get(ordinal);
         if (inside == 0 && group == null) {
             super.startElement(uri, localName, qName, attributes);
+            if (texts.containsKey(ordinal)) {
+                section = texts.get(ordinal);
+                sign(signs.sections().charAt(section));
+                sign(signs.sections().charAt(section));
+            } else if (section >= 0) due |= LINES.contains(localName) || CELLS.contains(localName);
             if (marks && lost.joined().contains(ordinal)) sign(signs.joins());
             if (marks && lost.lost().contains(ordinal)) sign(signs.lost());
             if (marks && lost.raised().containsKey(ordinal)) {
@@ -308,6 +327,11 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         if (place == written) written = -1;
         if (deleted > 0) deleted--;
         open.pop();
+        if (section >= 0 && CELLS.contains(localName)) cells--;
+        if (texts.containsKey(place)) {
+            section = -1;
+            due = false;
+        }
         if (localName.equals("section")) sections.pop();
         if (halted > 0) {
             if (--halted == 0 && word) super.endElement(uri, localName, qName);
@@ -344,6 +368,10 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     @Override
     public void characters(char[] ch, int start, int length) throws SAXException {
         if (halted > 0) return;
+        if (due && !new String(ch, start, length).isBlank()) {
+            due = false;
+            sign(signs.sections().charAt(section + (cells == 0 ? 0 : texts.size())));
+        }
         if (statement > 0) {
             if (result > 0) return;
             if (source > 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);

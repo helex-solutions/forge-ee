@@ -313,14 +313,22 @@ public final class CdaStylesheets {
         var verdicts = input.denied().verdicts();
         var stopped = input.denied().stopped(entry);
         var named = input.denied().named(entry, StrictParts.Words.of(input.language()));
+        var texts = input.denied().texts(entry);
         if (elements.isEmpty()
                 && verdicts.isEmpty()
                 && named.isEmpty()
                 && stopped.isEmpty()
                 && input.lost().isEmpty()) return null;
         var mark = StrictMarkedDocument.Mark.notIn(input.privateUse());
-        var signs = mark == null ? null : StrictLostMarks.Signs.notIn(input.privateUse(), mark);
+        var signs = mark == null ? null : StrictLostMarks.Signs.notIn(input.privateUse(), mark, texts.size());
         if (signs == null) throw new CdaXmlException("UNSAFE_FIDELITY");
+        var words = StrictParts.Words.of(input.language());
+        var numbers = new java.util.HashMap<Integer, Integer>();
+        var sentences = new java.util.ArrayList<String>();
+        texts.forEach((place, refused) -> {
+            numbers.put(place, sentences.size());
+            sentences.add((refused ? words.deniedHere + " " : "") + words.asWritten);
+        });
         return new StrictRender.Marked(
                 mark,
                 elements,
@@ -332,7 +340,9 @@ public final class CdaStylesheets {
                 StrictParts.Words.of(input.language()).stopped,
                 denied.isEmpty() ? Set.of() : StrictDenied.literals(entry),
                 input.lost(),
-                signs);
+                signs,
+                numbers,
+                sentences);
     }
 
     /**

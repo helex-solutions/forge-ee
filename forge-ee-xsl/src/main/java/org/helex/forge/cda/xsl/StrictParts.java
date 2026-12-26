@@ -54,17 +54,23 @@ final class StrictParts {
                 "[ei saa töödelda]",
                 "Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].",
                 "katkestatud",
-                "planeeritud"),
+                "planeeritud",
+                "Selles jaotises on eitatud või tühistatud kanne.",
+                "Tekst on esitatud nii, nagu see on dokumendis."),
         ENG(
                 "[cannot be processed]",
                 "Parts of this document could not be processed. They are marked [cannot be processed].",
                 "stopped",
-                "planned"),
+                "planned",
+                "This section has a denied or cancelled entry.",
+                "The text is shown as it is in the document."),
         RUS(
                 "[не может быть обработано]",
                 "Часть этого документа не удалось обработать. Такие места отмечены текстом [не может быть обработано].",
                 "прервано",
-                "запланировано");
+                "запланировано",
+                "В этом разделе есть отрицаемая или отменённая запись.",
+                "Текст показан так, как он записан в документе.");
 
         final String part;
         final String topLine;
@@ -72,12 +78,18 @@ final class StrictParts {
         final String stopped;
         /** What follows the name of an operation, an examination or an analysis that was only planned. */
         final String planned;
+        /** What stands above the text of a section with a denied or cancelled entry, before the next sentence. */
+        final String deniedHere;
+        /** What stands above the text of a section with an entry that gives way. */
+        final String asWritten;
 
-        Words(String part, String topLine, String stopped, String planned) {
+        Words(String part, String topLine, String stopped, String planned, String deniedHere, String asWritten) {
             this.part = part;
             this.topLine = topLine;
             this.stopped = stopped;
             this.planned = planned;
+            this.deniedHere = deniedHere;
+            this.asWritten = asWritten;
         }
 
         /**

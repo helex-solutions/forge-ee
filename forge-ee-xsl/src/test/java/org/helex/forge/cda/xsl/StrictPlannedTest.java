@@ -16,6 +16,7 @@ import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
+import java.util.stream.IntStream;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -199,6 +200,9 @@ class StrictPlannedTest {
                             if (in.equals("IMM") && e.parent().normalName().equals("entry")) continue;
                             if (sample.entry().endsWith("main.xsl")
                                     && !cda.select("section > code[code^=DENT]").isEmpty()) continue;
+                            // The card says it of every observation: eachObservationOfTheAmbulanceCardSaysIt.
+                            if (sample.entry().endsWith("elustamine.xsl")
+                                    && e.normalName().equals("observation")) continue;
                             e.attr("moodCode", "INT");
                             kinds.add(in);
                         }
@@ -495,5 +499,62 @@ class StrictPlannedTest {
             }
             return;
         }
+    }
+
+    private static final String CARD = "structuredBody section:has(> code:not([code=DIR]):not([code=REF])) observation";
+
+    /**
+     * On the ambulance card each observation says it, on the page or in the list after it. Without that a way of transport
+     * that was only planned reads as the one that was used.
+     */
+    @ParameterizedTest
+    @CsvSource({"INT, (planeeritud)", "new, (planeeritud)", "aborted, katkestatud"})
+    void eachObservationOfTheAmbulanceCardSaysIt(String how, String word) throws Exception {
+        for (String entry : List.of("6.1/elustamine.xsl", "9.0/elustamine.xsl")) {
+            Document sample = sample(entry, "AMBULANCEPROC");
+            String published = page(sample).text();
+            assertFalse(published.contains("planeeritud") || published.contains("katkestatud"), entry);
+            int number = sample.select(CARD).size();
+            assertTrue(number > 80, entry + " " + number);
+            var wrong = new ConcurrentSkipListSet<String>();
+            IntStream.range(0, number).parallel().forEach(i -> {
+                try {
+                    Document cda = sample.clone();
+                    Element observation = cda.select(CARD).get(i);
+                    if (!holds(observation)) return;
+                    if (how.equals("INT")) observation.attr("moodCode", how);
+                    else status(observation, how);
+                    String text = page(cda).text();
+                    int times = text.split(Pattern.quote(word), -1).length - 1;
+                    // The advice to a patient who stays at home is a request in every document.
+                    boolean advice = observation
+                            .select("> interpretationCode")
+                            .attr("code")
+                            .equals("21.1");
+                    if (advice ? times > 0 && !how.equals("aborted") : times < 1)
+                        wrong.add(times + " " + section(observation) + " "
+                                + observation
+                                        .select("> interpretationCode, > code")
+                                        .eachAttr("displayName"));
+                } catch (Exception failure) {
+                    wrong.add(failure.toString());
+                }
+            });
+            assertEquals("", String.join("\n", wrong), entry);
+        }
+    }
+
+    /** The word stands beside the way of transport that it is about. A plan that was then stopped is withheld (rule 32). */
+    @Test
+    void aPlannedWayOfTransportHasTheWordBesideIt() throws Exception {
+        Document cda = sample("9.0/elustamine.xsl", "AMBULANCEPROC");
+        Element way = cda.selectFirst("section:has(> code[code=TRANSP]) observation:has(> interpretationCode)");
+        String name = way.selectFirst("> interpretationCode").attr("displayName");
+        way.attr("moodCode", "INT");
+        assertTrue(page(cda).text().contains(name + " (planeeritud): "));
+        status(way, "aborted");
+        assertTrue(
+                page(cda).text().contains(name + ": [ei saa töödelda]"),
+                page(cda).text());
     }
 }
