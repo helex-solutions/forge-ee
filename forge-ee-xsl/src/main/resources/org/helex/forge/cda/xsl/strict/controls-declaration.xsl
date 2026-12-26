@@ -28,9 +28,9 @@
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema"
-    xmlns:urn="urn:hl7-org:v3" xmlns:forge="urn:forge-strict" xmlns:fs="urn:forge-strict:status"
+    xmlns:urn="urn:hl7-org:v3" xmlns:forge="urn:forge-strict" xmlns:fs="urn:forge-strict:status" xmlns:fc="urn:forge-strict:countries"
     exclude-result-prefixes="#all">
-  <xsl:import href="status.xsl"/>
+  <xsl:import href="status.xsl"/><xsl:import href="countries.xsl"/>
   <!-- Set by the renderer for each render: the place of the unprocessable words needs it. -->
   <xsl:param name="forge-strict-nonce"/>
 
@@ -554,14 +554,62 @@
   <xsl:function name="forge:contradicted" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
     <xsl:sequence select="$act/@negationInd = 'false' and (some $other in
-        $act/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[forge:may-refuse(.)
-            or forge:denied-entry(ancestor::urn:entry[1])][not(forge:gone(.))]
-        satisfies forge:one-place(forge:places($act), forge:places($other)) or ends-with(forge:type($act), '.270')
-          and fs:may-be-refused(forge:places($act)/parent::urn:code, forge:places($other)/parent::urn:code,
+        $act/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[forge:refuses(.)]
+        satisfies forge:one-place(forge:places($act), forge:places($other))
+            and not(ends-with(forge:type($act), '.270') and fc:apart(forge:places($act)/parent::urn:code, forge:places($other)/parent::urn:code, forge:all-countries($act))) or ends-with(forge:type($act), '.270')
+          and fc:may-be-refused(forge:places($act)/parent::urn:code, forge:places($other)/parent::urn:code,
             $act/ancestor::urn:structuredBody//urn:act[@negationInd = 'false'][not(forge:void(.) or forge:denied-entry(ancestor::urn:entry[1]))]/forge:places(.)/parent::urn:code,
-            $act/ancestor::urn:structuredBody//urn:participantRole/urn:code))"/>
+            forge:all-countries($act)))"/>
   </xsl:function>
-  <!-- One that has its code alone and one that has its name alone may be the same: the page has no list to tell. -->
+  <!-- A refusal, or an act that may be one, that nobody withdrew. -->
+  <xsl:function name="forge:refuses" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="(forge:may-refuse($act) or forge:denied-entry($act/ancestor::urn:entry[1])) and not(forge:gone($act))"/>
+  </xsl:function>
+  <xsl:function name="forge:all-countries" as="element()*">
+    <xsl:param name="node" as="element()"/>
+    <xsl:sequence select="$node/ancestor-or-self::urn:structuredBody//urn:participantRole/urn:code"/>
+  </xsl:function>
+
+  <!--
+    The country of an entry or an act of a cross-border declaration that neither the list nor the document knows (fc:unknown), or
+    nothing. With its dates when it has the words: a reader then sees all that the document says of it (product owner, 2026-12-26). So
+    has a consent for a known country beside a refusal for an unknown one, without the message that its code is missing.
+  -->
+  <xsl:function name="forge:unknown-country" as="xs:string?">
+    <xsl:param name="node" as="element()"/>
+    <xsl:param name="dates" as="xs:boolean"/>
+    <xsl:variable name="codes" select="$node[self::urn:entry or self::urn:act][ends-with(forge:type(.), '.270')]//urn:participant/urn:participantRole/urn:code"/>
+    <xsl:variable name="act" select="$node/descendant-or-self::urn:act[1]"/>
+    <xsl:variable name="moments" as="xs:string*" select="if (not($dates)) then () else (
+        $act/urn:effectiveTime/urn:low[1]/@value[matches(., '^\d{8}')] ! (fs:word('algus', $node) || ' ' || forge:date(.)),
+        $act[forge:end(.) != ''][not(forge:unread-end(.))] ! (fs:word('lõpp', $node) || ' ' || forge:date(forge:end(.))))"/>
+    <xsl:variable name="all" select="forge:all-countries($node)"/>
+    <xsl:variable name="unknown" select="exists(fc:unknown($codes, $all))"/>
+    <xsl:if test="$unknown or $dates and exists($codes/fc:signs(.)) and $act/@negationInd = 'false' and not(forge:void($act) or forge:denied-entry($act/ancestor::urn:entry[1]))
+        and exists(fc:unknown($node/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[forge:refuses(.)]/forge:places(.)/parent::urn:code, $all))">
+      <xsl:sequence select="'Riik: ' || string-join(($codes[exists(fc:signs(.))] ! fc:place(.), $moments), ', ') || (if ($unknown) then ' [' || fs:word('Kood puudub', $node) || ']' else '')"/>
+    </xsl:if>
+  </xsl:function>
+
+  <!--
+    A consent that stands for such a country, with nothing against it: the page as it is, and a line under its title. Where a
+    refusal has the words alone (7.0 to 9.0), nothing of a consent is on the page.
+  -->
+  <xsl:function name="forge:unknown-consents" as="xs:string*">
+    <xsl:param name="body" as="element()"/>
+    <xsl:if test="ends-with(forge:type($body), '.270') and not(forge:type($body) = $forge-from-text and $body//@negationInd != 'false')">
+      <xsl:sequence select="$body/urn:component/urn:section/urn:entry[not(forge:doubtful(.))]/urn:act[@negationInd = 'false'][not(forge:contradicted(.))]/forge:unknown-country(., false())"/>
+    </xsl:if>
+  </xsl:function>
+  <xsl:template match="urn:structuredBody[exists(forge:unknown-consents(.))]" mode="willhealthcare_epSOS willhealthcare_record_sharing" priority="20">
+    <xsl:variable name="page"><xsl:next-match/></xsl:variable>
+    <xsl:apply-templates select="$page" mode="forge:decided">
+      <xsl:with-param name="heading" select="($page/tr/td/table/tr[1])[1]" tunnel="yes"/>
+      <xsl:with-param name="unknown" select="forge:unknown-consents(.)" tunnel="yes"/>
+    </xsl:apply-templates>
+  </xsl:template>
+  <!-- One that has its code alone and one that has its name alone may be the same: the page has no list to tell, but for countries (fc:apart). -->
   <xsl:function name="forge:one-place" as="xs:boolean">
     <xsl:param name="one" as="attribute()*"/>
     <xsl:param name="other" as="attribute()*"/>
@@ -701,10 +749,12 @@
     <xsl:param name="acts" as="element()*" tunnel="yes"/>
     <xsl:param name="lines" as="element()*" tunnel="yes"/>
     <xsl:param name="ending" as="element()*" tunnel="yes"/>
+    <xsl:param name="unknown" as="xs:string*" tunnel="yes"/>
     <xsl:copy>
       <xsl:copy-of select="@*"/>
       <xsl:apply-templates mode="#current"/>
     </xsl:copy>
+    <xsl:for-each select="$unknown[exists(current() intersect $heading)]"><tr><td><xsl:value-of select="."/></td></tr></xsl:for-each>
     <xsl:if test="exists(. intersect $heading) and exists($lines)">
       <xsl:call-template name="forge-lines">
         <xsl:with-param name="lines" select="$lines"/>
@@ -890,7 +940,8 @@
               <xsl:variable name="place" select="if (matches(forge:type(.), '\.(270|298)$')) then (forge:country(.)[normalize-space(.)], self::urn:entry/forge:country-codes(.), self::urn:act/forge:country-codes(.), '')[1] else ''"/>
               <tr>
                 <td>
-                  <xsl:value-of select="if (normalize-space($place)) then concat(if (ends-with(forge:type(.), '.270')) then 'Riik: ' else '', $place, ' ') else ''"/>
+                  <xsl:variable name="unknown" select="forge:unknown-country(., true())"/>
+                  <xsl:value-of select="if (exists($unknown)) then $unknown || ' ' else if (normalize-space($place)) then concat(if (ends-with(forge:type(.), '.270')) then 'Riik: ' else '', $place, ' ') else ''"/>
                   <xsl:call-template name="forge-words"/>
                 </td>
               </tr>

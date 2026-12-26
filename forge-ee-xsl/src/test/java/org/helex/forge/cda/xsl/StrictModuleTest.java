@@ -49,7 +49,8 @@ class StrictModuleTest {
     private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl", "repair-tsk-pulse.xsl");
 
     /** Modules of functions or a parameter alone: they replace no template, and nothing calls them but the renderer's own places. */
-    private static final java.util.Set<String> FUNCTIONS = java.util.Set.of("units.xsl", "status.xsl", "nonce.xsl");
+    private static final java.util.Set<String> FUNCTIONS =
+            java.util.Set.of("units.xsl", "status.xsl", "countries.xsl", "nonce.xsl");
 
     /**
      * Every module that chooses words of our own by the language of the document reads its code in one way, so that a page
@@ -101,6 +102,57 @@ class StrictModuleTest {
         assertEquals(table.split("'RUS':", -1).length - 1, rows);
         for (String word : List.of(StrictParts.Words.EST.stopped, StrictParts.Words.EST.planned))
             assertTrue(table.contains("'" + word + "': map{"), word);
+    }
+
+    /** The list of countries as the pages read it: every code and name of a country is that country, and none is two. */
+    @Test
+    void everyCodeAndNameOfACountryIsThatCountry() throws Exception {
+        var module = CdaStylesheets.class.getResource("strict/countries.xsl");
+        String check = "<xsl:stylesheet version='3.0' xmlns:xsl='http://www.w3.org/1999/XSL/Transform'"
+                + " xmlns:fc='urn:forge-strict:countries'><xsl:import href='" + module + "'/>"
+                + "<xsl:output method='text'/><xsl:template match='/'><xsl:for-each select='//code'>"
+                + "<xsl:value-of select='string-join((@row, fc:signs(.)[starts-with(., \"land \")]), \"|\") || \"&#10;\"'/>"
+                + "</xsl:for-each></xsl:template></xsl:stylesheet>";
+        var all = new StringBuilder("<all>");
+        var expected = new java.util.ArrayList<String>();
+        var once = new java.util.HashSet<String>();
+        int countries = 0;
+        for (String line : new String(module.openStream().readAllBytes(), StandardCharsets.UTF_8).split("\n")) {
+            var row = Pattern.compile("^ {4}([A-Z]{2})( [A-Z]{3} \\d{3})?\\|(.+)$")
+                    .matcher(line);
+            if (!row.matches()) continue;
+            countries++;
+            assertEquals(row.group(1).equals("XK"), row.group(2) == null, line);
+            for (String code : (row.group(1) + (row.group(2) == null ? "" : row.group(2))).split(" ")) {
+                assertTrue(once.add(code), line);
+                all.append("<code row='")
+                        .append(code)
+                        .append("' code=' ")
+                        .append(code.toLowerCase())
+                        .append(" '/>");
+                expected.add(code + "|land " + row.group(1));
+            }
+            for (String name : row.group(3).split("\\|")) {
+                assertTrue(once.add(name.toLowerCase(java.util.Locale.ROOT)), line);
+                String text = name.replace("&", "&amp;").replace("'", "&apos;");
+                all.append("<code row='").append(text).append("' displayName=' ");
+                all.append(text.toUpperCase(java.util.Locale.ROOT)
+                        .replace("&APOS;", "&apos;")
+                        .replace("&AMP;", "&amp;"));
+                all.append("'/>");
+                expected.add(name.replace("&amp;", "&") + "|land " + row.group(1));
+            }
+        }
+        assertEquals(250, countries);
+        var said = new java.io.StringWriter();
+        new net.sf.saxon.TransformerFactoryImpl()
+                .newTransformer(new javax.xml.transform.stream.StreamSource(new java.io.StringReader(check)))
+                .transform(
+                        new javax.xml.transform.stream.StreamSource(new java.io.StringReader(all + "</all>")),
+                        new javax.xml.transform.stream.StreamResult(said));
+        assertEquals(expected, said.toString().lines().toList());
+        for (String code : List.of("GB", "GBR", "826", "United Kingdom", "Ühendkuningriik"))
+            assertTrue(expected.contains(code + "|land GB"), code);
     }
 
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");
