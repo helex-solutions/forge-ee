@@ -388,7 +388,8 @@
 
   <!--
     Correction row 23: the ends of an interval that have a value. One without, as HL7 writes "no lower limit"
-    (nullFlavor="NINF"), is none, as in the older tables; the script counts it and compares with no number.
+    (nullFlavor="NINF"), is none, as in the older tables; the script counts it and compares with no number. Another one is a
+    limit that is not known, for which fl:beside has the words.
   -->
   <xsl:function name="fl:end" as="element()*">
     <xsl:param name="set" as="element()*"/>
@@ -439,7 +440,7 @@
     <xsl:param name="beside" as="xs:string"/>
     <xsl:variable name="numbers" select="exists($r) and fl:measured($r) and exists((fl:kids($r, 'low'), fl:kids($r, 'high'), fl:kids($r, 'numerator')))"/>
     <xsl:variable name="ends" select="if (fl:ratio($r)) then () else fl:ends($r)"/>
-    <xsl:variable name="each" select="$numbers and exists(fl:end($r, 'low')) and exists(fl:end($r, 'high')) and count(distinct-values($ends)) gt 1"/>
+    <xsl:variable name="each" select="$numbers and (every $end in ('low', 'high') satisfies fl:end($r, $end)/normalize-space(fl:attr(., 'value')) != '') and count(distinct-values($ends)) gt 1"/>
     <xsl:variable name="unit" select="if ($numbers) then fl:unit-of($r) else ''"/>
     <xsl:variable name="added" select="if ($each) then ' ' || $ends[last()]
         else if ($unit = '' or fl:trim($beside) = ('', $unit) or fl:trim($beside) = '1' and fl:pure-number($unit)) then '' else ' ' || $unit"/>
@@ -451,14 +452,15 @@
     <xsl:param name="r" as="element()?"/>
     <!-- What stands after the lower one of two bounds. -->
     <xsl:param name="after-low" as="xs:string"/>
-    <xsl:variable name="low" select="fl:end($r, 'low')"/>
-    <xsl:variable name="high" select="fl:end($r, 'high')"/>
+    <xsl:variable name="low" select="fl:end($r, 'low')[normalize-space(fl:attr(., 'value')) != '']"/>
+    <xsl:variable name="high" select="fl:end($r, 'high')[normalize-space(fl:attr(., 'value')) != '']"/>
     <xsl:variable name="num" select="fl:kids($r, 'numerator')"/>
     <xsl:variable name="den" select="fl:kids($r, 'denominator')"/>
-    <xsl:variable name="nl" select="fl:end($num, 'low')"/>
-    <xsl:variable name="nh" select="fl:end($num, 'high')"/>
-    <xsl:variable name="dl" select="fl:kids($den, 'low')"/>
-    <xsl:variable name="dh" select="fl:kids($den, 'high')"/>
+    <xsl:variable name="dl" select="fl:end($den, 'low')[normalize-space(fl:attr(., 'value')) != '']"/>
+    <xsl:variable name="dh" select="fl:end($den, 'high')[normalize-space(fl:attr(., 'value')) != '']"/>
+    <!-- A sign stands only beside a number, and that of a ratio is in both of its parts. -->
+    <xsl:variable name="nl" select="if (exists($dl)) then fl:end($num, 'low')[normalize-space(fl:attr(., 'value')) != ''] else ()"/>
+    <xsl:variable name="nh" select="if (exists($dh)) then fl:end($num, 'high')[normalize-space(fl:attr(., 'value')) != ''] else ()"/>
     <xsl:variable name="eq" select="if (fl:inclusive($low) or fl:inclusive($high) or fl:inclusive($nh) or fl:inclusive($nl)) then '=' else ''"/>
     <xsl:choose>
       <xsl:when test="empty($r)"><xsl:sequence select="''"/></xsl:when>
@@ -475,7 +477,7 @@
                               || (if (exists($high)) then (fl:first-attr($high, 'value'), '')[1] else '')
                               || (if (exists($nh) and exists($dh)) then (fl:first-attr($nh, 'value'), '')[1] || ':' || (fl:first-attr($dh, 'value'), '')[1] else '')"/>
       </xsl:when>
-      <xsl:when test="exists($num) and exists($den)">
+      <xsl:when test="exists($num) and exists($den) and ($num, $den) ! normalize-space(fl:attr(., 'value')) != ''">
         <xsl:sequence select="(fl:first-attr($num, 'value'), '')[1] || ':' || (fl:first-attr($den, 'value'), '')[1]"/>
       </xsl:when>
       <xsl:when test="exists(fl:attr($r, 'displayName'))"><xsl:sequence select="fl:attr($r, 'displayName')"/></xsl:when>
@@ -522,8 +524,8 @@
         <xsl:choose>
           <xsl:when test="fl:type-is($v, 'ED') and not($plain)"><xsl:sequence select="true()"/></xsl:when>
           <!-- Correction row 15: the page compares the bare numbers of two units. -->
-          <xsl:when test="fl:in-words($ref) and fl:says($v) or fl:beside($ref, $v) != ''"><xsl:sequence select="true()"/></xsl:when>
-          <!-- Bounds as a result, also with one end alone, are certainly inside or outside (product owner, 2026-12-26). -->
+          <xsl:when test="fl:in-words($ref) and fl:says($v) or fl:beside-known($ref, $v) != ''"><xsl:sequence select="true()"/></xsl:when>
+          <!-- Bounds as a result, also with one end alone, are certainly inside or outside (provisional, 2026-12-26). -->
           <xsl:when test="exists(fl:place($ref, $v))"><xsl:sequence select="fl:place($ref, $v) = 'inside'"/></xsl:when>
           <xsl:when test="exists($low) and exists($high)">
             <xsl:variable name="lo" select="(fl:first-attr($low, 'value'), '')[1]"/>
@@ -575,6 +577,8 @@
               </xsl:otherwise>
             </xsl:choose>
           </xsl:when>
+          <!-- No limit at all is known. -->
+          <xsl:when test="fu:unknown-limit($ref) and empty(($low, $high))"><xsl:sequence select="true()"/></xsl:when>
           <xsl:when test="exists(fl:attr($ref, 'code')) and exists(fl:attr($v, 'code'))">
             <xsl:sequence select="fl:attr($ref, 'code') = fl:attr($v, 'code')"/>
           </xsl:when>
@@ -596,7 +600,7 @@
 
   <!--
     Correction: where bounds as a result lie beside their reference, as fu:place says: normal when "inside", flagged as on
-    the page when "outside", and with '' fl:beside says that it is not compared (product owner, 2026-12-24 and 2026-12-26).
+    the page when "outside", and with '' fl:beside says that it is not compared (product owner, 2026-12-24; the bounds provisional, 2026-12-26).
     Beside two bounds one without a number that can be read is refused.
   -->
   <xsl:function name="fl:place" as="xs:string?">
@@ -730,8 +734,18 @@
         and string-join($texts ! fu:reference-key(fu:without-unit(., $units)), '|') != fu:reference-key(fu:without-unit($reference, $units))) then $texts else ()"/>
   </xsl:function>
 
-  <!-- What stands after a result that is not compared with this reference, or '' for one that is. -->
+  <!--
+    What stands after a result that is not compared with this reference, or '' for one that is. One that the known limit
+    does not mark is not compared either when the reference has another one that is not known.
+  -->
   <xsl:function name="fl:beside" as="xs:string">
+    <xsl:param name="reference" as="element()?"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="known" select="fl:beside-known($reference, $v)"/>
+    <xsl:sequence select="if ($known = '' and fl:says($v) and fu:unknown-limit($reference) and fl:normal($reference, $v)) then $fl:uncompared else $known"/>
+  </xsl:function>
+
+  <xsl:function name="fl:beside-known" as="xs:string">
     <xsl:param name="reference" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="ref" as="element()?" select="fu:read-reference($reference, $v)"/>

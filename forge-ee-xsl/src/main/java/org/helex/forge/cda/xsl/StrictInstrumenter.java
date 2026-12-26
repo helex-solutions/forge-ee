@@ -277,6 +277,7 @@ final class StrictInstrumenter {
         if (emptyDrops) {
             wholePurpose(root);
             signTheResult(root);
+            signTheReference(root);
         }
         wordsForDenied(root);
         catchRefusals(root);
@@ -558,6 +559,32 @@ final class StrictInstrumenter {
                             && whole.getAttribute("test").equals(written.getAttribute("select")))
                         whole.setAttribute("test", written.getAttribute("select") + "[normalize-space(.)]");
                 }
+    }
+
+    private static final Pattern END_OF_REFERENCE =
+            Pattern.compile("\\$ref/(urn:(?:numerator|denominator)/)?urn:(low|high)/@value");
+
+    /**
+     * The sign or the dash of a reference goes with a number: beside an empty one the page writes {@code - 9}, and of a
+     * ratio with a number in one part alone {@code <=}.
+     */
+    private static void signTheReference(Element root) {
+        for (Element template : instructions(root, "template"))
+            if ("Referents".equals(template.getAttribute("name")))
+                for (String kind : List.of("when", "if", "value-of"))
+                    for (Element one : instructions(template, kind)) {
+                        String name = "value-of".equals(kind) ? "select" : "test";
+                        one.setAttribute(
+                                name,
+                                END_OF_REFERENCE
+                                        .matcher(one.getAttribute(name))
+                                        .replaceAll(end -> java.util.regex.Matcher.quoteReplacement(end.group()
+                                                + "[normalize-space(.)]"
+                                                + ("urn:numerator/".equals(end.group(1))
+                                                        ? "[../../../urn:denominator/urn:" + end.group(2)
+                                                                + "/@value[normalize-space(.)]]"
+                                                        : ""))));
+                    }
     }
 
     private static final String OF_THE_ROW = "forge-results";

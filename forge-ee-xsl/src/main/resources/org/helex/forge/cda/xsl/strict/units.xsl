@@ -702,7 +702,7 @@
 
   <xsl:function name="fu:each-bound" as="xs:boolean">
     <xsl:param name="ref" as="element()?"/>
-    <xsl:sequence select="exists($ref/urn:low/@value) and exists($ref/urn:high/@value) and count(distinct-values(fu:ends($ref))) gt 1"/>
+    <xsl:sequence select="exists($ref/urn:low/@value[normalize-space(.)]) and exists($ref/urn:high/@value[normalize-space(.)]) and count(distinct-values(fu:ends($ref))) gt 1"/>
   </xsl:function>
 
   <!-- ===== The unit of a value ===== -->
@@ -772,13 +772,20 @@
     <xsl:variable name="v" select="fu:result($values)"/>
     <xsl:variable name="ref" select="fu:result($references)"/>
     <xsl:variable name="bounds" select="if (fu:plain($v) or fu:measured($v) and not(fu:ratio($v))) then fu:bounds($ref) else ()"/>
+    <xsl:variable name="blank" select="$ref/descendant::*[self::urn:low or self::urn:high][@value and normalize-space(@value) = '']"/>
     <xsl:choose>
-      <xsl:when test="empty($bounds)"><xsl:sequence select="$references"/></xsl:when>
+      <xsl:when test="empty($bounds) and (empty($blank) or count($references[fu:says(.)]) gt 1)"><xsl:sequence select="$references"/></xsl:when>
       <xsl:otherwise>
         <xsl:variable name="copy">
           <analysis xmlns="urn:hl7-org:v3">
             <referenceRange><observationRange>
-              <value unit="{(($ref, fu:unit-holders($ref/..))/@unit[fu:trim(.) != ''])[1]}"><xsl:sequence select="$bounds"/></value>
+              <value unit="{(($ref, fu:unit-holders($ref/..))/@unit[fu:trim(.) != ''])[1]}">
+                <!-- An end with an empty number is an end without one. -->
+                <xsl:choose>
+                  <xsl:when test="exists($bounds)"><xsl:sequence select="$bounds"/></xsl:when>
+                  <xsl:otherwise><xsl:sequence select="$ref/node() ! fu:without-blank(.)"/></xsl:otherwise>
+                </xsl:choose>
+              </value>
             </observationRange></referenceRange>
             <entryRelationship><observation><xsl:sequence select="$v"/></observation></entryRelationship>
           </analysis>
@@ -786,6 +793,54 @@
         <xsl:sequence select="$copy/urn:analysis/urn:referenceRange/urn:observationRange/urn:value"/>
       </xsl:otherwise>
     </xsl:choose>
+  </xsl:function>
+
+  <xsl:function name="fu:without-blank" as="node()">
+    <xsl:param name="node" as="node()"/>
+    <xsl:variable name="inside" as="node()*" select="$node/@*[not(name() = 'value' and normalize-space(.) = '')], $node/node() ! fu:without-blank(.)"/>
+    <xsl:choose>
+      <xsl:when test="$node/self::urn:low"><low xmlns="urn:hl7-org:v3"><xsl:sequence select="$inside"/></low></xsl:when>
+      <xsl:when test="$node/self::urn:high"><high xmlns="urn:hl7-org:v3"><xsl:sequence select="$inside"/></high></xsl:when>
+      <xsl:when test="$node/self::urn:numerator"><numerator xmlns="urn:hl7-org:v3"><xsl:sequence select="$inside"/></numerator></xsl:when>
+      <xsl:when test="$node/self::urn:denominator"><denominator xmlns="urn:hl7-org:v3"><xsl:sequence select="$inside"/></denominator></xsl:when>
+      <xsl:otherwise><xsl:sequence select="$node"/></xsl:otherwise>
+    </xsl:choose>
+  </xsl:function>
+
+  <!--
+    Whether a reference has a limit that is not known: an end without a number that does not say "no lower limit" or "no
+    upper limit". It is not the same as an end that is left out. Of a reference without any number nothing is asked.
+  -->
+  <xsl:function name="fu:unknown-limit" as="xs:boolean">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:sequence select="fu:measured($ref) and (some $end in ($ref, $ref/urn:numerator, $ref/urn:denominator)/(urn:low | urn:high)
+        satisfies normalize-space($end/@value) = '' and not(normalize-space($end/@nullFlavor) = (if ($end/self::urn:low) then 'NINF' else 'PINF')))"/>
+  </xsl:function>
+
+  <!-- The same of the reference that a result is compared with, or of its own, which the older tables do not read. -->
+  <xsl:function name="fu:unknown-beside" as="xs:boolean">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="fu:unknown-limit($ref) or (some $own in fu:said-reference($v/..)[self::urn:value] satisfies fu:unknown-limit($own))"/>
+  </xsl:function>
+
+  <!--
+    Whether the older tables mark this number or ratio by the limit that is known. They compare a ratio by its denominator,
+    and one given as a bound without asking whether the bound belongs to it.
+  -->
+  <xsl:function name="fu:beyond-known" as="xs:boolean">
+    <xsl:param name="ref" as="element()"/>
+    <xsl:param name="number" as="xs:double"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="ratio" select="fu:ratio($ref)"/>
+    <xsl:variable name="limit" select="if ($ratio) then ('high', 'low') ! (let $side := . return $ref/urn:denominator/*[local-name() = $side][@value]
+        [$ref/urn:numerator/*[local-name() = $side]/@value]) else $ref/(urn:low | urn:high)[@value]"/>
+    <xsl:variable name="ends" select="if ($ratio) then $v/urn:denominator/(urn:low | urn:high)/@value/number(.) else ()"/>
+    <xsl:variable name="of" select="if ($ratio) then number($v/urn:denominator[1]/@value) else $number"/>
+    <xsl:sequence select="some $end in (if ($ratio) then $limit[1] else $limit) satisfies
+        (let $at := number($end/@value), $in := (if ($ratio) then $ref/urn:numerator/*[local-name() = local-name($end)] else $end)/@inclusive = 'true',
+             $beyond := function($n as xs:double) as xs:boolean { if ($end/self::urn:low) then $n lt $at else $n gt $at }
+         return if (exists($ends)) then (some $n in $ends satisfies $beyond($n)) else $beyond($of) or $of = $at and not($in))"/>
   </xsl:function>
 
   <xsl:variable name="fu:NUMBER" as="xs:string" select="'([+\-]?[0-9]+(?:[.,][0-9]+)?)'"/>
@@ -869,7 +924,7 @@
 
   <!--
     Where bounds as a result, "<=5" or 3 to 5, lie beside one bound or two: "inside" or "outside" when all that they allow
-    does, else ''. Nothing for any other pair, and where a bound is no plain number. A bound is inside only when it says so,
+    does, else ''. What is inside the one limit that is known can be outside another one. Nothing for any other pair, and where a bound is no plain number. A bound is inside only when it says so,
     as everywhere on these pages; but of two of which neither says anything, nobody can tell whether "<=3" beside 3 to 9
     reaches in. Beside one bound the page marks a result whose own end on that side lies beyond it, "<=5" beside "<=3",
     and so it stays: 'outside'.
@@ -893,7 +948,7 @@
       <xsl:variable name="reaches" select="function($bound as element()?, $end as element()?) as xs:boolean {
           $at($bound) = $at($end) and $in($end) and ($in($bound) or $silent and not($bound/@inclusive = 'false')) }"/>
       <xsl:sequence select="if ((empty($low) or $at($from) gt $at($low) or $at($from) = $at($low) and ($in($low) or not($in($from))))
-              and (empty($high) or $at($to) lt $at($high) or $at($to) = $at($high) and ($in($high) or not($in($to))))) then 'inside'
+              and (empty($high) or $at($to) lt $at($high) or $at($to) = $at($high) and ($in($high) or not($in($to))))) then (if (fu:unknown-beside($ref, $v)) then '' else 'inside')
           else if ($at($to) lt $at($low) or $at($to) = $at($low) and not($reaches($low, $to))
               or $at($from) gt $at($high) or $at($from) = $at($high) and not($reaches($high, $from))) then 'outside'
           else if (empty($low) and exists($to) or empty($high) and exists($from)) then 'outside' else ''"/>
@@ -1005,7 +1060,8 @@
   <!--
     Whether nobody can tell if a number is inside its reference (product owner, 2026-12-24): one of the two has a
     number that cannot be read, such as "3,5" where the standard has 3.5, or the result is just on one of two bounds, and
-    neither the bound says whether it is inside nor the other one that it is.
+    neither the bound says whether it is inside nor the other one that it is. So it is when one limit is not known and the
+    other one gives no mark.
   -->
   <xsl:function name="fu:uncertain" as="xs:boolean">
     <xsl:param name="reference" as="element()?"/>
@@ -1017,7 +1073,8 @@
     <xsl:sequence select="fu:measured($ref) and (fu:measured($v) or fu:plain($v)) and empty($v//@value[normalize-space(.) = ''])
         and not(fu:says-stopped($v/..))
         and ((some $n in ($ref, $v)//@value satisfies string(number($n)) = 'NaN')
-          or not($bounds/@inclusive = 'true') and $bounds[not(@inclusive = 'false')]/number(@value) = $number)"/>
+          or not($bounds/@inclusive = 'true') and $bounds[not(@inclusive = 'false')]/number(@value) = $number
+          or (fu:ratio($v) or string($number) != 'NaN') and fu:unknown-beside($ref, $v) and not(fu:beyond-known($ref, $number, $v)))"/>
   </xsl:function>
 
   <!-- fu:beside for that table. -->

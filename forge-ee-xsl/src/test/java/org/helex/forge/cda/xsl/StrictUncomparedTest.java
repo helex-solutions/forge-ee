@@ -125,7 +125,7 @@ class StrictUncomparedTest {
     }
 
     /**
-     * A result with a sign, on each side of its bounds and exactly on them (product owner, 2026-12-26): certainly outside
+     * A result with a sign, on each side of its bounds and exactly on them (provisional, 2026-12-26): certainly outside
      * it is marked, certainly inside not, and one that can be either says that it was not compared.
      */
     @Test
@@ -200,30 +200,28 @@ class StrictUncomparedTest {
     }
 
     /**
-     * An end that is written without a value, as HL7 writes "no lower limit", is no end: the reference reads and compares
-     * like the one bound that it has, and so does a result.
+     * "No lower limit" and "no upper limit", as HL7 writes them, are no ends: the reference reads and compares like the one
+     * bound that it has. A result with any end that has no number is as certain as its other end.
      */
     @Test
     void anEndWithoutAValueIsNoEnd() throws Exception {
         String nine = end("high", 9, "true"), three = end("low", 3, "true");
         var pairs = new ArrayList<Pair>();
-        for (String none : List.of(" nullFlavor=\"NINF\"", " nullFlavor=\"UNK\"", "")) {
-            String most = value("<low" + none + "/>" + nine),
-                    least = value(three + "<high" + none.replace("NINF", "PINF") + "/>");
-            for (String number : List.of("5", "9")) pairs.add(new Pair(number(number), most, number));
-            pairs.add(new Pair(text("5"), most, "5"));
-            pairs.add(new Pair(number("12"), most, "12" + MARK));
-            pairs.add(new Pair(value(end("high", 5, "true")), most, "<=5"));
-            pairs.add(new Pair(value(end("low", 5, "true")), most, ">=5" + NOT));
-            pairs.add(new Pair(value(end("low", 10, "true")), most, ">=10" + MARK));
-            pairs.add(new Pair(between("4 - 5"), most, "4 - 5"));
-            pairs.add(new Pair(between("10 - 12"), most, "10 - 12" + MARK));
-            for (String number : List.of("3", "12")) pairs.add(new Pair(number(number), least, number));
-            pairs.add(new Pair(number("2"), least, "2" + MARK));
-            pairs.add(new Pair(value(end("high", 2, "true")), least, "<=2" + MARK));
-            pairs.add(
-                    new Pair(value("<low" + none + "/>" + end("high", 2, "true")), value(three + nine), "<=2" + MARK));
-            pairs.add(new Pair(value("<low" + none + "/>" + end("high", 5, "true")), value(three + nine), "<=5" + NOT));
+        String most = value("<low nullFlavor=\"NINF\"/>" + nine), least = value(three + "<high nullFlavor=\"PINF\"/>");
+        for (String number : List.of("5", "9")) pairs.add(new Pair(number(number), most, number));
+        pairs.add(new Pair(text("5"), most, "5"));
+        pairs.add(new Pair(number("12"), most, "12" + MARK));
+        pairs.add(new Pair(value(end("high", 5, "true")), most, "<=5"));
+        pairs.add(new Pair(value(end("low", 5, "true")), most, ">=5" + NOT));
+        pairs.add(new Pair(value(end("low", 10, "true")), most, ">=10" + MARK));
+        pairs.add(new Pair(between("4 - 5"), most, "4 - 5"));
+        pairs.add(new Pair(between("10 - 12"), most, "10 - 12" + MARK));
+        for (String number : List.of("3", "12")) pairs.add(new Pair(number(number), least, number));
+        pairs.add(new Pair(number("2"), least, "2" + MARK));
+        pairs.add(new Pair(value(end("high", 2, "true")), least, "<=2" + MARK));
+        for (String none : List.of("<low nullFlavor=\"NINF\"/>", "<low nullFlavor=\"UNK\"/>", "<low/>")) {
+            pairs.add(new Pair(value(none + end("high", 2, "true")), value(three + nine), "<=2" + MARK));
+            pairs.add(new Pair(value(none + end("high", 5, "true")), value(three + nine), "<=5" + NOT));
         }
         assertRead(pairs);
 
@@ -240,6 +238,129 @@ class StrictUncomparedTest {
             }
         }
         assertEquals("", String.join("\n", wrong));
+    }
+
+    /** The ways to write a lower or an upper end that has no number and does not say that there is no limit. */
+    private static List<String> unknown(String side) {
+        return List.of(
+                "<" + side + " nullFlavor=\"UNK\"/>",
+                "<" + side + " nullFlavor=\"NI\"/>",
+                "<" + side + " nullFlavor=\"NA\"/>",
+                "<" + side + "/>",
+                "<" + side + " value=\"\"/>",
+                "<" + side + " nullFlavor=\"" + (side.equals("low") ? "PINF" : "NINF") + "\"/>");
+    }
+
+    /**
+     * A limit that is not known is not "no limit". A result beyond the known one has its mark; any other can still be outside,
+     * and says that it was not compared. The reference has a sign only beside a number.
+     */
+    @Test
+    void anUnknownLimitOfAReferenceIsNotNoLimit() throws Exception {
+        String nine = end("high", 9, "true"), three = end("low", 3, "true");
+        var pairs = new ArrayList<Pair>();
+        for (String none : unknown("low")) {
+            String most = value(none + nine);
+            for (String number : List.of("1", "5", "9")) pairs.add(new Pair(number(number), most, number + NOT));
+            pairs.add(new Pair(text("5"), most, "5" + NOT));
+            pairs.add(new Pair(number("12"), most, "12" + MARK));
+            pairs.add(new Pair(text("12"), most, "12" + MARK));
+            pairs.add(new Pair(value(end("high", 5, "true")), most, "<=5" + NOT));
+            pairs.add(new Pair(value(end("low", 5, "true")), most, ">=5" + NOT));
+            pairs.add(new Pair(value(end("low", 10, "true")), most, ">=10" + MARK));
+            pairs.add(new Pair(between("4 - 5"), most, "4 - 5" + NOT));
+            pairs.add(new Pair(between("8 - 12"), most, "8 - 12" + MARK));
+            pairs.add(new Pair(number("9"), value(none + end("high", 9, "false")), "9" + MARK));
+        }
+        for (String none : unknown("high")) {
+            String least = value(three + none);
+            for (String number : List.of("3", "5", "12")) pairs.add(new Pair(number(number), least, number + NOT));
+            pairs.add(new Pair(number("2"), least, "2" + MARK));
+            pairs.add(new Pair(value(end("low", 5, "true")), least, ">=5" + NOT));
+            pairs.add(new Pair(value(end("high", 2, "true")), least, "<=2" + MARK));
+            pairs.add(new Pair(between("4 - 8"), least, "4 - 8" + NOT));
+        }
+        assertRead(pairs);
+        // The older tables read the reference of the parameter alone, and the result can have the unknown limit in its
+        // own.
+        String own = "<referenceRange><observationRange>" + value("<low nullFlavor=\"UNK\"/>" + nine)
+                + "</observationRange></referenceRange>";
+        assertCells(value(nine), number("5") + own, "<=9", "5" + NOT, "[4589].*");
+        assertCells(value(nine), number("12") + own, "<=9", "12" + MARK, "[4589].*");
+        // Another unit keeps its own words. The newer tables have the unit of a result in a cell of its own.
+        for (String none : List.of("<low nullFlavor=\"UNK\"/>", "<low value=\"\"/>"))
+            for (String[] table : new String[][] {{"[45].*", " g"}, {"[89].*", ""}})
+                assertCells(
+                        "<value unit=\"kg\">" + none + nine + "</value>",
+                        "<value xsi:type=\"PQ\" value=\"5\" unit=\"g\"/>",
+                        "<=9 kg",
+                        "5" + table[1] + " [võrdlemata: erinev ühik]",
+                        table[0]);
+        // A reference of which neither end says anything is none.
+        for (String[] open : new String[][] {
+            {"<low nullFlavor=\"UNK\"/>" + nine, "<=9", "5" + NOT},
+            {"<low value=\"\"/>" + nine, "<=9", "5" + NOT},
+            {three + "<high value=\" \"/>", ">=3", "5" + NOT},
+            {"<low nullFlavor=\"NINF\"/><high value=\"\"/>", "", "5"},
+            {"<low value=\"\"/><high nullFlavor=\"PINF\"/>", "", "5"},
+            {"<low nullFlavor=\"UNK\"/><high nullFlavor=\"UNK\"/>", "", "5"}
+        }) assertCells(value(open[0]), number("5"), open[1], open[2], "[4-9].*");
+    }
+
+    /** The same for the ends of a ratio. The table of 4.0 compares none, and says so beside each. */
+    @Test
+    void anUnknownLimitOfARatioIsNotNoLimit() throws Exception {
+        for (String none : unknown("low")) {
+            String most = ratio(none + end("high", 1, "true"), none + end("high", 40, "true"));
+            for (String[] result : new String[][] {{"20", NOT}, {"40", NOT}, {"80", MARK}}) {
+                String plain = "<value><numerator value=\"1\"/><denominator value=\"" + result[0] + "\"/></value>";
+                assertCells(most, plain, "<=1:40", "1:" + result[0] + result[1], "[589].*");
+            }
+            String below = ratio(end("high", 1, "true"), end("high", 20, "true"));
+            assertCells(most, below, "<=1:40", "<=1:20" + NOT, "[589].*");
+        }
+        for (String none : unknown("high")) {
+            String least = ratio(end("low", 1, "true") + none, end("low", 40, "true") + none);
+            for (String[] result : new String[][] {{"80", NOT}, {"40", NOT}, {"20", MARK}}) {
+                String plain = "<value><numerator value=\"1\"/><denominator value=\"" + result[0] + "\"/></value>";
+                assertCells(least, plain, ">=1:40", "1:" + result[0] + result[1], "[589].*");
+            }
+        }
+        // Without a number in one of its parts a ratio has no known limit at all.
+        assertCells(
+                ratio(end("high", 1, "true"), "<high nullFlavor=\"UNK\"/>"),
+                "<value><numerator value=\"1\"/><denominator value=\"20\"/></value>",
+                "",
+                "1:20" + NOT,
+                "[589].*");
+    }
+
+    private static String ratio(String numerator, String denominator) {
+        return value("<numerator>" + numerator + "</numerator><denominator>" + denominator + "</denominator>");
+    }
+
+    /** The cell of the reference, and in the tables that mark a result also that of the result. */
+    private static void assertCells(String reference, String result, String shown, String said, String versions)
+            throws Exception {
+        var documents = StrictAttributeResultsTest.laboratories();
+        var wrong = new ArrayList<String>();
+        var tables = new TreeSet<String>();
+        for (String entry : documents.keySet()) {
+            if (entry.endsWith("/main.xsl") || !entry.matches(versions)) continue;
+            Element row = row(documents.get(entry).clone(), entry, new Pair(result, reference, ""));
+            if (row == null) continue;
+            tables.add(entry);
+            List<String> cells = row.select("> td").eachText();
+            String value = entry.matches("[67].*") ? said.replace(NOT, "").replace(MARK, "") : said;
+            if (!cells.contains(value)
+                    || !shown.isEmpty() && !cells.contains(shown)
+                    || cells.stream()
+                            .anyMatch(
+                                    c -> c.matches("([<>]=?|-|:)|- .*|.* -") && !c.matches("- [0-9]{2}\\..*|.* - Q.*")))
+                wrong.add(entry + " " + reference + " wants " + shown + " and " + value + ": " + cells);
+        }
+        assertEquals("", String.join("\n", wrong));
+        assertTrue(tables.size() > 8, tables.toString());
     }
 
     /** The same for a ratio, whose two parts each have the end without a value. */
