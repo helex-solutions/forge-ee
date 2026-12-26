@@ -738,6 +738,25 @@
   </xsl:function>
 
   <!--
+    Whether it is certain that nothing was recorded, where the cell of these values has nothing to show. A reason such as "a
+    trace" or "withheld" says more than that, a text beside the value is not in the cell, and a result of the same parameter
+    on another level has no place on the page. One of another day has its own cell.
+  -->
+  <xsl:function name="fu:not-recorded" as="xs:boolean">
+    <xsl:param name="values" as="element()*"/>
+    <xsl:variable name="levels" select="$values/.. ! count(ancestor::urn:observation)"/>
+    <xsl:sequence select="fu:says-unknown($values) and not($values/../urn:text ! normalize-space(.) != '')
+        and empty($values/ancestor::urn:observation[not(ancestor::urn:observation)]/descendant-or-self::urn:observation
+          [not(count(ancestor::urn:observation) = $levels)]/urn:value[fu:says(.)])"/>
+  </xsl:function>
+
+  <!-- Whether the reasons why these are empty, if they have any, say no more than that nothing is known. -->
+  <xsl:function name="fu:says-unknown" as="xs:boolean">
+    <xsl:param name="values" as="element()*"/>
+    <xsl:sequence select="empty($values/descendant-or-self::*/@nullFlavor/upper-case(normalize-space(.))[not(. = ('', 'NI', 'UNK', 'NASK', 'ASKU', 'NAV', 'NA'))])"/>
+  </xsl:function>
+
+  <!--
     Whether a result is a ratio of which no page can write the whole: a number in one of its parts alone, or a number in the
     one and a bound in the other. The tables leave such a cell empty, or write "<=1:", which reads as another result.
   -->
@@ -989,7 +1008,7 @@
   -->
   <xsl:function name="fu:other-range" as="xs:boolean">
     <xsl:param name="ranges" as="element()*"/>
-    <xsl:sequence select="exists($ranges[urn:interpretationCode/@code/upper-case(normalize-space(.))[not(. = ('', 'N'))]]
+    <xsl:sequence select="exists($ranges[urn:interpretationCode[not(upper-case(normalize-space(@code)) = 'N') or normalize-space(@nullFlavor) != '']]
         [urn:value ! fu:says(.) = true() or urn:text ! normalize-space(.) != ''])"/>
   </xsl:function>
 

@@ -584,7 +584,7 @@
       <xsl:if test="$back and not(@negationInd) and fm:is-statement(.) and fm:own-mark(.)"><xsl:attribute name="negationInd" select="'true'"/></xsl:if>
       <xsl:attribute name="fm-id" select="generate-id()"/>
       <!-- Said by the document itself: the copy can also lack what is withheld. -->
-      <xsl:if test="fm:is-empty-result(.) and not(fm:is-stopped(..))"><xsl:attribute name="fm-empty" select="'true'"/></xsl:if>
+      <xsl:if test="fm:is-empty-result(.) and not(fm:is-stopped(..))"><xsl:attribute name="fm-empty" select="if (fm:not-recorded(.)) then 'true' else 'part'"/></xsl:if>
       <xsl:apply-templates mode="#current"/>
     </xsl:copy>
   </xsl:template>
@@ -594,6 +594,22 @@
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="exists($e/self::ns:value/parent::ns:observation) and normalize-space($e) = ''
         and not($e/descendant-or-self::*/(@value, @code, @displayName) ! normalize-space(.) != '')"/>
+  </xsl:function>
+
+  <!--
+    Whether it is certain that nothing was recorded there: no reason that says more, no text beside it, and no result of the same
+    parameter on another level, which the cell of the table does not show.
+  -->
+  <xsl:function name="fm:not-recorded" as="xs:boolean">
+    <xsl:param name="value" as="element()"/>
+    <xsl:variable name="level" select="count($value/ancestor::ns:observation)"/>
+    <xsl:sequence select="fm:says-unknown($value) and not($value/../ns:text ! normalize-space(.) != '')
+        and empty($value/ancestor::ns:observation[not(ancestor::ns:observation)]/descendant-or-self::ns:observation
+          [count(ancestor-or-self::ns:observation) != $level]/ns:value[not(fm:is-empty-result(.))])"/>
+  </xsl:function>
+  <xsl:function name="fm:says-unknown" as="xs:boolean">
+    <xsl:param name="value" as="element()"/>
+    <xsl:sequence select="empty($value/descendant-or-self::*/@nullFlavor/upper-case(normalize-space(.))[not(. = ('', 'NI', 'UNK', 'NASK', 'ASKU', 'NAV', 'NA'))])"/>
   </xsl:function>
 
   <!--
@@ -1276,7 +1292,7 @@
           <xsl:sequence select="map{'text': if (normalize-space($e/@value) = ('true', '1')) then 'Jah' else 'Ei', 'keys': ()}"/>
         </xsl:when>
         <xsl:when test="fm:has($e/@value)"><xsl:sequence select="map{'text': fm:number($e), 'keys': fm:number-keys($e)}"/></xsl:when>
-        <xsl:when test="fm:is-empty-result($e)"><xsl:sequence select="map{'text': $fm:NONE, 'keys': ()}"/></xsl:when>
+        <xsl:when test="fm:is-empty-result($e)"><xsl:sequence select="map{'text': if (fm:says-unknown($e)) then $fm:NONE else $fm:UNREADABLE, 'keys': ()}"/></xsl:when>
         <xsl:when test="$e/ns:numerator or $e/ns:denominator">
           <xsl:sequence select="map{'text': fm:ratio($e),
               'keys': fm:number-keys($e/(ns:numerator, ns:denominator)/(self::*, ns:low, ns:high))}[$e//@value[fm:has(.)]]"/>

@@ -630,25 +630,27 @@ class StrictUncomparedTest {
                     if (plain == null) continue;
                     tables.add(entry);
                     String as = plain.select("> td").eachText().toString();
-                    for (String code : List.of("code=\"N\"", "code=\" n \"", "code=\"\"", "nullFlavor=\"UNK\"")) {
+                    for (String code : List.of("code=\"N\"", "code=\" n \"")) {
                         String cells = coded(one.getValue(), entry, result, reference, code);
                         if (!cells.equals(as))
                             wrong.add(entry + " " + code + " " + reference + ": " + cells + " not " + as);
                     }
-                    String cells = coded(one.getValue(), entry, result, reference, "code=\"A\"");
-                    // A number beside a ratio gives way to the words where it would be compared; here it stands.
-                    if (compares && as.contains("[ei saa töödelda]")) {
-                        boolean says = cells.contains("[võrdlemata]")
-                                || reference.contains(ANOTHER_RANGE) && cells.contains("[ei saa töödelda]");
-                        if (!says || cells.contains("(!)"))
-                            wrong.add(entry + " A " + result + " beside " + reference + ": " + cells);
-                        continue;
+                    for (String code : OTHER_CODES) {
+                        String cells = coded(one.getValue(), entry, result, reference, code);
+                        // A number beside a ratio gives way to the words where it would be compared; here it stands.
+                        if (compares && as.contains("[ei saa töödelda]")) {
+                            boolean says = cells.contains("[võrdlemata]")
+                                    || reference.contains(ANOTHER_RANGE) && cells.contains("[ei saa töödelda]");
+                            if (!says || cells.contains("(!)"))
+                                wrong.add(entry + " " + code + " " + result + " beside " + reference + ": " + cells);
+                            continue;
+                        }
+                        String want = compares ? as.replace(" (!)", "").replace(" [võrdlemata]", "") : as;
+                        if (!cells.replace(" [võrdlemata]", "").equals(want)
+                                || compares != cells.contains("[võrdlemata]")
+                                || cells.contains("(!)"))
+                            wrong.add(entry + " " + code + " " + result + " beside " + reference + ": " + cells);
                     }
-                    String want = compares ? as.replace(" (!)", "").replace(" [võrdlemata]", "") : as;
-                    if (!cells.replace(" [võrdlemata]", "").equals(want)
-                            || compares != cells.contains("[võrdlemata]")
-                            || cells.contains("(!)"))
-                        wrong.add(entry + " A " + result + " beside " + reference + ": " + cells);
                 }
         }
         assertEquals("", String.join("\n", wrong));
@@ -657,6 +659,14 @@ class StrictUncomparedTest {
                     tables.stream().anyMatch(e -> e.startsWith(version) && !e.endsWith("/main.xsl")),
                     version + " " + tables);
     }
+
+    /** One that is unknown is not the same as none, and a normal one beside another says nothing certain. */
+    private static final List<String> OTHER_CODES = List.of(
+            "code=\"A\"",
+            "code=\"\"",
+            "nullFlavor=\"UNK\"",
+            "code=\"N\"/><interpretationCode code=\"A\"",
+            "code=\"A\"/><interpretationCode code=\"N\"");
 
     private static final String ANOTHER_RANGE =
             "</observationRange></referenceRange><referenceRange typeCode=\"REFV\"><observationRange>";
