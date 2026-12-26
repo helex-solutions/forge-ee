@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -383,11 +384,16 @@ class LabViewEquivalenceTest {
         }
     }
 
-    /** The same as the page, but for the words and the missing mark of an empty result, which every such row has. */
+    /** What a twin may read otherwise than the page: an empty result, and one beside a range that is not the normal one. */
+    private static final Set<String> IN_ANY_ROW = Set.of(
+            "flag:  => normal",
+            "result:  => [ei ole märgitud]",
+            "result: 7.68 => 7.68 [võrdlemata]",
+            "result: <20 => <20 [võrdlemata]");
+
     private boolean readsTheSame(String twin) {
         String[] line = expected.get(twin);
-        return line == null
-                || line[1].equals("correct") && line[2].equals("flag:  => normal; result:  => [ei ole märgitud]");
+        return line == null || line[1].equals("correct") && IN_ANY_ROW.containsAll(List.of(line[2].split("; ")));
     }
 
     /** A plain number written as text is compared, so beside a bound that the script reads only in part it gives way too. */

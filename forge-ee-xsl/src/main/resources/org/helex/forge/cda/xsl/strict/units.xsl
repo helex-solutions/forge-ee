@@ -956,8 +956,8 @@
 
   <!--
     Whether nothing can compare the two, so that the result says so and has no mark: a number or bounds beside words, words
-    beside a number or bounds, bounds that can lie inside their reference or outside, and anything beside half a ratio. The lab tables of
-    8.0 to 9.0 ask the same of the first two.
+    beside a number or bounds, bounds that can lie inside their reference or outside, bounds or a number beside half a ratio, and any result beside a
+    range that is not the normal one. The lab tables of 8.0 to 9.0 ask the same of the first two and of the last.
   -->
   <xsl:function name="fu:uncompared" as="xs:boolean">
     <xsl:param name="reference" as="element()?"/>
@@ -965,7 +965,19 @@
     <xsl:variable name="v" select="fu:result($values)"/>
     <xsl:sequence select="fu:says($v) and not(fu:says-stopped($v/..))
         and (fu:number-beside-words($reference, $v) or fu:words-beside-number($reference, $v) or fu:place($reference, $v) = ''
-          or fu:half-ratio($reference) and fu:measured($v))"/>
+          or fu:half-ratio($reference) and fu:measured($v)
+          or fu:other-range(($v/.., $v/../../..)/self::urn:observation/urn:referenceRange/urn:observationRange))"/>
+  </xsl:function>
+
+  <!--
+    Whether a reference range says of itself that it is not the normal one: its code is another than N, such as A for a range
+    that is diagnostic of a disease. A result inside it is not normal, and one outside it not abnormal. The published pages do
+    not read the code. A range without one, or with a "nullFlavor" alone, is the normal one, as on the page.
+  -->
+  <xsl:function name="fu:other-range" as="xs:boolean">
+    <xsl:param name="ranges" as="element()*"/>
+    <xsl:sequence select="exists($ranges[urn:interpretationCode/@code/upper-case(normalize-space(.))[not(. = ('', 'N'))]]
+        [urn:value ! fu:says(.) = true() or urn:text ! normalize-space(.) != ''])"/>
   </xsl:function>
 
   <!--

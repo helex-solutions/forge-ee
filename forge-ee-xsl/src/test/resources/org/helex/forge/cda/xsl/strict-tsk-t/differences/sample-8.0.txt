@@ -8,6 +8,7 @@
 # The unit of a reference stands beside it where the document writes it otherwise than that of the result.
 # A value that only gives the unit is no second, empty result.
 # The doctor's own words for a diagnosis are shown.
+# A result beside a range that is diagnostic, not normal, is not compared.
 - Diagnoos: J06.8 - Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused
 + Diagnoos: J06.8 - Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused / Arsti sõnaline diagnoos siin
 - Diagnoos: E10 - Insuliinisõltuv suhkurtõbi
@@ -76,6 +77,8 @@
 + Kliinilne staadium: 0_Tis_N0_M0
 + Objektiivse leiu kirjeldus
 == lab
+- 1 fS,fP-Gluc: 7.68, mmol/L, >=7.0 diabeedile diagnostiline
++ 1 fS,fP-Gluc: 7.68 [võrdlemata], mmol/L, >=7.0 diabeedile diagnostiline
 - 2 B-WBC: 7.95, 10^9/L, 4.0 - 10.0
 + 2 B-WBC: 7.95, 10^9/L, 4.0 - 10.0 10*9/L
 - 2 Glükoos: 28; , mmol/L, 0,28-44,4

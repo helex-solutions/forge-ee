@@ -531,7 +531,7 @@
         <xsl:choose>
           <xsl:when test="fl:type-is($v, 'ED') and not($plain)"><xsl:sequence select="true()"/></xsl:when>
           <!-- Correction row 15: the page compares the bare numbers of two units. -->
-          <xsl:when test="fl:in-words($ref) and fl:says($v) or fl:beside-known($ref, $v) != ''"><xsl:sequence select="true()"/></xsl:when>
+          <xsl:when test="fl:in-words($ref) and fl:says($v) or fl:beside-known(fl:single($refs, 'reference values'), $v) != ''"><xsl:sequence select="true()"/></xsl:when>
           <!-- Bounds as a result, also with one end alone, are certainly inside or outside (provisional, 2026-12-26). -->
           <xsl:when test="exists(fl:place($ref, $v))"><xsl:sequence select="fl:place($ref, $v) = 'inside'"/></xsl:when>
           <xsl:when test="exists($low) and exists($high)">
@@ -781,7 +781,8 @@
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="ref" as="element()?" select="fu:read-reference($reference, $v)"/>
     <xsl:sequence select="if (fl:other-units($ref, $v)) then $fl:other-unit
-        else if (exists(fl:own-texts($reference, $v)) or fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)
+        else if (fl:says($v) and fu:other-range(if (exists($reference)) then $reference/.. else fl:ranges(($v/.., $v/../../..)))
+          or exists(fl:own-texts($reference, $v)) or fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)
           or fu:number-beside-words($ref, $v) or fu:words-beside-number($ref, $v) or fl:place($ref, $v) = '') then $fl:uncompared else ''"/>
   </xsl:function>
 

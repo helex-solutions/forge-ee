@@ -592,6 +592,84 @@ class StrictUncomparedTest {
         assertTrue(tables.stream().filter(t -> t.matches("[89].*")).count() > 5, tables.toString());
     }
 
+    /**
+     * A range whose code is not N says that a result inside it is not normal: no mark and no silence, whatever the result.
+     * A range with N, without a code or with an unknown one is compared as ever. The tables of 6.0 to 7.0 and the general
+     * page compare nothing.
+     */
+    @Test
+    void nothingIsComparedWithARangeThatIsNotTheNormalOne() throws Exception {
+        String range = value(end("low", 3, "true") + end("high", 9, "true"));
+        List<String> results = List.of(
+                number("5"),
+                number("12"),
+                value(end("high", 5, "true")),
+                value(end("low", 10, "true")),
+                "<value xsi:type=\"ST\">negatiivne</value>",
+                "<value xsi:type=\"ST\">5</value>");
+        List<String> references = List.of(
+                range,
+                value(end("low", 7, "true")),
+                ratio(end("high", 1, "true"), end("high", 40, "true")),
+                "<value xsi:type=\"ST\">negatiivne</value>",
+                "<value xsi:type=\"ST\">alla 9</value>",
+                "<text>diagnostiline</text>" + range,
+                // Beside the normal one: the table gives way or says that it did not compare.
+                range + "<interpretationCode code=\"N\"/>" + ANOTHER_RANGE + value(end("low", 7, "true")));
+        var documents = new java.util.TreeMap<>(StrictAttributeResultsTest.laboratories());
+        documents.putAll(certificates("6.1", "7.0", "8.0", "8.1", "8.2", "9.0"));
+        documents.putAll(generalPages());
+        var wrong = new ArrayList<String>();
+        var tables = new TreeSet<String>();
+        for (var one : documents.entrySet()) {
+            String entry = one.getKey();
+            boolean compares = !entry.matches("[67].*|.*/main.xsl");
+            for (String reference : references)
+                for (String result : results) {
+                    Element plain = row(one.getValue().clone(), entry, new Pair(result, reference, ""));
+                    if (plain == null) continue;
+                    tables.add(entry);
+                    String as = plain.select("> td").eachText().toString();
+                    for (String code : List.of("code=\"N\"", "code=\" n \"", "code=\"\"", "nullFlavor=\"UNK\"")) {
+                        String cells = coded(one.getValue(), entry, result, reference, code);
+                        if (!cells.equals(as))
+                            wrong.add(entry + " " + code + " " + reference + ": " + cells + " not " + as);
+                    }
+                    String cells = coded(one.getValue(), entry, result, reference, "code=\"A\"");
+                    // A number beside a ratio gives way to the words where it would be compared; here it stands.
+                    if (compares && as.contains("[ei saa töödelda]")) {
+                        boolean says = cells.contains("[võrdlemata]")
+                                || reference.contains(ANOTHER_RANGE) && cells.contains("[ei saa töödelda]");
+                        if (!says || cells.contains("(!)"))
+                            wrong.add(entry + " A " + result + " beside " + reference + ": " + cells);
+                        continue;
+                    }
+                    String want = compares ? as.replace(" (!)", "").replace(" [võrdlemata]", "") : as;
+                    if (!cells.replace(" [võrdlemata]", "").equals(want)
+                            || compares != cells.contains("[võrdlemata]")
+                            || cells.contains("(!)"))
+                        wrong.add(entry + " A " + result + " beside " + reference + ": " + cells);
+                }
+        }
+        assertEquals("", String.join("\n", wrong));
+        for (String version : List.of("4.0", "5.0", "5.1", "5.2", "8.0", "8.1", "8.2", "9.0"))
+            assertTrue(
+                    tables.stream().anyMatch(e -> e.startsWith(version) && !e.endsWith("/main.xsl")),
+                    version + " " + tables);
+    }
+
+    private static final String ANOTHER_RANGE =
+            "</observationRange></referenceRange><referenceRange typeCode=\"REFV\"><observationRange>";
+
+    private static String coded(
+            org.jsoup.nodes.Document document, String entry, String result, String reference, String code)
+            throws Exception {
+        return row(document.clone(), entry, new Pair(result, reference + "<interpretationCode " + code + "/>", ""))
+                .select("> td")
+                .eachText()
+                .toString();
+    }
+
     /** The row of the parameter in a lab table of this page, or null when the table is of a kind that compares nothing. */
     static Element row(org.jsoup.nodes.Document document, String entry, Pair pair) throws Exception {
         String time = "<effectiveTime value=\"202004010800\"/>";
