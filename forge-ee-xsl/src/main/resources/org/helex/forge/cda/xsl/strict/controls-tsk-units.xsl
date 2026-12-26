@@ -238,7 +238,7 @@
                 </td>
                 <!-- Referentsväärtus või otsustuspiir -->
                 <td>
-                  <xsl:for-each select="if ($result) then ft:references($result, $parameter) else ft:ranges($parameter)">
+                  <xsl:for-each select="for $last in (false(), true()) return (if ($result) then ft:references($result, $parameter) else ft:ranges($parameter))[(every $said in urn:observationRange/(urn:text, urn:value)[ft:says(.)] satisfies fu:half-ratio($said)) = $last]">
                     <xsl:if test="position() gt 1"><br/></xsl:if>
                     <xsl:for-each select="urn:observationRange/(urn:text, urn:value[not(fu:half-ratio(.))])">
                       <xsl:variable name="drawn" as="xs:string">
@@ -257,7 +257,10 @@
                 <td>
                   <!-- An empty result and half a ratio, as in the other tables of these versions. -->
                   <xsl:if test="not($result) and fu:empty-result(($parameter, $parameter/urn:entryRelationship/urn:observation)/urn:value)">
-                    <xsl:value-of select="$ft:NONE"/>
+                    <xsl:choose>
+                      <xsl:when test="fu:not-recorded(($parameter, $parameter/urn:entryRelationship/urn:observation)/urn:value)"><xsl:value-of select="$ft:NONE"/></xsl:when>
+                      <xsl:otherwise><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:otherwise>
+                    </xsl:choose>
                   </xsl:if>
                   <xsl:if test="$result and fu:half-result($result)"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:if>
                   <xsl:if test="$result and not(fu:half-result($result))">

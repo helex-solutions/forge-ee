@@ -35,6 +35,12 @@ final class LabTable {
     static final String WORDS = StrictParts.Words.EST.part;
 
     private static final String MARKER = " (!)";
+    /** The results of the published samples that stand beside them. */
+    private static final List<String> UNCOMPARED_BY_CODE = List.of("7.68", "<20");
+
+    /** The ranges that the published samples give another code than that of the normal one. */
+    private static final java.util.regex.Pattern CODED_RANGE = java.util.regex.Pattern.compile("(>=7\\.0|<41)\\b");
+
     private static final String INDENT = "    ";
     static final List<String> HEADER = List.of("Analüüs", "Tulemus", "Ühik", "Ref.väärtus", "Kinnitamise aeg");
     /** The answers' lab table (strict/labs-answer.xsl): one per specimen, without a confirmation time. */
@@ -487,7 +493,14 @@ final class LabTable {
                                 hits[0]++;
                                 continue;
                             }
-                            if (edit.field().equals("result") && edit.from().equals(r.value())) {
+                            if (edit.field().equals("result")
+                                    && edit.from().equals(r.value())
+                                    // One left uncompared beside a normal range must still differ.
+                                    && (!UNCOMPARED_BY_CODE.contains(edit.from())
+                                            || reference != null
+                                                    && CODED_RANGE
+                                                            .matcher(reference)
+                                                            .lookingAt())) {
                                 r = new Result(edit.to(), r.abnormal(), r.bold());
                                 hits[0]++;
                             } else if (edit.field().equals("flag")

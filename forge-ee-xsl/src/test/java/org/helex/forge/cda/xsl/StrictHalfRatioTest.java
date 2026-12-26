@@ -36,6 +36,10 @@ class StrictHalfRatioTest {
     private static final List<String> REFERENCES =
             List.of("", RANGE, value(end("high", 9, "true")), TITRE, MOST, "<value xsi:type=\"ST\">negatiivne</value>");
 
+    /** Between two ranges of their own. */
+    private static final String APART =
+            "</observationRange></referenceRange><referenceRange typeCode=\"REFV\"><observationRange>";
+
     private static String part(String name, String attribute) {
         return "<" + name + " " + attribute + "/>";
     }
@@ -136,6 +140,84 @@ class StrictHalfRatioTest {
         assertWords(empties(), NONE);
     }
 
+    /** "A trace" or "withheld" is no result that was not recorded, and a text beside an empty value is one. */
+    @Test
+    void aReasonThatSaysMoreIsNotCalledNotRecorded() throws Exception {
+        var none = new ArrayList<String>();
+        for (String reason : List.of("NI", "NASK", "ASKU", "NAV", "NA"))
+            none.add("<value xsi:type=\"PQ\" nullFlavor=\"" + reason + "\"/>");
+        assertWords(none, NONE);
+        var more = new ArrayList<String>();
+        for (String reason : List.of("TRC", "QS", "MSK", "OTH", "NINF", "PINF", "DER", "UNC", "INV", "NP"))
+            more.add("<value xsi:type=\"PQ\" nullFlavor=\"" + reason + "\"/>");
+        more.add(value(part("low", "nullFlavor=\"NINF\"") + part("high", "nullFlavor=\"UNK\"")));
+        more.add("<text>jälg</text><value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>");
+        assertWords(more, UNREADABLE);
+    }
+
+    /** The words follow the language of the document also where the page draws from a copy of a part of it. */
+    @Test
+    void theWordsForNothingFollowTheLanguage() throws Exception {
+        var wrong = new ArrayList<String>();
+        var seen = new TreeSet<String>();
+        for (var table : tables().entrySet())
+            for (var word :
+                    Map.of("ENG", "[not recorded]", "RUS", "[не указано]").entrySet())
+                for (int version : new int[] {5, 1}) {
+                    Document document = table.getValue().clone();
+                    document.select("ClinicalDocument > languageCode").attr("code", word.getKey());
+                    List<String> cells = levels(document, table.getKey(), version, "", NOTHING, "");
+                    if (cells == null) continue;
+                    seen.add(table.getKey());
+                    if (!cells.contains(word.getValue()) || cells.contains(NONE))
+                        wrong.add(table.getKey() + " " + version + " " + word.getKey() + ": " + cells);
+                }
+        assertEquals("", String.join("\n", wrong));
+        assertEveryTable(seen);
+    }
+
+    /** Where another level of the parameter has the result, the cell does not say that there is none. */
+    @Test
+    void aResultOnAnotherLevelIsNotCalledNotRecorded() throws Exception {
+        String result = number("7793");
+        var wrong = new ArrayList<String>();
+        var seen = new TreeSet<String>();
+        for (var table : tables().entrySet())
+            for (int version : new int[] {5, 1})
+                for (String[] at : new String[][] {
+                    {result, NOTHING, ""}, {"", NOTHING, result}, {NOTHING, "", result}, {NOTHING, result, ""}
+                }) {
+                    String where = table.getKey() + " " + version + " " + List.of(at);
+                    List<String> cells;
+                    try {
+                        cells = levels(table.getValue().clone(), table.getKey(), version, at[0], at[1], at[2]);
+                    } catch (org.helex.forge.cda.CdaXmlException refused) {
+                        // Some tables refuse a result on two levels; no reader is told that there is none.
+                        continue;
+                    }
+                    if (cells == null) continue;
+                    seen.add(table.getKey());
+                    // The pages do not read a level under an observation without a value; they say nothing of it.
+                    boolean unread = at[1].isEmpty();
+                    if (cells.contains(NONE)
+                            || !unread && cells.stream().noneMatch(c -> c.startsWith("7793") || c.contains(UNREADABLE)))
+                        wrong.add(where + ": " + cells);
+                }
+        assertEquals("", String.join("\n", wrong));
+        assertEveryTable(seen);
+    }
+
+    private static final String NOTHING = "<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>";
+
+    /** The row of a parameter with these values in itself, in an observation under it and in one under that. */
+    private static List<String> levels(
+            Document document, String entry, int version, String own, String below, String deeper) throws Exception {
+        String time = "<effectiveTime value=\"202004010800\"/>";
+        String last = deeper.isEmpty() ? "" : observation("ANA", "", time + deeper);
+        String middle = below.isEmpty() && last.isEmpty() ? "" : observation("ANA", "", time + below + last);
+        return drawn(document, entry, version, analysis("Qpanel", observation("Qp", "Qpar", time + own + middle)));
+    }
+
     /** The result of an analysis without a parameter, and one of an analysis inside an analysis inside another, which only 8.0 to 9.0 draw. */
     @Test
     void anEmptyResultSaysSoAtEveryLevel() throws Exception {
@@ -184,12 +266,16 @@ class StrictHalfRatioTest {
     }
 
     private static List<String> drawn(Document document, String entry, String analysis) throws Exception {
+        return drawn(document, entry, 5, analysis);
+    }
+
+    private static List<String> drawn(Document document, String entry, int version, String analysis) throws Exception {
         document.selectFirst("ClinicalDocument").attr("xmlns:ext", "urn:hl7-EE-DL-Ext:v1");
         var sections = document.select("section:has(> code[code~=^[MB]?ANA$])");
         sections.forEach(s -> s.select("> entry").remove());
         sections.get(0).append(analysis);
         String html = CdaStylesheets.renderStrict(
-                        StrictVisitsAndAnswersTest.versioned(document, entry, 5), StrictEvidence.OPTIONS)
+                        StrictVisitsAndAnswersTest.versioned(document, entry, version), StrictEvidence.OPTIONS)
                 .html();
         Element row = org.jsoup.Jsoup.parse(html).select("tr:contains(Qpar)").last();
         return row == null ? null : row.select("> td").eachText();
@@ -239,6 +325,14 @@ class StrictHalfRatioTest {
                 {HALF + RANGE, "3 - 9 " + UNREADABLE, NOT, MARK, NOT},
                 {RANGE + HALF, "3 - 9 " + UNREADABLE, NOT, MARK, NOT},
                 {remark + HALF, "meestel alla 18 " + UNREADABLE, NOT, NOT, NOT},
+                {HALF + APART + RANGE, "3 - 9 " + UNREADABLE, NOT, MARK, NOT},
+                {RANGE + APART + HALF, "3 - 9 " + UNREADABLE, NOT, MARK, NOT},
+                {HALF + APART + HALF, UNREADABLE, NOT, NOT, NOT},
+                {HALF + APART + remark, "meestel alla 18 " + UNREADABLE, NOT, NOT, NOT},
+                {remark + APART + HALF, "meestel alla 18 " + UNREADABLE, NOT, NOT, NOT},
+                {HALF + APART, UNREADABLE, NOT, NOT, NOT},
+                {APART + HALF, UNREADABLE, NOT, NOT, NOT},
+                {HALF + APART + "<value nullFlavor=\"UNK\"/>", UNREADABLE, NOT, NOT, NOT},
             })
                 for (String[] result : new String[][] {
                     {number("5"), "5", want[2]},
@@ -249,7 +343,14 @@ class StrictHalfRatioTest {
                     if (cells == null) continue;
                     seen.add(entry);
                     String said = result[1] + (compares ? result[2] : "");
-                    if (!cells.contains(want[1]) || !cells.contains(said))
+                    // The answers write the text of another range after a semicolon, and some tables say it of each
+                    // range.
+                    String after = UNREADABLE + "; " + want[1].replace(" " + UNREADABLE, "");
+                    boolean reference = cells.stream()
+                            .map(c -> c.replace(UNREADABLE + " " + UNREADABLE, UNREADABLE))
+                            .anyMatch(c -> c.equals(want[1])
+                                    || want[0].contains(APART) && want[0].contains(remark) && c.equals(after));
+                    if (!reference || !cells.contains(said))
                         wrong.add(entry + " " + want[0] + " wants " + want[1] + " and " + said + ": " + cells);
                 }
         }
