@@ -169,6 +169,7 @@
     <xsl:param name="level" as="xs:integer"/>
     <xsl:param name="unit" as="xs:string"/>
     <xsl:param name="reference" as="xs:string?"/>
+    <xsl:param name="half" as="xs:boolean"/>
     <xsl:param name="text" as="xs:string"/>
     <xsl:param name="remark" as="xs:string"/>
     <xsl:param name="part" as="element()?"/>
@@ -205,6 +206,7 @@
       <xsl:attribute name="reference" select="if ($reference = '' and $level gt 1 and exists(fl:kids(fl:ranges(($a, fl:inner($a))), 'value')))
           then '&#10;' else $reference"/>
     </xsl:if>
+    <xsl:if test="$half and exists($reference)"><xsl:attribute name="half" select="'true'"/></xsl:if>
     <xsl:choose>
       <xsl:when test="empty($confirmed) or $mixed or exists($specimens[not(@time)])"><xsl:attribute name="details-unshown" select="true()"/></xsl:when>
       <xsl:otherwise>

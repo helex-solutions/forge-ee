@@ -313,6 +313,8 @@ class StrictUnitsTest {
                     cells(only(page, empty, IN_WORDS)).stream()
                             .filter(c -> c.contains("[võrdlemata"))
                             .filter(c -> !c.matches("(<|>|1:).*"))
+                            // Of the sample itself: its range is diagnostic, not normal.
+                            .filter(c -> !c.equals("7.68 [võrdlemata]"))
                             .toList());
         // Without a reference the row stands as well.
         assertTrue(cells(only(entry, text("negatiivne", null), null)).contains("negatiivne"));

@@ -2,7 +2,6 @@ package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Files;
@@ -66,9 +65,14 @@ class StrictStoppedStatementsTest {
                 .matcher(policy);
         while (row.find()) table.put(row.group(1), List.of(row.group(2), row.group(3)));
         assertEquals(12, table.size(), table.toString());
-        // The words of the line for a country have tests of their own. They are too short to be sought in a whole page:
-        // one is a single Russian letter.
-        for (String word : List.of("Kood puudub", "alates", "kuni")) assertNotNull(table.remove(word), word);
+        // The words of the line for a country are too short to be sought in a whole page: one is a single Russian
+        // letter.
+        // Its own tests read them on the page; here the policy says the same.
+        assertEquals(List.of("Coding missing", "Код отсутствует"), table.remove("Kood puudub"));
+        assertEquals(List.of("from", "с"), table.remove("alates"));
+        assertEquals(List.of("until", "до"), table.remove("kuni"));
+        // Beside a result whose range is not the normal one.
+        table.put("[võrdlemata]", List.of("[not compared]", "[не сравнивалось]"));
         var faults = new ConcurrentSkipListSet<String>();
         var seen = new ConcurrentSkipListSet<String>();
         // Three documents of each page. The certificates have a published page for each language.

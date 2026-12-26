@@ -35,16 +35,16 @@ class StrictUncomparedTest {
         return "<value xsi:type=\"CD\" code=\"" + code + "\" displayName=\"" + name + "\"/>";
     }
 
-    private static String value(String inside) {
+    static String value(String inside) {
         return "<value>" + inside + "</value>";
     }
 
-    private static String number(String number) {
+    static String number(String number) {
         return "<value xsi:type=\"PQ\" value=\"" + number + "\"/>";
     }
 
     /** The result, its reference, and what the cell of the result says. */
-    private record Pair(String result, String reference, String said) {}
+    record Pair(String result, String reference, String said) {}
 
     /** A plain number and bounds beside a reference in words. The page marks each, since the two texts differ. */
     @Test
@@ -121,7 +121,7 @@ class StrictUncomparedTest {
                 new Pair(value("<low value=\"300\"/><high value=\"400\"/>"), text("100 - 200"), "300..400" + MARK)));
     }
 
-    private static String end(String name, int value, String inclusive) {
+    static String end(String name, int value, String inclusive) {
         return "<" + name + " value=\"" + value + "\"" + (inclusive.isEmpty() ? "" : " inclusive=\"" + inclusive + "\"")
                 + "/>";
     }
@@ -372,16 +372,13 @@ class StrictUncomparedTest {
         }
         wants.add(new String[] {ratio(end("low", 17, "true"), end("high", 17, "true")), UNREADABLE});
         wants.add(new String[] {"<value><numerator value=\"1\"/><denominator value=\"40\"/></value>", "1:40"});
-        var documents = StrictAttributeResultsTest.laboratories();
+        var documents = generalPages();
         var wrong = new ArrayList<String>();
         var pages = new TreeSet<String>();
         for (String entry : documents.keySet()) {
-            if (!entry.endsWith("/main.xsl")) continue;
             for (String[] one : wants)
                 for (String[] result : new String[][] {{titre, "1:20"}, {number("5"), "5"}}) {
                     Element row = row(documents.get(entry).clone(), entry, new Pair(result[0], one[0], ""));
-                    // The page draws the table for some documents, and lists the results of the others.
-                    if (row == null) continue;
                     pages.add(entry);
                     List<String> cells = row.select("> td").eachText();
                     if (!cells.contains(one[1]) || !cells.contains(result[1]))
@@ -389,8 +386,10 @@ class StrictUncomparedTest {
                 }
         }
         assertEquals("", String.join("\n", wrong));
-        assertEquals("[5.1/main.xsl, 5.2/main.xsl, 9.0/main.xsl]", pages.toString());
-        for (String version : List.of("5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"))
+        assertEquals(
+                "[5.0/main.xsl, 5.1/main.xsl, 5.2/main.xsl, 6.0/main.xsl, 7.0/main.xsl, 8.0/main.xsl, 9.0/main.xsl]",
+                pages.toString());
+        for (String version : List.of("5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"))
             try (var module =
                     CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + version + "/commonBlocks.xsl")) {
                 assertNotNull(StrictInstrumenter.generalReference(module.readAllBytes()), version);
@@ -411,7 +410,7 @@ class StrictUncomparedTest {
                         "[5-9].*");
     }
 
-    private static String ratio(String numerator, String denominator) {
+    static String ratio(String numerator, String denominator) {
         return value("<numerator>" + numerator + "</numerator><denominator>" + denominator + "</denominator>");
     }
 
@@ -493,19 +492,7 @@ class StrictUncomparedTest {
         results.put("<=5  ", "<low value=\"\"/>" + end("high", 5, "true"));
         results.put(">=5 ", end("low", 5, "true") + "<high value=\" \"/>");
         var documents = new java.util.TreeMap<>(StrictAttributeResultsTest.laboratories());
-        // The description of the state of health has the same table and no laboratory section in its samples.
-        for (String entry : List.of("6.1/tsk.xsl", "7.0/tsk.xsl"))
-            documents.put(
-                    entry,
-                    Jsoup.parse(
-                            java.nio.file.Files.readString(java.nio.file.Path.of(StrictUncomparedTest.class
-                                            .getResource(
-                                                    "/org/helex/forge/cda/xsl/strict-pages/cases/synthetic/state_of_health_units.xml")
-                                            .toURI()))
-                                    .replaceAll("(</?)ns:", "$1")
-                                    .replace("Standards/7.0/XSL", "Standards/" + entry.substring(0, 3) + "/XSL"),
-                            "",
-                            org.jsoup.parser.Parser.xmlParser()));
+        documents.putAll(certificates("6.1", "7.0"));
         var wrong = new ArrayList<String>();
         var tables = new TreeSet<String>();
         for (String entry : documents.keySet()) {
@@ -548,6 +535,38 @@ class StrictUncomparedTest {
                 tables.toString());
     }
 
+    /** The description of the state of health has the same tables and no laboratory section in its samples. */
+    static Map<String, org.jsoup.nodes.Document> certificates(String... versions) throws Exception {
+        String page = java.nio.file.Files.readString(java.nio.file.Path.of(StrictUncomparedTest.class
+                        .getResource("/org/helex/forge/cda/xsl/strict-pages/cases/synthetic/state_of_health_units.xml")
+                        .toURI()))
+                .replaceAll("(</?)ns:", "$1");
+        var documents = new java.util.TreeMap<String, org.jsoup.nodes.Document>();
+        for (String version : versions)
+            documents.put(
+                    version + "/tsk.xsl",
+                    Jsoup.parse(
+                            page.replace("Standards/7.0/XSL", "Standards/" + version + "/XSL"),
+                            "",
+                            org.jsoup.parser.Parser.xmlParser()));
+        return documents;
+    }
+
+    /** A document for the laboratory table of the general page, which has one from 5.0 on. */
+    static Map<String, org.jsoup.nodes.Document> generalPages() throws Exception {
+        String page =
+                StrictAttributeResultsTest.laboratories().get("9.0/main.xsl").outerHtml();
+        var documents = new java.util.TreeMap<String, org.jsoup.nodes.Document>();
+        for (String version : List.of("5.0", "5.1", "5.2", "6.0", "7.0", "8.0", "9.0"))
+            documents.put(
+                    version + "/main.xsl",
+                    Jsoup.parse(
+                            page.replace("Standards/9.0/XSL", "Standards/" + version + "/XSL"),
+                            "",
+                            org.jsoup.parser.Parser.xmlParser()));
+        return documents;
+    }
+
     private static void assertRead(List<Pair> pairs) throws Exception {
         var documents = StrictAttributeResultsTest.laboratories();
         var wrong = new ArrayList<String>();
@@ -573,8 +592,86 @@ class StrictUncomparedTest {
         assertTrue(tables.stream().filter(t -> t.matches("[89].*")).count() > 5, tables.toString());
     }
 
+    /**
+     * A range whose code is not N says that a result inside it is not normal: no mark and no silence, whatever the result.
+     * A range with N, without a code or with an unknown one is compared as ever. The tables of 6.0 to 7.0 and the general
+     * page compare nothing.
+     */
+    @Test
+    void nothingIsComparedWithARangeThatIsNotTheNormalOne() throws Exception {
+        String range = value(end("low", 3, "true") + end("high", 9, "true"));
+        List<String> results = List.of(
+                number("5"),
+                number("12"),
+                value(end("high", 5, "true")),
+                value(end("low", 10, "true")),
+                "<value xsi:type=\"ST\">negatiivne</value>",
+                "<value xsi:type=\"ST\">5</value>");
+        List<String> references = List.of(
+                range,
+                value(end("low", 7, "true")),
+                ratio(end("high", 1, "true"), end("high", 40, "true")),
+                "<value xsi:type=\"ST\">negatiivne</value>",
+                "<value xsi:type=\"ST\">alla 9</value>",
+                "<text>diagnostiline</text>" + range,
+                // Beside the normal one: the table gives way or says that it did not compare.
+                range + "<interpretationCode code=\"N\"/>" + ANOTHER_RANGE + value(end("low", 7, "true")));
+        var documents = new java.util.TreeMap<>(StrictAttributeResultsTest.laboratories());
+        documents.putAll(certificates("6.1", "7.0", "8.0", "8.1", "8.2", "9.0"));
+        documents.putAll(generalPages());
+        var wrong = new ArrayList<String>();
+        var tables = new TreeSet<String>();
+        for (var one : documents.entrySet()) {
+            String entry = one.getKey();
+            boolean compares = !entry.matches("[67].*|.*/main.xsl");
+            for (String reference : references)
+                for (String result : results) {
+                    Element plain = row(one.getValue().clone(), entry, new Pair(result, reference, ""));
+                    if (plain == null) continue;
+                    tables.add(entry);
+                    String as = plain.select("> td").eachText().toString();
+                    for (String code : List.of("code=\"N\"", "code=\" n \"", "code=\"\"", "nullFlavor=\"UNK\"")) {
+                        String cells = coded(one.getValue(), entry, result, reference, code);
+                        if (!cells.equals(as))
+                            wrong.add(entry + " " + code + " " + reference + ": " + cells + " not " + as);
+                    }
+                    String cells = coded(one.getValue(), entry, result, reference, "code=\"A\"");
+                    // A number beside a ratio gives way to the words where it would be compared; here it stands.
+                    if (compares && as.contains("[ei saa töödelda]")) {
+                        boolean says = cells.contains("[võrdlemata]")
+                                || reference.contains(ANOTHER_RANGE) && cells.contains("[ei saa töödelda]");
+                        if (!says || cells.contains("(!)"))
+                            wrong.add(entry + " A " + result + " beside " + reference + ": " + cells);
+                        continue;
+                    }
+                    String want = compares ? as.replace(" (!)", "").replace(" [võrdlemata]", "") : as;
+                    if (!cells.replace(" [võrdlemata]", "").equals(want)
+                            || compares != cells.contains("[võrdlemata]")
+                            || cells.contains("(!)"))
+                        wrong.add(entry + " A " + result + " beside " + reference + ": " + cells);
+                }
+        }
+        assertEquals("", String.join("\n", wrong));
+        for (String version : List.of("4.0", "5.0", "5.1", "5.2", "8.0", "8.1", "8.2", "9.0"))
+            assertTrue(
+                    tables.stream().anyMatch(e -> e.startsWith(version) && !e.endsWith("/main.xsl")),
+                    version + " " + tables);
+    }
+
+    private static final String ANOTHER_RANGE =
+            "</observationRange></referenceRange><referenceRange typeCode=\"REFV\"><observationRange>";
+
+    private static String coded(
+            org.jsoup.nodes.Document document, String entry, String result, String reference, String code)
+            throws Exception {
+        return row(document.clone(), entry, new Pair(result, reference + "<interpretationCode " + code + "/>", ""))
+                .select("> td")
+                .eachText()
+                .toString();
+    }
+
     /** The row of the parameter in a lab table of this page, or null when the table is of a kind that compares nothing. */
-    private static Element row(org.jsoup.nodes.Document document, String entry, Pair pair) throws Exception {
+    static Element row(org.jsoup.nodes.Document document, String entry, Pair pair) throws Exception {
         String time = "<effectiveTime value=\"202004010800\"/>";
         document.selectFirst("ClinicalDocument").attr("xmlns:ext", "urn:hl7-EE-DL-Ext:v1");
         var sections = document.select("section:has(> code[code~=^[MB]?ANA$])");

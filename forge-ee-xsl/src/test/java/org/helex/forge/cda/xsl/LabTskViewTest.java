@@ -131,7 +131,7 @@ class LabTskViewTest {
      */
     @ParameterizedTest
     @CsvSource({"8.0,8.0", "8.2,8.1", "8.2,8.2", "8.2,9.0"})
-    void thePublishedSampleReadsAsThePageButForThreeLines(String sample, String version) throws Exception {
+    void thePublishedSampleReadsAsThePageButForFourLines(String sample, String version) throws Exception {
         byte[] cda = StrictEvidence.naming(
                 Files.readAllBytes(path("../strict-pages/cases/" + sample + "/CDA_TSK_KM_1.xml")
                         .normalize()),
@@ -140,12 +140,18 @@ class LabTskViewTest {
         List<String> wanted = LabTskTable.lines(baseline("sample__" + sample + "_CDA_TSK_KM_1"));
         List<String> actual = LabTskTable.lines(LabTskTable.strict(page));
         assertEquals(wanted.size(), actual.size());
-        int whole = 0, units = 0;
+        int whole = 0, units = 0, diagnostic = 0;
         for (int i = 0; i < wanted.size(); i++) {
             if (wanted.get(i).equals(actual.get(i))) continue;
             if (wanted.get(i).equals("2 B-WBC: 7.95, 10^9/L, 4.0 - 10.0")) {
                 assertEquals("2 B-WBC: 7.95, 10^9/L, 4.0 - 10.0 10*9/L", actual.get(i));
                 units++;
+                continue;
+            }
+            // The range has the code A: it is diagnostic, not normal.
+            if (wanted.get(i).startsWith("1 fS,fP-Gluc: 7.68, ")) {
+                assertEquals(wanted.get(i).replace("7.68", "7.68 [võrdlemata]"), actual.get(i));
+                diagnostic++;
                 continue;
             }
             if (wanted.get(i).equals("2 Glükoos: 28; , mmol/L, 0,28-44,4")) {
@@ -160,6 +166,7 @@ class LabTskViewTest {
         }
         assertEquals(1, whole);
         assertEquals(2, units);
+        assertEquals(1, diagnostic);
 
         // The table stands where the page has it.
         List<String> headings = page.select("h2").eachText();
@@ -233,7 +240,7 @@ class LabTskViewTest {
         var rows = table.select("tr:contains(mmol/L)");
         assertEquals(2, rows.size());
         for (var row : rows) {
-            assertEquals("", row.child(1).text(), row.text());
+            assertEquals("[ei ole märgitud]", row.child(1).text(), row.text());
             assertEquals("3.5 - 7.5", row.child(3).text());
         }
         assertEquals(0, table.select(":containsOwn((!))").size());

@@ -416,7 +416,13 @@ class StrictAnswerLabsTest {
         var references = new java.util.LinkedHashMap<String, String>();
         references.put(range("3.5", "7.5", "g/L"), "3.5 - 7.5 g/L");
         references.put(text, "2 - 8");
-        references.put(range("3.5", "7.5", "g/L").replace("</value>", "</value><text>2 - 8</text>"), "2 - 8");
+        references.put(
+                range("3.5", "7.5", "g/L").replace("</value>", "</value><text>2 - 8</text>"), "2 - 8; 3.5 - 7.5 g/L");
+        references.put(
+                range("3.5", "7.5", "g/L").replace("</value>", "</value><text>3,5-7.5 g/L</text>"), "3,5-7.5 g/L");
+        references.put(
+                range("3.5", "7.5", "g/L").replace("</value>", "</value><text>3.5 - 7.5</text>"),
+                "3.5 - 7.5; 3.5 - 7.5 g/L");
         references.put(range("3.5", "7.5", "g/L") + range("4.5", "7.5", "g/L"), WORDS);
         references.put(range("3.5", "7.5", "g/L") + text, WORDS);
         for (String more : List.of("", parameter))

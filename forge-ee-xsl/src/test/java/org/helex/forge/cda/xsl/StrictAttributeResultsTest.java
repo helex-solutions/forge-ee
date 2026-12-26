@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 class StrictAttributeResultsTest {
     private static final String WORDS = StrictParts.Words.EST.part;
     private static final String HOLE = "KOHT";
+    private static final String NONE = "[ei ole märgitud]";
 
     /** What the document writes, and the text a reader must find in its cell. */
     private static final Map<String, String> FORMS = forms();
@@ -38,8 +39,8 @@ class StrictAttributeResultsTest {
         forms.put("<value xsi:type=\"CD\" code=\"NEG\" displayName=\"negatiivne\"/>", HOLE);
         forms.put("<value xsi:type=\"IVL_PQ\">\n<low value=\"4\" unit=\"g/L\"/>\n<high value=\"6\"/>\n</value>", HOLE);
         forms.put("<value xsi:type=\"RTO\"><numerator value=\"1\"/><denominator value=\"80\"/></value>", HOLE);
-        forms.put("<value xsi:type=\"PQ\" nullFlavor=\"NI\"/>", "");
-        forms.put("<value xsi:type=\"PQ\" value=\"\" unit=\"g/L\"/>", "");
+        forms.put("<value xsi:type=\"PQ\" nullFlavor=\"NI\"/>", NONE);
+        forms.put("<value xsi:type=\"PQ\" value=\"\" unit=\"g/L\"/>", NONE);
         forms.put("", "");
         return forms;
     }
@@ -204,6 +205,88 @@ class StrictAttributeResultsTest {
                     assertTrue(cells.contains("500") && !cells.contains(WORDS), entry + cells);
                 }
         }
+        assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
+    }
+
+    /**
+     * The tables for the oldest versions write the text of a reference alone. Its bounds stand beside it, but once when the
+     * text says the same; a text that contradicts them hides nothing.
+     */
+    @Test
+    void aReferenceShowsItsTextAndItsBounds() throws Exception {
+        String bounds = "<value xsi:type=\"IVL_PQ\" unit=\"g/L\"><low value=\"3.5\"/><high value=\"7.5\"/></value>";
+        var wants = new LinkedHashMap<String, String>();
+        wants.put("<text>meestel</text>" + bounds, "meestel; 3.5 - 7.5 g/L");
+        wants.put("<text>4 - 8 g/L</text>" + bounds, "4 - 8 g/L; 3.5 - 7.5 g/L");
+        wants.put("<text>3.5 - 7.5</text>" + bounds, "3.5 - 7.5; 3.5 - 7.5 g/L");
+        wants.put("<text>3,5-7,5 g/L</text>" + bounds, "3,5-7,5 g/L");
+        wants.put("<text>meestel</text>", "meestel");
+        wants.put("<text>meestel</text><value xsi:type=\"IVL_PQ\" nullFlavor=\"UNK\"/>", "meestel");
+        wants.put(bounds, "3.5 - 7.5 g/L");
+        wants.put("<text>100</text><value xsi:type=\"PQ\" value=\"10\"/>", "100; 10");
+        wants.put("<text>1.05</text><value xsi:type=\"PQ\" value=\"1.5\"/>", "1.05; 1.5");
+        // A comma before three digits can stand for thousands, and "3 5" is not 35.
+        wants.put("<text>3,500</text><value xsi:type=\"PQ\" value=\"3.500\"/>", "3,500; 3.500");
+        wants.put("<text>3 5</text><value xsi:type=\"PQ\" value=\"35\"/>", "3 5; 35");
+        String next = "</observationRange></referenceRange><referenceRange typeCode=\"REFV\"><observationRange>";
+        wants.put("<text>meestel</text>" + next + bounds, WORDS);
+        wants.put(bounds + next + "<text>meestel</text>", WORDS);
+        wants.put("<text>meestel</text>" + next + "<text>naistel</text>", WORDS);
+        wants.put(
+                "<text>meestel</text><value xsi:type=\"RTO\"><numerator value=\"1\"/><denominator><high value=\"20\"/>"
+                        + "</denominator></value>",
+                WORDS);
+        var seen = new TreeSet<String>();
+        var wrong = new ArrayList<String>();
+        for (var one : laboratories().entrySet()) {
+            if (!OLDEST.containsKey(one.getKey())) continue;
+            seen.add(one.getKey());
+            for (var want : wants.entrySet()) {
+                var cells = cells(strict(versioned(
+                        one.getValue(),
+                        parameter(
+                                "Naatrium",
+                                observation(TIME + "<value xsi:type=\"PQ\" value=\"7376\"/>")
+                                        + "<referenceRange typeCode=\"REFV\"><observationRange>" + want.getKey()
+                                        + "</observationRange></referenceRange>"),
+                        one.getKey(),
+                        1)));
+                if (!cells.contains(want.getValue()) || cells.stream().noneMatch(c -> c.startsWith("7376")))
+                    wrong.add(one.getKey() + " " + want.getValue() + ": " + cells);
+            }
+        }
+        assertEquals("", String.join("\n", wrong));
+        assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
+    }
+
+    /** A result without anything in it, in the tables for the oldest versions of a document. */
+    @Test
+    void anEmptyResultSaysThatItIsNotRecorded() throws Exception {
+        var seen = new TreeSet<String>();
+        var wrong = new ArrayList<String>();
+        for (var one : laboratories().entrySet()) {
+            String entry = one.getKey();
+            if (!OLDEST.containsKey(entry)) continue;
+            seen.add(entry);
+            for (String empty : List.of(
+                    "<value xsi:type=\"PQ\" value=\"\"/>",
+                    "<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>",
+                    "<value xsi:type=\"ST\"/>",
+                    "<value xsi:type=\"IVL_PQ\"><low value=\"\"/><high nullFlavor=\"UNK\"/></value>",
+                    "<value xsi:type=\"RTO\"><numerator value=\"\"/><denominator value=\"\"/></value>")) {
+                var cells = cells(strict(versioned(
+                        one.getValue(),
+                        parameter(
+                                "Naatrium",
+                                observation(TIME + empty)
+                                        + observation(LATER + "<value xsi:type=\"PQ\" value=\"7376\"/>")),
+                        entry,
+                        1)));
+                if (!cells.contains("[ei ole märgitud]") || !cells.contains("7376"))
+                    wrong.add(entry + " " + empty + ": " + cells);
+            }
+        }
+        assertEquals("", String.join("\n", wrong));
         assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
     }
 
@@ -600,7 +683,7 @@ class StrictAttributeResultsTest {
                 "1 g/L - 900 mg/L");
         references.put("<value xsi:type=\"ST\">negatiivne</value>", "negatiivne");
         references.put("<value xsi:type=\"CD\" code=\"N\" displayName=\"puudub\"/>", "puudub");
-        references.put("<value xsi:type=\"IVL_PQ\"><low value=\"1\"/></value><text>tekstina</text>", "tekstina");
+        references.put("<value xsi:type=\"IVL_PQ\"><low value=\"1\"/></value><text>tekstina</text>", "tekstina; > 1");
         references.put(
                 "<value xsi:type=\"RTO\"><numerator value=\"1\"/><denominator><high value=\"80\"/></denominator></value>",
                 WORDS);
@@ -664,7 +747,12 @@ class StrictAttributeResultsTest {
             below.append(observation(time.formatted("05") + value));
             // A unit alone is no result, but a line after the older tables names it, for it may be what is left of one.
             if (!form.getKey().contains("value=\"\""))
-                itself.append(parameter("Kaalium " + day, time.formatted("06") + value));
+                // Up to 5.2 the table has no place for a result in the parameter itself, and nobody misses an empty
+                // one.
+                itself.append(parameter(
+                        "Kaalium " + day,
+                        time.formatted("06")
+                                + (twin && form.getValue().equals(NONE) && entry.matches("[45].*") ? "" : value)));
         }
         return versioned(document, parameter("Naatrium", below.toString()) + itself, entry, version);
     }

@@ -18,7 +18,8 @@
 # space and has no setting to stop it; a 9.0 pre-line cell shows the wrap. The module breaks a line only where the
 # document does. Never the other way round, and any other count fails, so a document break the module joined is not
 # absorbed.
-# Every case__defect-X has a part or a correction, and its case__twin-X, absent here, must read the same.
+# Every case__defect-X has a part or a correction, and its case__twin-X, absent here, must read the same;
+# but for the empty results and the range that is not compared, named at the end.
 #
 # A status at level 1 or 2 shows its status text, as the page's own level 3 does (owner decision 2026-12-16), and is
 # never flagged. At level 3 the page flags one, captured in case__status-level3-flags; the module does not either
@@ -34,8 +35,8 @@ case__defect-status-level1	correct	katkestatud normal
 case__defect-status-level2	correct	tühistatud normal
 case__defect-status-flags	correct	tellitud normal; katkestatud normal; tellitud normal; tühistatud normal; katkestatud normal; katkestatud normal
 # The official lab answer of referral/Vastus_saatekirjale.xml in the pilot frames: MCH, MCHC, Pct nullified, Kaalium aborted.
-case__answer-in-epikriis	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal
-case__answer-in-referral	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal	wrapped 9
+case__answer-in-epikriis	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal; result: 7.68 => 7.68 [võrdlemata]
+case__answer-in-referral	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal; result: 7.68 => 7.68 [võrdlemata]	wrapped 9
 #
 # The other portal defects, one by one (owner decisions 2026-12-16).
 case__defect-short-date	correct	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014
@@ -85,7 +86,7 @@ case__defect-two-results-level3	part	several lab results where the script reads 
 # xsi prefix it misses an xsi:type of ED, drops the reference and flags the result. The port reads names and the type
 # by namespace and draws what the page draws for the plain twin. case__prefix-ns-text and an extension namespace under
 # another prefix (in case__defect-prefix-ext) the page already reads like the plain document.
-case__defect-prefix-sample	correct	base: case__twin-prefix-sample
+case__defect-prefix-sample	correct	base: case__twin-prefix-sample; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
 case__defect-prefix-values	correct	base: case__twin-prefix-values
 case__defect-prefix-text	correct	base: case__twin-prefix-text
 case__defect-prefix-ns-values	correct	base: case__twin-prefix-ns-values
@@ -95,7 +96,7 @@ case__defect-prefix-ext	correct	base: case__twin-prefix-ext
 case__defect-8.0-coded	correct	flag: negatiivne => normal
 # It draws no table for a document whose copy it cannot parse; the module reads the document (proposed correction).
 case__defect-8.0-attr-lt	correct	base: case__twin-8.0-attr-lt; name: lt 5 => lt <5
-case__answer-in-8.0	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal
+case__answer-in-8.0	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal; result: 7.68 => 7.68 [võrdlemata]
 # A result one level deeper than its analysis (owner decision 2026-12-22, row 14): compared with the reference of its
 # own observation, which stands beside it. Several of them get a row each, as the page draws them in analyses of their own.
 case__defect-nested-level1	correct	flag: 147 => abnormal; flag: 151 => abnormal
@@ -118,23 +119,23 @@ case__defect-nested-status	correct	base: case__twin-nested-status; result: 147 =
 # A result in another unit than its reference is not compared and says so; a number written as text is compared; each
 # analysis stands under its own date (owner decisions 2026-12-22, rows 15 to 17).
 # In the published samples one result has 10^9/L and its reference 10*9/L: compared, and both stand on the page.
-sample__CDA_Ambulatoorne	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__CDA_Epikriis	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__CDA_Paevaravi	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__readable_EPICRISIS_INPATIENT_V9	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__readable_EPICRISIS_OUTPATIENT_V10	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__readable_REFERRAL_E_CONSULTATION_V4	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__readable_REFERRAL_E_CONSULTATION_V5	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__readable_REFERRAL_INPATIENT_V3	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__readable_REFERRAL_NURSING_V3	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__readable_REFERRAL_OUTPATIENT_V4	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__referral_Saatekiri_ambulatoorsele_vastuvotule	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__referral_Saatekiri_e-konsultatsioonile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__referral_Saatekiri_haiglaravile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-sample__referral_Saatekiri_oendusabiteenusele	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-case__defect-units	correct	base: case__twin-units
+sample__CDA_Ambulatoorne	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__CDA_Epikriis	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__CDA_Paevaravi	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__readable_EPICRISIS_INPATIENT_V9	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__readable_EPICRISIS_OUTPATIENT_V10	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__readable_REFERRAL_E_CONSULTATION_V4	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__readable_REFERRAL_E_CONSULTATION_V5	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__readable_REFERRAL_INPATIENT_V3	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__readable_REFERRAL_NURSING_V3	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__readable_REFERRAL_OUTPATIENT_V4	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__referral_Saatekiri_ambulatoorsele_vastuvotule	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__referral_Saatekiri_e-konsultatsioonile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__referral_Saatekiri_haiglaravile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+sample__referral_Saatekiri_oendusabiteenusele	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+case__defect-units	correct	base: case__twin-units; flag:  => normal; result:  => [ei ole märgitud]
 case__defect-units-two-bounds	part	bounds in two units	reference: 136 - 145 => 136 mmol/L - 145 g/L; unshown: kaks => result
-case__defect-text-results	correct	base: case__twin-text-results
+case__defect-text-results	correct	base: case__twin-text-results; flag:  => normal; result:  => [ei ole märgitud]
 case__defect-dates	correct	base: case__twin-dates
 case__defect-two-sample-days	part	a result of an unknown day	unshown: 01.04.2014 => date
 case__defect-sub-sample-days	correct	base: case__twin-sub-sample-days
@@ -162,11 +163,11 @@ case__defect-reference-markup	part	a lab text field holds markup	unshown: viide 
 case__part-nullified	part	several reference ranges where the script reads one	tühistatud normal; unshown: tühine => reference
 # The referral answers' own lab script and template (strict/labs-answer.xsl), corrections proposed 2026-12-22.
 # A group's date is the lines about its specimen there, and the box of a row is a remark under it.
-sample__readable_REFERRAL_ANSWER_V8	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati; flag: tühistatud => normal	wrapped 9
-sample__readable_REFERRAL_ANSWER_V9	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati; flag: tühistatud => normal	wrapped 9
-sample__referral_Vastus_saatekirjale	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati; flag: tühistatud => normal	wrapped 9
-case__answer-parameters	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
-case__birth-sample	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__readable_REFERRAL_ANSWER_V8	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati; flag: tühistatud => normal; result: 7.68 => 7.68 [võrdlemata]	wrapped 9
+sample__readable_REFERRAL_ANSWER_V9	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati; flag: tühistatud => normal; result: 7.68 => 7.68 [võrdlemata]	wrapped 9
+sample__referral_Vastus_saatekirjale	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati; flag: tühistatud => normal; result: 7.68 => 7.68 [võrdlemata]	wrapped 9
+case__answer-parameters	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]
+case__birth-sample	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
 # Why an analysis was not done stands at every level, and beside an interpretation.
 case__answer-not-done	correct	remark: Tulemuse tõlgendus: katsuti purunes => Tulemuse tõlgendus: katsuti purunes\nei kehti; added: level 2, aborted => Tulemuse tõlgendus: ei näidata; flag: tühistatud => normal
 case__answer-statuses	correct	results: kvalitatiivne => -; flag: tühistatud => normal; flag: tellitud => normal
@@ -183,3 +184,13 @@ case__birth-9.0	correct	date:  => [ei ole märgitud]; flag: tühistatud => norma
 case__answer-8.0-specimens	correct	date: Proovimaterjal: , Proovinõu ID: V-3, Võetud: => Proovimaterjal: , Proovinõu ID: V-3, Võetud: [ei ole märgitud]
 case__answer-8.1-specimens	correct	date: Proovimaterjal: , Proovinõu ID: V-3, Võetud: => Proovimaterjal: , Proovinõu ID: V-3, Võetud: [ei ole märgitud]
 case__answer-9.0-specimens	correct	date: Proovimaterjal: , Proovinõu ID: V-3, Võetud: => Proovimaterjal: , Proovinõu ID: V-3, Võetud: [ei ole märgitud]
+#
+# An empty result says so and has no mark (2026-12-26, for the clinical owner's approval). The page flags its empty cell.
+# These two twins have such a row, which is not what they are the twin of.
+case__inclusive-blank	correct	flag:  => normal; result:  => [ei ole märgitud]
+case__twin-units	correct	flag:  => normal; result:  => [ei ole märgitud]
+case__twin-text-results	correct	flag:  => normal; result:  => [ei ole märgitud]
+#
+# A range whose code is not N is not compared: glucose, and in the discharge samples ALAT (2026-12-26, for the clinical owner's
+# approval). The lines above that name them have it too.
+case__twin-prefix-sample	correct	result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
