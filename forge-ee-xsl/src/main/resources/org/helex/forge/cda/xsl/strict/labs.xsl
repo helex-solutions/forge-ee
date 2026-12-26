@@ -715,10 +715,13 @@
     <xsl:sequence select="exists($values) and empty(fl:said($holders)) and not(map:contains($fl:STATUS, $status)) and not($values ! fl:broken-off(.) = true())"/>
   </xsl:function>
 
-  <!-- Whether it is certain that they have none: no other reason, and no text beside the empty value. -->
+  <!--
+    Whether it is certain that they have none: no other reason and no text beside the empty value, and neither of these on
+    another level of the same parameter, which no cell shows.
+  -->
   <xsl:function name="fl:not-recorded" as="xs:boolean">
     <xsl:param name="holders" as="element()*"/>
-    <xsl:sequence select="fu:says-unknown(fl:kids($holders, 'value')) and not($holders[exists(fl:kids(., 'value'))] ! fl:kids(., 'text') ! normalize-space(.) != '')"/>
+    <xsl:sequence select="not(($holders, $holders/ancestor::urn:observation, $holders//urn:observation)/self::*[fu:says-more(fl:kids(., 'value'))])"/>
   </xsl:function>
 
   <xsl:function name="fl:says" as="xs:boolean">

@@ -425,6 +425,9 @@ class StrictAnswerLabsTest {
                 "3.5 - 7.5; 3.5 - 7.5 g/L");
         references.put(range("3.5", "7.5", "g/L") + range("4.5", "7.5", "g/L"), WORDS);
         references.put(range("3.5", "7.5", "g/L") + text, WORDS);
+        String half =
+                "<value><numerator><high value=\"1\"/></numerator><denominator><high nullFlavor=\"UNK\"/></denominator></value>";
+        references.put(text.replace("2 - 8</text>", "mehed<br/>naised</text>" + half), "mehed naised; " + WORDS);
         for (String more : List.of("", parameter))
             for (var reference : references.entrySet()) {
                 Document page = page(entry, version, analysis(TIME, result(NUMBER, more + reference.getKey())));
@@ -433,7 +436,7 @@ class StrictAnswerLabsTest {
                 assertTrue(number != null, where);
                 List<String> row = number.closest("tr").children().eachText();
                 assertTrue(row.contains(reference.getValue()), where);
-                assertEquals(reference.getValue().equals(WORDS), page.text().contains(WORDS), where);
+                assertEquals(reference.getValue().contains(WORDS), page.text().contains(WORDS), where);
                 assertTrue(row.contains("7497 g/L"), where);
             }
     }

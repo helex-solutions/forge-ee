@@ -235,7 +235,7 @@ class StrictAttributeResultsTest {
         wants.put(
                 "<text>meestel</text><value xsi:type=\"RTO\"><numerator value=\"1\"/><denominator><high value=\"20\"/>"
                         + "</denominator></value>",
-                WORDS);
+                "meestel; " + WORDS);
         var seen = new TreeSet<String>();
         var wrong = new ArrayList<String>();
         for (var one : laboratories().entrySet()) {
@@ -257,6 +257,68 @@ class StrictAttributeResultsTest {
         }
         assertEquals("", String.join("\n", wrong));
         assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
+    }
+
+    /** These tables are drawn from a copy of a part of the document, and their words follow its language all the same. */
+    @Test
+    void theWordsOfTheOldestTablesFollowTheLanguage() throws Exception {
+        var seen = new TreeSet<String>();
+        var wrong = new ArrayList<String>();
+        for (var one : laboratories().entrySet()) {
+            String entry = one.getKey();
+            boolean answer = entry.endsWith("/vastusSaatekirjale.xsl") && entry.matches("[6-9].*");
+            if (!OLDEST.containsKey(entry) && !answer) continue;
+            for (var words : Map.of(
+                            "ENG", List.of("[not recorded]", "[not compared]"),
+                            "RUS", List.of("[не указано]", "[не сравнивалось]"))
+                    .entrySet()) {
+                Document document = one.getValue().clone();
+                document.select("ClinicalDocument > languageCode").attr("code", words.getKey());
+                String range =
+                        "<referenceRange typeCode=\"REFV\"><observationRange><value xsi:type=\"IVL_PQ\"><low value=\"%s\"/>"
+                                + "</value></observationRange></referenceRange>";
+                String page = body(versioned(
+                        document,
+                        parameter(
+                                "Naatrium",
+                                observation(TIME + "<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>")
+                                        + observation(
+                                                LATER + "<value xsi:type=\"PQ\" value=\"7376\"/>" + range.formatted(3))
+                                        + range.formatted(9)),
+                        entry,
+                        1));
+                if (page.contains("[ei ole märgitud]") || page.contains("[võrdlemata"))
+                    wrong.add(entry + " " + words + ": " + page);
+                if (!answer && !page.contains(words.getValue().get(0)))
+                    wrong.add(entry + " lacks " + words + ": " + page);
+            }
+            seen.add(entry);
+        }
+        assertEquals("", String.join("\n", wrong));
+        assertTrue(seen.containsAll(OLDEST.keySet()), seen + "");
+    }
+
+    /** A result that the first answers do not read, below its parameter, and that has nothing in it: a line says so. */
+    @Test
+    void anEmptyResultThatIsNotReadHasALine() throws Exception {
+        var wrong = new ArrayList<String>();
+        int seen = 0;
+        for (var one : laboratories().entrySet()) {
+            String entry = one.getKey();
+            if (!entry.endsWith("/vastusSaatekirjale.xsl")) continue;
+            seen++;
+            for (String[] want : new String[][] {
+                {"<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>", NONE},
+                {"<text>hemolüüs</text><value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>", WORDS},
+                {"<value xsi:type=\"PQ\" nullFlavor=\"MSK\"/>", WORDS}
+            }) {
+                String page =
+                        body(versioned(one.getValue(), parameter("Naatrium", observation(TIME + want[0])), entry, 1));
+                if (!page.contains(want[1])) wrong.add(entry + " " + want[0] + ": " + page);
+            }
+        }
+        assertEquals("", String.join("\n", wrong));
+        assertTrue(seen > 5, seen + " answers");
     }
 
     /** A result without anything in it, in the tables for the oldest versions of a document. */

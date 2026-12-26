@@ -30,7 +30,7 @@ class StrictHalfRatioTest {
     private static final String RANGE = value(end("low", 3, "true") + end("high", 9, "true"));
     private static final String TITRE = value(part("numerator", "value=\"1\"") + part("denominator", "value=\"40\""));
     private static final String MOST = ratio(end("high", 1, "true"), end("high", 40, "true"));
-    private static final String HALF = ratio(end("high", 17, "true"), "<high nullFlavor=\"UNK\"/>");
+    static final String HALF = ratio(end("high", 17, "true"), "<high nullFlavor=\"UNK\"/>");
 
     /** References that say something, and none. */
     private static final List<String> REFERENCES =
@@ -155,25 +155,116 @@ class StrictHalfRatioTest {
         assertWords(more, UNREADABLE);
     }
 
+    /** The same when a text or such a reason stands on another level of the parameter. */
+    @Test
+    void aReasonOnAnotherLevelIsNotCalledNotRecorded() throws Exception {
+        String trace = "<value xsi:type=\"PQ\" nullFlavor=\"TRC\"/>", text = "<text>jälg</text>" + NOTHING;
+        var wrong = new ArrayList<String>();
+        var rows = new Rows();
+        for (var table : tables().entrySet())
+            for (int version : new int[] {5, 1})
+                for (String more : List.of(trace, text))
+                    for (String[] at : new String[][] {{more, NOTHING, ""}, {"", NOTHING, more}, {NOTHING, more, ""}}) {
+                        List<String> cells =
+                                levels(table.getValue().clone(), table.getKey(), version, at[0], at[1], at[2]);
+                        if (rows.has(table.getKey(), version, cells) && cells.contains(NONE))
+                            wrong.add(table.getKey() + " " + version + " " + List.of(at) + ": " + cells);
+                    }
+        assertEquals("", String.join("\n", wrong));
+        rows.assertAll();
+    }
+
+    /** The list after the general page says the same as its table; a question of its own below is no other level. */
+    @Test
+    void theListDoesNotCallAResultNotRecordedBesideWhatItShows() throws Exception {
+        String time = "<effectiveTime value=\"202004010800\"/>", text = "<text>jälg</text>";
+        var pages = new java.util.LinkedHashMap<String, Boolean>();
+        pages.put(onLevels(5, "", NOTHING, ""), true);
+        pages.put(
+                analysis("Qpanel", observation("Qp", "Qpar", time + NOTHING + observation("Qs", "Qsub", number("5")))),
+                true);
+        pages.put(onLevels(5, "", text + NOTHING, ""), false);
+        pages.put(onLevels(5, NOTHING, number("7793"), ""), false);
+        pages.put(onLevels(5, NOTHING, text + NOTHING, ""), false);
+        var wrong = new ArrayList<String>();
+        for (var table : StrictUncomparedTest.generalPages().entrySet())
+            for (var one : pages.entrySet()) {
+                String list = page(table.getValue().clone(), table.getKey(), 5, one.getKey())
+                        .select("li:contains(Qpar)")
+                        .text();
+                if (list.isEmpty() || list.contains(NONE) != one.getValue())
+                    wrong.add(table.getKey() + " " + one.getKey() + ": " + list);
+            }
+        assertEquals("", String.join("\n", wrong));
+    }
+
+    /** On the general page the words stand also for a result that was cancelled, whatever its empty value says. */
+    @Test
+    void aCancelledResultKeepsTheWords() throws Exception {
+        String half = value(halves().keySet().iterator().next());
+        var wrong = new ArrayList<String>();
+        for (var table : StrictUncomparedTest.generalPages().entrySet())
+            for (String result : List.of(
+                    NOTHING,
+                    "<value xsi:type=\"PQ\" nullFlavor=\"TRC\"/>",
+                    "<text>jälg</text>" + NOTHING,
+                    half,
+                    number("5"))) {
+                String content = "<statusCode code=\"nullified\"/><effectiveTime value=\"202004010800\"/>" + result;
+                List<String> cells = drawn(
+                        table.getValue().clone(),
+                        table.getKey(),
+                        analysis("Qpanel", observation("Qp", "Qpar", observation("ANA", "", content))));
+                if (cells == null || !cells.contains(UNREADABLE))
+                    wrong.add(table.getKey() + " " + result + ": " + cells);
+            }
+        assertEquals("", String.join("\n", wrong));
+    }
+
+    /**
+     * The tables that have a row in each version of a document: one that has it in one version has it in the other. Only the
+     * referrals of 6.0 to 8.2 show the table of the document's text for the oldest ones.
+     */
+    private static final class Rows {
+        private final Map<Integer, TreeSet<String>> seen = Map.of(5, new TreeSet<>(), 1, new TreeSet<>());
+
+        boolean has(String entry, int version, List<String> cells) {
+            if (cells != null) seen.get(version).add(entry);
+            return cells != null;
+        }
+
+        void assertAll() {
+            var expected = new TreeSet<>(seen.get(5));
+            expected.removeIf(entry -> entry.matches("[678][.]./saatekiri[.]xsl"));
+            assertEquals(expected, seen.get(1));
+            assertEveryTable(seen.get(5));
+        }
+    }
+
     /** The words follow the language of the document also where the page draws from a copy of a part of it. */
     @Test
     void theWordsForNothingFollowTheLanguage() throws Exception {
         var wrong = new ArrayList<String>();
-        var seen = new TreeSet<String>();
+        var rows = new Rows();
         for (var table : tables().entrySet())
             for (var word :
                     Map.of("ENG", "[not recorded]", "RUS", "[не указано]").entrySet())
                 for (int version : new int[] {5, 1}) {
                     Document document = table.getValue().clone();
                     document.select("ClinicalDocument > languageCode").attr("code", word.getKey());
-                    List<String> cells = levels(document, table.getKey(), version, "", NOTHING, "");
-                    if (cells == null) continue;
-                    seen.add(table.getKey());
-                    if (!cells.contains(word.getValue()) || cells.contains(NONE))
+                    List<String> cells = levels(document.clone(), table.getKey(), version, "", NOTHING, "");
+                    if (!rows.has(table.getKey(), version, cells)) continue;
+                    // The first answers do not read a result below its parameter: a line after the table has the words.
+                    if (version == 1 && table.getKey().endsWith("/vastusSaatekirjale.xsl"))
+                        cells = List.of(page(document, table.getKey(), version, onLevels(version, "", NOTHING, ""))
+                                .body()
+                                .text());
+                    if (cells.stream().noneMatch(c -> c.contains(word.getValue()))
+                            || cells.stream().anyMatch(c -> c.contains(NONE)))
                         wrong.add(table.getKey() + " " + version + " " + word.getKey() + ": " + cells);
                 }
         assertEquals("", String.join("\n", wrong));
-        assertEveryTable(seen);
+        rows.assertAll();
     }
 
     /** Where another level of the parameter has the result, the cell does not say that there is none. */
@@ -181,7 +272,7 @@ class StrictHalfRatioTest {
     void aResultOnAnotherLevelIsNotCalledNotRecorded() throws Exception {
         String result = number("7793");
         var wrong = new ArrayList<String>();
-        var seen = new TreeSet<String>();
+        var rows = new Rows();
         for (var table : tables().entrySet())
             for (int version : new int[] {5, 1})
                 for (String[] at : new String[][] {
@@ -195,16 +286,28 @@ class StrictHalfRatioTest {
                         // Some tables refuse a result on two levels; no reader is told that there is none.
                         continue;
                     }
-                    if (cells == null) continue;
-                    seen.add(table.getKey());
-                    // The pages do not read a level under an observation without a value; they say nothing of it.
-                    boolean unread = at[1].isEmpty();
+                    if (!rows.has(table.getKey(), version, cells)) continue;
+                    // No row reads a level under an observation without a value: a line after the table names its
+                    // result.
+                    boolean unread =
+                            at[1].isEmpty() || version == 1 && table.getKey().endsWith("/vastusSaatekirjale.xsl");
+                    if (unread) {
+                        String all = page(
+                                        table.getValue().clone(),
+                                        table.getKey(),
+                                        version,
+                                        onLevels(version, at[0], at[1], at[2]))
+                                .body()
+                                .text();
+                        all = all.replace(StrictParts.Words.EST.topLine, "");
+                        if (!all.contains("7793") && !all.contains(UNREADABLE)) wrong.add(where + " lost: " + cells);
+                    }
                     if (cells.contains(NONE)
                             || !unread && cells.stream().noneMatch(c -> c.startsWith("7793") || c.contains(UNREADABLE)))
                         wrong.add(where + ": " + cells);
                 }
         assertEquals("", String.join("\n", wrong));
-        assertEveryTable(seen);
+        rows.assertAll();
     }
 
     private static final String NOTHING = "<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>";
@@ -212,10 +315,19 @@ class StrictHalfRatioTest {
     /** The row of a parameter with these values in itself, in an observation under it and in one under that. */
     private static List<String> levels(
             Document document, String entry, int version, String own, String below, String deeper) throws Exception {
+        return drawn(document, entry, version, onLevels(version, own, below, deeper));
+    }
+
+    private static String onLevels(int version, String own, String below, String deeper) {
         String time = "<effectiveTime value=\"202004010800\"/>";
         String last = deeper.isEmpty() ? "" : observation("ANA", "", time + deeper);
         String middle = below.isEmpty() && last.isEmpty() ? "" : observation("ANA", "", time + below + last);
-        return drawn(document, entry, version, analysis("Qpanel", observation("Qp", "Qpar", time + own + middle)));
+        // The tables for the oldest documents take the name of a parameter from its sample.
+        String sample = version > 1
+                ? ""
+                : "<specimen typeCode=\"SPC\"><specimenRole><specimenPlayingEntity><code code=\"S1\" displayName=\"Qpar\"/>"
+                        + "</specimenPlayingEntity></specimenRole></specimen>";
+        return analysis("Qpanel", observation("Qp", "Qpar", time + own + middle + sample));
     }
 
     /** The result of an analysis without a parameter, and one of an analysis inside an analysis inside another, which only 8.0 to 9.0 draw. */
@@ -270,6 +382,13 @@ class StrictHalfRatioTest {
     }
 
     private static List<String> drawn(Document document, String entry, int version, String analysis) throws Exception {
+        Element row = page(document, entry, version, analysis)
+                .select("tr:contains(Qpar)")
+                .last();
+        return row == null ? null : row.select("> td").eachText();
+    }
+
+    private static Document page(Document document, String entry, int version, String analysis) throws Exception {
         document.selectFirst("ClinicalDocument").attr("xmlns:ext", "urn:hl7-EE-DL-Ext:v1");
         var sections = document.select("section:has(> code[code~=^[MB]?ANA$])");
         sections.forEach(s -> s.select("> entry").remove());
@@ -277,8 +396,7 @@ class StrictHalfRatioTest {
         String html = CdaStylesheets.renderStrict(
                         StrictVisitsAndAnswersTest.versioned(document, entry, version), StrictEvidence.OPTIONS)
                 .html();
-        Element row = org.jsoup.Jsoup.parse(html).select("tr:contains(Qpar)").last();
-        return row == null ? null : row.select("> td").eachText();
+        return org.jsoup.Jsoup.parse(html);
     }
 
     /** A number, a text, a code, bounds and a ratio, also beside an empty value or one that has only a unit. */

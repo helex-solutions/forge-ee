@@ -665,6 +665,7 @@ class StrictUncomparedTest {
             "code=\"A\"",
             "code=\"\"",
             "nullFlavor=\"UNK\"",
+            "code=\"N\" nullFlavor=\"UNK\"",
             "code=\"N\"/><interpretationCode code=\"A\"",
             "code=\"A\"/><interpretationCode code=\"N\"");
 

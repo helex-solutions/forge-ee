@@ -4,10 +4,12 @@ import static org.helex.forge.cda.xsl.StrictUncomparedTest.end;
 import static org.helex.forge.cda.xsl.StrictUncomparedTest.number;
 import static org.helex.forge.cda.xsl.StrictUncomparedTest.value;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import org.jsoup.Jsoup;
@@ -113,7 +115,7 @@ class StrictReferenceTextTest {
                 {
                     "Qpart",
                     "(rasedatel 3 - 9|3 - 9 ; rasedatel)" + (entry.endsWith("tsk.xsl") ? "|3 - 9 rasedatel" : "") + "",
-                    "104" + mark
+                    "104" + not
                 },
                 {"Qdigit", "(4 - 8 lastel 3 - 9|3 - 9 ; 4 - 8 lastel)", "105" + mark},
                 {"Qplain", "3 - 9", "6"},
@@ -213,5 +215,140 @@ class StrictReferenceTextTest {
                     wrong.add(one.getKey() + " " + ranges.length() + ": " + cells);
             }
         assertEquals("", String.join("\n", wrong));
+    }
+
+    /** The same bounds for men and for women: nobody can tell whether one of them is a slip, so there is no mark. */
+    @Test
+    void theSameBoundsWithTwoTextsAreNotCompared() throws Exception {
+        var wrong = new ArrayList<String>();
+        for (var one : tables().entrySet()) {
+            var cells = pair(
+                    one.getValue(),
+                    one.getKey(),
+                    "150",
+                    range(text("meestel") + RANGE) + range(text("naistel") + RANGE));
+            String all = cells.toString();
+            if (all.contains("(!)") || one.getKey().matches("[45].*") && !all.contains(NOT.strip()))
+                wrong.add(one.getKey() + ": " + cells);
+        }
+        assertEquals("", String.join("\n", wrong));
+    }
+
+    /** A range that has only a unit can have the one that the other lacks: the page does not show the bounds alone. */
+    @Test
+    void aUnitInARangeOfItsOwnIsNotLost() throws Exception {
+        var tables = new TreeMap<>(StrictAttributeResultsTest.laboratories());
+        tables.keySet().removeIf(e -> !e.matches("[4-7].*") || e.endsWith("/main.xsl"));
+        tables.putAll(StrictUncomparedTest.generalPages());
+        var wrong = new ArrayList<String>();
+        for (var one : tables.entrySet())
+            for (boolean first : new boolean[] {true, false}) {
+                String unit = range("<value xsi:type=\"PQ\" unit=\"g/L\"/>"), bounds = range(RANGE);
+                var cells = pair(one.getValue(), one.getKey(), "150", first ? unit + bounds : bounds + unit);
+                if (cells == null) continue;
+                String all = cells.toString();
+                if (!all.contains("3 - 9 g/L") && !all.contains("[ei saa töödelda]") || all.contains("(!)"))
+                    wrong.add(one.getKey() + " " + first + ": " + cells);
+            }
+        assertEquals("", String.join("\n", wrong));
+    }
+
+    /** Two lines or two items are two words, also where the page writes them on one line. */
+    @Test
+    void theLinesOfATextDoNotRunTogether() throws Exception {
+        var wrong = new ArrayList<String>();
+        for (var one : tables().entrySet()) {
+            if (!one.getKey().matches(".*/(epikriis|ambulatoorne|saatekiri).xsl")) continue;
+            for (String words : List.of("mehed<br/>naised", "<list><item>mehed</item><item>naised</item></list>")) {
+                var cells = pair(one.getValue(), one.getKey(), "5", range(text(words) + RANGE));
+                if (!cells.contains("3 - 9 mehed naised")) wrong.add(one.getKey() + " " + words + ": " + cells);
+            }
+        }
+        assertEquals("", String.join("\n", wrong));
+    }
+
+    /** Kinds of a reference; each with what identifies it in a cell. */
+    private static final Map<String, String> KINDS = Map.of(
+            "3 - 9",
+            RANGE,
+            "<=9",
+            value(end("high", 9, "true")),
+            ">=100",
+            value(end("low", 100, "true")),
+            "100 - 200",
+            value(end("low", 100, "true") + end("high", 200, "true")),
+            "negatiivne",
+            "<value xsi:type=\"ST\">negatiivne</value>",
+            "alla 7",
+            text("alla 7"),
+            "half",
+            StrictHalfRatioTest.HALF,
+            "nothing",
+            "<value xsi:type=\"IVL_PQ\"><low nullFlavor=\"UNK\"/><high nullFlavor=\"UNK\"/></value>");
+
+    /**
+     * Two ranges of one parameter, in both orders and in every table. Two that differ never become one limit, and nothing is compared
+     * with either. One that says nothing does not hide the other, half a ratio leaves the words beside it, and two that are equal
+     * are one, or give way.
+     */
+    @Test
+    void twoRangesOfAnyKindAreNeverOneLimitThatNobodyWrote() throws Exception {
+        String part = "[ei saa töödelda]";
+        var tables = new TreeMap<>(StrictAttributeResultsTest.laboratories());
+        tables.keySet().removeIf(e -> e.endsWith("/main.xsl"));
+        tables.putAll(StrictUncomparedTest.certificates("6.1", "7.0", "8.0", "9.0"));
+        tables.putAll(StrictUncomparedTest.generalPages());
+        var wrong = new ArrayList<String>();
+        var seen = new TreeSet<String>();
+        for (var one : tables.entrySet()) {
+            String entry = one.getKey();
+            boolean compares = !entry.matches("[67].*|.*/main.xsl"), marksNothing = entry.matches("[67].*/tsk.xsl");
+            for (String result : List.of("5", "150"))
+                for (String a : KINDS.keySet())
+                    for (String b : KINDS.keySet()) {
+                        var cells = pair(one.getValue(), entry, result, range(KINDS.get(a)) + range(KINDS.get(b)));
+                        if (cells == null) continue;
+                        seen.add(entry);
+                        String all = cells.toString(),
+                                where = entry + " " + result + " " + a + " | " + b + ": " + cells;
+                        boolean said = cells.stream().anyMatch(c -> c.contains(part));
+                        var known = new TreeSet<>(List.of(a, b));
+                        known.removeAll(List.of("half", "nothing"));
+                        // One made of both, or a bound with the unit of the other.
+                        if (all.matches(".*(100 - 9|3 - 200|3 - 100|100 - 3)\\b.*")) wrong.add("made of two " + where);
+                        if (known.size() == 2) {
+                            boolean both = known.stream().allMatch(all::contains);
+                            if (all.contains("(!)") || !said && !both) wrong.add("two " + where);
+                            if (compares && !said && !all.contains(NOT.strip())) wrong.add("compared " + where);
+                            if (compares
+                                    && said
+                                    && !all.contains(NOT.strip())
+                                    && all.indexOf(part) == all.lastIndexOf(part)) wrong.add("silent " + where);
+                        } else if (known.size() == 1 && a.equals(b)) {
+                            var alone = pair(one.getValue(), entry, result, range(KINDS.get(a)));
+                            if (!cells.equals(alone) && !said && !(marksNothing || all.contains(a)))
+                                wrong.add("equal " + where);
+                            if (said && all.contains("(!)")) wrong.add("equal, marked " + where);
+                        } else if (known.size() == 1) {
+                            String only = known.first();
+                            if (Set.of(a, b).contains("half")) {
+                                if (!all.contains(only) || !said) wrong.add("half " + where);
+                            } else if (!cells.equals(pair(one.getValue(), entry, result, range(KINDS.get(only))))
+                                    && !said) wrong.add("nothing " + where);
+                        }
+                    }
+        }
+        assertEquals("", String.join("\n", wrong));
+        for (String version : List.of("4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "9.0"))
+            assertTrue(seen.stream().anyMatch(e -> e.startsWith(version)), version + " " + seen);
+    }
+
+    private static List<String> pair(Document from, String entry, String result, String ranges) throws Exception {
+        String inner = ranges.substring(
+                "<referenceRange typeCode=\"REFV\"><observationRange>".length(),
+                ranges.length() - "</observationRange></referenceRange>".length());
+        Element row =
+                StrictUncomparedTest.row(from.clone(), entry, new StrictUncomparedTest.Pair(number(result), inner, ""));
+        return row == null ? null : row.select("> td").eachText();
     }
 }

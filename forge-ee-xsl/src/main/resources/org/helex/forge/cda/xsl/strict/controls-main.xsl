@@ -597,15 +597,31 @@
   </xsl:function>
 
   <!--
-    Whether it is certain that nothing was recorded there: no reason that says more, no text beside it, and no result of the same
-    parameter on another level, which the cell of the table does not show.
+    Whether it is certain that nothing was recorded there: no reason that says more, no text beside it, and none of these and no
+    result of the same parameter on another level, which the cell of the table does not show.
   -->
   <xsl:function name="fm:not-recorded" as="xs:boolean">
     <xsl:param name="value" as="element()"/>
     <xsl:variable name="level" select="count($value/ancestor::ns:observation)"/>
-    <xsl:sequence select="fm:says-unknown($value) and not($value/../ns:text ! normalize-space(.) != '')
+    <xsl:sequence select="not(fm:says-more($value))
         and empty($value/ancestor::ns:observation[not(ancestor::ns:observation)]/descendant-or-self::ns:observation
-          [count(ancestor-or-self::ns:observation) != $level]/ns:value[not(fm:is-empty-result(.))])"/>
+          [count(ancestor-or-self::ns:observation) != $level]/ns:value[fm:says-more(.)])"/>
+  </xsl:function>
+  <!--
+    The same for the list after the page, which has observations of every kind: another level counts only when it has no name
+    of its own, so that it can be nothing but a result of the same thing.
+  -->
+  <xsl:function name="fm:none-of-parameter" as="xs:boolean">
+    <xsl:param name="value" as="element()"/>
+    <xsl:variable name="nameless" select="function($o as element()) as xs:boolean { empty($o/ns:code[normalize-space(@code) != ''][not(@code = 'ANA')]) }"/>
+    <xsl:variable name="holder" select="($value/ancestor::ns:observation[not($nameless(.))][1], $value/..)[1]"/>
+    <xsl:sequence select="not(fm:says-more($value))
+        and empty($holder/descendant-or-self::ns:observation[every $o in (ancestor-or-self::ns:observation intersect $holder/descendant::*) satisfies $nameless($o)]
+          [not(. is $value/..)]/ns:value[fm:says-more(.)])"/>
+  </xsl:function>
+  <xsl:function name="fm:says-more" as="xs:boolean">
+    <xsl:param name="value" as="element()"/>
+    <xsl:sequence select="not(fm:is-empty-result($value)) or not(fm:says-unknown($value)) or $value/../ns:text ! normalize-space(.) != ''"/>
   </xsl:function>
   <xsl:function name="fm:says-unknown" as="xs:boolean">
     <xsl:param name="value" as="element()"/>
@@ -627,6 +643,30 @@
     <xsl:param name="range" as="element()"/>
     <xsl:sequence select="exists($range/ns:text[normalize-space(.)]) or exists($range/ns:value[not(fm:is-half(.))]
         [normalize-space(.) or descendant-or-self::*/(@value, @displayName)[normalize-space(.)]])"/>
+  </xsl:function>
+
+  <!--
+    Whether these ranges are two references that can be read and differ: other values, another text, or a text in one and a value in
+    another. The table has one place for them.
+  -->
+  <xsl:function name="fm:ranges-apart" as="xs:boolean">
+    <xsl:param name="ranges" as="element()*"/>
+    <xsl:variable name="values" select="$ranges/ns:value[fm:is-whole(.)]"/>
+    <xsl:variable name="texts" select="distinct-values(($ranges except $values/..)/ns:text ! lower-case(normalize-space(.))[. != ''])"/>
+    <!-- A range that has only a unit, and another one: it can be the unit that is missing there. -->
+    <xsl:variable name="units" select="$ranges[not(ns:value ! fm:is-whole(.) = true())]/ns:value[not(fm:is-half(.))]/@unit ! normalize-space(.)[not(. = ('', '1', $values//@unit ! normalize-space(.)))]"/>
+    <xsl:sequence select="count(distinct-values($values ! fm:range-key(.))) gt 1 or exists($values) and exists($units) or count($texts) gt 1 or exists($values) and exists($texts)"/>
+  </xsl:function>
+  <!-- Whether a value of a range says something, and not half a ratio. An empty one hides no other. -->
+  <xsl:function name="fm:is-whole" as="xs:boolean">
+    <xsl:param name="value" as="element()"/>
+    <xsl:sequence select="not(fm:is-half($value)) and (normalize-space($value) != ''
+        or exists($value/descendant-or-self::*/(@value, @displayName, @code)[normalize-space(.)]))"/>
+  </xsl:function>
+  <xsl:function name="fm:range-key" as="xs:string">
+    <xsl:param name="value" as="element()"/>
+    <xsl:sequence select="string-join(($value/descendant-or-self::*[(@value, @code, @displayName)[normalize-space(.)]]
+        ! string-join((ancestor-or-self::*[. >> $value]/local-name(), (@value, @code, @displayName, @unit, @inclusive) ! (local-name() || '=' || normalize-space(.))), ' '), normalize-space($value)), '|')"/>
   </xsl:function>
 
   <!--
@@ -850,9 +890,11 @@
       <xsl:catch select="()"/>
     </xsl:try>
   </xsl:function>
+  <!-- What a cell says. The words for a part come with the last step, so a place for them counts as a word of its own. -->
   <xsl:function name="fm:cell" as="xs:string">
     <xsl:param name="cell" as="element()"/>
-    <xsl:sequence select="normalize-space(replace(fm:untagged(string($cell)), '\p{Z}', ' '))"/>
+    <xsl:sequence select="normalize-space(replace(fm:untagged(string($cell)), '\p{Z}', ' '))
+        || $cell[.//span[ends-with(@data-forge-strict, ':part')]]/'&#xE001;'"/>
   </xsl:function>
   <!-- The words of the page for a patient summary where it has no reason for a value that is missing. -->
   <xsl:variable name="fm:NO-INFORMATION" as="xs:string" select="'Informatsioon puudub'"/>
@@ -1292,7 +1334,7 @@
           <xsl:sequence select="map{'text': if (normalize-space($e/@value) = ('true', '1')) then 'Jah' else 'Ei', 'keys': ()}"/>
         </xsl:when>
         <xsl:when test="fm:has($e/@value)"><xsl:sequence select="map{'text': fm:number($e), 'keys': fm:number-keys($e)}"/></xsl:when>
-        <xsl:when test="fm:is-empty-result($e)"><xsl:sequence select="map{'text': if (fm:says-unknown($e)) then $fm:NONE else $fm:UNREADABLE, 'keys': ()}"/></xsl:when>
+        <xsl:when test="fm:is-empty-result($e)"><xsl:sequence select="map{'text': if (fm:none-of-parameter($e)) then $fm:NONE else $fm:UNREADABLE, 'keys': ()}"/></xsl:when>
         <xsl:when test="$e/ns:numerator or $e/ns:denominator">
           <xsl:sequence select="map{'text': fm:ratio($e),
               'keys': fm:number-keys($e/(ns:numerator, ns:denominator)/(self::*, ns:low, ns:high))}[$e//@value[fm:has(.)]]"/>
