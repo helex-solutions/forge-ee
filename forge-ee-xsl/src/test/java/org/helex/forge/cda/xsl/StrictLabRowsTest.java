@@ -434,22 +434,25 @@ class StrictLabRowsTest {
     }
 
     /**
-     * Bounds as a result beside two bounds: an open one, and one that crosses a bound, can be inside or outside. They are
-     * shown and not compared (product owner, 2026-12-24). One that is closed and wholly inside or outside is compared.
+     * Bounds as a result beside two bounds: one that can be inside or outside is shown and not compared (product owner,
+     * 2026-12-24). One that is wholly inside or outside is compared, also when it has one end alone.
      */
     @ParameterizedTest
     @MethodSource("shared")
     void boundsBesideTwoBoundsAreShown(String entry) throws Exception {
         String reference = range("100", "200", null);
-        assertUncompared(entry, reference, "<value><high value=\"5\" inclusive=\"true\"/></value>", "<=5");
         assertUncompared(entry, reference, "<value><high value=\"150\" inclusive=\"true\"/></value>", "<=150");
-        assertUncompared(entry, reference, "<value><low value=\"300\" inclusive=\"true\"/></value>", ">=300");
         assertUncompared(entry, reference, "<value><low value=\"150\"/><high value=\"250\"/></value>", "<250 >150");
         String inside = own(entry, reference, "<value><low value=\"120\"/><high value=\"150\"/></value>");
         assertTrue(inside.contains("Naatrium <150 >120"), entry + inside);
         assertFalse(inside.contains("(!)") || inside.contains("[võrdlemata"), entry + inside);
         String outside = own(entry, reference, "<value><low value=\"300\"/><high value=\"400\"/></value>");
         assertTrue(outside.contains("Naatrium <400 >300 (!)"), entry + outside);
+        for (String[] open : new String[][] {{"high", "5", "<=5"}, {"low", "300", ">=300"}}) {
+            outside = own(
+                    entry, reference, "<value><" + open[0] + " value=\"" + open[1] + "\" inclusive=\"true\"/></value>");
+            assertTrue(outside.contains("Naatrium " + open[2] + " (!)"), entry + outside);
+        }
         // A bound that is no plain number, or that is there without one, still gives way.
         for (String bounds : List.of(
                 "<low value=\"2e1\"/><high value=\"250\"/>",

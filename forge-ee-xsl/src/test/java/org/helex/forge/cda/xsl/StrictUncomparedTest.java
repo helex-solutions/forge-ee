@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeSet;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
@@ -108,14 +109,136 @@ class StrictUncomparedTest {
     @Test
     void boundsBesideTwoBounds() throws Exception {
         assertRead(List.of(
-                new Pair(TO_FIVE, RANGE, "<=5" + NOT),
-                new Pair(value("<low value=\"300\" inclusive=\"true\"/>"), RANGE, ">=300" + NOT),
+                new Pair(TO_FIVE, RANGE, "<=5" + MARK),
+                new Pair(value("<low value=\"300\" inclusive=\"true\"/>"), RANGE, ">=300" + MARK),
                 new Pair(value("<low value=\"150\"/><high value=\"250\"/>"), RANGE, "150..250" + NOT),
                 new Pair(value("<low value=\"120\"/><high value=\"150\"/>"), RANGE, "120..150"),
                 new Pair(value("<low value=\"100\"/><high value=\"200\"/>"), RANGE, "100..200"),
                 new Pair(value("<low value=\"300\"/><high value=\"400\"/>"), RANGE, "300..400" + MARK),
                 new Pair(value("<low value=\"120\"/><high value=\"150\"/>"), text("100 - 200"), "120..150"),
                 new Pair(value("<low value=\"300\"/><high value=\"400\"/>"), text("100 - 200"), "300..400" + MARK)));
+    }
+
+    private static String end(String name, int value, String inclusive) {
+        return "<" + name + " value=\"" + value + "\"" + (inclusive.isEmpty() ? "" : " inclusive=\"" + inclusive + "\"")
+                + "/>";
+    }
+
+    /**
+     * A result with a sign, on each side of its bounds and exactly on them (product owner, 2026-12-26): certainly outside
+     * it is marked, certainly inside not, and one that can be either says that it was not compared.
+     */
+    @Test
+    void aResultWithASignIsMarkedWhenItIsCertainlyOutside() throws Exception {
+        String within = "3 to 9 inclusive", open = "3 to 9 exclusive", silent = "3 to 9";
+        var references = Map.of(
+                within,
+                end("low", 3, "true") + end("high", 9, "true"),
+                open,
+                end("low", 3, "false") + end("high", 9, "false"),
+                silent,
+                end("low", 3, "") + end("high", 9, ""),
+                "<=9",
+                end("high", 9, "true"),
+                "<9",
+                end("high", 9, "false"),
+                ">=3",
+                end("low", 3, "true"),
+                ">3",
+                end("low", 3, "false"));
+        var pairs = new ArrayList<Pair>();
+        for (String line : """
+                3 to 9 inclusive: <2! <3! <4? <9? <10? <=2! <=3? <=4? <=9? >10! >9! >8? >3? >2? >=10! >=9? >=8? >=3?
+                3 to 9 exclusive: <2! <3! <4? <9? <=2! <=3! <=4? >10! >9! >8? >3? >=10! >=9! >=8?
+                3 to 9: <2! <3! <4? <=2! <=3? <=4? >10! >9! >8? >=10! >=9? >=8?
+                <=9: <8 <9 <10! <=8 <=9 <=10! >8? >9! >10! >=8? >=9? >=10!
+                <9: <8 <9 <10! <=8 <=9! <=10! >8? >9! >=8? >=9! >=10!
+                >=3: >4 >3 >2! >=4 >=3 >=2! <4? <3! <2! <=4? <=3? <=2!
+                >3: >4 >3 >2! >=4 >=3! >=2! <4? <3! <=4? <=3! <=2!
+                """.lines().toList()) {
+            String reference = value(references.get(line.split(": ")[0]));
+            for (String one : line.split(": ")[1].split(" ")) {
+                String result = one.replaceAll("[!?]", "");
+                pairs.add(new Pair(
+                        value(end(
+                                result.startsWith("<") ? "high" : "low",
+                                Integer.parseInt(result.replaceAll("[^0-9]", "")),
+                                "" + result.contains("="))),
+                        reference,
+                        result + (one.endsWith("!") ? MARK : one.endsWith("?") ? NOT : "")));
+            }
+        }
+        assertEquals(90, pairs.size());
+        // One written as a text is not compared, also when it lies outside for certain (product owner, 2026-12-22).
+        String reference = value(end("low", 3, "true") + end("high", 9, "true"));
+        for (String said : List.of("&lt;2", "&lt;=2", "&gt;10", "&gt;=100"))
+            pairs.add(new Pair(text(said), reference, said.replace("&lt;", "<").replace("&gt;", ">") + NOT));
+        assertRead(pairs);
+    }
+
+    /** The sign of a result is that of the document in every table, also in those that compare nothing. */
+    @Test
+    void noTableChangesTheSignOfAResult() throws Exception {
+        var results = new java.util.LinkedHashMap<String, String>();
+        for (String inclusive : List.of("true", "false")) {
+            String equal = inclusive.equals("true") ? "=" : "";
+            results.put("<" + equal + "5", end("high", 5, inclusive));
+            results.put(">" + equal + "5", end("low", 5, inclusive));
+            results.put("<" + equal + "5 >" + equal + "4", end("low", 4, inclusive) + end("high", 5, inclusive));
+            for (String[] way : new String[][] {{"high", "<"}, {"low", ">"}})
+                results.put(
+                        way[1] + equal + "1:40",
+                        "<numerator>" + end(way[0], 1, inclusive) + "</numerator><denominator>"
+                                + end(way[0], 40, inclusive) + "</denominator>");
+        }
+        var documents = new java.util.TreeMap<>(StrictAttributeResultsTest.laboratories());
+        // The description of the state of health has the same table and no laboratory section in its samples.
+        for (String entry : List.of("6.1/tsk.xsl", "7.0/tsk.xsl"))
+            documents.put(
+                    entry,
+                    Jsoup.parse(
+                            java.nio.file.Files.readString(java.nio.file.Path.of(StrictUncomparedTest.class
+                                            .getResource(
+                                                    "/org/helex/forge/cda/xsl/strict-pages/cases/synthetic/state_of_health_units.xml")
+                                            .toURI()))
+                                    .replaceAll("(</?)ns:", "$1")
+                                    .replace("Standards/7.0/XSL", "Standards/" + entry.substring(0, 3) + "/XSL"),
+                            "",
+                            org.jsoup.parser.Parser.xmlParser()));
+        var wrong = new ArrayList<String>();
+        var tables = new TreeSet<String>();
+        for (String entry : documents.keySet()) {
+            if (entry.endsWith("/main.xsl")) continue;
+            for (var result : results.entrySet())
+                for (String reference : List.of(
+                        "", end("high", 20, "true"), end("low", 3, "true"), "<low value=\"3\"/><high value=\"9\"/>")) {
+                    // Nothing can compare a ratio with a number, so the older tables have the words for it.
+                    if (result.getKey().contains(":") && !reference.isEmpty()) continue;
+                    Element row = row(
+                            documents.get(entry).clone(),
+                            entry,
+                            new Pair(value(result.getValue()), reference.isEmpty() ? "" : value(reference), ""));
+                    if (row == null) continue;
+                    tables.add(entry);
+                    // The table of 4.0, which has no form of its own for two ends, writes them as those of a reference.
+                    String said = entry.startsWith("4") && result.getKey().contains(" ") ? "4 - 5" : result.getKey();
+                    List<String> cells = row.select("> td").eachText().stream()
+                            .map(c -> c.replace(NOT, "").replace(MARK, ""))
+                            .toList();
+                    if (!cells.contains(said)) wrong.add(entry + " " + reference + " wants " + said + ": " + cells);
+                }
+        }
+        assertEquals("", String.join("\n", wrong));
+        assertTrue(
+                tables.containsAll(List.of(
+                        "4.0/epikriis.xsl",
+                        "5.2/epikriis.xsl",
+                        "6.0/epikriis.xsl",
+                        "6.1/tsk.xsl",
+                        "7.0/tsk.xsl",
+                        "7.0/vastusSaatekirjale.xsl",
+                        "9.0/epikriis.xsl")),
+                tables.toString());
     }
 
     private static void assertRead(List<Pair> pairs) throws Exception {
@@ -129,16 +252,12 @@ class StrictUncomparedTest {
                 if (row == null) continue;
                 tables.add(entry);
                 List<String> cells = row.select("> td").eachText().stream()
-                        // The older tables write bounds as "<150 >120" and leave out the "=" of a bound.
+                        // The older tables write bounds as "<150 >120".
                         .map(c -> c.replaceFirst("^<([0-9]+) >([0-9]+)", "$2..$1")
                                 .replaceFirst("^([0-9]+) - ([0-9]+)", "$1..$2"))
                         .toList();
                 String said = pair.said().replaceFirst("^([0-9]+) - ([0-9]+)", "$1..$2");
-                if (!cells.contains(said)
-                        && !(entry.startsWith("5")
-                                && !pair.result().contains("ST")
-                                && cells.contains(said.replace("=", ""))))
-                    wrong.add(entry + " " + pair.reference() + " wants " + said + ": " + cells);
+                if (!cells.contains(said)) wrong.add(entry + " " + pair.reference() + " wants " + said + ": " + cells);
             }
         }
         assertEquals("", String.join("\n", wrong));

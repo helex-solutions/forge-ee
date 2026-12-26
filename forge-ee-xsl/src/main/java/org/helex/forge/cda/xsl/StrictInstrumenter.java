@@ -274,7 +274,10 @@ final class StrictInstrumenter {
         if (!units.isEmpty()) texts.forEach(StrictInstrumenter::oneReference);
         guardPairs(root);
         guardFirst(root);
-        if (emptyDrops) wholePurpose(root);
+        if (emptyDrops) {
+            wholePurpose(root);
+            signTheResult(root);
+        }
         wordsForDenied(root);
         catchRefusals(root);
         // Those of the answers have no date to go by, and so no record.
@@ -535,6 +538,21 @@ final class StrictInstrumenter {
         for (Element written : instructions(site.getOwnerDocument().getDocumentElement(), "value-of"))
             if (written.getAttribute("select").equals("$andmed"))
                 written.setAttribute("select", UNITS + "result($andmed)");
+    }
+
+    /**
+     * A slip of 5.0 to 7.0: whether an end of an interval belongs to it is asked of a ratio, so that {@code <=5} loses its
+     * "=" and reads {@code <5}.
+     */
+    private static void signTheResult(Element root) {
+        for (Element sign : instructions(root, "if"))
+            for (String end : List.of("high", "low"))
+                if (sign.getAttribute("test")
+                                .replace(" ", "")
+                                .equals("$andmed/urn:numerator/urn:" + end + "/@inclusive='true'")
+                        && nextElement(sign) instanceof Element written
+                        && written.getAttribute("select").equals("$andmed/urn:" + end + "/@value"))
+                    sign.setAttribute("test", "$andmed/urn:" + end + "/@inclusive='true'");
     }
 
     private static final String OF_THE_ROW = "forge-results";

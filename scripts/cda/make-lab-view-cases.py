@@ -576,8 +576,8 @@ DEFECTS = {
                             [proc('date only', ana(pq('1')), time='201405160000', sample='201405160000'),
                              proc('Hemoglobiin', ana(pq('125', 'g/L'), rng(ivl('130', '180', unit='g/L'), 'mehed')))]),
     # Interval results against a two-sided range: corrected when wholly inside, flagged (as the page does) when wholly
-    # outside, not compared when open or crossing a bound. Each twin is wholly outside, which the page already flags.
-    'defect-interval-open': ([proc('open interval', ana(ivl(high='0.5', unit=''), rng(ivl('1', '20'))))],
+    # outside, not compared when it can be either. Each twin is wholly outside, which the page already flags.
+    'defect-interval-open': ([proc('open interval', ana(ivl(high='5', unit=''), rng(ivl('1', '20'))))],
                              [proc('open interval', ana(ivl(low='0.1', high='0.5', unit=''), rng(ivl('1', '20'))))]),
     'defect-interval-crossing': ([proc('crossing interval', ana(ivl(low='5', high='25', unit=''), rng(ivl('1', '20'))))],
                                  [proc('crossing interval', ana(ivl(low='21', high='25', unit=''), rng(ivl('1', '20'))))]),

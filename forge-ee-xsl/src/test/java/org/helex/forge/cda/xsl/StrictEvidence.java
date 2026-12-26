@@ -1,6 +1,7 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -533,8 +534,9 @@ final class StrictEvidence {
     /**
      * Asserts that the strict page marks exactly the values the published page marks as abnormal by a class alone, and
      * returns how many. Compared by their text, so a mark on the wrong value fails even when the number is right.
+     * {@code onlyStrict} names the values the published page leaves unmarked and the strict page has to mark.
      */
-    static int compareMarks(String name, byte[] cda, String flaggedOnThePage) throws Exception {
+    static int compareMarks(String name, byte[] cda, String flaggedOnThePage, String... onlyStrict) throws Exception {
         var published = new ArrayList<String>();
         for (var value : Jsoup.parse(
                         CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
@@ -554,6 +556,10 @@ final class StrictEvidence {
                                             .strip()
                                             .length())
                     .strip());
+        }
+        for (String value : onlyStrict) {
+            assertFalse(published.contains(value), name + ": the published page marks " + value);
+            assertTrue(strict.remove(value), name + ": no mark on " + value);
         }
         assertEquals(published, strict, name);
         return published.size();

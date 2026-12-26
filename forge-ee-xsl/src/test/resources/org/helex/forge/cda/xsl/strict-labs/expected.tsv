@@ -60,7 +60,7 @@ case__defect-several-ana	correct	base: case__twin-several-ana
 case__defect-two-values	part	several lab results where the script reads one	unshown: Hemoglobiin => result
 case__defect-two-ranges	part	several reference values where the script reads one	unshown: Hemoglobiin => result, reference
 case__defect-refusal-wins	part	several reference values where the script reads one	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014; unshown: Hemoglobiin => result, reference
-case__defect-interval-open	correct	flag: <0.5 => normal; result: <0.5 => <0.5 [võrdlemata]
+case__defect-interval-open	correct	flag: <5 => normal; result: <5 => <5 [võrdlemata]
 case__defect-interval-crossing	correct	flag: <25 >5 => normal; result: <25 >5 => <25 >5 [võrdlemata]
 case__defect-ratio-opposite	part	a ratio bound result against a reference that is not a bound the same way	unshown: >=1:80 => result
 # The conservative refusals: one case per reason the module raises, each beside a twin both draw alike. Every reason

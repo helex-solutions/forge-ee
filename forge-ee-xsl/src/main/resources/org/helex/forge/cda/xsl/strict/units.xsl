@@ -834,7 +834,7 @@
 
   <!--
     Whether nothing can compare the two, so that the result says so and has no mark: a number or bounds beside words, words
-    beside a number or bounds, and bounds that are neither wholly inside two others nor wholly outside. The lab tables of
+    beside a number or bounds, and bounds that can lie inside their reference or outside. The lab tables of
     8.0 to 9.0 ask the same of the first two.
   -->
   <xsl:function name="fu:uncompared" as="xs:boolean">
@@ -868,27 +868,35 @@
   </xsl:function>
 
   <!--
-    Where bounds as a result lie beside two bounds: "inside" or "outside" when all that they allow does, else ''. An open
-    result is ''. Nothing for any other pair, and where a bound is no plain number.
+    Where bounds as a result, "<=5" or 3 to 5, lie beside one bound or two: "inside" or "outside" when all that they allow
+    does, else ''. Nothing for any other pair, and where a bound is no plain number. A bound is inside only when it says so,
+    as everywhere on these pages; but of two of which neither says anything, nobody can tell whether "<=3" beside 3 to 9
+    reaches in. Beside one bound the page marks a result whose own end on that side lies beyond it, "<=5" beside "<=3",
+    and so it stays: 'outside'.
   -->
   <xsl:function name="fu:place" as="xs:string?">
     <xsl:param name="reference" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="ref" select="fu:read-reference($reference, $v)[1]"/>
+    <xsl:variable name="bounds" select="$ref/(urn:low | urn:high)[@value]"/>
     <xsl:variable name="ends" select="$v[not(@value)]/(urn:low | urn:high)[@value]"/>
-    <xsl:if test="$ref/urn:low/@value and $ref/urn:high/@value and exists($ends)
-        and (every $n in ($ref/(urn:low | urn:high), $ends)/@value satisfies normalize-space($n) castable as xs:decimal)">
+    <xsl:if test="exists($bounds) and exists($ends)
+        and (every $n in ($bounds, $ends)/@value satisfies normalize-space($n) castable as xs:decimal)">
       <xsl:variable name="at" select="function($bound as element()?) as xs:decimal? { $bound/@value ! xs:decimal(normalize-space(.)) }"/>
       <xsl:variable name="in" select="function($bound as element()?) as xs:boolean { $bound/@inclusive = 'true' }"/>
-      <xsl:variable name="low" select="$ref/urn:low[1]"/>
-      <xsl:variable name="high" select="$ref/urn:high[1]"/>
+      <xsl:variable name="low" select="$bounds/self::urn:low[1]"/>
+      <xsl:variable name="high" select="$bounds/self::urn:high[1]"/>
       <xsl:variable name="from" select="$ends/self::urn:low[1]"/>
       <xsl:variable name="to" select="$ends/self::urn:high[1]"/>
-      <xsl:sequence select="if (empty($from) or empty($to)) then ''
-          else if (($at($from) gt $at($low) or $at($from) = $at($low) and ($in($low) or not($in($from))))
-              and ($at($to) lt $at($high) or $at($to) = $at($high) and ($in($high) or not($in($to))))) then 'inside'
-          else if ($at($to) lt $at($low) or $at($to) = $at($low) and not($in($to) and $in($low))
-              or $at($from) gt $at($high) or $at($from) = $at($high) and not($in($from) and $in($high))) then 'outside' else ''"/>
+      <!-- Two bounds that do not say whether they are inside, beside a result with one end. -->
+      <xsl:variable name="silent" select="exists($low) and exists($high) and (empty($from) or empty($to)) and not($in($low) or $in($high))"/>
+      <xsl:variable name="reaches" select="function($bound as element()?, $end as element()?) as xs:boolean {
+          $at($bound) = $at($end) and $in($end) and ($in($bound) or $silent and not($bound/@inclusive = 'false')) }"/>
+      <xsl:sequence select="if ((empty($low) or $at($from) gt $at($low) or $at($from) = $at($low) and ($in($low) or not($in($from))))
+              and (empty($high) or $at($to) lt $at($high) or $at($to) = $at($high) and ($in($high) or not($in($to))))) then 'inside'
+          else if ($at($to) lt $at($low) or $at($to) = $at($low) and not($reaches($low, $to))
+              or $at($from) gt $at($high) or $at($from) = $at($high) and not($reaches($high, $from))) then 'outside'
+          else if (empty($low) and exists($to) or empty($high) and exists($from)) then 'outside' else ''"/>
     </xsl:if>
   </xsl:function>
 
