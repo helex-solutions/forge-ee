@@ -517,6 +517,27 @@ class StrictCertificatesTest {
         }
     }
 
+    /** Half a ratio is no reference to read: its cell says so, and the result beside it stands. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void aReferenceThatIsHalfARatioSaysSoBesideItsResult(String version) throws Exception {
+        for (String place : List.of("B1", "B3"))
+            for (String half : List.of(
+                    "<numerator><low value=\"1\"/></numerator>",
+                    "<numerator><low value=\"1\"/></numerator><denominator><low nullFlavor=\"UNK\"/></denominator>",
+                    "<denominator><high value=\"17\" inclusive=\"true\"/></denominator>")) {
+                byte[] cda = parameterWith(
+                        version, place, deeper(value("5", "") + range("4", "6").replaceAll("<low.*/>", half)));
+                var row = cells(labTable(strict(cda))).stream()
+                        .filter(cells -> cells.contains(place + " - " + place))
+                        .findFirst()
+                        .orElseThrow();
+                int name = row.indexOf(place + " - " + place);
+                assertEquals(
+                        List.of("[ei saa töödelda]", "5", ""), row.subList(name + 1, name + 4), place + " " + half);
+            }
+    }
+
     /** What the table has no right place for, in the first row and in a later one. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0"})
@@ -537,8 +558,6 @@ class StrictCertificatesTest {
                     deeper("<value xsi:type=\"RTO\"><numerator value=\"5\"/></value>"),
                     deeper("<value xsi:type=\"PQ\" value=\"\">viis</value>"),
                     deeper(value("5", "") + range("4", "6").replaceAll("<low.*/>", "<center value=\"5\"/>")),
-                    deeper(value("5", "")
-                            + range("4", "6").replaceAll("<low.*/>", "<numerator><low value=\"1\"/></numerator>")),
                     deeper(
                             value("5", "")
                                     + "<referenceRange><observationRange><value xsi:type=\"PQ\" value=\"5\"/></observationRange></referenceRange>"),

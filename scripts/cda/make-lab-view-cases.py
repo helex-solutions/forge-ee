@@ -478,7 +478,6 @@ cases = {
     'inclusive-blank': doc([
         proc('empty value at 0', ana(pq(''), rng(ivl('0', '5', li='true')))),
         proc('no value at 0', ana('<value xsi:type="PQ" unit="mmol/L"/>', rng(ivl('0', '5', li='true')))),
-        proc('0 at an empty bound', ana(pq('0'), rng('<value xsi:type="IVL_PQ" unit="mmol/L"><low inclusive="true"/><high value="5"/></value>'))),
         proc('0 at 0', ana(pq('0'), rng(ivl('0', '5', li='true'))))], 'blanks at an inclusive bound'),
     # Where a correction agrees with the page: a ratio bound past a same-way reference bound, and intervals wholly
     # outside a two-sided range, are flagged by both.
@@ -576,11 +575,31 @@ DEFECTS = {
                             [proc('date only', ana(pq('1')), time='201405160000', sample='201405160000'),
                              proc('Hemoglobiin', ana(pq('125', 'g/L'), rng(ivl('130', '180', unit='g/L'), 'mehed')))]),
     # Interval results against a two-sided range: corrected when wholly inside, flagged (as the page does) when wholly
-    # outside, not compared when open or crossing a bound. Each twin is wholly outside, which the page already flags.
-    'defect-interval-open': ([proc('open interval', ana(ivl(high='0.5', unit=''), rng(ivl('1', '20'))))],
+    # outside, not compared when it can be either. Each twin is wholly outside, which the page already flags.
+    'defect-interval-open': ([proc('open interval', ana(ivl(high='5', unit=''), rng(ivl('1', '20'))))],
                              [proc('open interval', ana(ivl(low='0.1', high='0.5', unit=''), rng(ivl('1', '20'))))]),
     'defect-interval-crossing': ([proc('crossing interval', ana(ivl(low='5', high='25', unit=''), rng(ivl('1', '20'))))],
                                  [proc('crossing interval', ana(ivl(low='21', high='25', unit=''), rng(ivl('1', '20'))))]),
+    # An end of the reference without a value, as HL7 writes "no lower limit": the page compares with no number and flags
+    # a normal result. The twin has only the end that has a value.
+    'defect-end-without-value': (
+        [proc('at most', ana(pq('5'), rng('<value xsi:type="IVL_PQ" unit="mmol/L"><low nullFlavor="NINF"/><high value="9" inclusive="true"/></value>'))),
+         proc('at least', ana(pq('12'), rng('<value xsi:type="IVL_PQ" unit="mmol/L"><low value="3" inclusive="true"/><high nullFlavor="PINF"/></value>')))],
+        [proc('at most', ana(pq('5'), rng('<value xsi:type="IVL_PQ" unit="mmol/L"><high value="9" inclusive="true"/></value>'))),
+         proc('at least', ana(pq('12'), rng('<value xsi:type="IVL_PQ" unit="mmol/L"><low value="3" inclusive="true"/></value>')))]),
+    # A limit that is not known: the page flags every number, and nobody can tell for one that the known limit allows.
+    'defect-limit-unknown': (
+        [proc('unknown', ana(pq('2'), rng('<value xsi:type="IVL_PQ" unit="mmol/L"><low nullFlavor="UNK"/><high value="5"/></value>'))),
+         proc('empty', ana(pq('3'), rng('<value xsi:type="IVL_PQ" unit="mmol/L"><low value="" inclusive="true"/><high value="6"/></value>'))),
+         proc('beyond', ana(pq('9'), rng('<value xsi:type="IVL_PQ" unit="mmol/L"><low nullFlavor="UNK"/><high value="7"/></value>')))],
+        [proc('unknown', ana(pq('2'), rng('<value xsi:type="IVL_PQ" unit="mmol/L"><high value="5"/></value>'))),
+         proc('empty', ana(pq('3'), rng('<value xsi:type="IVL_PQ" unit="mmol/L"><high value="6"/></value>'))),
+         proc('beyond', ana(pq('9'), rng('<value xsi:type="IVL_PQ" unit="mmol/L"><high value="7"/></value>')))]),
+    # A ratio with a number in one part alone: no limit can be read, and the page writes a sign and half a ratio.
+    'defect-ratio-half': ([proc('poolik', ana('<value xsi:type="RTO"><numerator value="1"/><denominator value="20"/></value>',
+        rng('<value xsi:type="IVL_RTO"><numerator><high value="17" inclusive="true"/></numerator><denominator><high nullFlavor="UNK"/></denominator></value>')))],
+        [proc('poolik', ana('<value xsi:type="RTO"><numerator value="1"/><denominator value="20"/></value>',
+         rng('<value xsi:type="IVL_RTO"><numerator><high value="1" inclusive="true"/></numerator><denominator><high value="40"/></denominator></value>')))]),
     # A ratio bound result against a reference bound the other way: refused. The twin's plain ratio is compared as such.
     'defect-ratio-opposite': ([proc('&gt;=1:80', ana(
         '<value xsi:type="RTO"><numerator><low value="1" inclusive="true"/></numerator><denominator><low value="80"/></denominator></value>',

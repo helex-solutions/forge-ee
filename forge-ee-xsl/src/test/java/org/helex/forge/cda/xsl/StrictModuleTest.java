@@ -49,7 +49,8 @@ class StrictModuleTest {
     private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl", "repair-tsk-pulse.xsl");
 
     /** Modules of functions or a parameter alone: they replace no template, and nothing calls them but the renderer's own places. */
-    private static final java.util.Set<String> FUNCTIONS = java.util.Set.of("units.xsl", "status.xsl", "nonce.xsl");
+    private static final java.util.Set<String> FUNCTIONS =
+            java.util.Set.of("units.xsl", "status.xsl", "countries.xsl", "nonce.xsl");
 
     /**
      * Every module that chooses words of our own by the language of the document reads its code in one way, so that a page
@@ -101,6 +102,104 @@ class StrictModuleTest {
         assertEquals(table.split("'RUS':", -1).length - 1, rows);
         for (String word : List.of(StrictParts.Words.EST.stopped, StrictParts.Words.EST.planned))
             assertTrue(table.contains("'" + word + "': map{"), word);
+    }
+
+    /** The list of countries as the pages read it: every code and name of a country is that country, and none is two. */
+    @Test
+    void everyCodeAndNameOfACountryIsThatCountry() throws Exception {
+        var module = CdaStylesheets.class.getResource("strict/countries.xsl");
+        String check = "<xsl:stylesheet version='3.0' xmlns:xsl='http://www.w3.org/1999/XSL/Transform'"
+                + " xmlns:fc='urn:forge-strict:countries'><xsl:import href='" + module + "'/>"
+                + "<xsl:output method='text'/><xsl:template match='/'><xsl:for-each select='//code'>"
+                + "<xsl:value-of select='string-join((@row, fc:signs(.)[starts-with(., \"land \")]), \"|\") || \"&#10;\"'/>"
+                + "</xsl:for-each></xsl:template></xsl:stylesheet>";
+        var all = new StringBuilder("<all>");
+        var expected = new java.util.ArrayList<String>();
+        var once = new java.util.HashSet<String>();
+        int countries = 0;
+        for (String line : new String(module.openStream().readAllBytes(), StandardCharsets.UTF_8).split("\n")) {
+            var row = Pattern.compile("^ {4}([A-Z]{2})( [A-Z]{3} \\d{3}| \\+)( [A-Z]{2,3})?\\|(.*)$")
+                    .matcher(line);
+            if (!row.matches()) continue;
+            // A row with + has other usual names for a country of the list.
+            boolean more = row.group(2).equals(" +");
+            if (more) assertTrue(once.contains(row.group(1)), line);
+            else countries++;
+            String codes = more ? "" : row.group(1) + row.group(2);
+            if (row.group(3) != null) codes += row.group(3);
+            for (String code : codes.trim().split(" ")) {
+                if (code.isEmpty()) continue;
+                assertTrue(once.add(code), line);
+                all.append("<code row='")
+                        .append(code)
+                        .append("' code=' ")
+                        .append(code.toLowerCase())
+                        .append(" '/>");
+                expected.add(code + "|land " + row.group(1));
+            }
+            for (String name : row.group(4).split("\\|")) {
+                if (name.isEmpty()) continue;
+                assertTrue(once.add(name.toLowerCase(java.util.Locale.ROOT)), line);
+                String text = name.replace("'", "&apos;");
+                all.append("<code row='").append(text).append("' displayName=' ");
+                all.append(text.toUpperCase(java.util.Locale.ROOT)
+                        .replace("&APOS;", "&apos;")
+                        .replace("&AMP;", "&amp;"));
+                all.append("'/>");
+                expected.add(name.replace("&amp;", "&") + "|land " + row.group(1));
+            }
+        }
+        assertEquals(250, countries);
+        // Written in another way than in the list, or by an older or a longer name.
+        for (String[] one : new String[][] {
+            {"cote d'ivoire".replace("cote", "côte"), "CI"},
+            {"\u041a\u043e\u0442-\u0434'\u0418\u0432\u0443\u0430\u0440", "CI"},
+            {"\u0422\u0435\u0440\u043a\u0441 \u0438 \u041a\u0430\u0439\u043a\u043e\u0441", "TC"},
+            {"Turks and Caicos Islands", "TC"},
+            {"Saint Lucia", "LC"},
+            {"Suurbritannia", "GB"},
+            {"Turkey", "TR"},
+            {"Swaziland", "SZ"},
+            {"Macedonia", "MK"},
+            {"Madalmaad", "NL"},
+            {"Czech Republic", "CZ"},
+            {"USA", "US"},
+            {"United States", "US"}
+        }) {
+            all.append("<code row='")
+                    .append(one[1])
+                    .append("' displayName=\"")
+                    .append(one[0])
+                    .append("\"/>");
+            expected.add(one[1] + "|land " + one[1]);
+        }
+        // Names of more than one country say none.
+        for (String name : List.of(
+                "Kongo",
+                "Congo",
+                "Korea",
+                "Virgin Islands",
+                "Saint Martin",
+                "St. Martin",
+                "Saint-Martin",
+                "Сен-Мартен")) {
+            all.append("<code row='")
+                    .append(name)
+                    .append("' displayName='")
+                    .append(name)
+                    .append("'/>");
+            expected.add(name);
+        }
+        var said = new java.io.StringWriter();
+        new net.sf.saxon.TransformerFactoryImpl()
+                .newTransformer(new javax.xml.transform.stream.StreamSource(new java.io.StringReader(check)))
+                .transform(
+                        new javax.xml.transform.stream.StreamSource(new java.io.StringReader(all + "</all>")),
+                        new javax.xml.transform.stream.StreamResult(said));
+        assertEquals(expected, said.toString().lines().toList());
+        for (String code :
+                List.of("GB|land GB", "826|land GB", "UK|land GB", "EL|land GR", "XKX|land XK", "MF|land MF"))
+            assertTrue(expected.contains(code), code);
     }
 
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");

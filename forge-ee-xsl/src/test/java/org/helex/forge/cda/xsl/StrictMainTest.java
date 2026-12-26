@@ -298,6 +298,48 @@ class StrictMainTest {
         assertEquals(0, page.parts());
     }
 
+    /** The page can say that an answer is unknown, and the text of the section still give one. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.1", "8.0", "9.0"})
+    void theTextBesideAnUnknownAnswerIsSaidToBeThatOfTheDocument(String version) throws Exception {
+        String told = "Tekst on esitatud nii, nagu see on dokumendis.", yes = "enne AIDSi haigestumist: Jah";
+        String unknown = changed(
+                AIDS,
+                "(<entry>\\s*<observation classCode=\"OBS\" moodCode=\"EVN\") negationInd=\"false\"(>\\s*<code code=\"416234007\")",
+                "$1 nullFlavor=\"UNK\"$2");
+        String rest = render(version + "/main.xsl", unknown).rest();
+        assertTrue(rest.contains("ravi: " + NONE), rest);
+        assertTrue(rest.contains("Tekst: " + told) && rest.indexOf(told) < rest.indexOf(yes), rest);
+        assertFalse(rest.contains(DENIED), "nothing is denied here");
+        assertFalse(render(version + "/main.xsl", sample(AIDS)).rest().contains(told), "the answer is known");
+    }
+
+    /** In the list a value has the sign of the document, also a ratio. */
+    @ParameterizedTest
+    @CsvSource({"true, <=5, <=1 / 40", "false, <5, <1 / 40", "'', <5, <1 / 40"})
+    void theListKeepsTheSignOfAValue(String inclusive, String number, String ratio) throws Exception {
+        String end = "<high value=\"%s\"" + (inclusive.isEmpty() ? "" : " inclusive=\"" + inclusive + "\"") + "/>";
+        String value = "<value xsi:type=\"IVL_PQ\">" + end.formatted(5) + "</value>";
+        String titre = "<value><numerator>" + end.formatted(1) + "</numerator><denominator>" + end.formatted(40)
+                + "</denominator></value>";
+        var values = new java.util.ArrayList<>(List.of(new String[] {value, number}, new String[] {titre, ratio}));
+        // An end without a number has no dash: "- 1" would read as less than nothing.
+        for (String none : List.of("<low nullFlavor=\"NINF\"/>", "<low nullFlavor=\"UNK\"/>", "<low value=\"\"/>"))
+            values.add(new String[] {titre.replace("<high", none + "<high"), ratio});
+        for (String[] one : values) {
+            String rest = render(
+                            "8.0/main.xsl",
+                            changed(
+                                    AIDS,
+                                    "<observation classCode=\"OBS\" moodCode=\"EVN\">(\\s*)<code code=\"420945005\"",
+                                    "<observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"Qq\" displayName=\"Qname\"/>"
+                                            + one[0]
+                                            + "</observation></entry><entry><observation classCode=\"OBS\" moodCode=\"EVN\">$1<code code=\"420945005\""))
+                    .rest();
+            assertTrue(rest.contains("Qname: " + one[1] + " "), rest);
+        }
+    }
+
     /** The page writes yes or no itself, and knows only the words "true" and "false". */
     @ParameterizedTest
     @CsvSource({"1, Ei", "true, Ei", "0, Jah"})
@@ -1020,13 +1062,12 @@ class StrictMainTest {
                     // The text of the document, after the page, has them as it did.
                     assertFalse(page.page().matches("(?is).*Riik: (Austria|AT)?\\s*Kehtivuse.*"), where);
                 }
-            // A refusal by name beside a consent by code: the name is one that no consent has, so it can mean any of
-            // them.
+            // A refusal by name beside a consent by code: the list knows that they are one country.
             for (String pair : List.of(
                     decision("64292-6", code, "false", dates) + others + decision("64292-6", name, "true", dates),
                     decision("64292-6", name, "true", dates) + others + decision("64292-6", code, "false", dates)))
                 assertEquals(
-                        Set.of("AT", "Prantsusmaa", "Itaalia", "Austria"),
+                        Set.of("AT", "Austria"),
                         said(render(entry, changed(CONSENT, "(?s)<entry .*</entry>", pair))).stream()
                                 .map(line -> line.replace("Riik: ", "").replace(" " + WORDS, ""))
                                 .collect(java.util.stream.Collectors.toSet()),
@@ -1052,20 +1093,26 @@ class StrictMainTest {
         String consents = decision("64292-6", "<code code=\"FR\" displayName=\"Prantsusmaa\"/>", "false", dates)
                 + decision("64292-6", "<code code=\"IT\" displayName=\"Itaalia\"/>", "false", dates);
         for (String entry : List.of("4.0/main.xsl", "5.1/main.xsl", "6.0/main.xsl")) {
-            var refusals = new java.util.ArrayList<>(doubtful("64292-6", "<code displayName=\"France\"/>", dates));
-            refusals.add(decision("64292-6", "<code displayName=\"France\"/>", "true", dates));
-            refusals.add(decision("64292-6", "<code code=\" \" displayName=\"France\"/>", "true", dates));
+            var refusals = new java.util.ArrayList<>(doubtful("64292-6", "<code displayName=\"Gallia\"/>", dates));
+            refusals.add(decision("64292-6", "<code displayName=\"Gallia\"/>", "true", dates));
+            refusals.add(decision("64292-6", "<code code=\" \" displayName=\"Gallia\"/>", "true", dates));
             for (String refusal : refusals)
                 for (String all : List.of(consents + refusal, refusal + consents)) {
                     Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", all));
                     assertEquals(
-                            Set.of("Riik: Prantsusmaa " + WORDS, "Riik: Itaalia " + WORDS, "Riik: France " + WORDS),
-                            Set.copyOf(said(page)),
+                            Set.of(
+                                    "Riik: Prantsusmaa (FR), alates 22.03.2011 " + WORDS,
+                                    "Riik: Itaalia (IT), alates 22.03.2011 " + WORDS,
+                                    "Riik: Gallia [Kood puudub] " + WORDS),
+                            said(page).stream()
+                                    // One of the refusals has no begin.
+                                    .map(line -> line.replace("Gallia, alates 22.03.2011 ", "Gallia "))
+                                    .collect(java.util.stream.Collectors.toSet()),
                             entry + " " + refusal);
                     assertFalse(page.page().contains("Kehtivuse algus"), entry + " " + refusal + page.page());
                 }
             // A code, or a name that a consent has, says which one it is. Whoever withdrew the refusal has none.
-            var others = new java.util.ArrayList<>(withdrawn("64292-6", "<code displayName=\"France\"/>", dates));
+            var others = new java.util.ArrayList<>(withdrawn("64292-6", "<code displayName=\"Gallia\"/>", dates));
             others.add(decision("64292-6", "<code code=\"DE\" displayName=\"Germany\"/>", "true", dates));
             others.add(decision("64292-6", "<code displayName=\"prantsusmaa \"/>", "true", dates));
             for (String other : others) {
@@ -1075,7 +1122,7 @@ class StrictMainTest {
             // A consent that is only prepared says which code the name has: that of a consent under another name.
             String prepared = decision(
                     "64292-6",
-                    "<code code=\"FR\" displayName=\"France\"/>",
+                    "<code code=\"FR\" displayName=\"Gallia\"/>",
                     "false",
                     "<statusCode code=\"new\"/>" + dates);
             Page open =
@@ -1089,14 +1136,15 @@ class StrictMainTest {
                     changed(
                             CONSENT,
                             "(?s)<entry .*</entry>",
-                            consents + decision("64292-6", "<code displayName=\"France\"/>", "false", dates)));
+                            consents + decision("64292-6", "<code displayName=\"Gallia\"/>", "false", dates)));
             assertEquals(List.of(), said(page), entry);
         }
     }
 
     /**
      * Which consents a refusal takes back when the entries name one country by several names or codes. Each entry is its decision,
-     * code and name; then the names of the consents that have the words, and of those that keep their dates.
+     * code and name; then the names of the consents that have the words, with ! when the list of countries does not have theirs and + when it does not have that of the refusal, and
+     * of those that keep their dates.
      */
     static final List<List<String>> REFUSED_COUNTRIES = List.of(
             // Another entry says which code the refused name has, whatever its own status.
@@ -1121,27 +1169,54 @@ class StrictMainTest {
                     "yes XF Gallia, yes AT Austria, new XF Prantsusmaa, new FR Prantsusmaa, new FR France, no - France",
                     "Gallia",
                     "Austria"),
-            // Codes of two and of three letters, or of digits, are of different lists: they do not tell two countries
-            // apart.
-            List.of("yes FR Prantsusmaa, yes AT Austria, no FRA France, no - France", "Prantsusmaa Austria", ""),
-            List.of("yes FR Prantsusmaa, yes AUT Austria, no FRA France", "Prantsusmaa", "Austria"),
-            List.of("yes FRA Prantsusmaa, yes AT Austria, no FR France", "Prantsusmaa", "Austria"),
-            List.of("yes FR Prantsusmaa, yes 040 Austria, no 250 France", "Prantsusmaa", "Austria"),
-            // Two codes of one list do, and so does a link from one list to the other.
+            // The list joins the codes of two and three letters, the digits and the names of one country.
+            List.of("yes FR Prantsusmaa, yes AT Austria, no FRA France, no - France", "Prantsusmaa", "Austria"),
+            List.of("yes FR Prantsusmaa, yes AUT Austria, no FRA -", "Prantsusmaa", "Austria"),
+            List.of("yes FRA Prantsusmaa, yes AT Austria, no 250 -", "Prantsusmaa", "Austria"),
+            List.of("yes 250 Prantsusmaa, yes 040 Austria, no FR1 France", "Prantsusmaa", "Austria"),
+            List.of("yes GB Suurbritannia, yes AT Austria, no 826 -", "Suurbritannia", "Austria"),
+            List.of("yes FR Prantsusmaa, yes - France, yes AT Austria, no - France", "Prantsusmaa France", "Austria"),
+            List.of("yes - Itaalia, yes - France, no - France", "France", "Itaalia"),
+            // Names that are also usual, or were.
+            List.of(
+                    "yes GB Ühendkuningriik, yes - Suurbritannia, yes AT Austria, no - Suurbritannia",
+                    "Ühendkuningriik Suurbritannia",
+                    "Austria"),
+            List.of("yes TR Türgi, yes - Türkiye, yes AT Austria, no - Türkiye", "Türgi Türkiye", "Austria"),
+            List.of("yes - Turkey, yes AT Austria, no TUR Türkiye", "Turkey", "Austria"),
+            List.of("yes MKD Põhja-Makedoonia, yes AT Austria, no - Makedoonia", "Põhja-Makedoonia", "Austria"),
+            List.of("yes - Itaalia, no FR -", "", "Itaalia"),
             List.of("yes FR France, no AT Austria, no - Austria", "", "France"),
-            List.of("yes FR Prantsusmaa, yes AT Austria, new FR France, no FRA France", "Prantsusmaa", "Austria"),
-            // A code that is given as unknown (?) says no country.
-            List.of("yes FR Prantsusmaa, yes AT Austria, no DE? Saksamaa", "Prantsusmaa Austria", ""),
-            List.of("yes FR Prantsusmaa, yes AT Austria, new DE? France, no - France", "Prantsusmaa Austria", ""),
-            List.of("yes FR? Prantsusmaa, yes AT Austria, no DE Saksamaa", "Prantsusmaa", "Austria"),
+            // A code and a name of two countries say none.
+            List.of("yes FR Austria, yes IT Itaalia, no DE -", "Austria!", "Itaalia"),
+            List.of("yes FR Prantsusmaa, yes IT Itaalia, no DE Austria", "Prantsusmaa+ Itaalia+", ""),
+            // A code that is given as unknown (?) says no country, but the name of another entry does.
+            List.of("yes FR Prantsusmaa, yes AT Austria, no DE? Saksamaa", "Prantsusmaa+ Austria+", ""),
+            // Also when a consent has the same code: the refusal does not say that it is for that one.
+            List.of("yes FR Prantsusmaa, yes AT Austria, no FR? Prantsusmaa", "Prantsusmaa+ Austria+", ""),
+            List.of("yes FR Prantsusmaa, yes AT Austria, no FR? -", "Prantsusmaa+ Austria+", ""),
+            List.of("yes FR Prantsusmaa, yes AT Austria, new DE? France, no - France", "Prantsusmaa", "Austria"),
+            List.of("yes FR? Prantsusmaa, yes AT Austria, no DE Saksamaa", "Prantsusmaa!", "Austria"),
             List.of("yes FR Prantsusmaa, yes FR? France, yes AT Austria, no - France", "Prantsusmaa France", "Austria"),
-            // A consent in words alone: nobody says which code it has, or another entry does.
-            List.of("yes - Prantsusmaa, yes AT Austria, new FR France, no - France", "Prantsusmaa", "Austria"),
-            List.of("yes - Itaalia, new IT Itaalia, yes AT Austria, new FR France, no - France", "", "Itaalia Austria"),
-            // No entry has a code for the refused name, so it may be that of any consent under another name.
-            List.of("yes FR Prantsusmaa, yes AT Austria, new - France, no - France", "Prantsusmaa Austria", ""),
-            // Unless a valid consent has it, which is then the refused one.
-            List.of("yes AT Austria, yes - Gallia, yes - France, no - France", "France Gallia", "Austria"),
+            // A country that the list does not have (!) may be the refused one, unless another entry has its code.
+            List.of("yes XF Gallia, yes AT Austria, no FR France", "Gallia!", "Austria"),
+            List.of("yes - Gallia, yes AT Austria, no FR France", "Gallia!", "Austria"),
+            List.of("yes - Gallia, yes AT Austria, new IT Gallia, no FR France", "", "Gallia Austria"),
+            List.of("yes AT Austria, yes - Gallia, yes - France, no - France", "France Gallia!", "Austria"),
+            // A refusal for one may be for any, also when a consent has the same name: it may have another name for
+            // another one.
+            List.of("yes FR Prantsusmaa, yes AT Austria, no - Gallia", "Prantsusmaa+ Austria+", ""),
+            List.of("yes FR Prantsusmaa, yes 040 Austria, no FR-75 Gallia", "Prantsusmaa+ Austria+", ""),
+            List.of("yes FR Prantsusmaa, yes AT Austria, no FR1 -", "Prantsusmaa+ Austria+", ""),
+            List.of("yes - Gallia, yes AT Austria, no - Gallia", "Gallia! Austria+", ""),
+            List.of("yes - Gallia, yes FR Prantsusmaa, no - Gallia", "Gallia! Prantsusmaa+", ""),
+            // An entry with its code, which the list has, says which one it is.
+            List.of("yes - Gallia, yes AT Austria, new FR Gallia, no - Gallia", "Gallia", "Austria"),
+            // Saint Martin is one island with two countries.
+            List.of("yes SX -, yes MF -, yes AT Austria, no - Saint-Martin", "SX+ MF+ Austria+", ""),
+            List.of("yes AT Austria, yes - Prantsusmaa, no MF Saint-Martin", "", "Austria Prantsusmaa"),
+            // Codes that are not of ISO 3166-1, but usual.
+            List.of("yes GB -, yes GR -, yes XK -, yes AT Austria, no UK -, no EL -, no XKX -", "GB GR XK", "Austria"),
             // Whoever withdrew the refusal has none.
             List.of(
                     "yes FR Prantsusmaa, yes AT Austria, yes FR France, gone - France",
@@ -1164,9 +1239,18 @@ class StrictMainTest {
             }
             for (List<String> order : List.of(entries, entries.reversed())) {
                 String text = page.apply(String.join("", order));
-                for (String name : shape.get(1).split(" "))
-                    if (!name.isEmpty()) {
-                        assertTrue(text.contains("Riik: " + name + " " + WORDS), where + " " + shape + text);
+                for (String one : shape.get(1).split(" "))
+                    if (!one.isEmpty()) {
+                        String name = one.replaceAll("[!+]", "");
+                        // An unknown country has its data and the message that its code is missing.
+                        assertTrue(
+                                one.equals(name)
+                                        ? text.contains("Riik: " + name + " " + WORDS)
+                                        : text.matches("(?s).*Riik: " + name
+                                                + "( \\([^)]+\\))?, (alates )?\\d\\d\\.\\d\\d\\.\\d{4}[^\\[]*"
+                                                + (one.endsWith("!") ? "\\[Kood puudub] " : "")
+                                                + java.util.regex.Pattern.quote(WORDS) + ".*"),
+                                where + " " + shape + text);
                         assertFalse(text.contains("Riik: " + name + " Kehtivuse"), where + " " + shape + text);
                     }
                 for (String name : shape.get(2).split(" "))
@@ -1203,6 +1287,143 @@ class StrictMainTest {
                         code,
                         List.of("no", "gone").contains(decision) ? "true" : "false",
                         statusOf(decision) + "<effectiveTime><low value=\"20110322\"/></effectiveTime>"));
+    }
+
+    /** The letters of a code make no country when it is of another code system; the name beside it still can. */
+    @Test
+    void aCodeOfAnotherCodeSystemIsNoCountry() throws Exception {
+        String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
+        String kept = " Kehtivuse algus", unknown = ", alates 22.03.2011 [Kood puudub] " + WORDS;
+        for (String[] one : new String[][] {
+            {"code=\"IT\" codeSystem=\"1.2.3\"", "Riik: IT" + unknown},
+            {"code=\"IT\" codeSystem=\"1.2.3\" displayName=\"Gallia\"", "Riik: Gallia (IT)" + unknown},
+            // Its letters are not trusted, but they contradict the name: nobody can tell.
+            {"code=\"DE\" codeSystem=\"1.2.3\" displayName=\"Itaalia\"", "Riik: Itaalia (DE)" + unknown},
+            {"code=\"XF\" codeSystem=\"1.2.3\" displayName=\"Itaalia\"", "Riik: Itaalia" + kept},
+            {"code=\"IT\" codeSystem=\"1.2.3\" displayName=\"Itaalia\"", "Riik: Itaalia" + kept},
+            {"code=\"IT\" codeSystem=\"1.0.3166.1.2.2\" displayName=\"Itaalia\"", "Riik: Itaalia" + kept},
+            {"code=\"IT\" codeSystem=\"urn:iso:std:iso:3166\" displayName=\"Itaalia\"", "Riik: Itaalia" + kept},
+            {
+                "code=\"IT\" codeSystem=\"1.2.3\" codeSystemName=\"Riikide ja territooriumide klassifikaator\" displayName=\"Itaalia\"",
+                "Riik: Itaalia" + kept
+            }
+        }) {
+            Page page = render(
+                    "4.0/main.xsl",
+                    changed(
+                            CONSENT,
+                            "(?s)<entry .*</entry>",
+                            decision("64292-6", "<code " + one[0] + "/>", "false", dates)
+                                    + decision("64292-6", "<code code=\"FR\"/>", "true", dates)));
+            assertTrue(page.page().contains(one[1]), one[0] + page.page());
+        }
+    }
+
+    /** A refusal whose code and name are two countries, in any code system, or that has a participant without a country, may be for any. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.1", "6.0"})
+    void aRefusalThatDoesNotSayItsCountryLeavesNoConsent(String version) throws Exception {
+        String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
+        String consent = decision("64292-6", "<code code=\"FR\" displayName=\"Prantsusmaa\"/>", "false", dates);
+        String germany = "<code code=\"DE\" displayName=\"Saksamaa\"/>";
+        String second =
+                "</participantRole></participant><participant typeCode=\"PRCP\"><participantRole classCode=\"SDLOC\">";
+        for (String party : List.of(
+                "<code code=\"FR\" codeSystem=\"1.2.3\" displayName=\"Itaalia\"/>",
+                germany + second + "<code nullFlavor=\"UNK\"/>",
+                germany + second,
+                "<code code=\" \"/>" + second + germany)) {
+            Page page = render(
+                    version + "/main.xsl",
+                    changed(CONSENT, "(?s)<entry .*</entry>", consent + decision("64292-6", party, "true", dates)));
+            assertTrue(page.page().contains("Riik: Prantsusmaa "), party + page.page());
+            assertFalse(page.page().contains("Kehtivuse algus"), party + page.page());
+        }
+        // Two countries that are known leave the others.
+        Page page = render(
+                version + "/main.xsl",
+                changed(
+                        CONSENT,
+                        "(?s)<entry .*</entry>",
+                        consent + decision("64292-6", germany + second + "<code code=\"IT\"/>", "true", dates)));
+        assertTrue(page.page().contains("Riik: Prantsusmaa Kehtivuse algus"), page.page());
+    }
+
+    /** The dates of a withheld consent stand on its line: a dash between two, and a word before one alone, so that nobody takes an end for a beginning. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.1", "6.0"})
+    void theDatesOfAWithheldConsentStandOnItsLine(String version) throws Exception {
+        String low = "<low value=\"20110322\"/>", high = "<high value=\"20250401\"/>";
+        for (String[] one : new String[][] {
+            {low + high, ", 22.03.2011 – 01.04.2025 "},
+            {low, ", alates 22.03.2011 "},
+            {high, ", kuni 01.04.2025 "},
+            {"", " "}
+        }) {
+            Page page = render(
+                    version + "/main.xsl",
+                    changed(
+                            CONSENT,
+                            "(?s)<entry .*</entry>",
+                            decision(
+                                            "64292-6",
+                                            "<code code=\"FR\" displayName=\"Prantsusmaa\"/>",
+                                            "false",
+                                            one[0].isEmpty() ? "" : "<effectiveTime>" + one[0] + "</effectiveTime>")
+                                    + decision("64292-6", "<code displayName=\"Gallia\"/>", "true", "")));
+            assertTrue(page.page().contains("Riik: Prantsusmaa (FR)" + one[1] + WORDS), one[0] + page.page());
+        }
+    }
+
+    /** The word before one date is in the language of the document; an unreadable beginning stands like a missing one. */
+    @Test
+    void theWordBeforeOneDateFollowsTheLanguage() throws Exception {
+        for (String[] one : new String[][] {
+            {"EST", "<low value=\"20110322\"/>", "alates 22.03.2011 "},
+            {"ENG", "<low value=\"20110322\"/>", "from 22.03.2011 "},
+            {"ENG", "<high value=\"20250401\"/>", "until 01.04.2025 "},
+            {"RUS", "<low value=\"20110322\"/>", "с 22.03.2011 "},
+            {"RUS", "<high value=\"20250401\"/>", "до 01.04.2025 "},
+            {"EST", "<low value=\"abc\"/><high value=\"20250401\"/>", "kuni 01.04.2025 "}
+        }) {
+            String cda = changed(
+                    CONSENT,
+                    "(?s)<entry .*</entry>",
+                    decision(
+                                    "64292-6",
+                                    "<code code=\"FR\" displayName=\"Prantsusmaa\"/>",
+                                    "false",
+                                    "<effectiveTime>" + one[1] + "</effectiveTime>")
+                            + decision("64292-6", "<code displayName=\"Gallia\"/>", "true", ""));
+            String page = render(
+                            "4.0/main.xsl",
+                            cda.replaceFirst("<languageCode [^>]*/>", "<languageCode code=\"" + one[0] + "\"/>"))
+                    .page();
+            assertTrue(page.contains("Riik: Prantsusmaa (FR), " + one[2] + "["), one[0] + one[1] + page);
+        }
+    }
+
+    /** Nothing speaks against a consent for a country that the list does not have: it stays, and a line names its country. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.1", "6.0", "7.0", "9.0"})
+    void aConsentForAnUnknownCountryStandsWithTheMessage(String version) throws Exception {
+        String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
+        String known = decision("64292-6", "<code code=\"FR\" displayName=\"Prantsusmaa\"/>", "false", dates);
+        for (String[] one : new String[][] {
+            {"<code code=\"XF\" displayName=\"Gallia\"/>", "Riik: Gallia (XF) [Kood puudub]"},
+            {"<code displayName=\"Gallia\"/>", "Riik: Gallia [Kood puudub]"},
+            {"<code code=\"XF\"/>", "Riik: XF [Kood puudub]"},
+            {"<code code=\"250\" displayName=\"Prantsusmaa\"/>", null},
+            {"<code displayName=\"Itaalia\"/>", null}
+        }) {
+            Page page = render(
+                    version + "/main.xsl",
+                    changed(CONSENT, "(?s)<entry .*</entry>", known + decision("64292-6", one[0], "false", dates)));
+            String where = version + one[0] + page.page();
+            assertFalse(page.page().contains(WORDS), where);
+            if (one[1] == null) assertFalse(page.page().contains("Kood puudub"), where);
+            else assertEquals(2, page.page().split(java.util.regex.Pattern.quote(one[1]), -1).length, where);
+        }
     }
 
     /** A consent that is not in force yet, or of which nobody knows whether it is, is neither denied nor cancelled. */
@@ -1265,14 +1486,14 @@ class StrictMainTest {
                     assertTrue(page.page().contains("Riik: Itaalia Kehtivuse algus"), entry + page.page());
                 }
             }
-        // Nothing but such a character is no code: France can mean any of the consents.
+        // Nothing but such a character is no code: the name says the country, and Italy is another one.
         Page page = render(
                 "5.1/main.xsl",
                 changed(
                         CONSENT,
                         "(?s)<entry .*</entry>",
                         italy + decision("64292-6", "<code code=\"\u200b\" displayName=\"France\"/>", "true", dates)));
-        assertFalse(page.page().contains("Kehtivuse algus"), page.page());
+        assertTrue(page.page().contains("Riik: Itaalia Kehtivuse algus"), page.page());
     }
 
     /** The other way round only the consent that is named in words alone has the words (rule 30). */
@@ -1288,6 +1509,9 @@ class StrictMainTest {
             // A third entry that says which country it is does not help when that is the refused one.
             refusals.add(decision("64292-6", code, "true", dates)
                     + decision("64292-6", "<code code=\"fr\" displayName=\"France\"/>", "false", dates));
+            // Nor does a code that the list does not have: the name decides.
+            refusals.add(decision("64292-6", code, "true", dates)
+                    + decision("64292-6", "<code code=\"XF\" displayName=\"france \"/>", "false", dates));
             for (String refusal : refusals)
                 for (String all : List.of(consents + refusal, refusal + consents)) {
                     Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", all));
@@ -1295,10 +1519,8 @@ class StrictMainTest {
                     assertFalse(page.page().contains("Riik: France Kehtivuse"), entry + " " + refusal + page.page());
                     assertTrue(page.page().contains("Riik: Itaalia Kehtivuse algus"), entry + refusal + page.page());
                 }
-            // Its own code stands in another entry, or the refusal was withdrawn: it stays.
+            // The refusal was withdrawn: it stays.
             var others = new java.util.ArrayList<>(withdrawn("64292-6", code, dates));
-            others.add(decision("64292-6", code, "true", dates)
-                    + decision("64292-6", "<code code=\"XF\" displayName=\"france \"/>", "false", dates));
             others.add(decision("64292-6", code, "false", dates));
             for (String other : others) {
                 Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", consents + other));

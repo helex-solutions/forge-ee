@@ -27,10 +27,10 @@
     xmlns:map="http://www.w3.org/2005/xpath-functions/map"
     xmlns:ns="urn:hl7-org:v3"
     xmlns:fm="urn:forge-strict:main"
-    xmlns:fs="urn:forge-strict:status"
+    xmlns:fs="urn:forge-strict:status" xmlns:fc="urn:forge-strict:countries"
     exclude-result-prefixes="#all">
 
-  <xsl:import href="status.xsl"/>
+  <xsl:import href="status.xsl"/><xsl:import href="countries.xsl"/>
 
   <xsl:param name="forge-strict-nonce" as="xs:string" select="''"/>
 
@@ -322,8 +322,8 @@
     <xsl:sequence select="if (fm:is-refused-whole(root($entry)/ns:ClinicalDocument)) then 'true' else if ($own = 'unclear' or fm:is-consent(root($entry)/ns:ClinicalDocument) and not($entry/ns:act/@negationInd/normalize-space(.) = ('true', 'false'))
         or (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies (if ($own = 'true') then fm:own-decision($other) = 'false' else fm:may-refuse($other)))
         or $own = 'false' and fm:is-consent(root($entry)/ns:ClinicalDocument)
-          and (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:may-refuse(.)] satisfies fs:may-be-refused($entry//ns:participantRole/ns:code, $other//ns:participantRole/ns:code,
-            $entry/ancestor::ns:structuredBody//ns:entry[fm:own-decision(.) = 'false']//ns:participantRole/ns:code, $entry/ancestor::ns:structuredBody//ns:participantRole/ns:code))) then 'unclear' else $own"/>
+          and (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:may-refuse(.)] satisfies fc:names-none($other//ns:participantRole) or fc:may-be-refused($entry//ns:participantRole/ns:code, $other//ns:participantRole/ns:code,
+            $entry/ancestor::ns:structuredBody//ns:participantRole/ns:code))) then 'unclear' else $own"/>
   </xsl:function>
   <!-- Any act that is not marked as a consent throughout, unless each act of the entry was withdrawn. -->
   <xsl:function name="fm:may-refuse" as="xs:boolean">
@@ -341,7 +341,8 @@
   <!--
     Whether two entries decide on one matter: for the same country or institution, or by the same act when one of them names none.
     When they do not agree, nobody can tell which of them holds. An act without a code may be on anything. Of two countries
-    one of which has its code alone and the other its name alone nobody can tell either, as on the certificates.
+    one of which has its code alone and the other its name alone nobody can tell either, unless the list of countries knows both, as on
+    the certificates. The same letters in two code systems are not one country then.
   -->
   <xsl:function name="fm:same-matter" as="xs:boolean">
     <xsl:param name="a" as="element()"/>
@@ -352,8 +353,9 @@
     <xsl:variable name="for-b" select="fm:parties($b)"/>
     <xsl:variable name="named-a" select="fm:party-names($a)"/>
     <xsl:variable name="named-b" select="fm:party-names($b)"/>
-    <xsl:sequence select="if (exists(($for-a, $named-a)) and exists(($for-b, $named-b))) then $for-a = $for-b or $named-a = $named-b
-            or empty(($for-a, $named-b)) or empty(($for-b, $named-a)) else $code-a = $code-b or empty($code-a) or empty($code-b)"/>
+    <xsl:sequence select="if (exists(($for-a, $named-a)) and exists(($for-b, $named-b))) then ($for-a = $for-b or $named-a = $named-b
+            or empty(($for-a, $named-b)) or empty(($for-b, $named-a))) and not(fc:apart($a//ns:participantRole/ns:code, $b//ns:participantRole/ns:code,
+              root($a)//ns:structuredBody//ns:participantRole/ns:code)) else $code-a = $code-b or empty($code-a) or empty($code-b)"/>
   </xsl:function>
   <xsl:function name="fm:parties" as="xs:string*">
     <xsl:param name="entry" as="element()"/>
@@ -422,6 +424,28 @@
   </xsl:function>
 
   <!--
+    The country of an entry that neither the list nor the document knows (fc:unknown), or nothing. With its dates when the entry has
+    the words: a reader then sees all that the document says of it (product owner, 2026-12-26). So has a consent for a known country
+    beside a refusal for an unknown one, without the message that its code is missing.
+  -->
+  <xsl:function name="fm:unknown-country" as="xs:string?">
+    <xsl:param name="entry" as="element()"/>
+    <xsl:param name="dates" as="xs:boolean"/>
+    <xsl:variable name="codes" select="$entry//ns:participantRole/ns:code"/>
+    <xsl:variable name="time" select="$entry/ns:act[1]/ns:effectiveTime"/>
+    <xsl:variable name="moments" as="xs:string?" select="if (not($dates)) then () else fc:period(
+        $time[1]/ns:low[1]/@value[fm:is-moment(.)] ! fm:time(.),
+        $time[1]/ns:high[1]/@value[fm:is-moment(.)] ! fm:time(.), fs:word('alates', $entry), fs:word('kuni', $entry))"/>
+    <xsl:variable name="body" select="$entry/ancestor::ns:structuredBody"/>
+    <xsl:variable name="all" select="$body//ns:participantRole/ns:code"/>
+    <xsl:variable name="unknown" select="exists(if (fm:may-refuse($entry)) then fc:unsaid($codes, $all) else fc:unknown($codes, $all))"/>
+    <xsl:if test="$unknown or $dates and exists($codes/fc:signs(.)) and fm:own-decision($entry) = 'false'
+        and exists(fc:unsaid($body//ns:entry[fm:may-refuse(.)]//ns:participantRole/ns:code, $all))">
+      <xsl:sequence select="'Riik: ' || string-join(($codes[exists(fc:signs(.))] ! fc:place(.), $moments), ', ') || (if ($unknown) then ' [' || fs:word('Kood puudub', $entry) || ']' else '')"/>
+    </xsl:if>
+  </xsl:function>
+
+  <!--
     Whether the decision has its line. From 7.0 on the certificates have none, and a refusal has the words, with its country, until
     the publisher has said how it is to be read (controls-main-7.0.xsl). The page has the end of each consent beside its country.
   -->
@@ -479,10 +503,13 @@
         <xsl:variable name="unclear" select="$body//ns:entry[fm:decision(.) != 'false']"/>
         <xsl:for-each select="$unclear, $body[empty($unclear)]">
           <xsl:variable name="country" select="string(self::ns:entry/fm:countries(.))"/>
-          <li><xsl:value-of select="if ($country) then 'Riik: ' || $country || ' ' else 'Otsus: '"/><xsl:copy-of select="$fm:UNREADABLE"/></li>
+          <xsl:variable name="unknown" select="self::ns:entry/fm:unknown-country(., true())"/>
+          <li><xsl:value-of select="if (exists($unknown)) then $unknown || ' ' else if ($country) then 'Riik: ' || $country || ' ' else 'Otsus: '"/><xsl:copy-of select="$fm:UNREADABLE"/></li>
         </xsl:for-each>
       </xsl:otherwise>
     </xsl:choose>
+    <!-- A consent that stands, for a country that nobody knows. -->
+    <xsl:for-each select="$body//ns:entry[fm:decision(.) = 'false']/fm:unknown-country(., false())"><li><xsl:value-of select="."/></li></xsl:for-each>
   </xsl:template>
 
   <!--
@@ -1158,6 +1185,15 @@
     <xsl:sequence select="$value/@codeSystem = '1.3.6.1.4.1.28284.6.2.1.220.1'"/>
   </xsl:function>
 
+  <!--
+    The sign of an interval with one end, "<" or ">=", and nothing for one with two. An end belongs to it only when it says
+    so, as in the laboratory tables: the same value stands in both on one page.
+  -->
+  <xsl:function name="fm:sign" as="xs:string">
+    <xsl:param name="ends" as="element()*"/>
+    <xsl:sequence select="if (count($ends) != 1) then '' else (if ($ends/self::ns:low) then '>' else '&lt;') || (if ($ends/@inclusive = 'true') then '=' else '')"/>
+  </xsl:function>
+
   <!-- What an element says itself and in its parts, without the statements within: text and the keys of its tags. -->
   <xsl:function name="fm:facts" as="map(*)*">
     <xsl:param name="e" as="element()"/>
@@ -1193,13 +1229,13 @@
         </xsl:when>
         <xsl:when test="fm:has($e/@value)"><xsl:sequence select="map{'text': fm:number($e), 'keys': fm:number-keys($e)}"/></xsl:when>
         <xsl:when test="$e/ns:numerator and $e/ns:denominator">
-          <xsl:sequence select="map{'text': string-join($e/(ns:numerator, ns:denominator) ! (if (ns:low or ns:high) then string-join((ns:low, ns:high) ! fm:number(.), ' - ') else fm:number(.)), ' / '),
+          <xsl:sequence select="map{'text': fm:sign($e/ns:numerator/(ns:low, ns:high)[fm:has(@value)]) || string-join($e/(ns:numerator, ns:denominator) ! (if (ns:low or ns:high) then string-join((ns:low, ns:high)[fm:has(@value)] ! fm:number(.), ' - ') else fm:number(.)), ' / '),
               'keys': fm:number-keys($e/(ns:numerator, ns:denominator)/(self::*, ns:low, ns:high))}[$e//@value[fm:has(.)]]"/>
         </xsl:when>
         <xsl:when test="fm:is-impossible($e)"><xsl:sequence select="map{'text': $fm:UNREADABLE, 'keys': ()}"/></xsl:when>
         <xsl:when test="$ends">
           <xsl:sequence select="map{'text': if (count($ends) = 2) then string-join($ends ! fm:number(.), ' - ')
-              else (if ($ends/self::ns:low) then (if ($ends/@inclusive = 'false') then '>' else '>=') else if ($ends/@inclusive = 'false') then '&lt;' else '&lt;=') || fm:number($ends),
+              else fm:sign($ends) || fm:number($ends),
               'keys': fm:number-keys($ends)}"/>
         </xsl:when>
         <xsl:when test="$name = 'value' and fm:has($e/@code) or $name = map:keys($fm:labels) and fm:has($e/@code)"><xsl:sequence select="map{'text': string($e/@code), 'keys': ()}"/></xsl:when>
@@ -1353,7 +1389,8 @@
       </xsl:for-each-group>
     </xsl:variable>
     <xsl:sequence select="$lost[$whole]"/>
-    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.)) and ($denied or not(map:contains($shown, 'whole')))"><li><b>Tekst</b><xsl:value-of select="if ($refused) then ': ' || $fm:TEXT-OF-DENIED else if ($denied) then ': ' || $fm:AS-WRITTEN else if (ns:code[1]/@code = $fm:LABORATORY and (ns:entry//ns:observation[fm:is-stopped(.)] or ns:entry//*[fm:stopped-unsaid(.)])) then ': ' || $fm:TEXT-OF-STOPPED else ''"/><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
+    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.)) and ($denied or not(map:contains($shown, 'whole')))"><li><b>Tekst</b><xsl:value-of select="if ($refused) then ': ' || $fm:TEXT-OF-DENIED else if ($denied) then ': ' || $fm:AS-WRITTEN else if (ns:code[1]/@code = $fm:LABORATORY and (ns:entry//ns:observation[fm:is-stopped(.)] or ns:entry//*[fm:stopped-unsaid(.)])) then ': ' || $fm:TEXT-OF-STOPPED
+        else if (exists(ns:entry//*[fm:is-statement(.)][fm:unanswered(.)])) then ': ' || $fm:AS-WRITTEN else ''"/><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
   </xsl:template>
 
   <!--

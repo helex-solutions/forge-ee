@@ -88,7 +88,8 @@ class StrictComparedTest {
             new Case(number("88100"), bounds("no 88100", "88200"), MARKED),
             new Case(number("3.2"), bounds("ex 3.5", "5.1"), MARKED),
             // An open result beside two bounds; StrictUncomparedTest has the closed ones.
-            new Case("<value><high value=\"2\"/></value>", bounds("3.5", "5.1"), UNCOMPARED),
+            new Case("<value><high value=\"4\"/></value>", bounds("3.5", "5.1"), UNCOMPARED),
+            new Case("<value><high value=\"2\"/></value>", bounds("3.5", "5.1"), MARKED),
             // A number beside a ratio and a ratio beside bounds.
             new Case(number("80"), ratio("40"), REFUSED),
             new Case(ratio("80"), bounds("3.5", null), REFUSED));
@@ -130,7 +131,7 @@ class StrictComparedTest {
                                 .hasAttr("value")
                         ? c.value().replaceAll(".*value=\"([^\"]*)\"/>", "$1")
                         : c.value().contains("<high")
-                                ? "<2"
+                                ? "<" + c.value().replaceAll(".*<high value=\"([^\"]*)\".*", "$1")
                                 : Jsoup.parse(c.value()).text();
                 outcome = Jsoup.parse(html).select("td, span").eachText().contains(shown + " (!)") ? MARKED : PLAIN;
                 if (outcome.equals(PLAIN)

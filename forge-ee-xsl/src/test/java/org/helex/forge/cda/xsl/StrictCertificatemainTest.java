@@ -326,6 +326,7 @@ class StrictCertificatemainTest {
                 new java.util.TreeSet<>(List.of(
                         "(urn:sub | urn:sup) mode text priority 1",
                         "urn:content mode text priority 2",
+                        "urn:structuredBody mode willhealthcare_epSOS willhealthcare_record_sharing priority 20",
                         "(urn:title | urn:titleContent | urn:titleFootnote | urn:footnoteRef | urn:renderMultimedia mode text priority 1",
                         "chooseCertificateDocument",
                         "td mode forge:decision priority ",
@@ -1438,6 +1439,9 @@ class StrictCertificatemainTest {
                     replaced(cda, "(?s)<entry\\b.*</entry>", act.formatted(until, "") + act.formatted("", "")),
                     2,
                     version);
+            // The list does not have the code X, which a line under the title says of each.
+            assertEquals(abroad ? 2 : 0, count(page, "Riik: X [Kood puudub] "), page);
+            page = page.replace("Riik: X [Kood puudub] ", "");
             assertTrue(page.contains(title + " " + label + WORDS + " " + label + WORDS), page);
             // Beside one in doubt, a consent that has ended says so.
             page = page(replaced(
@@ -1850,28 +1854,135 @@ class StrictCertificatemainTest {
         String refusal = consent.replace("negationInd=\"false\"", "negationInd=\"true\"");
         java.util.function.BiFunction<String, String, String> party = (text, code) -> text.replaceFirst(
                 "(?s)(<participantRole\\b[^>]*>.*?)<code\\b[^>]*displayName=\"Austria\"[^>]*/>", "$1" + code);
-        String france = party.apply(refusal, "<code displayName=\"France\"/>");
-        assertTrue(france.contains("\"France\"") && !france.contains("Austria"), france);
+        String gallia = party.apply(refusal, "<code displayName=\"Gallia\"/>");
+        assertTrue(gallia.contains("\"Gallia\"") && !gallia.contains("Austria"), gallia);
         for (String other : List.of(
-                france,
-                party.apply(refusal, "<code code=\"\" displayName=\"France\"/>"),
-                france.replace("negationInd=", "nullFlavor=\"UNK\" negationInd="),
-                france.replace("negationInd=\"true\"", "negationInd=\"1\"")))
+                gallia,
+                party.apply(refusal, "<code code=\"\" displayName=\"Gallia\"/>"),
+                gallia.replace("negationInd=", "nullFlavor=\"UNK\" negationInd="),
+                gallia.replace("negationInd=\"true\"", "negationInd=\"1\"")))
             for (String both : List.of(consent + other, other + consent)) {
                 String page = page(xml.replace(consent, both).getBytes(StandardCharsets.UTF_8));
-                for (String country : List.of("Austria", "Prantsusmaa", "Itaalia", "France"))
-                    assertEquals(1, count(page, "Riik: " + country + " " + WORDS), country + page);
+                for (String country : List.of("Austria", "Prantsusmaa", "Itaalia"))
+                    assertTrue(
+                            page.matches("(?s).*Riik: " + country + " \\([A-Z]+\\), (?:alates )?\\d[^\\[]+\\Q" + WORDS
+                                    + "\\E.*"),
+                            country + page);
+                assertTrue(
+                        page.matches("(?s).*Riik: Gallia, (?:alates )?\\d[^\\[]+\\[Kood puudub] \\Q" + WORDS + "\\E.*"),
+                        page);
                 assertEquals(0, count(page, "Kehtivuse algus:"), page);
             }
         // A code, or a name that a consent has, says which one it is. Whoever withdrew the refusal has none.
         for (String other : List.of(
                 party.apply(refusal, "<code code=\"DE\" displayName=\"Germany\"/>"),
                 party.apply(refusal, "<code displayName=\"austria \"/>"),
-                withdrawn(france).getFirst(),
-                party.apply(consent, "<code displayName=\"France\"/>"))) {
+                withdrawn(gallia).getFirst(),
+                party.apply(consent, "<code displayName=\"Gallia\"/>"))) {
             String page = page(xml.replace(consent, consent + other).getBytes(StandardCharsets.UTF_8));
             for (String country : List.of("Prantsusmaa", "Itaalia"))
                 assertEquals(1, count(page, "Riik: " + country + " Kehtivuse algus:"), other + page);
+        }
+    }
+
+    /** The dates of a withheld consent stand on its line, as on the main page. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void theDatesOfAWithheldConsentStandOnItsLine(String version) throws Exception {
+        String xml = new String(sample(version, SHARING + "valisriigis-4.0"), StandardCharsets.UTF_8);
+        var entry = java.util.regex.Pattern.compile("(?s)<entry\\b(?:(?!</entry>).)*Austria.*?</entry>")
+                .matcher(xml);
+        assertTrue(entry.find());
+        String consent = entry.group();
+        String refusal = consent.replace("negationInd=\"false\"", "negationInd=\"true\"")
+                .replaceFirst("<code\\b[^>]*displayName=\"Austria\"[^>]*/>", "<code displayName=\"Gallia\"/>");
+        String low = "<low value=\"20110322\"/>", high = "<high value=\"20250401\"/>";
+        for (String[] one : new String[][] {
+            {low + high, ", 22.03.2011 – 01.04.2025 "}, {low, ", alates 22.03.2011 "}, {high, ", kuni 01.04.2025 "}
+        }) {
+            String dated = consent.replaceFirst(
+                    "(?s)<effectiveTime\\b.*?</effectiveTime>", "<effectiveTime>" + one[0] + "</effectiveTime>");
+            String page = page(xml.replace(consent, dated + refusal).getBytes(StandardCharsets.UTF_8));
+            assertTrue(page.contains("Riik: Austria (AT)" + one[1] + WORDS), one[0] + page);
+        }
+    }
+
+    /** Which consents a refusal leaves by the code system of its country, and by a participant without a country, as on the main page. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void aRefusalIsReadByItsCodeSystemAndEachParticipant(String version) throws Exception {
+        String xml = new String(
+                replaced(
+                        sample(version, SHARING + "valisriigis-4.0"),
+                        "(?s)<list>.*</list>",
+                        "<list><item><content>Luban</content></item></list>"),
+                StandardCharsets.UTF_8);
+        var entry = java.util.regex.Pattern.compile("(?s)<entry\\b(?:(?!</entry>).)*Austria.*?</entry>")
+                .matcher(xml);
+        assertTrue(entry.find());
+        String consent = entry.group(), refusal = consent.replace("negationInd=\"false\"", "negationInd=\"true\"");
+        String second =
+                "</participantRole></participant><participant typeCode=\"PRCP\"><participantRole classCode=\"SDLOC\">";
+        String germany = "<code code=\"DE\" displayName=\"Saksamaa\"/>";
+        for (String[] one : new String[][] {
+            {"<code code=\"AT\" codeSystem=\"1.0.3166.1.2.2\"/>", "Prantsusmaa Itaalia"},
+            {"<code code=\"XF\" codeSystem=\"1.2.3\" displayName=\"Austria\"/>", "Prantsusmaa Itaalia"},
+            {germany, "Austria Prantsusmaa Itaalia"},
+            {"<code code=\"AT\" codeSystem=\"1.2.3\"/>", ""},
+            {"<code code=\"AT\" codeSystem=\"1.2.3\" displayName=\"Saksamaa\"/>", ""},
+            {germany + second + "<code nullFlavor=\"UNK\"/>", ""},
+            {germany + second, ""}
+        }) {
+            String other = refusal.replaceFirst(
+                    "(?s)(<participantRole\\b[^>]*>.*?)<code\\b[^>]*displayName=\"Austria\"[^>]*/>", "$1" + one[0]);
+            String page = page(xml.replace(consent, consent + other).getBytes(StandardCharsets.UTF_8));
+            for (String country : List.of("Austria", "Prantsusmaa", "Itaalia"))
+                assertEquals(
+                        one[1].contains(country) ? 1 : 0,
+                        count(page, "Riik: " + country + " Kehtivuse algus:"),
+                        one[0] + country + page);
+        }
+    }
+
+    /** Nothing speaks against a consent for a country that the list does not have: it stays, and a line names its country. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "9.0"})
+    void aConsentForAnUnknownCountryStandsWithTheMessage(String version) throws Exception {
+        boolean older = before(version, "7.0");
+        String xml = new String(
+                sample(version, SHARING + (older ? "valisriigis-4.0" : "valisriigis_jah-7.0")), StandardCharsets.UTF_8);
+        // The published declaration of 7.0 names no country in its entries.
+        if (!older)
+            xml = xml.replaceAll(
+                    "(?s)<entry\\b.*</entry>",
+                    "<entry><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"false\"><code code=\"64292-6\"/>"
+                            + "<participant typeCode=\"PRCP\"><participantRole><code code=\"FR\" displayName=\"Prantsusmaa\"/>"
+                            + "</participantRole></participant></act></entry>");
+        var country = java.util.regex.Pattern.compile(
+                        "(?s)<participantRole\\b[^>]*>(?:(?!</participantRole>).)*?(<code\\b[^>]*displayName=\"([^\"]+)\"[^>]*/>)")
+                .matcher(xml);
+        assertTrue(country.find());
+        assertFalse(page(xml.getBytes(StandardCharsets.UTF_8)).contains("Kood puudub"));
+        for (String[] one : new String[][] {
+            {"<code code=\"XF\" displayName=\"Gallia\"/>", "Riik: Gallia (XF) [Kood puudub]"},
+            {"<code displayName=\"Gallia\"/>", "Riik: Gallia [Kood puudub]"},
+            {"<code displayName=\"France\"/>", null}
+        }) {
+            String changed = xml.substring(0, country.start(1)) + one[0] + xml.substring(country.end(1));
+            String page = page(changed.getBytes(StandardCharsets.UTF_8));
+            assertFalse(page.contains(WORDS), page);
+            if (one[1] == null) assertFalse(page.contains("Kood puudub"), page);
+            else assertEquals(1, count(page, one[1]), page);
+            // In the language of the document.
+            if (one[1] != null)
+                for (String[] word : new String[][] {{"ENG", "[Coding missing]"}, {"RUS", "[Код отсутствует]"}})
+                    assertTrue(
+                            page(changed.replaceFirst(
+                                                    "<languageCode\\b[^>]*/>",
+                                                    "<languageCode code=\"" + word[0] + "\"/>")
+                                            .getBytes(StandardCharsets.UTF_8))
+                                    .contains(word[1]),
+                            version + " " + word[0]);
         }
     }
 
@@ -1897,16 +2008,26 @@ class StrictCertificatemainTest {
         // It says which country the words mean, and that is the refused one.
         String same = as.apply("<code code=\"AT\" displayName=\"Oesterreich\"/>");
         String other = as.apply("<code code=\"XA\" displayName=\"oesterreich \"/>");
-        for (String no :
-                List.of(refusal, refusal.replace("negationInd=", "nullFlavor=\"UNK\" negationInd="), refusal + same))
+        String italy = as.apply("<code code=\"IT\" displayName=\"Oesterreich\"/>");
+        for (String no : List.of(
+                refusal,
+                refusal.replace("negationInd=", "nullFlavor=\"UNK\" negationInd="),
+                refusal + same,
+                // Another code that the list does not have says no country either.
+                refusal + other))
             for (String both : List.of(words + no, no + words)) {
                 String page = page(xml.replace(consent, both).getBytes(StandardCharsets.UTF_8));
                 assertEquals(0, count(page, "Riik: Oesterreich Kehtivuse algus:"), page);
-                assertTrue(page.contains("Riik: Oesterreich " + WORDS), page);
+                assertTrue(
+                        no.endsWith(same)
+                                ? page.contains("Riik: Oesterreich " + WORDS)
+                                : page.matches("(?s).*Riik: Oesterreich, (?:alates )?\\d[^\\[]+\\[Kood puudub] \\Q"
+                                        + WORDS + "\\E.*"),
+                        page);
                 for (String country : List.of("Prantsusmaa", "Itaalia"))
                     assertEquals(1, count(page, "Riik: " + country + " Kehtivuse algus:"), page);
             }
-        for (String stays : List.of(withdrawn(refusal).getFirst(), refusal + other, consent)) {
+        for (String stays : List.of(withdrawn(refusal).getFirst(), refusal + italy, consent)) {
             String page = page(xml.replace(consent, words + stays).getBytes(StandardCharsets.UTF_8));
             assertTrue(count(page, "Riik: Oesterreich Kehtivuse algus:") >= 1, page);
         }

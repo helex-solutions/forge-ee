@@ -292,12 +292,12 @@ class StrictUnitsTest {
                                 new Case(
                                         "<value xsi:type=\"IVL_PQ\"><low value=\"500\" inclusive=\"true\"/></value>",
                                         range("3", "41", "U/L"),
-                                        ">=500" + UNCOMPARED,
+                                        ">=500 (!)",
                                         "3 - 41 U/L"),
                                 new Case(
                                         "<value xsi:type=\"IVL_PQ\"><low value=\"5\"/><high value=\"12\"/></value>",
                                         upper,
-                                        "5 - 12" + UNCOMPARED,
+                                        "5 - 12",
                                         "<=140.5 mmol/L"),
                                 new Case(
                                         ratio("1", null, "80", null),

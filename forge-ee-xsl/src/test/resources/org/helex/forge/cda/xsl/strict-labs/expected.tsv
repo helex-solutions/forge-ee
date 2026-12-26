@@ -60,8 +60,11 @@ case__defect-several-ana	correct	base: case__twin-several-ana
 case__defect-two-values	part	several lab results where the script reads one	unshown: Hemoglobiin => result
 case__defect-two-ranges	part	several reference values where the script reads one	unshown: Hemoglobiin => result, reference
 case__defect-refusal-wins	part	several reference values where the script reads one	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014; unshown: Hemoglobiin => result, reference
-case__defect-interval-open	correct	flag: <0.5 => normal; result: <0.5 => <0.5 [võrdlemata]
+case__defect-end-without-value	correct	flag: 5 => normal; flag: 12 => normal; reference: - 9 => <=9; reference: 3 - => >=3
+case__defect-limit-unknown	correct	flag: 2 => normal; result: 2 => 2 [võrdlemata]; flag: 3 => normal; result: 3 => 3 [võrdlemata]; reference: - 5 => <5; reference: - 6 => <6; reference: - 7 => <7
+case__defect-interval-open	correct	flag: <5 => normal; result: <5 => <5 [võrdlemata]
 case__defect-interval-crossing	correct	flag: <25 >5 => normal; result: <25 >5 => <25 >5 [võrdlemata]
+case__defect-ratio-half	part	a ratio without a limit that can be read	flag: 1:20 => normal; result: 1:20 => 1:20 [võrdlemata]; unshown: poolik => reference
 case__defect-ratio-opposite	part	a ratio bound result against a reference that is not a bound the same way	unshown: >=1:80 => result
 # The conservative refusals: one case per reason the module raises, each beside a twin both draw alike. Every reason
 # in strict/labs.xsl is named by a part or a refuse line here (LabViewEquivalenceTest.everyModuleReasonHasACaseAndIsInTheTable).

@@ -386,11 +386,22 @@
     <xsl:sequence select="if (count($set) gt 1) then fl:refuse('several ' || $what || ' where the script reads one') else $set"/>
   </xsl:function>
 
+  <!--
+    Correction row 23: the ends of an interval that have a value. One without, as HL7 writes "no lower limit"
+    (nullFlavor="NINF"), is none, as in the older tables; the script counts it and compares with no number. Another one is a
+    limit that is not known, for which fl:beside has the words.
+  -->
+  <xsl:function name="fl:end" as="element()*">
+    <xsl:param name="set" as="element()*"/>
+    <xsl:param name="step" as="xs:string"/>
+    <xsl:sequence select="fl:kids($set, $step)[exists(fl:attr(., 'value'))]"/>
+  </xsl:function>
+
   <!-- resultValue -->
   <xsl:function name="fl:result-value" as="xs:string">
     <xsl:param name="v" as="element()?"/>
-    <xsl:variable name="high" select="fl:kids($v, 'high')"/>
-    <xsl:variable name="low" select="fl:kids($v, 'low')"/>
+    <xsl:variable name="high" select="fl:end($v, 'high')[normalize-space(fl:attr(., 'value')) != '']"/>
+    <xsl:variable name="low" select="fl:end($v, 'low')[normalize-space(fl:attr(., 'value')) != '']"/>
     <xsl:variable name="num" select="fl:kids($v, 'numerator')"/>
     <xsl:variable name="den" select="fl:kids($v, 'denominator')"/>
     <xsl:choose>
@@ -407,11 +418,11 @@
       <xsl:when test="fl:first-has($num, 'value') and fl:first-has($den, 'value')">
         <xsl:sequence select="fl:first-attr($num, 'value') || ':' || fl:first-attr($den, 'value')"/>
       </xsl:when>
-      <xsl:when test="exists(fl:kids($num, 'high')) and exists(fl:kids($den, 'high'))">
+      <xsl:when test="exists(fl:end(($num, $den), 'high')) and exists(fl:kids($num, 'high')) and exists(fl:kids($den, 'high'))">
         <xsl:sequence select="'&lt;' || (if (fl:inclusive(fl:kids($num, 'high'))) then '=' else '')
                               || (fl:first-attr(fl:kids($num, 'high'), 'value'), '')[1] || ':' || (fl:first-attr(fl:kids($den, 'high'), 'value'), '')[1]"/>
       </xsl:when>
-      <xsl:when test="exists(fl:kids($num, 'low')) and exists(fl:kids($den, 'low'))">
+      <xsl:when test="exists(fl:end(($num, $den), 'low')) and exists(fl:kids($num, 'low')) and exists(fl:kids($den, 'low'))">
         <xsl:sequence select="'&gt;' || (if (fl:inclusive(fl:kids($num, 'low'))) then '=' else '')
                               || (fl:first-attr(fl:kids($num, 'low'), 'value'), '')[1] || ':' || (fl:first-attr(fl:kids($den, 'low'), 'value'), '')[1]"/>
       </xsl:when>
@@ -429,7 +440,7 @@
     <xsl:param name="beside" as="xs:string"/>
     <xsl:variable name="numbers" select="exists($r) and fl:measured($r) and exists((fl:kids($r, 'low'), fl:kids($r, 'high'), fl:kids($r, 'numerator')))"/>
     <xsl:variable name="ends" select="if (fl:ratio($r)) then () else fl:ends($r)"/>
-    <xsl:variable name="each" select="$numbers and exists(fl:kids($r, 'low')) and exists(fl:kids($r, 'high')) and count(distinct-values($ends)) gt 1"/>
+    <xsl:variable name="each" select="$numbers and (every $end in ('low', 'high') satisfies fl:end($r, $end)/normalize-space(fl:attr(., 'value')) != '') and count(distinct-values($ends)) gt 1"/>
     <xsl:variable name="unit" select="if ($numbers) then fl:unit-of($r) else ''"/>
     <xsl:variable name="added" select="if ($each) then ' ' || $ends[last()]
         else if ($unit = '' or fl:trim($beside) = ('', $unit) or fl:trim($beside) = '1' and fl:pure-number($unit)) then '' else ' ' || $unit"/>
@@ -441,17 +452,19 @@
     <xsl:param name="r" as="element()?"/>
     <!-- What stands after the lower one of two bounds. -->
     <xsl:param name="after-low" as="xs:string"/>
-    <xsl:variable name="low" select="fl:kids($r, 'low')"/>
-    <xsl:variable name="high" select="fl:kids($r, 'high')"/>
+    <xsl:variable name="low" select="fl:end($r, 'low')[normalize-space(fl:attr(., 'value')) != '']"/>
+    <xsl:variable name="high" select="fl:end($r, 'high')[normalize-space(fl:attr(., 'value')) != '']"/>
     <xsl:variable name="num" select="fl:kids($r, 'numerator')"/>
     <xsl:variable name="den" select="fl:kids($r, 'denominator')"/>
-    <xsl:variable name="nl" select="fl:kids($num, 'low')"/>
-    <xsl:variable name="nh" select="fl:kids($num, 'high')"/>
-    <xsl:variable name="dl" select="fl:kids($den, 'low')"/>
-    <xsl:variable name="dh" select="fl:kids($den, 'high')"/>
+    <xsl:variable name="dl" select="fl:end($den, 'low')[normalize-space(fl:attr(., 'value')) != '']"/>
+    <xsl:variable name="dh" select="fl:end($den, 'high')[normalize-space(fl:attr(., 'value')) != '']"/>
+    <!-- A sign stands only beside a number, and that of a ratio is in both of its parts. -->
+    <xsl:variable name="nl" select="if (exists($dl)) then fl:end($num, 'low')[normalize-space(fl:attr(., 'value')) != ''] else ()"/>
+    <xsl:variable name="nh" select="if (exists($dh)) then fl:end($num, 'high')[normalize-space(fl:attr(., 'value')) != ''] else ()"/>
     <xsl:variable name="eq" select="if (fl:inclusive($low) or fl:inclusive($high) or fl:inclusive($nh) or fl:inclusive($nl)) then '=' else ''"/>
     <xsl:choose>
       <xsl:when test="empty($r)"><xsl:sequence select="''"/></xsl:when>
+      <xsl:when test="fu:half-ratio($r)"><xsl:sequence select="fl:refuse('a ratio without a limit that can be read')"/></xsl:when>
       <xsl:when test="exists($low) and exists($high)">
         <xsl:sequence select="(fl:first-attr($low, 'value'), '')[1] || $after-low || ' - ' || (fl:first-attr($high, 'value'), '')[1]"/>
       </xsl:when>
@@ -465,7 +478,7 @@
                               || (if (exists($high)) then (fl:first-attr($high, 'value'), '')[1] else '')
                               || (if (exists($nh) and exists($dh)) then (fl:first-attr($nh, 'value'), '')[1] || ':' || (fl:first-attr($dh, 'value'), '')[1] else '')"/>
       </xsl:when>
-      <xsl:when test="exists($num) and exists($den)">
+      <xsl:when test="exists($num) and exists($den) and ($num, $den) ! normalize-space(fl:attr(., 'value')) != ''">
         <xsl:sequence select="(fl:first-attr($num, 'value'), '')[1] || ':' || (fl:first-attr($den, 'value'), '')[1]"/>
       </xsl:when>
       <xsl:when test="exists(fl:attr($r, 'displayName'))"><xsl:sequence select="fl:attr($r, 'displayName')"/></xsl:when>
@@ -494,8 +507,8 @@
     <xsl:param name="v" as="element()?"/>
     <!-- "3.5 - 7.5" in one text has bounds like any other reference (HTML policy rule 28). -->
     <xsl:variable name="ref" as="element()?" select="fu:read-reference(fl:single($refs, 'reference values'), $v)"/>
-    <xsl:variable name="low" select="fl:kids($ref, 'low')"/>
-    <xsl:variable name="high" select="fl:kids($ref, 'high')"/>
+    <xsl:variable name="low" select="fl:end($ref, 'low')"/>
+    <xsl:variable name="high" select="fl:end($ref, 'high')"/>
     <xsl:variable name="rnum" select="fl:kids($ref, 'numerator')"/>
     <xsl:variable name="rden" select="fl:kids($ref, 'denominator')"/>
     <xsl:variable name="vden" select="fl:kids($v, 'denominator')"/>
@@ -507,31 +520,25 @@
         <xsl:variable name="plain" select="fl:plain($v) and fl:measured($ref)"/>
         <xsl:variable name="value" select="if ($plain) then translate(fl:trim(fl:text($v)), ',', '.') else fl:result-value($v)"/>
         <xsl:variable name="candidates" select="if ($plain) then $value else (if (fl:first-has($v, 'value')) then fl:first-attr($v, 'value') else (),
-            if (fl:first-has(fl:kids($v, 'low'), 'value')) then fl:first-attr(fl:kids($v, 'low'), 'value') else (),
-            if (fl:first-has(fl:kids($v, 'high'), 'value')) then fl:first-attr(fl:kids($v, 'high'), 'value') else ())"/>
+            if (fl:first-has(fl:end($v, 'low'), 'value')) then fl:first-attr(fl:end($v, 'low'), 'value') else (),
+            if (fl:first-has(fl:end($v, 'high'), 'value')) then fl:first-attr(fl:end($v, 'high'), 'value') else ())"/>
         <xsl:choose>
           <xsl:when test="fl:type-is($v, 'ED') and not($plain)"><xsl:sequence select="true()"/></xsl:when>
           <!-- Correction row 15: the page compares the bare numbers of two units. -->
-          <xsl:when test="fl:in-words($ref) and fl:says($v) or fl:beside($ref, $v) != ''"><xsl:sequence select="true()"/></xsl:when>
+          <xsl:when test="fl:in-words($ref) and fl:says($v) or fl:beside-known($ref, $v) != ''"><xsl:sequence select="true()"/></xsl:when>
+          <!-- Bounds as a result, also with one end alone, are certainly inside or outside (provisional, 2026-12-26). -->
+          <xsl:when test="exists(fl:place($ref, $v))"><xsl:sequence select="fl:place($ref, $v) = 'inside'"/></xsl:when>
           <xsl:when test="exists($low) and exists($high)">
             <xsl:variable name="lo" select="(fl:first-attr($low, 'value'), '')[1]"/>
             <xsl:variable name="hi" select="(fl:first-attr($high, 'value'), '')[1]"/>
-            <xsl:choose>
-              <xsl:when test="fl:interval-beside-range($ref, $v)">
-                <!-- The page compares the interval's text as NaN and flags it whatever its values. Correction. -->
-                <xsl:sequence select="fl:interval-in-range($v, $low, $high)"/>
-              </xsl:when>
-              <xsl:otherwise>
-                <!-- Correction: at an inclusive bound, equal as numbers ("3.50" at "3.5"); the page compares text. -->
-                <xsl:variable name="numeric" select="$plain or exists(fl:attr($v, 'value'))"/>
-                <xsl:variable name="n" select="fl:compared-number($value, $numeric)"/>
-                <xsl:variable name="l" select="fl:compared-number($lo, $numeric)"/>
-                <xsl:variable name="h" select="fl:compared-number($hi, $numeric)"/>
-                <xsl:sequence select="($l lt $n and $n lt $h)
-                                      or (fl:inclusive($low) and fl:at-bound($lo, $value))
-                                      or (fl:inclusive($high) and fl:at-bound($hi, $value))"/>
-              </xsl:otherwise>
-            </xsl:choose>
+            <!-- Correction: at an inclusive bound, equal as numbers ("3.50" at "3.5"); the page compares text. -->
+            <xsl:variable name="numeric" select="$plain or exists(fl:attr($v, 'value'))"/>
+            <xsl:variable name="n" select="fl:compared-number($value, $numeric)"/>
+            <xsl:variable name="l" select="fl:compared-number($lo, $numeric)"/>
+            <xsl:variable name="h" select="fl:compared-number($hi, $numeric)"/>
+            <xsl:sequence select="($l lt $n and $n lt $h)
+                                  or (fl:inclusive($low) and fl:at-bound($lo, $value))
+                                  or (fl:inclusive($high) and fl:at-bound($hi, $value))"/>
           </xsl:when>
           <xsl:when test="exists($low) and empty($high)">
             <xsl:variable name="lo" select="(fl:first-attr($low, 'value'), '')[1]"/>
@@ -543,34 +550,36 @@
             <xsl:variable name="n" select="fl:highest($candidates)"/>
             <xsl:sequence select="fl:compared-number($hi, exists($candidates)) gt $n or (fl:inclusive($high) and fl:eq-num($hi, $n))"/>
           </xsl:when>
-          <xsl:when test="(exists(fl:kids($rnum, 'high')) and exists(fl:kids($rden, 'high')))
-                          or (exists(fl:kids($rnum, 'low')) and exists(fl:kids($rden, 'low')))
+          <xsl:when test="(exists(fl:end($rnum, 'high')) and exists(fl:end($rden, 'high')))
+                          or (exists(fl:end($rnum, 'low')) and exists(fl:end($rden, 'low')))
                           or (fl:first-has($rnum, 'value') and fl:first-has($rden, 'value'))">
-            <xsl:if test="exists(fl:kids($vden, 'low')) and exists(fl:kids($vden, 'high'))">
+            <xsl:if test="exists(fl:end($vden, 'low')) and exists(fl:end($vden, 'high'))">
               <xsl:sequence select="fl:refuse('an interval ratio result is compared as text')"/>
             </xsl:if>
             <xsl:variable name="dv" select="fl:first-attr($vden, 'value')"/>
             <xsl:choose>
-              <xsl:when test="empty($dv) and (exists(fl:kids($vden, 'high')) or exists(fl:kids($vden, 'low')))">
+              <xsl:when test="empty($dv) and (exists(fl:end($vden, 'high')) or exists(fl:end($vden, 'low')))">
                 <!-- A ratio result given as a bound ("<=1:40"): the page compares NaN and flags it. Correction. -->
                 <xsl:sequence select="fl:ratio-bound-normal($v, $rnum, $rden)"/>
               </xsl:when>
               <xsl:when test="empty($dv)">
                 <xsl:sequence select="fl:refuse('a ratio result without a denominator value is compared as NaN')"/>
               </xsl:when>
-              <xsl:when test="exists(fl:kids($rnum, 'high')) and exists(fl:kids($rden, 'high'))">
-                <xsl:variable name="rd" select="(fl:first-attr(fl:kids($rden, 'high'), 'value'), '')[1]"/>
-                <xsl:sequence select="fl:compared-number($dv, true()) lt fl:compared-number($rd, true()) or (fl:inclusive(fl:kids($rnum, 'high')) and fl:at-bound($rd, $dv))"/>
+              <xsl:when test="exists(fl:end($rnum, 'high')) and exists(fl:end($rden, 'high'))">
+                <xsl:variable name="rd" select="(fl:first-attr(fl:end($rden, 'high'), 'value'), '')[1]"/>
+                <xsl:sequence select="fl:compared-number($dv, true()) lt fl:compared-number($rd, true()) or (fl:inclusive(fl:end($rnum, 'high')) and fl:at-bound($rd, $dv))"/>
               </xsl:when>
-              <xsl:when test="exists(fl:kids($rnum, 'low')) and exists(fl:kids($rden, 'low'))">
-                <xsl:variable name="rd" select="(fl:first-attr(fl:kids($rden, 'low'), 'value'), '')[1]"/>
-                <xsl:sequence select="fl:compared-number($dv, true()) gt fl:compared-number($rd, true()) or (fl:inclusive(fl:kids($rnum, 'low')) and fl:at-bound($rd, $dv))"/>
+              <xsl:when test="exists(fl:end($rnum, 'low')) and exists(fl:end($rden, 'low'))">
+                <xsl:variable name="rd" select="(fl:first-attr(fl:end($rden, 'low'), 'value'), '')[1]"/>
+                <xsl:sequence select="fl:compared-number($dv, true()) gt fl:compared-number($rd, true()) or (fl:inclusive(fl:end($rnum, 'low')) and fl:at-bound($rd, $dv))"/>
               </xsl:when>
               <xsl:otherwise>
                 <xsl:sequence select="fl:compared-number($dv, true()) lt fl:compared-number(fl:first-attr($rden, 'value'), true())"/>
               </xsl:otherwise>
             </xsl:choose>
           </xsl:when>
+          <!-- No limit at all is known. -->
+          <xsl:when test="fu:unknown-limit($ref) and empty(($low, $high))"><xsl:sequence select="true()"/></xsl:when>
           <xsl:when test="exists(fl:attr($ref, 'code')) and exists(fl:attr($v, 'code'))">
             <xsl:sequence select="fl:attr($ref, 'code') = fl:attr($v, 'code')"/>
           </xsl:when>
@@ -591,28 +600,15 @@
   </xsl:function>
 
   <!--
-    Correction: an interval result against a two-sided range. Normal when every value the interval allows is inside the
-    range, abnormal when none is (as the page flags it), and nothing when it crosses a bound or is open, with only a low or
-    only a high: fl:beside then says that it is not compared (product owner, 2026-12-24). A bound without a number that can
-    be read is refused. Inclusive as the script reads it: inclusive="true".
+    Correction: where bounds as a result lie beside their reference, as fu:place says: normal when "inside", flagged as on
+    the page when "outside", and with '' fl:beside says that it is not compared (product owner, 2026-12-24; the bounds provisional, 2026-12-26).
+    Beside two bounds one without a number that can be read is refused.
   -->
-  <xsl:function name="fl:interval-in-range" as="xs:boolean?">
-    <xsl:param name="v" as="element()"/>
-    <xsl:param name="low" as="element()*"/>
-    <xsl:param name="high" as="element()*"/>
-    <xsl:variable name="vlow" select="fl:kids($v, 'low')"/>
-    <xsl:variable name="vhigh" select="fl:kids($v, 'high')"/>
-    <xsl:variable name="rl" select="if (exists($vlow)) then fl:dec($vlow) else ()"/>
-    <xsl:variable name="rh" select="if (exists($vhigh)) then fl:dec($vhigh) else ()"/>
-    <xsl:variable name="l" select="fl:dec($low)"/>
-    <xsl:variable name="h" select="fl:dec($high)"/>
-    <xsl:variable name="rli" select="fl:inclusive($vlow)"/>
-    <xsl:variable name="rhi" select="fl:inclusive($vhigh)"/>
-    <xsl:variable name="li" select="fl:inclusive($low)"/>
-    <xsl:variable name="hi" select="fl:inclusive($high)"/>
-    <xsl:variable name="inside" select="($rl gt $l or ($rl = $l and ($li or not($rli)))) and ($rh lt $h or ($rh = $h and ($hi or not($rhi))))"/>
-    <xsl:variable name="outside" select="$rh lt $l or ($rh = $l and not($rhi and $li)) or $rl gt $h or ($rl = $h and not($rli and $hi))"/>
-    <xsl:sequence select="if (empty($rl) or empty($rh)) then () else if ($inside) then true() else if ($outside) then false() else ()"/>
+  <xsl:function name="fl:place" as="xs:string?">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="bounds" select="if (fl:interval-beside-range($ref, $v)) then ($ref, $v)/(fl:end(., 'low'), fl:end(., 'high')) else ()"/>
+    <xsl:sequence select="if (exists($bounds[not(normalize-space(fl:attr(., 'value')) castable as xs:decimal)])) then fl:refuse('a bound that is not a plain number') else fu:place($ref, $v)"/>
   </xsl:function>
 
   <!--
@@ -627,10 +623,10 @@
     <xsl:param name="rden" as="element()*"/>
     <xsl:variable name="vnum" select="fl:kids($v, 'numerator')"/>
     <xsl:variable name="vden" select="fl:kids($v, 'denominator')"/>
-    <xsl:variable name="way" select="if (exists(fl:kids($vnum, 'high')) and exists(fl:kids($vden, 'high'))) then 'high'
-        else if (exists(fl:kids($vnum, 'low')) and exists(fl:kids($vden, 'low'))) then 'low' else ''"/>
-    <xsl:variable name="ref-way" select="if (exists(fl:kids($rnum, 'high')) and exists(fl:kids($rden, 'high'))) then 'high'
-        else if (exists(fl:kids($rnum, 'low')) and exists(fl:kids($rden, 'low'))) then 'low' else ''"/>
+    <xsl:variable name="way" select="if (exists(fl:end($vnum, 'high')) and exists(fl:end($vden, 'high'))) then 'high'
+        else if (exists(fl:end($vnum, 'low')) and exists(fl:end($vden, 'low'))) then 'low' else ''"/>
+    <xsl:variable name="ref-way" select="if (exists(fl:end($rnum, 'high')) and exists(fl:end($rden, 'high'))) then 'high'
+        else if (exists(fl:end($rnum, 'low')) and exists(fl:end($rden, 'low'))) then 'low' else ''"/>
     <xsl:if test="$way = '' or $way != $ref-way">
       <xsl:sequence select="fl:refuse('a ratio bound result against a reference that is not a bound the same way')"/>
     </xsl:if>
@@ -739,21 +735,31 @@
         and string-join($texts ! fu:reference-key(fu:without-unit(., $units)), '|') != fu:reference-key(fu:without-unit($reference, $units))) then $texts else ()"/>
   </xsl:function>
 
-  <!-- What stands after a result that is not compared with this reference, or '' for one that is. -->
+  <!--
+    What stands after a result that is not compared with this reference, or '' for one that is. One that the known limit
+    does not mark is not compared either when the reference has another one that is not known.
+  -->
   <xsl:function name="fl:beside" as="xs:string">
+    <xsl:param name="reference" as="element()?"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="known" select="fl:beside-known($reference, $v)"/>
+    <xsl:sequence select="if ($known = '' and fl:says($v) and fu:unknown-limit($reference) and fl:normal($reference, $v)) then $fl:uncompared else $known"/>
+  </xsl:function>
+
+  <xsl:function name="fl:beside-known" as="xs:string">
     <xsl:param name="reference" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="ref" as="element()?" select="fu:read-reference($reference, $v)"/>
     <xsl:sequence select="if (fl:other-units($ref, $v)) then $fl:other-unit
         else if (exists(fl:own-texts($reference, $v)) or fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)
-          or fu:number-beside-words($ref, $v) or fu:words-beside-number($ref, $v) or fl:interval-beside-range($ref, $v) and empty(fl:interval-in-range($v, fl:kids($ref, 'low'), fl:kids($ref, 'high')))) then $fl:uncompared else ''"/>
+          or fu:number-beside-words($ref, $v) or fu:words-beside-number($ref, $v) or fl:place($ref, $v) = '') then $fl:uncompared else ''"/>
   </xsl:function>
 
   <!-- Whether a result is given as bounds and its reference has two of them. -->
   <xsl:function name="fl:interval-beside-range" as="xs:boolean">
     <xsl:param name="ref" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
-    <xsl:sequence select="exists(fl:kids($ref, 'low')) and exists(fl:kids($ref, 'high')) and exists((fl:kids($v, 'low'), fl:kids($v, 'high')))
+    <xsl:sequence select="exists(fl:end($ref, 'low')) and exists(fl:end($ref, 'high')) and exists((fl:end($v, 'low'), fl:end($v, 'high')))
         and empty($v/@*[name() = ('value', 'displayName', 'code')])"/>
   </xsl:function>
 
@@ -1148,13 +1154,16 @@
   <!--
     The results of a row, or one that stands for the unprocessable words. Without a reference that can be shown nobody
     can say that a result is normal, and one without a mark reads as normal. Beside the word for a cancelled one there is nothing to compare.
+    Beside a ratio without a limit that can be read every result says itself that it was not compared, and so it stands.
   -->
   <xsl:function name="fl:judged" as="element(fl:result)*">
     <xsl:param name="results" as="element(fl:result)*"/>
     <xsl:param name="reference" as="xs:string?"/>
     <xsl:param name="status" as="xs:string"/>
+    <xsl:param name="refs" as="element()*"/>
     <xsl:choose>
-      <xsl:when test="exists($results[normalize-space(@value) != '']) and empty($reference) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
+      <xsl:when test="exists($results[normalize-space(@value) != '']) and empty($reference) and $status != 'nullified'
+          and not(exists($refs[fu:half-ratio(.)]) and (every $r in $results satisfies normalize-space($r/@beside) != ''))"><fl:result unshown="true"/></xsl:when>
       <xsl:otherwise><xsl:sequence select="$results"/></xsl:otherwise>
     </xsl:choose>
   </xsl:function>
@@ -1340,7 +1349,7 @@
             then fl:notes($told ! fl:first-text(fl:kids(., 'text')))
             else fl:shared-notes((fl:first-text(fl:kids($ana, 'text')), fl:first-text(fl:kids($inner, 'text')), '')[1], ($ana, $inner) ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
-      <xsl:sequence select="fl:judged($shown, $reference, $status)"/>
+      <xsl:sequence select="fl:judged($shown, $reference, $status, $refs)"/>
       <xsl:for-each select="if ($children) then fl:sub-analyses($p) else ()">
         <xsl:call-template name="fl:level2"><xsl:with-param name="a" select="."/></xsl:call-template>
       </xsl:for-each>
@@ -1435,7 +1444,7 @@
         <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
             else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], $inner ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
-      <xsl:sequence select="fl:judged($shown, $reference, $status)"/>
+      <xsl:sequence select="fl:judged($shown, $reference, $status, $refs)"/>
       <xsl:for-each select="if ($children) then fl:path($a, 'entryRelationship/procedure') else ()">
         <xsl:call-template name="fl:level3"><xsl:with-param name="a" select="."/></xsl:call-template>
       </xsl:for-each>
@@ -1536,7 +1545,7 @@
         <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
             else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], $inner ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
-      <xsl:sequence select="fl:judged($shown, $reference, $status)"/>
+      <xsl:sequence select="fl:judged($shown, $reference, $status, $refs)"/>
     </fl:row>
   </xsl:template>
 
