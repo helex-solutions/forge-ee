@@ -208,6 +208,57 @@ class StrictAttributeResultsTest {
         assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
     }
 
+    /**
+     * The tables for the oldest versions write the text of a reference alone. Its bounds stand beside it, but once when the
+     * text says the same; a text that contradicts them hides nothing.
+     */
+    @Test
+    void aReferenceShowsItsTextAndItsBounds() throws Exception {
+        String bounds = "<value xsi:type=\"IVL_PQ\" unit=\"g/L\"><low value=\"3.5\"/><high value=\"7.5\"/></value>";
+        var wants = new LinkedHashMap<String, String>();
+        wants.put("<text>meestel</text>" + bounds, "meestel; 3.5 - 7.5 g/L");
+        wants.put("<text>4 - 8 g/L</text>" + bounds, "4 - 8 g/L; 3.5 - 7.5 g/L");
+        wants.put("<text>3.5 - 7.5</text>" + bounds, "3.5 - 7.5; 3.5 - 7.5 g/L");
+        wants.put("<text>3,5-7,5 g/L</text>" + bounds, "3,5-7,5 g/L");
+        wants.put("<text>meestel</text>", "meestel");
+        wants.put("<text>meestel</text><value xsi:type=\"IVL_PQ\" nullFlavor=\"UNK\"/>", "meestel");
+        wants.put(bounds, "3.5 - 7.5 g/L");
+        wants.put("<text>100</text><value xsi:type=\"PQ\" value=\"10\"/>", "100; 10");
+        wants.put("<text>1.05</text><value xsi:type=\"PQ\" value=\"1.5\"/>", "1.05; 1.5");
+        // A comma before three digits can stand for thousands, and "3 5" is not 35.
+        wants.put("<text>3,500</text><value xsi:type=\"PQ\" value=\"3.500\"/>", "3,500; 3.500");
+        wants.put("<text>3 5</text><value xsi:type=\"PQ\" value=\"35\"/>", "3 5; 35");
+        String next = "</observationRange></referenceRange><referenceRange typeCode=\"REFV\"><observationRange>";
+        wants.put("<text>meestel</text>" + next + bounds, WORDS);
+        wants.put(bounds + next + "<text>meestel</text>", WORDS);
+        wants.put("<text>meestel</text>" + next + "<text>naistel</text>", WORDS);
+        wants.put(
+                "<text>meestel</text><value xsi:type=\"RTO\"><numerator value=\"1\"/><denominator><high value=\"20\"/>"
+                        + "</denominator></value>",
+                WORDS);
+        var seen = new TreeSet<String>();
+        var wrong = new ArrayList<String>();
+        for (var one : laboratories().entrySet()) {
+            if (!OLDEST.containsKey(one.getKey())) continue;
+            seen.add(one.getKey());
+            for (var want : wants.entrySet()) {
+                var cells = cells(strict(versioned(
+                        one.getValue(),
+                        parameter(
+                                "Naatrium",
+                                observation(TIME + "<value xsi:type=\"PQ\" value=\"7376\"/>")
+                                        + "<referenceRange typeCode=\"REFV\"><observationRange>" + want.getKey()
+                                        + "</observationRange></referenceRange>"),
+                        one.getKey(),
+                        1)));
+                if (!cells.contains(want.getValue()) || cells.stream().noneMatch(c -> c.startsWith("7376")))
+                    wrong.add(one.getKey() + " " + want.getValue() + ": " + cells);
+            }
+        }
+        assertEquals("", String.join("\n", wrong));
+        assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
+    }
+
     /** A result without anything in it, in the tables for the oldest versions of a document. */
     @Test
     void anEmptyResultSaysThatItIsNotRecorded() throws Exception {
@@ -632,7 +683,7 @@ class StrictAttributeResultsTest {
                 "1 g/L - 900 mg/L");
         references.put("<value xsi:type=\"ST\">negatiivne</value>", "negatiivne");
         references.put("<value xsi:type=\"CD\" code=\"N\" displayName=\"puudub\"/>", "puudub");
-        references.put("<value xsi:type=\"IVL_PQ\"><low value=\"1\"/></value><text>tekstina</text>", "tekstina");
+        references.put("<value xsi:type=\"IVL_PQ\"><low value=\"1\"/></value><text>tekstina</text>", "tekstina; > 1");
         references.put(
                 "<value xsi:type=\"RTO\"><numerator value=\"1\"/><denominator><high value=\"80\"/></denominator></value>",
                 WORDS);

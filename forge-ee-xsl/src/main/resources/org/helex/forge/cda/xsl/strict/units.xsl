@@ -1112,9 +1112,39 @@
   </xsl:function>
 
   <!--
+    What those tables leave out beside the text of a reference: "; 3.5 - 7.5 g/L", '' when there are no bounds or the text
+    is certain to say the same, and nothing when the bounds have no form there or belong to another range, or there are two texts. The text and its bounds can contradict each
+    other, so both stand.
+  -->
+  <xsl:function name="fu:bounds-beside" as="xs:string?">
+    <xsl:param name="ranges" as="element()*"/>
+    <xsl:variable name="text" select="distinct-values($ranges/urn:text ! normalize-space(fu:trim(string(.)))[. != ''])"/>
+    <xsl:variable name="bounds" select="fu:bounds-shown($ranges/urn:value)"/>
+    <xsl:sequence select="if (empty($text)) then '' else if (count($text) gt 1 or empty($bounds) or fu:text-apart($ranges)) then ()
+        else if ($bounds = '' or fu:written-alike($text) = fu:written-alike($bounds)) then '' else '; ' || $bounds"/>
+  </xsl:function>
+
+  <!-- Whether a text stands in one range and a value in another: these are two references. -->
+  <xsl:function name="fu:text-apart" as="xs:boolean">
+    <xsl:param name="ranges" as="element()*"/>
+    <xsl:variable name="with" select="$ranges[urn:text ! fu:trim(string(.)) != '']"/>
+    <xsl:sequence select="exists($with) and exists(($ranges except $with)/urn:value[fu:says(.)])"/>
+  </xsl:function>
+
+  <!--
+    A reference without white space and with a comma as a point: "3,5-7.5" is "3.5 - 7.5". A space between two digits stays,
+    and so does a comma before three of them, which can stand for thousands: then nobody is certain.
+  -->
+  <xsl:function name="fu:written-alike" as="xs:string">
+    <xsl:param name="reference" as="xs:string"/>
+    <xsl:sequence select="$reference => replace('(\d)[\s&#xA0;]+(\d)', '$1_$2') => replace('[\s&#xA0;]', '')
+        => replace('(\d),(\d{1,2}|\d{4,})(\D|$)', '$1.$2$3')"/>
+  </xsl:function>
+
+  <!--
     The reference of a row in the table for the first versions of an answer, which shows all the results of an analysis, or of its
     parameter, beside one reference: the texts of the reference, or its bounds. '' when no result has one, and nothing when it is not that
-    of each result: when two differ, when one result has none, when one has a text and bounds apart, or a kind without a form here.
+    of each result: when two differ, when one result has none, when one has a text and bounds in two ranges, or a kind without a form here.
     5 and 5.0 are the same. A result without a value lends its reference only when none of them has a value.
   -->
   <xsl:function name="fu:row-reference" as="xs:string?">
@@ -1124,8 +1154,9 @@
       <xsl:for-each select="if (exists($results)) then $results else $observations">
         <xsl:variable name="ranges" select="urn:referenceRange/urn:observationRange"/>
         <xsl:variable name="texts" select="distinct-values($ranges/urn:text ! normalize-space(fu:trim(string(.)))[. != ''])"/>
-        <xsl:variable name="bounds" select="fu:bounds-shown($ranges[not(urn:text ! fu:trim(string(.)) != '')]/urn:value)"/>
-        <xsl:sequence select="if (empty($bounds) or exists($texts) and $bounds != '') then '&#xFFFD;' else string-join(($texts, $bounds[. != '']), '; ')"/>
+        <xsl:variable name="bounds" select="fu:bounds-shown($ranges/urn:value)"/>
+        <xsl:sequence select="if (empty($bounds) or fu:text-apart($ranges)) then '&#xFFFD;'
+            else string-join(($texts, $bounds[. != ''][not(count($texts) = 1 and fu:written-alike($texts) = fu:written-alike($bounds))]), '; ')"/>
       </xsl:for-each>
     </xsl:variable>
     <xsl:variable name="numbers" select="function($one as xs:string) as xs:string {

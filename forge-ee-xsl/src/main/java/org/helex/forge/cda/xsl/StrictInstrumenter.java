@@ -2144,7 +2144,12 @@ final class StrictInstrumenter {
                 "not(" + VISIBLE.formatted("string((" + text.getAttribute("select") + ")[1])") + ")");
         Element bounds = instruction(cell, "value-of", "select", shown);
         bare.appendChild(bounds);
-        text.getParentNode().insertBefore(bare, text.getNextSibling());
+        // Both, when the text does not say the same as the bounds: neither may be lost.
+        String both = UNITS + "bounds-beside(urn:referenceRange/urn:observationRange)";
+        Element beside = instruction(cell, "value-of", "select", both);
+        text.getParentNode().insertBefore(beside, text.getNextSibling());
+        text.getParentNode().insertBefore(bare, beside);
+        giveWayWhen(beside, "empty(" + both + ")", "a reference that its table cannot show");
         giveWayWhen(bounds, "empty(" + shown + ")", "a reference that its table cannot show");
         // The cell of a result repeats the reference as its title; the words there would take the result with them.
         if ("{$spec}".equals(cell.getAttribute("title")))
