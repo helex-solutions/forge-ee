@@ -1884,6 +1884,43 @@ class StrictCertificatemainTest {
         }
     }
 
+    /** Which consents a refusal leaves by the code system of its country, and by a participant without a country, as on the main page. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void aRefusalIsReadByItsCodeSystemAndEachParticipant(String version) throws Exception {
+        String xml = new String(
+                replaced(
+                        sample(version, SHARING + "valisriigis-4.0"),
+                        "(?s)<list>.*</list>",
+                        "<list><item><content>Luban</content></item></list>"),
+                StandardCharsets.UTF_8);
+        var entry = java.util.regex.Pattern.compile("(?s)<entry\\b(?:(?!</entry>).)*Austria.*?</entry>")
+                .matcher(xml);
+        assertTrue(entry.find());
+        String consent = entry.group(), refusal = consent.replace("negationInd=\"false\"", "negationInd=\"true\"");
+        String second =
+                "</participantRole></participant><participant typeCode=\"PRCP\"><participantRole classCode=\"SDLOC\">";
+        String germany = "<code code=\"DE\" displayName=\"Saksamaa\"/>";
+        for (String[] one : new String[][] {
+            {"<code code=\"AT\" codeSystem=\"1.0.3166.1.2.2\"/>", "Prantsusmaa Itaalia"},
+            {"<code code=\"XF\" codeSystem=\"1.2.3\" displayName=\"Austria\"/>", "Prantsusmaa Itaalia"},
+            {germany, "Austria Prantsusmaa Itaalia"},
+            {"<code code=\"AT\" codeSystem=\"1.2.3\"/>", ""},
+            {"<code code=\"AT\" codeSystem=\"1.2.3\" displayName=\"Saksamaa\"/>", ""},
+            {germany + second + "<code nullFlavor=\"UNK\"/>", ""},
+            {germany + second, ""}
+        }) {
+            String other = refusal.replaceFirst(
+                    "(?s)(<participantRole\\b[^>]*>.*?)<code\\b[^>]*displayName=\"Austria\"[^>]*/>", "$1" + one[0]);
+            String page = page(xml.replace(consent, consent + other).getBytes(StandardCharsets.UTF_8));
+            for (String country : List.of("Austria", "Prantsusmaa", "Itaalia"))
+                assertEquals(
+                        one[1].contains(country) ? 1 : 0,
+                        count(page, "Riik: " + country + " Kehtivuse algus:"),
+                        one[0] + country + page);
+        }
+    }
+
     /** Nothing speaks against a consent for a country that the list does not have: it stays, and a line names its country. */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "9.0"})

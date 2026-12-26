@@ -322,7 +322,7 @@
     <xsl:sequence select="if (fm:is-refused-whole(root($entry)/ns:ClinicalDocument)) then 'true' else if ($own = 'unclear' or fm:is-consent(root($entry)/ns:ClinicalDocument) and not($entry/ns:act/@negationInd/normalize-space(.) = ('true', 'false'))
         or (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies (if ($own = 'true') then fm:own-decision($other) = 'false' else fm:may-refuse($other)))
         or $own = 'false' and fm:is-consent(root($entry)/ns:ClinicalDocument)
-          and (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:may-refuse(.)] satisfies fc:may-be-refused($entry//ns:participantRole/ns:code, $other//ns:participantRole/ns:code,
+          and (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:may-refuse(.)] satisfies fc:names-none($other//ns:participantRole) or fc:may-be-refused($entry//ns:participantRole/ns:code, $other//ns:participantRole/ns:code,
             $entry/ancestor::ns:structuredBody//ns:entry[fm:own-decision(.) = 'false']//ns:participantRole/ns:code, $entry/ancestor::ns:structuredBody//ns:participantRole/ns:code))) then 'unclear' else $own"/>
   </xsl:function>
   <!-- Any act that is not marked as a consent throughout, unless each act of the entry was withdrawn. -->
@@ -438,9 +438,9 @@
         $time/ns:high[1]/@value[fm:is-moment(.)] ! (fs:word('lõpp', $entry) || ' ' || fm:time(.)))"/>
     <xsl:variable name="body" select="$entry/ancestor::ns:structuredBody"/>
     <xsl:variable name="all" select="$body//ns:participantRole/ns:code"/>
-    <xsl:variable name="unknown" select="exists(fc:unknown($codes, $all))"/>
+    <xsl:variable name="unknown" select="exists(if (fm:may-refuse($entry)) then fc:unsaid($codes, $all) else fc:unknown($codes, $all))"/>
     <xsl:if test="$unknown or $dates and exists($codes/fc:signs(.)) and fm:own-decision($entry) = 'false'
-        and exists(fc:unknown($body//ns:entry[fm:may-refuse(.)]//ns:participantRole/ns:code, $all))">
+        and exists(fc:unsaid($body//ns:entry[fm:may-refuse(.)]//ns:participantRole/ns:code, $all))">
       <xsl:sequence select="'Riik: ' || string-join(($codes[exists(fc:signs(.))] ! fc:place(.), $moments), ', ') || (if ($unknown) then ' [' || fs:word('Kood puudub', $entry) || ']' else '')"/>
     </xsl:if>
   </xsl:function>

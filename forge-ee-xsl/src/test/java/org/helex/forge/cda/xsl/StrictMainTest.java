@@ -1135,6 +1135,14 @@ class StrictMainTest {
             List.of("yes GB Suurbritannia, yes AT Austria, no 826 -", "Suurbritannia", "Austria"),
             List.of("yes FR Prantsusmaa, yes - France, yes AT Austria, no - France", "Prantsusmaa France", "Austria"),
             List.of("yes - Itaalia, yes - France, no - France", "France", "Itaalia"),
+            // Names that are also usual, or were.
+            List.of(
+                    "yes GB Ühendkuningriik, yes - Suurbritannia, yes AT Austria, no - Suurbritannia",
+                    "Ühendkuningriik Suurbritannia",
+                    "Austria"),
+            List.of("yes TR Türgi, yes - Türkiye, yes AT Austria, no - Türkiye", "Türgi Türkiye", "Austria"),
+            List.of("yes - Turkey, yes AT Austria, no TUR Türkiye", "Turkey", "Austria"),
+            List.of("yes MKD Põhja-Makedoonia, yes AT Austria, no - Makedoonia", "Põhja-Makedoonia", "Austria"),
             List.of("yes - Itaalia, no FR -", "", "Itaalia"),
             List.of("yes FR France, no AT Austria, no - Austria", "", "France"),
             // A code and a name of two countries say none.
@@ -1142,6 +1150,9 @@ class StrictMainTest {
             List.of("yes FR Prantsusmaa, yes IT Itaalia, no DE Austria", "Prantsusmaa+ Itaalia+", ""),
             // A code that is given as unknown (?) says no country, but the name of another entry does.
             List.of("yes FR Prantsusmaa, yes AT Austria, no DE? Saksamaa", "Prantsusmaa+ Austria+", ""),
+            // Also when a consent has the same code: the refusal does not say that it is for that one.
+            List.of("yes FR Prantsusmaa, yes AT Austria, no FR? Prantsusmaa", "Prantsusmaa+ Austria+", ""),
+            List.of("yes FR Prantsusmaa, yes AT Austria, no FR? -", "Prantsusmaa+ Austria+", ""),
             List.of("yes FR Prantsusmaa, yes AT Austria, new DE? France, no - France", "Prantsusmaa", "Austria"),
             List.of("yes FR? Prantsusmaa, yes AT Austria, no DE Saksamaa", "Prantsusmaa!", "Austria"),
             List.of("yes FR Prantsusmaa, yes FR? France, yes AT Austria, no - France", "Prantsusmaa France", "Austria"),
@@ -1235,7 +1246,10 @@ class StrictMainTest {
         for (String[] one : new String[][] {
             {"code=\"IT\" codeSystem=\"1.2.3\"", "Riik: IT" + unknown},
             {"code=\"IT\" codeSystem=\"1.2.3\" displayName=\"Gallia\"", "Riik: Gallia (IT)" + unknown},
-            {"code=\"FR\" codeSystem=\"1.2.3\" displayName=\"Itaalia\"", "Riik: Itaalia" + kept},
+            // Its letters are not trusted, but they contradict the name: nobody can tell.
+            {"code=\"DE\" codeSystem=\"1.2.3\" displayName=\"Itaalia\"", "Riik: Itaalia (DE)" + unknown},
+            {"code=\"XF\" codeSystem=\"1.2.3\" displayName=\"Itaalia\"", "Riik: Itaalia" + kept},
+            {"code=\"IT\" codeSystem=\"1.2.3\" displayName=\"Itaalia\"", "Riik: Itaalia" + kept},
             {"code=\"IT\" codeSystem=\"1.0.3166.1.2.2\" displayName=\"Itaalia\"", "Riik: Itaalia" + kept},
             {"code=\"IT\" codeSystem=\"urn:iso:std:iso:3166\" displayName=\"Itaalia\"", "Riik: Itaalia" + kept},
             {
@@ -1252,6 +1266,36 @@ class StrictMainTest {
                                     + decision("64292-6", "<code code=\"FR\"/>", "true", dates)));
             assertTrue(page.page().contains(one[1]), one[0] + page.page());
         }
+    }
+
+    /** A refusal whose code and name are two countries, in any code system, or that has a participant without a country, may be for any. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.1", "6.0"})
+    void aRefusalThatDoesNotSayItsCountryLeavesNoConsent(String version) throws Exception {
+        String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
+        String consent = decision("64292-6", "<code code=\"FR\" displayName=\"Prantsusmaa\"/>", "false", dates);
+        String germany = "<code code=\"DE\" displayName=\"Saksamaa\"/>";
+        String second =
+                "</participantRole></participant><participant typeCode=\"PRCP\"><participantRole classCode=\"SDLOC\">";
+        for (String party : List.of(
+                "<code code=\"FR\" codeSystem=\"1.2.3\" displayName=\"Itaalia\"/>",
+                germany + second + "<code nullFlavor=\"UNK\"/>",
+                germany + second,
+                "<code code=\" \"/>" + second + germany)) {
+            Page page = render(
+                    version + "/main.xsl",
+                    changed(CONSENT, "(?s)<entry .*</entry>", consent + decision("64292-6", party, "true", dates)));
+            assertTrue(page.page().contains("Riik: Prantsusmaa "), party + page.page());
+            assertFalse(page.page().contains("Kehtivuse algus"), party + page.page());
+        }
+        // Two countries that are known leave the others.
+        Page page = render(
+                version + "/main.xsl",
+                changed(
+                        CONSENT,
+                        "(?s)<entry .*</entry>",
+                        consent + decision("64292-6", germany + second + "<code code=\"IT\"/>", "true", dates)));
+        assertTrue(page.page().contains("Riik: Prantsusmaa Kehtivuse algus"), page.page());
     }
 
     /** Nothing speaks against a consent for a country that the list does not have: it stays, and a line names its country. */
