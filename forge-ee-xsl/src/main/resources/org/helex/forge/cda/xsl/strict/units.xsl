@@ -325,15 +325,10 @@
   <xsl:function name="fu:remark-lines" as="xs:string*">
     <xsl:param name="sections" as="element()*"/>
     <xsl:sequence select="distinct-values($sections/urn:entry//(urn:procedure | urn:observation)/urn:text[not(fu:no-fact(..))]
-        ! (let $said := fu:remark(.) return if ($said = '') then () else fu:title(..) || $said))"/>
+        ! (let $said := fu:spaced(.) return if ($said = '') then () else fu:title(..) || $said))"/>
   </xsl:function>
 
   <!-- A remark on one line. A raised part keeps its place by a sign: 10 with a raised 9 is not 109. -->
-  <xsl:function name="fu:remark" as="xs:string">
-    <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="normalize-space(fu:trim(string-join($e/descendant::node()[self::text() or self::urn:sup or self::urn:br or self::urn:item or self::urn:paragraph or self::urn:tr or self::urn:td or self::urn:th]
-        ! (if (self::text()) then string(.) else if (self::urn:sup) then '^' else ' '))))"/>
-  </xsl:function>
 
   <!-- ===== What was stopped ===== -->
 
@@ -764,7 +759,7 @@
     <xsl:variable name="published" select="string(($ref/@unit)[1])"/>
     <xsl:variable name="unit" select="fu:unit-of($ref[1])"/>
     <xsl:sequence select="if (fu:each-bound($ref[1])) then fu:ends($ref[1])[last()]
-        else if (not(fu:no-unit($published)) or $unit = '' or not($results ! fu:unit-of(.)[. != ''] != $unit)) then $published
+        else if (not(fu:no-unit($published)) or $unit = '' or (every $said in $results[fu:says(.)][not(fu:says-stopped(..))] satisfies fu:unit-of($said) = $unit)) then $published
         else $unit"/>
   </xsl:function>
 
@@ -1239,7 +1234,7 @@
   -->
   <xsl:function name="fu:bounds-beside" as="xs:string?">
     <xsl:param name="ranges" as="element()*"/>
-    <xsl:variable name="text" select="distinct-values($ranges/urn:text ! normalize-space(fu:trim(string(.)))[. != ''])"/>
+    <xsl:variable name="text" select="distinct-values($ranges/urn:text ! fu:spaced(.)[. != ''])"/>
     <xsl:variable name="bounds" select="fu:bounds-shown($ranges/urn:value)"/>
     <xsl:sequence select="if (empty($text)) then '' else if (fu:text-with-half($ranges)) then '; ' || $fu:HALF else if (count($text) gt 1 or empty($bounds) or fu:text-apart($ranges)) then ()
         else if ($bounds = '' or fu:written-alike($text) = fu:written-alike($bounds)) then '' else '; ' || $bounds"/>
@@ -1343,8 +1338,7 @@
   <!-- The text of an element on one line, with a space where it breaks the line or begins an item. -->
   <xsl:function name="fu:spaced" as="xs:string">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="normalize-space(fu:trim(string-join($e/descendant::node()[self::text() or self::urn:br or self::urn:item or self::urn:paragraph or self::urn:td or self::urn:th]
-        ! (if (self::text()) then string(.) else ' '))))"/>
+    <xsl:sequence select="normalize-space(fu:trim(fs:line($e)))"/>
   </xsl:function>
 
   <!-- The words of a reference, after its bounds; a sign between two numbers, as in "3 - 9 g/L; 4 - 8". -->

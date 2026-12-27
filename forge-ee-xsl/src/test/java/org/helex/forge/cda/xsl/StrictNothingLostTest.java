@@ -281,6 +281,34 @@ class StrictNothingLostTest {
         assertEquals("", String.join("\n", faults));
     }
 
+    /** The unit of a reference stands with it when the result has none, or is a word: nothing else says what the limits are. */
+    @Test
+    void theUnitOfAReferenceStandsBesideAResultWithoutOne() throws Exception {
+        String bounds =
+                "<value><low value=\"3\" inclusive=\"true\" unit=\"g/L\"/><high value=\"9\" inclusive=\"true\" unit=\"g/L\"/></value>";
+        assertPages(
+                Map.of(
+                        "a number", new Parameter("", NUMBER.replace(" unit=\"g/L\"", ""), bounds),
+                        "a word", new Parameter("", "<value xsi:type=\"ST\">Zyks</value>", bounds)),
+                (table, page) -> narrative(table) ? "" : page.matches(".*\\b9 g/L.*") ? "" : "the unit is lost");
+        // Once a row: a result in that unit has it already in the tables that write it there.
+        assertPages(
+                Map.of("the same unit", new Parameter("", NUMBER, bounds)),
+                (table, page) ->
+                        table.contains("compares") && page.matches(".*7497[^|]*g/L[^|]*g/L.*") ? "the unit twice" : "");
+    }
+
+    /** The lines of a text do not run together, a raised number is told from the others, and no number touches the text. */
+    @Test
+    void theTextOfAReferenceKeepsItsLines() throws Exception {
+        String bounds = "<value><low value=\"3\" inclusive=\"true\"/><high value=\"9\" inclusive=\"true\"/></value>";
+        assertPages(
+                Map.of(
+                        "beside bounds", new Parameter("", NUMBER, "<text>Ztekst<br/>10<sup>9</sup></text>" + bounds),
+                        "alone", new Parameter("", NUMBER, "<text>Ztekst<br/>10<sup>9</sup></text>")),
+                (table, page) -> narrative(table) || page.matches(".*Ztekst 10\\^9(?!\\d).*") ? "" : "another text");
+    }
+
     /** The same beside any reference, also for a text that has the words of the reference, and with any code beside it. */
     @Test
     void aTextWithoutAValueIsComparedWithNothing() throws Exception {

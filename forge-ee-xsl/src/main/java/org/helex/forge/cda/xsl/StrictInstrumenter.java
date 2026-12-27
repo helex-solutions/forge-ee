@@ -212,6 +212,8 @@ final class StrictInstrumenter {
         List<Element> texts = new java.util.ArrayList<>();
         // The tables of 4.0 to 5.2 compare a result with its reference, the later ones do not.
         boolean compares = false;
+        // Whether the stylesheet draws a table of laboratory results itself.
+        boolean ownTable = false;
         for (StrictCatalogue.Record record : records) {
             Element site = byPath.get(record.path());
             if (site == null || !record.tag().equals(site.getLocalName())) {
@@ -235,6 +237,7 @@ final class StrictInstrumenter {
                 named.put(record, site);
             } else if (record.action() == StrictCatalogue.Action.UNITS) {
                 units.put(record, site);
+                ownTable = true;
             } else if (record.action() == StrictCatalogue.Action.ADEQUACY) {
                 addAdequacy(site, record);
             } else if (record.action() == StrictCatalogue.Action.SPACE) {
@@ -244,6 +247,7 @@ final class StrictInstrumenter {
                 compares = true;
             } else if (record.action() == StrictCatalogue.Action.DATED) {
                 if (dated(site, record)) tables.add(site);
+                ownTable = true;
             } else if (record.action() == StrictCatalogue.Action.REFERENCE
                     && "variable".equals(site.getLocalName())
                     && text(site)) {
@@ -301,11 +305,20 @@ final class StrictInstrumenter {
             }
         // Last: this names the analyses in what the others have written.
         for (Element site : tables) rowForEachName(site);
+        if (ownTable)
+            for (Element value : instructions(root, "value-of"))
+                if (value.getAttribute("select").matches("\\.\\./urn:text|.*urn:observationRange/urn:text"))
+                    onOneLine(value);
         if (entryModule) {
             nameDoctypes(root);
             declareNonce(doc, root);
         }
         return doc;
+    }
+
+    /** A text of a reference with marks in it: lines do not run together, and a raised number is told from the others. */
+    private static void onOneLine(Element value) {
+        value.setAttribute("select", value.getAttribute("select") + "/Q{urn:forge-strict:status}line(.)");
     }
 
     /** Before an instruction that writes values of a document, the check that none is misread (rule 22). */
@@ -785,6 +798,7 @@ final class StrictInstrumenter {
         Document doc = parse(module);
         boolean draws = false;
         for (Element value : instructions(doc.getDocumentElement(), "value-of")) {
+            if (value.getAttribute("select").equals(GENERAL_RANGE + "/urn:text")) onOneLine(value);
             boolean reference = value.getAttribute("select").equals(GENERAL_REFERENCE);
             if (!reference && !value.getAttribute("select").equals(GENERAL_RESULT)) continue;
             Element cell = (Element) value.getParentNode();

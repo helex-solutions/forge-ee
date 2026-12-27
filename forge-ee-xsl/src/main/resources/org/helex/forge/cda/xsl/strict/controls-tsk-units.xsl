@@ -248,7 +248,7 @@
                           </xsl:call-template>
                         </xsl:value-of>
                       </xsl:variable>
-                      <xsl:variable name="told" select="ft:drawn(., $drawn), ft:other-unit(., $unit)"/>
+                      <xsl:variable name="told" select="if (self::urn:text[*]) then fu:spaced(.) || ' ' else ft:drawn(., $drawn), ft:other-unit(., $unit)"/>
                       <xsl:choose><xsl:when test="$told = $ft:DOUBT"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:when><xsl:otherwise><xsl:value-of select="$told" separator=""/></xsl:otherwise></xsl:choose>
                     </xsl:for-each><xsl:if test="urn:observationRange/urn:value[fu:half-ratio(.)]"><xsl:text> </xsl:text><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:if>
                   </xsl:for-each><xsl:if test="ft:orphaned($parameter)"><xsl:text> </xsl:text><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:if>

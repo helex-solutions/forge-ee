@@ -70,4 +70,16 @@
     <xsl:sequence select="($forms($language), $estonian)[1]"/>
   </xsl:function>
 
+
+  <!--
+    A text of an element that has a table cell or a line for it: one with marks in it stands on one line, with a space where
+    it breaks the line or begins an item, and with "^" before a raised number, so that 10<sup>9</sup> does not read as 109.
+  -->
+  <xsl:function name="fs:line" as="xs:string">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="if (empty($e/*)) then string($e)
+        else normalize-space(string-join($e/descendant::node()[self::text() or local-name() = ('sup', 'br', 'item', 'paragraph', 'tr', 'td', 'th')]
+        ! (if (self::text()) then string(.) else if (local-name() = 'sup') then '^' else ' ')))"/>
+  </xsl:function>
+
 </xsl:stylesheet>

@@ -212,7 +212,7 @@
   <xsl:function name="fl:text" as="xs:string">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="if (not(fl:is($e, 'text')) and $e/*) then fl:refuse('a lab text field holds markup')
-                          else translate(string($e), $fl:NBSP, if (fl:is($e, 'value')) then ' ' else '')"/>
+                          else translate(fs:line($e), $fl:NBSP, if (fl:is($e, 'value')) then ' ' else '')"/>
   </xsl:function>
 
   <!--
@@ -1062,7 +1062,8 @@
     <!-- The unit in the same row. -->
     <xsl:param name="unit" as="xs:string"/>
     <xsl:variable name="holders" select="$results/.."/>
-    <xsl:variable name="shown" select="fl:reference($ranges, $unit)"/>
+    <!-- A result without a unit has not that of the reference, which then stands there. -->
+    <xsl:variable name="shown" select="fl:reference($ranges, if (normalize-space($unit) = '' and $results ! fl:says(.) = true()) then '-' else $unit)"/>
     <xsl:variable name="texts" select="fl:notes((fl:ranges($holders) except $ranges) ! (fl:kids(., 'value')[1] ! (fl:attr(., 'displayName'), if (normalize-space(.) = '') then () else fl:text(.))[1],
          fl:first-text(fl:kids(., 'text'))))"/>
     <xsl:variable name="read" select="fl:single(fu:readable(fl:kids(fl:single($ranges, 'reference ranges'), 'value')), 'reference values')"/>

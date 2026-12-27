@@ -368,7 +368,18 @@ final class LabTable {
 
     /** Field edits a correction may declare: {@code FIELD: FROM => TO}. */
     static final List<String> FIELDS = List.of(
-            "date", "time", "result", "results", "flag", "remark", "name", "reference", "unshown", "added", "noted");
+            "date",
+            "time",
+            "result",
+            "results",
+            "flag",
+            "remark",
+            "name",
+            "reference",
+            "unit",
+            "unshown",
+            "added",
+            "noted");
 
     /** One declared edit of the published table. */
     record Edit(String field, String from, String to) {}
@@ -421,7 +432,8 @@ final class LabTable {
      * row) or a row name. An edit that matches nothing is an error, so a stale declaration cannot pass. {@code unshown:
      * ROW => result, reference, time} puts the words into those cells of the row with that name, without a mark;
      * {@code unshown: DATE => date} into the heading of a group; {@code unshown table} takes the tables away. {@code added: ROW => TEXT} puts a remark after those of the row with
-     * that name. {@code noted: ROW => TEXT} puts a remark before those of that row, and with {@code ROW (2)}
+     * that name. {@code unit: ROW => UNIT} puts the unit of its reference after the bounds of the row with that name, whose
+     * result has none. {@code noted: ROW => TEXT} puts a remark before those of that row, and with {@code ROW (2)}
      * before those of the second row of that name.
      */
     static List<Block> edited(List<Block> blocks, List<Edit> edits) {
@@ -473,6 +485,13 @@ final class LabTable {
                         String name = row.name(), time = row.time(), reference = row.reference();
                         if (edit.field().equals("reference") && edit.from().equals(reference)) {
                             reference = edit.to();
+                            hits[0]++;
+                        }
+                        if (edit.field().equals("unit")
+                                && edit.from().equals(name)
+                                && (row.unit() == null || row.unit().isEmpty())
+                                && !row.results().isEmpty()) {
+                            reference += " " + edit.to();
                             hits[0]++;
                         }
                         if (edit.field().equals("name") && edit.from().equals(name)) {
