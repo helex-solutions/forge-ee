@@ -652,18 +652,22 @@ class LabTskSampleTest {
         expected.add("2 other: 2, mmol/L");
         assertEquals(
                 expected, lines(version, 0, analysis("main", note("analüüs") + THIRD + result("1", said) + other)));
-        // Without a result it is said of all below, in each group, and makes no group itself.
+        // Without a result it is said of all below, in each group. Whether the text is the result nobody can say, so
+        // the analysis has a group of its own with the words in the place of a result.
         String only = result("1", said).replaceFirst("<value [^>]*/>", "");
         String fifth = sub("late", FIRST.replace("20140401", "20140405") + result("3", ""));
         expected.clear();
-        for (var group :
-                List.of(List.of("05.04.2014", "2 late: 3, mmol/L"), List.of("01.04.2014", "2 other: 2, mmol/L"))) {
+        for (var group : List.of(
+                List.of("05.04.2014", "2 late: 3, mmol/L"),
+                List.of("03.04.2014"),
+                List.of("01.04.2014", "2 other: 2, mmol/L"))) {
             expected.add("# " + group.get(0) + " | VERI");
-            expected.addAll(name);
+            expected.add(group.size() == 1 ? "1 main: " + StrictParts.Words.EST.part : "1 main");
+            expected.add("+ Analüüsi märkus: analüüs");
             expected.addAll(own);
-            expected.add(group.get(1));
+            expected.addAll(group.subList(1, group.size()));
         }
-        assertEquals(expected, lines(version, 0, analysis("main", note("analüüs") + THIRD + only + other + fifth)));
+        assertEquals(expected, lines(version, 1, analysis("main", note("analüüs") + THIRD + only + other + fifth)));
     }
 
     /** A cancelled analysis stays one in every group, also above a result of another sample. */
