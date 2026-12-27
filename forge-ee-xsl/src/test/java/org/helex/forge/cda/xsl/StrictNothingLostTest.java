@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
  * there (HTML policy rules 26 and 28): in every table of every version, for the newer documents and the oldest.
  */
 class StrictNothingLostTest {
+    private static final String ROW_OF_WORDS = "(a row that says something is missing)";
     private static final String WORDS = "[ei saa töödelda]";
     private static final String NONE = "[ei ole märgitud]";
     private static final String UNCOMPARED = "[võrdlemata]";
@@ -72,7 +73,9 @@ class StrictNothingLostTest {
     private static String lines(Document page) {
         var lines = new java.util.LinkedHashSet<String>();
         for (var e : page.body().select("tr, li, p, div"))
-            if (e.text().matches(".*(Qp|Zt|Zy).*")
+            // The words in a row of their own, under the row of the result: not to be taken for words in its cell.
+            if (e.nameIs("tr") && e.text().equals(WORDS)) lines.add(ROW_OF_WORDS);
+            else if (e.text().matches(".*(Qp|Zt|Zy).*")
                     && (e.nameIs("li")
                             || e.nameIs("tr") && e.select("tr").size() == 1
                             || e.closest("tr") == null
@@ -183,10 +186,12 @@ class StrictNothingLostTest {
         String pointer = POINTER.formatted("nowhere");
         assertPages(
                 Map.of("alone", new Parameter("", pointer), "beside a value", new Parameter("", pointer + NUMBER)),
-                (table, page) ->
-                        narrative(table) || page.contains(WORDS) || table.contains("/main.xsl") && page.contains("7497")
-                                ? ""
-                                : "nothing says that the text is missing");
+                (table, page) -> narrative(table)
+                                || page.contains(WORDS)
+                                || page.contains(ROW_OF_WORDS)
+                                || table.contains("/main.xsl") && page.contains("7497")
+                        ? ""
+                        : "nothing says that the text is missing");
     }
 
     /** An observation below that of the result, which no table has a row for. */

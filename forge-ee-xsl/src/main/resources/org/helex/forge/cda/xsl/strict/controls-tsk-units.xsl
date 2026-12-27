@@ -302,6 +302,7 @@
         <xsl:variable name="lost" select="(urn:entry | urn:component//urn:section/urn:entry)//(urn:observation | urn:procedure)[urn:value[ft:says(.)]] except urn:entry/urn:procedure/urn:entryRelationship/urn:observation/ft:results(.)/.."/>
         <!-- What was stopped and does not say so in a row. -->
         <xsl:for-each select="fu:stopped-lines((., urn:component//urn:section), $lost)"><p><xsl:value-of select="."/></p></xsl:for-each>
+        <xsl:for-each select="fu:lost-texts((., urn:component//urn:section))"><p><xsl:value-of select="fu:title(.)"/><span data-forge-strict="{$forge-strict-nonce}:part"/></p></xsl:for-each>
         <xsl:for-each select="fu:remark-lines((., urn:component//urn:section))"><p><xsl:value-of select="."/></p></xsl:for-each>
         <xsl:for-each select="$lost[not(fu:says-stopped(.))]">
           <p>
