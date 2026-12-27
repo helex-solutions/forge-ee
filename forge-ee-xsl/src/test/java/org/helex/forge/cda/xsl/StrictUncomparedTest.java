@@ -665,6 +665,7 @@ class StrictUncomparedTest {
             "code=\"A\"",
             "code=\"\"",
             "nullFlavor=\"UNK\"",
+            "code=\"N\" nullFlavor=\"UNK\"",
             "code=\"N\"/><interpretationCode code=\"A\"",
             "code=\"A\"/><interpretationCode code=\"N\"");
 
@@ -682,6 +683,34 @@ class StrictUncomparedTest {
 
     /** The row of the parameter in a lab table of this page, or null when the table is of a kind that compares nothing. */
     static Element row(org.jsoup.nodes.Document document, String entry, Pair pair) throws Exception {
+        return page(document, entry, parameter(5, "Qpar", pair), 5)
+                .select("tr:contains(Qpar)")
+                .last();
+    }
+
+    /**
+     * A parameter with its result and what its range says. In the oldest documents, of the forms 0 and 1, its name stands in its sample,
+     * and in form 0 it has the result itself.
+     */
+    static String parameter(int form, String name, Pair pair) {
+        String time = "<effectiveTime value=\"202004010800\"/>";
+        String result = form > 0
+                ? "<entryRelationship typeCode=\"COMP\"><observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"ANA\"/>"
+                        + time + pair.result() + "</observation></entryRelationship>"
+                : time + pair.result();
+        String sample = form > 1
+                ? ""
+                : "<specimen typeCode=\"SPC\"><specimenRole><specimenPlayingEntity><code code=\"" + name
+                        + "\" displayName=\"" + name + "\"/></specimenPlayingEntity></specimenRole></specimen>";
+        return "<entryRelationship typeCode=\"COMP\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                + "<code code=\"Qp\" displayName=\"" + name + "\"/>" + result + sample
+                + "<referenceRange typeCode=\"REFV\"><observationRange>" + pair.reference()
+                + "</observationRange></referenceRange></observation></entryRelationship>";
+    }
+
+    /** The page with these parameters in one analysis, for a document of this version. */
+    static org.jsoup.nodes.Document page(
+            org.jsoup.nodes.Document document, String entry, String parameters, int version) throws Exception {
         String time = "<effectiveTime value=\"202004010800\"/>";
         document.selectFirst("ClinicalDocument").attr("xmlns:ext", "urn:hl7-EE-DL-Ext:v1");
         var sections = document.select("section:has(> code[code~=^[MB]?ANA$])");
@@ -691,15 +720,11 @@ class StrictUncomparedTest {
                         + "<code code=\"Qx\" displayName=\"Qpanel\"/>" + time
                         + "<ext:specimen><ext:productOf><ext:process>" + time.replace("<eff", "<ext:eff")
                         + "</ext:process></ext:productOf></ext:specimen>"
-                        + "<entryRelationship typeCode=\"COMP\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
-                        + "<code code=\"Qp\" displayName=\"Qpar\"/><entryRelationship typeCode=\"COMP\">"
-                        + "<observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"ANA\"/>" + time + pair.result()
-                        + "</observation></entryRelationship><referenceRange typeCode=\"REFV\"><observationRange>"
-                        + pair.reference() + "</observationRange></referenceRange></observation></entryRelationship>"
+                        + parameters
                         + "</procedure></entry>");
         String html = CdaStylesheets.renderStrict(
-                        StrictVisitsAndAnswersTest.versioned(document, entry, 5), StrictEvidence.OPTIONS)
+                        StrictVisitsAndAnswersTest.versioned(document, entry, version), StrictEvidence.OPTIONS)
                 .html();
-        return Jsoup.parse(html).select("tr:contains(Qpar)").last();
+        return Jsoup.parse(html);
     }
 }

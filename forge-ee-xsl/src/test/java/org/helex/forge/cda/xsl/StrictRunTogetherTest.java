@@ -153,12 +153,23 @@ class StrictRunTogetherTest {
     @MethodSource("oldLabTables")
     void twoReferencesInOneCellAreRefused(String entry) throws Exception {
         String holder = "observation:has(> entryRelationship > observation > value) > referenceRange";
-        refused(entry, holder, "10*93 - 7", range -> {
+        String bounds =
+                "<observationRange><value unit=\"10*9\"><low value=\"3\"/><high value=\"%s\"/></value></observationRange>";
+        refused(entry, holder, "10*93 - 8", range -> {
             range.children().remove();
-            range.append("<observationRange><value unit=\"10*9\"><low value=\"3\"/><high value=\"7\"/></value>"
-                    + "</observationRange>");
+            range.append(bounds.formatted(7));
+            twin(range).select("high").attr("value", "8");
+        });
+        // The same reference twice is one.
+        byte[] twice = changed(entry, holder, range -> {
+            range.children().remove();
+            range.append(bounds.formatted(7));
             twin(range);
         });
+        String text = Jsoup.parse(CdaStylesheets.renderStrict(twice, StrictEvidence.OPTIONS)
+                        .html())
+                .text();
+        assertTrue(text.contains("3 - 7 10*9") && !text.contains("10*93") && !text.contains(WORDS), text);
     }
 
     /** One row, one reference and one unit for all results: a result in another unit would be read in the first one. */

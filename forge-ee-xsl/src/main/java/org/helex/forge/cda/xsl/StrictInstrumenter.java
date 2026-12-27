@@ -638,8 +638,9 @@ final class StrictInstrumenter {
                                 template,
                                 "value-of",
                                 "select",
-                                "if (" + UNITS + "several($ref)) then '' else " + UNITS + "reference-words($"
-                                        + REFERENCE_TEXTS + ", $ref)"),
+                                "if (" + (half == null ? UNITS + "several($ref)" : "$forge-several")
+                                        + ") then '' else " + UNITS + "reference-words($" + REFERENCE_TEXTS
+                                        + ", $ref)"),
                         half);
             }
         for (Element call : instructions(root, "call-template")) {
@@ -684,9 +685,16 @@ final class StrictInstrumenter {
         Node after = nextElement(params.get(params.size() - 1));
         Element half = instruction(template, "variable", "name", "forge-half");
         // Several references with a value too: the template writes the bounds of one and nothing of the other.
-        half.setAttribute("select", "exists($ref[" + HALF + "]) or " + UNITS + "several($ref)");
+        Element several = instruction(template, "variable", "name", "forge-several");
+        several.setAttribute("select", UNITS + "several($ref)");
+        half.setAttribute("select", "exists($ref[" + HALF + "]) or $forge-several");
         Element whole = instruction(template, "variable", "name", "ref");
-        whole.setAttribute("select", "if (" + UNITS + "several($ref)) then () else $ref[not(" + HALF + ")]");
+        // The template writes the first of several, which must not be one that says nothing.
+        whole.setAttribute(
+                "select",
+                "if ($forge-several) then () else $ref[" + UNITS + "says(.) or empty($ref[" + UNITS + "says(.)])][not("
+                        + HALF + ")]");
+        template.insertBefore(several, after);
         template.insertBefore(half, after);
         template.insertBefore(whole, after);
         Element words = condition(template, "$forge-half");
@@ -699,11 +707,23 @@ final class StrictInstrumenter {
     private static void readableFirst(Element loop) {
         String each = loop.getAttribute("select");
         if (!"for-each".equals(loop.getLocalName()) || !each.endsWith("urn:value")) return;
-        loop.setAttribute("select", each + "[not(" + HALF + ")], " + each + "[" + HALF + "]");
+        // The same reference a second time is written once.
+        String whole = "[not(" + HALF + ")][not(" + UNITS + "repeats(.))]";
+        // A unit alone says nothing beside the bounds of another range; its text does, and never stands before them.
+        String says = "[" + UNITS + "says(.)]",
+                silent =
+                        "[not(" + UNITS + "says(.))][../urn:text or empty(../../../urn:referenceRange/"
+                                + "urn:observationRange/urn:value" + says + ")]";
+        loop.setAttribute(
+                "select", each + whole + says + ", " + each + whole + silent + ", " + each + "[" + HALF + "]");
         if (loop.getPreviousSibling() instanceof Element guard
                 && guard.getAttribute("test").contains("(" + each + ")"))
+            // Bounds and another unit alone are two references too: written one after the other they would be a limit
+            // of both.
             guard.setAttribute(
-                    "test", guard.getAttribute("test").replace("(" + each + ")", "(" + each + ")[not(" + HALF + ")]"));
+                    "test",
+                    guard.getAttribute("test").replace("(" + each + ")", "(" + each + ")" + whole) + " or " + UNITS
+                            + "several(" + each + ")");
         for (Element text : instructions(loop, "if"))
             if (text.getAttribute("test").equals("../urn:text"))
                 text.setAttribute("test", "../urn:text and . is (../urn:value[not(" + HALF + ")], ../urn:value)[1]");
@@ -764,11 +784,19 @@ final class StrictInstrumenter {
         // A slip of 5.0, which writes "<=" and no number.
         replaceIn(cell, "/urn:hith/", "/urn:high/");
         sayNumbersAlone(cell);
-        replaceIn(cell, GENERAL_REFERENCE, GENERAL_REFERENCE + "[not(" + MAIN + "is-half(.))]");
-        String half = "exists(" + GENERAL_REFERENCE + "[" + MAIN + "is-half(.)])",
+        String apart = MAIN + "ranges-apart(" + GENERAL_RANGE + ")";
+        replaceIn(cell, GENERAL_REFERENCE, GENERAL_REFERENCE + "[" + MAIN + "is-whole(.)]");
+        String
+                half =
+                        "(exists(" + GENERAL_REFERENCE + "[" + MAIN + "is-half(.)]) or " + MAIN + "lone-unit("
+                                + GENERAL_RANGE + "))",
                 told = "exists(" + GENERAL_RANGE + "[" + MAIN + "is-told(.)])";
         writeWhen(value, half + " and not(" + told + ")", "$" + NONCE_PARAM);
-        Element beside = condition(cell, half + " and " + told);
+        // Two that differ: the page wrote one limit made of both, or the first alone.
+        Element several = instruction(cell, "when", "test", apart);
+        several.appendChild(place(cell.getOwnerDocument()));
+        choose.insertBefore(several, choose.getFirstChild());
+        Element beside = condition(cell, half + " and " + told + " and not(" + apart + ")");
         beside.appendChild(space(cell));
         beside.appendChild(place(cell.getOwnerDocument()));
         cell.appendChild(beside);
@@ -1127,6 +1155,12 @@ final class StrictInstrumenter {
                     table(site),
                     data.isEmpty() ? "." : "$data",
                     data + "urn:entry//urn:observation[urn:value[" + SAYS + "]] except (" + read + ")");
+            // The first answers have a row for a parameter and no place for a result below it, so the row stays empty.
+            if (!data.isEmpty()) {
+                String unread = "(" + data + "urn:entry//urn:observation[urn:value] except (" + read + "))";
+                writeLines(table(site), UNITS + "empty-lines(" + unread + ")");
+                writeAfterTable(table(site), UNITS + "empty-parts(" + unread + ")", "title");
+            }
             return false;
         }
         // Neither is allowed in a document: the page would write the results of one analysis below another, or twice.
@@ -2147,6 +2181,25 @@ final class StrictInstrumenter {
             + " or (some $said in descendant-or-self::*/@*[local-name() = ('value', 'code', 'displayName')] satisfies "
             + VISIBLE.formatted("$said") + ")";
 
+    /** The reference as the title of a result, unless it has the words for a part, which stand in its own cell. */
+    private static final String TITLE = "{if (contains($spec, $" + NONCE_PARAM + ") or $spec/*) then '' else $spec}";
+
+    /** The words for half a ratio, which this instruction leaves out of what it writes. */
+    private static Element wordsForHalf(Element written, String shown) {
+        written.setAttribute("select", "translate(" + shown + ", '\uE001', '')");
+        Element half = instruction(written, "if", "test", "contains(" + shown + ", '\uE001')");
+        half.appendChild(place(written.getOwnerDocument()));
+        return half;
+    }
+
+    /** A copy of the reference of a row, since the words stand in an element. */
+    private static void copyTheReference(Document doc) {
+        for (Element written : instructions(doc.getDocumentElement(), "value-of"))
+            if (written.getAttribute("select").equals("$spec"))
+                written.getParentNode()
+                        .replaceChild(instruction(written, "copy-of", "select", "$spec/node()"), written);
+    }
+
     /** The reference of the row of this cell: the page prints its text alone, and not one that is written as bounds. */
     private static void addReference(Element cell, StrictCatalogue.Record record) {
         Element text = null;
@@ -2158,6 +2211,7 @@ final class StrictInstrumenter {
                         && "spec".equals(e.getAttribute("name"))) text = (Element) nextElement(e.getFirstChild(), true);
         if (text == null || !"urn:referenceRange/urn:observationRange/urn:text".equals(text.getAttribute("select")))
             throw new IllegalStateException("catalogue record " + record.id() + " names a row without a reference");
+        copyTheReference(text.getOwnerDocument());
         String shown = UNITS + "bounds-shown(urn:referenceRange/urn:observationRange/urn:value)";
         Element bare = instruction(
                 cell,
@@ -2170,12 +2224,13 @@ final class StrictInstrumenter {
         String both = UNITS + "bounds-beside(urn:referenceRange/urn:observationRange)";
         Element beside = instruction(cell, "value-of", "select", both);
         text.getParentNode().insertBefore(beside, text.getNextSibling());
+        Element half = wordsForHalf(beside, both);
         text.getParentNode().insertBefore(bare, beside);
+        text.getParentNode().insertBefore(half, beside.getNextSibling());
         giveWayWhen(beside, "empty(" + both + ")", "a reference that its table cannot show");
         giveWayWhen(bounds, "empty(" + shown + ")", "a reference that its table cannot show");
         // The cell of a result repeats the reference as its title; the words there would take the result with them.
-        if ("{$spec}".equals(cell.getAttribute("title")))
-            cell.setAttribute("title", "{if (contains($spec, $" + NONCE_PARAM + ")) then '' else $spec}");
+        if ("{$spec}".equals(cell.getAttribute("title"))) cell.setAttribute("title", TITLE);
     }
 
     /**
@@ -2188,12 +2243,13 @@ final class StrictInstrumenter {
         boolean parameter = declares((Element) spec.getParentNode(), "ThisParameter");
         String shown = UNITS + "row-reference(" + OWN_RESULTS + (parameter ? SAME_SPECIMEN : "") + ")";
         while (spec.hasChildNodes()) spec.removeChild(spec.getFirstChild());
+        copyTheReference(spec.getOwnerDocument());
         Element reference = instruction(spec, "value-of", "select", shown);
         spec.appendChild(reference);
+        spec.appendChild(wordsForHalf(reference, shown));
         giveWayWhen(reference, "empty(" + shown + ")", "a reference that is not that of each result of its row");
         for (Element cell : cellsAfter(spec))
-            if ("{$spec}".equals(cell.getAttribute("title")))
-                cell.setAttribute("title", "{if (contains($spec, $" + NONCE_PARAM + ")) then '' else $spec}");
+            if ("{$spec}".equals(cell.getAttribute("title"))) cell.setAttribute("title", TITLE);
     }
 
     /**
