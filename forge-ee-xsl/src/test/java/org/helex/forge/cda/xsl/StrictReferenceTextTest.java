@@ -329,6 +329,30 @@ class StrictReferenceTextTest {
             assertTrue(seen.contains(entry), entry + " " + seen);
     }
 
+    /** The general page keeps every unit, also in another analysis, when a parameter has the same bounds twice. */
+    @Test
+    void theSameBoundsTwiceTakeNoUnitFromAnotherAnalysis() throws Exception {
+        String result = "<value xsi:type=\"PQ\" value=\"200\" unit=\"g/L\"/>",
+                other = "<value xsi:type=\"PQ\" value=\"70\" unit=\"mg/dL\"/>";
+        var wrong = new ArrayList<String>();
+        for (var one : StrictUncomparedTest.generalPages().entrySet())
+            for (String twice : List.of(
+                    range(RANGE) + range(RANGE), range(text("meestel") + RANGE) + range(text("naistel") + RANGE))) {
+                var page = page(
+                        one.getValue(),
+                        one.getKey(),
+                        List.of(
+                                List.of(new Parameter("Qpar", result, twice)),
+                                List.of(new Parameter("Qother", other, ""))));
+                for (String[] want : new String[][] {{"Qpar", "200 g/L"}, {"Qother", "70 mg/dL"}}) {
+                    var row = page.select("tr:contains(" + want[0] + ")").last();
+                    if (row == null || !row.select("> td").eachText().contains(want[1]))
+                        wrong.add(one.getKey() + " " + twice.contains("meestel") + ": " + row);
+                }
+            }
+        assertEquals("", String.join("\n", wrong));
+    }
+
     /** Two lines or two items are two words, also where the page writes them on one line. */
     @Test
     void theLinesOfATextDoNotRunTogether() throws Exception {
