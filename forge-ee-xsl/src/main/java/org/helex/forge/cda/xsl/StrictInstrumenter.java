@@ -679,8 +679,24 @@ final class StrictInstrumenter {
                                         UNITS + "reference-words(" + ranges + "[empty(urn:value)]/urn:text, " + ranges
                                                 + "/urn:value)"),
                                 loop.getNextSibling());
+                textOfAKnownUnit(loop, call);
             }
         }
+    }
+
+    /** Of a range that has only the unit of the bounds beside it, this loop writes the text alone: the unit is there. */
+    private static void textOfAKnownUnit(Element loop, Element call) {
+        String known =
+                "not(" + UNITS + "says(.)) and exists(../../../urn:referenceRange/urn:observationRange/urn:value["
+                        + UNITS + "says(.)])";
+        Element sign = instruction(loop, "if", "test", known + " and ../urn:text"),
+                write = instruction(loop, "text", null, null),
+                unless = instruction(loop, "if", "test", "not(" + known + ")");
+        write.setTextContent("; ");
+        sign.appendChild(write);
+        loop.insertBefore(sign, loop.getFirstChild());
+        loop.replaceChild(unless, call);
+        unless.appendChild(call);
     }
 
     private static final String REFERENCE_TEXTS = "forge-texts";

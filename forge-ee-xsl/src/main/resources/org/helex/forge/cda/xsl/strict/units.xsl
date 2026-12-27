@@ -967,7 +967,7 @@
   <xsl:function name="fu:repeats" as="xs:boolean">
     <xsl:param name="reference" as="element()"/>
     <xsl:variable name="key" select="function($one as element()) as xs:string {
-        string-join((fu:reference-key($one), fu:units-key($one), $one/../urn:text ! lower-case(fu:spaced(.))), '|')}"/>
+        string-join((fu:reference-key($one), $one/../urn:text ! lower-case(fu:spaced(.))), '|')}"/>
     <xsl:sequence select="fu:says($reference) and $key($reference) = $reference/../../../urn:referenceRange/urn:observationRange/urn:value[. &lt;&lt; $reference][fu:says(.)] ! $key(.)"/>
   </xsl:function>
 
@@ -1217,7 +1217,8 @@
       </xsl:for-each>
     </xsl:variable>
     <!-- A unit without a number has no form here, and can be the one that the bounds beside it lack. -->
-    <xsl:sequence select="if (fu:lone-unit($references) and (exists($references[fu:says(.)]) or empty($references/../urn:text[fu:trim(.) != '']))) then ()
+    <xsl:sequence select="if ($references ! fu:part-units(.) = true()) then ()
+        else if (fu:lone-unit($references) and (exists($references[fu:says(.)]) or empty($references/../urn:text[fu:trim(.) != '']))) then ()
         else if (empty($references[fu:says(.)])) then ''
         else if (count($each) = count($references[fu:says(.)]) and count(distinct-values($each)) = 1) then $each[1] else ()"/>
   </xsl:function>
@@ -1305,6 +1306,13 @@
     <xsl:param name="reference" as="element()"/>
     <xsl:sequence select="string-join(distinct-values($reference//@unit[fu:trim(.) != '']
         ! (string((ancestor::urn:numerator, ancestor::urn:denominator)/local-name()) || ' ' || fu:trim(.))), '|')"/>
+  </xsl:function>
+  <!-- Whether the two parts of a ratio have different units, or only one has any: "1:40" would be another ratio. -->
+  <xsl:function name="fu:part-units" as="xs:boolean">
+    <xsl:param name="reference" as="element()"/>
+    <xsl:variable name="units" select="($reference/urn:numerator, $reference/urn:denominator)
+        ! string-join(sort(distinct-values(descendant-or-self::*/@unit[not(fu:no-unit(.))] ! fu:spelled(fu:trim(.)))), '|')"/>
+    <xsl:sequence select="count(distinct-values($units)) gt 1"/>
   </xsl:function>
   <!-- Whether a range has only a unit, and none that another one has. -->
   <xsl:function name="fu:lone-unit" as="xs:boolean">

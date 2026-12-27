@@ -135,7 +135,7 @@
     <xsl:param name="reference" as="element()"/>
     <xsl:param name="unit" as="xs:string"/>
     <xsl:variable name="units" select="distinct-values($reference/descendant-or-self::*/@unit[not(normalize-space(.) = ('', '1'))] ! normalize-space(.))"/>
-    <xsl:sequence select="if (every $each in $units satisfies translate($each, '^', '*') = translate(normalize-space($unit), '^', '*')) then ''
+    <xsl:sequence select="if (fu:part-units($reference)) then $ft:DOUBT else if (every $each in $units satisfies translate($each, '^', '*') = translate(normalize-space($unit), '^', '*')) then ''
         else if (count(distinct-values($units ! translate(., '^', '*'))) gt 1) then $ft:DOUBT
         else $units[1]"/>
   </xsl:function>

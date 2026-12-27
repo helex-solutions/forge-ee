@@ -226,6 +226,54 @@ class StrictNothingLostTest {
                         : "");
     }
 
+    private static String ratio(String above, String below) {
+        return "<value><numerator><high value=\"1\"" + above + "/></numerator><denominator><high value=\"40\"" + below
+                + "/></denominator></value>";
+    }
+
+    /** A ratio is another one when its unit stands on the other part: the cell has the units, or the words. */
+    @Test
+    void aRatioKeepsThePlaceOfItsUnit() throws Exception {
+        String unit = " unit=\"mg/dL\"";
+        assertPages(
+                Map.of(
+                        "above", new Parameter("", NUMBER, ratio(unit, "")),
+                        "below", new Parameter("", NUMBER, ratio("", unit))),
+                (table, page) ->
+                        narrative(table) || page.contains("mg/dL") || page.contains(WORDS) ? "" : "the unit is lost");
+        assertPages(
+                Map.of("both places", new Parameter("", NUMBER, ratio(unit, ""), ratio("", unit))),
+                (table, page) -> narrative(table) || page.contains(WORDS) ? "" : "two ratios as one");
+        // The same ratio twice is one.
+        assertPages(
+                Map.of("twice", new Parameter("", NUMBER, ratio("", ""), ratio("", ""))),
+                (table, page) ->
+                        narrative(table) || !older(table) || page.contains("1:40") ? "" : "words for one ratio");
+    }
+
+    /** A range that has a text and only the unit of the bounds before it: the unit stands once, and the text after it. */
+    @Test
+    void theTextOfAUnitAloneStandsAfterTheBounds() throws Exception {
+        String
+                bounds =
+                        "<value unit=\"g/L\"><low value=\"3\" inclusive=\"true\"/><high value=\"9\" inclusive=\"true\"/></value>",
+                alone = "<text>Ztekst</text><value xsi:type=\"PQ\" unit=\"g/L\"/>";
+        var faults = new ConcurrentSkipListSet<String>();
+        for (var table : tables().entrySet()) {
+            if (!table.getKey().matches("[4-7]\\..*") || table.getKey().matches(".*/(tsk|main)\\.xsl")) continue;
+            var parameter = new Parameter("", NUMBER, bounds, alone);
+            // The answers draw the first parameter of an analysis in one place and the others in another.
+            for (String before :
+                    new String[] {"", new Parameter("", "").xml(false).replace("Qp", "Qf")}) {
+                String page = lines(StrictUncomparedTest.page(
+                        table.getValue().clone(), table.getKey(), before + parameter.xml(false), 5));
+                if (!page.contains("3 - 9 g/L; Ztekst") || page.contains("Ztekst g/L"))
+                    faults.add(table.getKey() + ": " + page);
+            }
+        }
+        assertEquals("", String.join("\n", faults));
+    }
+
     /** A text that is shown as a result is compared with nothing: not with bounds, a text or the very same words. */
     @Test
     void aTextShownAsAResultIsNeverMarked() throws Exception {
