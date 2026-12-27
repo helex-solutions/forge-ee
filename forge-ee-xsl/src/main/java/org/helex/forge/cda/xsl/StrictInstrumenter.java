@@ -1115,7 +1115,7 @@ final class StrictInstrumenter {
      * After the variable that an older lab table is drawn from, what becomes of a result without the time it is placed by
      * (rule 26). Which time that is, the stylesheet says: in its {@code TimeKey}, or in the list of times it collects.
      * It stands after the table, as does one that no row reads. In the tables for the oldest documents and answers it would
-     * move the columns: a result without any time has the date of the document there, one with another time is refused. True for a table with a row for each analysis and parameter.
+     * move the columns: a result without any time has the date of the document there, one with another time stands after the table. True for a table with a row for each analysis and parameter.
      */
     private static boolean dated(Element site, StrictCatalogue.Record record) {
         Element next = XSL.equals(site.getNamespaceURI()) ? (Element) nextElement(site) : null;
@@ -1127,9 +1127,8 @@ final class StrictInstrumenter {
             time = timeOfKey(site);
             // The table of the first answers shows only a result of the analysis itself, the others only one below.
             if (time != null && !writes(site.getParentNode(), "urn:observation/" + RESULT)) {
-                undated =
-                        "$data/urn:entry/urn:procedure[" + notOnce(time) + "]" + RESULT_BELOW + " or " + ROWLESS_BY_KEY;
-                read = "$data/" + ANALYSIS;
+                undated = "$data/urn:entry/urn:procedure[" + twice(time) + "]" + RESULT_BELOW + " or " + ROWLESS_BY_KEY;
+                read = "$data/" + ANALYSIS.replace("urn:procedure", "urn:procedure" + at(time));
             }
         } else if (next != null && "allTimeList".equals(site.getAttribute("name"))) {
             var lists = instructions(site, "for-each").stream()
@@ -1140,15 +1139,16 @@ final class StrictInstrumenter {
             else {
                 undated = undatedInList(site);
                 // It shows a result of the analysis itself only when it has a column for the time of one.
-                read = ANALYSIS + "/urn:entryRelationship/urn:observation"
-                        + (lists.contains(ANALYSIS + "/urn:effectiveTime") ? " | " + ANALYSIS : "");
+                String at = at("urn:effectiveTime/@value");
+                read = ANALYSIS + "/urn:entryRelationship/urn:observation" + at
+                        + (lists.contains(ANALYSIS + "/urn:effectiveTime") ? " | " + ANALYSIS + at : "");
             }
         }
         if (time == null && undated == null)
             throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
         if (undated != null) {
             fromTheDatedDocument(site, data.isEmpty());
-            refuseWhen(next, undated, "a lab result without one time that its table is ordered by");
+            refuseWhen(next, undated, "a lab result with two times that its table is ordered by");
             if (!data.isEmpty()) undatedBesideAnother(site);
             writeDated(table(site), read);
             writeLost(
@@ -1494,13 +1494,18 @@ final class StrictInstrumenter {
     }
 
     /** With two times a result would stand in the columns of both, one perhaps the date of another sample. */
-    private static String notOnce(String time) {
-        return "not(" + time + ") or count(distinct-values(" + time + ")) > 1";
+    private static String twice(String time) {
+        return "count(distinct-values(" + time + ")) > 1";
+    }
+
+    /** What has this time. A result without it is in no column, so it has a line after the table (rule 26). */
+    private static String at(String time) {
+        return "[" + time + "[normalize-space()]]";
     }
 
     /**
      * The tables for the oldest documents and answers read a document in which a result without any time has the date of
-     * the document (rule 26). What they still refuse is a result that has a time, but not the one they go by. In the
+     * the document (rule 26). One that has a time, but not the one they go by, has a line after them. In the
      * first answers a template of its own writes the headings of the days, and must read the same document.
      */
     private static void fromTheDatedDocument(Element variable, boolean byResult) {
@@ -1546,7 +1551,7 @@ final class StrictInstrumenter {
         if (cells != 2) throw new IllegalStateException("the table of the first answers has " + cells + " cells");
     }
 
-    /** Whether a result has no time in this list of times, from which a time without a value is taken out. */
+    /** Whether a result has two times in this list of times, from which a time without a value is taken out. */
     private static String undatedInList(Element list) {
         String analysis = "urn:entry/urn:procedure", time = "/urn:effectiveTime";
         var undated = new java.util.ArrayList<String>();
@@ -1555,9 +1560,9 @@ final class StrictInstrumenter {
             if (!"for-each".equals(e.getLocalName()) || !select.startsWith(analysis) || !select.endsWith(time))
                 return null;
             String holder = select.substring(0, select.length() - time.length());
-            String result = holder.equals(analysis) ? "//urn:observation/urn:value" : "/urn:value";
-            undated.add(holder + "[" + notOnce("urn:effectiveTime/@value[normalize-space()]") + "]" + result + "["
-                    + SAYS + "]");
+            if (holder.equals(analysis)) return null;
+            undated.add(
+                    holder + "[" + twice("urn:effectiveTime/@value[normalize-space()]") + "]/urn:value[" + SAYS + "]");
             // It would take the column from the time after it: nothing is unequal to no value.
             e.setAttribute("select", select + "[normalize-space(@value)]");
         }

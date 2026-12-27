@@ -538,47 +538,91 @@ class StrictCertificatesTest {
             }
     }
 
-    /** What the table has no right place for, in the first row and in a later one. */
+    /**
+     * What the table has no right place for, in the first row and in a later one: the words stand in the cell that cannot
+     * be told, a result that no row can have has a line with its names as well, and every other row stays as it is.
+     */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0"})
-    void aLaboratoryResultWithoutARightRowIsRefused(String version) throws Exception {
-        String unitAlone = "<value xsi:type=\"PQ\" unit=\"g/L\"/>";
+    void aLaboratoryResultWithoutARightRowHasTheWordsThere(String version) throws Exception {
+        String unitAlone = "<value xsi:type=\"PQ\" unit=\"g/L\"/>", words = "[ei saa töödelda]";
         String two = value("5", "") + value("72", "");
         for (String place : List.of("B1", "B3")) {
-            for (String content : List.of(
-                    deeper(two + unitAlone),
-                    unitAlone + deeper(value("5", "")),
-                    deeper(value("5", "mmol/L") + unitAlone),
+            String name = place + " - " + place;
+            // Each content with the cells of its rows (name, reference, result and unit), and what its line adds to the
+            // names.
+            var shapes = new LinkedHashMap<String, List<List<String>>>();
+            var lines = new java.util.HashMap<String, String>();
+            shapes.put(deeper(two + unitAlone), List.of(List.of(name, "", "5", words), List.of(name, "", "72", words)));
+            shapes.put(unitAlone + deeper(value("5", "")), List.of(List.of(name, "", "5", words)));
+            shapes.put(deeper(value("5", "mmol/L") + unitAlone), List.of(List.of(name, "", "5", words)));
+            shapes.put(
                     deeper(value("5", "")).replace("code=\"ANA\"", "code=\"X\" displayName=\"X\""),
+                    List.of(List.of(name, "", words, "")));
+            lines.put(deeper(value("5", "")).replace("code=\"ANA\"", "code=\"X\" displayName=\"X\""), "X: ");
+            shapes.put(
                     range("4", "6") + deeper(value("5", "") + range("1", "2")),
-                    deeper(range("1", "2")),
-                    deeper(deeper(value("5", ""))),
-                    // Drawn as an empty cell.
+                    List.of(List.of(name, "1 - 2 " + words, "5", "")));
+            shapes.put(deeper(range("1", "2")), List.of(List.of(name, "1 - 2", "", "")));
+            shapes.put(deeper(deeper(value("5", ""))), List.of(List.of(name, "", words, "")));
+            lines.put(deeper(deeper(value("5", ""))), "");
+            shapes.put(
                     deeper("<value xsi:type=\"IVL_PQ\"><center value=\"5\"/></value>"),
-                    deeper("<value xsi:type=\"PQ\" value=\"\">viis</value>"),
+                    List.of(List.of(name, "", words, "")));
+            shapes.put(deeper("<value xsi:type=\"PQ\" value=\"\">viis</value>"), List.of(List.of(name, "", words, "")));
+            shapes.put(
                     deeper(value("5", "") + range("4", "6").replaceAll("<low.*/>", "<center value=\"5\"/>")),
+                    List.of(List.of(name, words, "5", "")));
+            shapes.put(
                     deeper(
                             value("5", "")
                                     + "<referenceRange><observationRange><value xsi:type=\"PQ\" value=\"5\"/></observationRange></referenceRange>"),
+                    List.of(List.of(name, "5", "5", "")));
+            shapes.put(
                     deeper(
                             value("5", "")
                                     + "<referenceRange><observationRange><value xsi:type=\"CD\" code=\"N\"/></observationRange></referenceRange>"),
-                    // Units that the one cell cannot tell apart.
+                    List.of(List.of(name, words, "5", "")));
+            shapes.put(
                     deeper(
                             "<value xsi:type=\"IVL_PQ\"><low value=\"4\" unit=\"g/L\"/><high value=\"6\" unit=\"mg/L\"/></value>"),
+                    List.of(List.of(name, "", "<6 >4", words)));
+            shapes.put(
                     deeper(
                             "<value xsi:type=\"RTO\"><numerator value=\"5\" unit=\"mg\"/><denominator value=\"1\" unit=\"L\"/></value>"),
+                    List.of(List.of(name, "", "5:1", words)));
+            shapes.put(
                     deeper(value("5", "g/L")
                             + range("4", "6")
                                     .replace("low value=\"4\"", "low value=\"4\" unit=\"mg/L\"")
                                     .replace("high value=\"6\"", "high value=\"6\" unit=\"g/L\"")),
-                    "<code code=\"Y\" displayName=\"Y\"/>" + deeper(value("5", "")))) {
-                byte[] cda = parameterWith(version, place, content);
-                var refusal = assertThrows(
-                        CdaXmlException.class,
-                        () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS),
-                        place + " " + content);
-                assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), content);
+                    List.of(List.of(name, words, "5", "g/L")));
+            shapes.put(
+                    "<code code=\"Y\" displayName=\"Y\"/>" + deeper(value("5", "")),
+                    List.of(List.of(words, "", "5", "")));
+            for (var shape : shapes.entrySet()) {
+                var page = strict(parameterWith(version, place, shape.getKey()));
+                String where = place + " " + shape.getKey();
+                var rows = cells(labTable(page)).stream()
+                        .map(row -> row.size() == 7 ? row.subList(2, 6) : row)
+                        .toList();
+                var before = cells(labTable(strict(units(version, "viimane", "keskmine", "otse")))).stream()
+                        .map(row -> row.size() == 7 ? row.subList(2, 6) : row)
+                        .toList();
+                var expected = new ArrayList<List<String>>();
+                for (var row : before) {
+                    if (row.getFirst().equals(name)) expected.addAll(shape.getValue());
+                    else expected.add(row);
+                }
+                assertEquals(expected, rows, where);
+                String line = lines.get(shape.getKey());
+                assertEquals(
+                        line == null ? List.of() : List.of("keskmine: " + place + ": " + line + words),
+                        labTable(page)
+                                .parent()
+                                .select("> p:contains(" + words.substring(1, 16) + ")")
+                                .eachText(),
+                        where);
             }
         }
     }
