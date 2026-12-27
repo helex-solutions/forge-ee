@@ -210,6 +210,8 @@ final class StrictInstrumenter {
         var tables = new java.util.ArrayList<Element>();
         Map<Element, String> oneTime = resultsOfOneTime(root);
         List<Element> texts = new java.util.ArrayList<>();
+        // The tables of 4.0 to 5.2 compare a result with its reference, the later ones do not.
+        boolean compares = false;
         for (StrictCatalogue.Record record : records) {
             Element site = byPath.get(record.path());
             if (site == null || !record.tag().equals(site.getLocalName())) {
@@ -239,6 +241,7 @@ final class StrictInstrumenter {
                 space(site, record);
             } else if (record.action() == StrictCatalogue.Action.COMPARED) {
                 compared(site, record);
+                compares = true;
             } else if (record.action() == StrictCatalogue.Action.DATED) {
                 if (dated(site, record)) tables.add(site);
             } else if (record.action() == StrictCatalogue.Action.REFERENCE
@@ -292,7 +295,10 @@ final class StrictInstrumenter {
         for (Element loop : instructions(root, "for-each"))
             if (loop.getAttribute("select").startsWith("urn:entry/urn:procedure[urn:entryRelationship/urn:observation")
                     && loop.getParentNode() instanceof Element table
-                    && "table".equals(table.getLocalName())) writeUnplaced(table, ".", "");
+                    && "table".equals(table.getLocalName())) {
+                writeUnplaced(table, ".", "");
+                if (!compares) writeEmpty(table, ".", "");
+            }
         // Last: this names the analyses in what the others have written.
         for (Element site : tables) rowForEachName(site);
         if (entryModule) {
@@ -1198,6 +1204,7 @@ final class StrictInstrumenter {
         }
         boolean samples = timeOfKey(site).contains("ext:");
         writeUnplaced(table(site), "$data", samples ? "sample" : "analysis");
+        if (!samples) writeEmpty(table(site), "$data", "analysis");
         if (!samples) noColumnForAnImpossibleDay(template);
         String of = "$data/urn:entry/urn:procedure", mine = of + "[" + UNITS + "named(urn:code) = $ThisAnalysis]";
         int loops = 0;
@@ -1410,8 +1417,16 @@ final class StrictInstrumenter {
 
     /** After a lab table, a line for each result of these sections that has no place in it, and for what was stopped. */
     private static void writeLost(Element table, String sections, String lost) {
+        writeLines(table, UNITS + "remark-lines(" + sections + ")");
         writeLines(table, UNITS + "stopped-lines(" + sections + ", " + lost + ")");
         writeAfterTable(table, "(" + lost + ")[not(" + UNITS + "says-stopped(.))]", "title");
+    }
+
+    /** After a lab table, a line for each parameter whose place for a result is empty and has no cell in it (rule 22). */
+    private static void writeEmpty(Element table, String sections, String by) {
+        String empty = UNITS + "unplaced-empty(" + sections + ", '" + by + "')";
+        writeLines(table, UNITS + "empty-lines(" + empty + ")");
+        writeAfterTable(table, UNITS + "empty-parts(" + empty + ")", "title");
     }
 
     /** After a table for the oldest documents, a line for each result that stands there under the date of the document. */

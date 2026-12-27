@@ -63,11 +63,16 @@ class StrictNothingLostTest {
                 && entry.compareTo("6") < 0 | entry.compareTo("8") > 0;
     }
 
-    /** The rows and lines that name this analysis or its parameter, each in one line. */
+    /** Whether the page draws the text of the section and no entry: a referral of 9.0, and any to an older document. */
+    private static boolean narrative(String table) {
+        return table.contains("/saatekiri.xsl") && (table.startsWith("9.0") || table.contains(" for 1"));
+    }
+
+    /** The rows and lines that name this analysis or its parameter, or have a remark on it, each in one line. */
     private static String lines(Document page) {
         var lines = new java.util.LinkedHashSet<String>();
         for (var e : page.body().select("tr, li, p, div"))
-            if (e.text().contains("Qp")
+            if (e.text().matches(".*(Qp|Zt|Zy).*")
                     && (e.nameIs("li")
                             || e.nameIs("tr") && e.select("tr").size() == 1
                             || e.closest("tr") == null
@@ -88,7 +93,9 @@ class StrictNothingLostTest {
                         String page = lines(StrictUncomparedTest.page(
                                 table.getValue().clone(), table.getKey(), parameter.xml(version == 1), version));
                         String fault = says.apply(
-                                table.getKey() + (compares(table.getKey(), version) ? " compares" : ""), page);
+                                table.getKey() + " for " + version
+                                        + (compares(table.getKey(), version) ? " compares" : ""),
+                                page);
                         if (!fault.isEmpty()) faults.add(where + fault);
                     } catch (Exception refused) {
                         faults.add(where + refused);
@@ -151,6 +158,72 @@ class StrictNothingLostTest {
                     if (!page.contains("7497")) return page.contains(WORDS) ? "" : "the result is lost";
                     return table.contains("compares") && !page.contains(UNCOMPARED) ? "nothing says uncompared" : "";
                 });
+    }
+
+    /** A text beside a value says something of the result, such as that the sample was spoilt: it stands on the page too. */
+    @Test
+    void aTextBesideAResultIsShown() throws Exception {
+        var beside = Map.of(
+                "beside the result", new Parameter("", TEXT + NUMBER),
+                "at the parameter", new Parameter(TEXT, NUMBER),
+                "both at the parameter", new Parameter(TEXT + NUMBER, ""),
+                "beside a trace", new Parameter("", TEXT + "<value xsi:type=\"PQ\" nullFlavor=\"TRC\"/>"),
+                "on several lines",
+                        new Parameter(
+                                "", "<text>Ztekst<br/>10<sup>9</sup><list><item>Zyks</item></list></text>" + NUMBER));
+        assertPages(
+                beside,
+                (table, page) -> narrative(table)
+                        ? ""
+                        : !page.contains("Ztekst")
+                                ? "the text is lost"
+                                : !page.contains("7497") && !page.contains(WORDS)
+                                        ? "the result is lost"
+                                        : older(table)
+                                                        && !page.matches(
+                                                                ".*(^|\\| )Qpanel: Qpar: Ztekst( 10\\^9 Zyks)?( \\|.*|$)")
+                                                ? "no line for the text"
+                                                : "");
+        // Neither a text without a word nor one that is the result itself has such a line.
+        assertPages(
+                Map.of(
+                        "empty",
+                        new Parameter("", "<text> <br/></text>" + NUMBER),
+                        "the result",
+                        new Parameter("", TEXT)),
+                (table, page) -> page.matches(".*(^|\\| )Qpanel: Qpar: *(Ztekst.*|\\|.*|$)") ? "a line" : "");
+    }
+
+    /** The tables that a stylesheet draws itself: 4.0 to 7.0, and those of the oldest documents in every version. */
+    private static boolean older(String table) {
+        return !table.contains("/main.xsl")
+                && !narrative(table)
+                && (table.compareTo("8") < 0
+                        || table.contains(" for 1")
+                                && table.matches(".*/(vastusSaatekirjale|paevaravi|synniepikriis).*"));
+    }
+
+    /**
+     * An empty result of the parameter itself says so from 6.0 on, after the table where the cell cannot. The words for
+     * 4.0 to 5.2 are not decided, so these tables stay as they were.
+     */
+    @Test
+    void anEmptyResultOfTheParameterSaysSo() throws Exception {
+        assertPages(
+                Map.of("unknown", new Parameter(EMPTY, ""), "a trace", new Parameter(EMPTY.replace("UNK", "TRC"), "")),
+                (table, page) -> narrative(table)
+                        ? ""
+                        : table.compareTo("6") < 0 && !table.contains("/main.xsl")
+                                ? page.contains(NONE) ? "words that nobody decided" : ""
+                                : page.contains(NONE) || page.contains(WORDS) ? "" : "an empty cell");
+        // The cell says it already, or there is a result.
+        assertPages(
+                Map.of("both empty", new Parameter(EMPTY, EMPTY), "a result below", new Parameter(EMPTY, NUMBER)),
+                (table, page) -> older(table)
+                                && !table.contains("/vastusSaatekirjale.xsl for 1")
+                                && page.contains("Qpanel: Qpar: " + NONE)
+                        ? "a line as well"
+                        : "");
     }
 
     /** A text that is shown as a result is compared with nothing: not with bounds, a text or the very same words. */

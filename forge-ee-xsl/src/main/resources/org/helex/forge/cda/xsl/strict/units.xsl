@@ -268,9 +268,27 @@
   <xsl:function name="fu:unplaced" as="element()*">
     <xsl:param name="sections" as="element()*"/>
     <xsl:param name="by" as="xs:string"/>
+    <xsl:sequence select="fu:unread-by($sections, $by)[urn:value ! fu:says(.) = true()]"/>
+  </xsl:function>
+
+  <!--
+    The same for a parameter that has a place for a result and nothing in it. A place that the row does read has the words in
+    its cell.
+  -->
+  <xsl:function name="fu:unplaced-empty" as="element()*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:variable name="unread" select="fu:unread-by($sections, $by)[urn:value]"/>
+    <xsl:sequence select="$unread[empty((ancestor-or-self::urn:observation)[1]//urn:observation[urn:value] except $unread)]"/>
+  </xsl:function>
+
+  <!-- The observations of these sections that no row of such a table reads. -->
+  <xsl:function name="fu:unread-by" as="element()*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:param name="by" as="xs:string"/>
     <xsl:variable name="analyses" select="$sections/urn:entry/urn:procedure[$by = '' or exists(fu:named(urn:code))
         and exists(if ($by = 'sample') then fu:sampled(.) else urn:effectiveTime/@value ! fu:trim(.)[. != ''][not(fu:impossible(.))])]"/>
-    <xsl:sequence select="$sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]
+    <xsl:sequence select="$sections/urn:entry//urn:observation
         except $analyses/urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation"/>
   </xsl:function>
 
@@ -291,6 +309,26 @@
   <xsl:function name="fu:empty-lines" as="xs:string*">
     <xsl:param name="observations" as="element()*"/>
     <xsl:sequence select="distinct-values(fu:empty-lost($observations)[fu:not-recorded(urn:value)] ! (fu:title(.) || fu:none(.)))"/>
+  </xsl:function>
+
+  <!-- ===== What is said of a result ===== -->
+
+  <!--
+    The lines after a table for each text of an analysis, a parameter or a result, which no such table shows: a remark such
+    as "hemolysed" can say that the result beside it is worth nothing. A text that is the result itself is a value by now
+    (StrictDenied). One of a statement that is denied stays with that.
+  -->
+  <xsl:function name="fu:remark-lines" as="xs:string*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:sequence select="distinct-values($sections/urn:entry//(urn:procedure | urn:observation)/urn:text[not(fu:no-fact(..))]
+        ! (let $said := fu:remark(.) return if ($said = '') then () else fu:title(..) || $said))"/>
+  </xsl:function>
+
+  <!-- A remark on one line. A raised part keeps its place by a sign: 10 with a raised 9 is not 109. -->
+  <xsl:function name="fu:remark" as="xs:string">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="normalize-space(fu:trim(string-join($e/descendant::node()[self::text() or self::urn:sup or self::urn:br or self::urn:item or self::urn:paragraph or self::urn:tr or self::urn:td or self::urn:th]
+        ! (if (self::text()) then string(.) else if (self::urn:sup) then '^' else ' '))))"/>
   </xsl:function>
 
   <!-- ===== What was stopped ===== -->
