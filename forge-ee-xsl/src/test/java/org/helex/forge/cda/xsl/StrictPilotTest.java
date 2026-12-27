@@ -101,20 +101,21 @@ class StrictPilotTest {
 
     /**
      * A lab result that nobody can compare with its reference: a result without a mark reads as normal, so the words
-     * stand in its cell. The reference stands beside it as published, unless the document gives several.
+     * stand in its cell and the reference beside it as published. Beside several references the number itself is not in
+     * doubt: it stands with the word that it was not compared.
      */
     @Test
     void aLabResultThatCannotBeComparedGivesWay() throws Exception {
         String words = StrictParts.Words.EST.part;
         for (var row : java.util.Map.of(
-                        "defect-two-ranges", "Hemoglobiin " + words + " g/L " + words,
+                        "defect-two-ranges", "Hemoglobiin 125 [võrdlemata] g/L " + words,
                         "defect-bound-not-number", "interval against an exponent bound " + words + " 1 - 2e1",
                         "defect-ratio-opposite", ">=1:80 " + words + " <=1:40")
                 .entrySet()) {
             var page = CdaStylesheets.renderStrict(labCase(row.getKey()), OPTIONS);
             var doc = Jsoup.parse(page.html());
             assertTrue(doc.select("tr").eachText().contains(row.getValue() + " 16.05.2014 10:30"), row.getKey());
-            assertEquals(row.getKey().equals("defect-two-ranges") ? 2 : 1, page.unprocessedParts(), row.getKey());
+            assertEquals(1, page.unprocessedParts(), row.getKey());
         }
         assertEquals(
                 0,

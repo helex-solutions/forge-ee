@@ -298,7 +298,10 @@ class StrictAttributeResultsTest {
         assertTrue(seen.containsAll(OLDEST.keySet()), seen + "");
     }
 
-    /** A result that the first answers do not read, below its parameter, and that has nothing in it: a line says so. */
+    /**
+     * A result that the first answers do not read, below its parameter, and that has nothing in it: a line says so. One
+     * that is a text stands in the row of 5.0 to 5.2; the later tables have the words for it, as for any result there.
+     */
     @Test
     void anEmptyResultThatIsNotReadHasALine() throws Exception {
         var wrong = new ArrayList<String>();
@@ -309,7 +312,10 @@ class StrictAttributeResultsTest {
             seen++;
             for (String[] want : new String[][] {
                 {"<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>", NONE},
-                {"<text>hemolüüs</text><value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>", WORDS},
+                {
+                    "<text>hemolüüs</text><value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>",
+                    entry.compareTo("6") < 0 ? "hemolüüs" : WORDS
+                },
                 {"<value xsi:type=\"PQ\" nullFlavor=\"MSK\"/>", WORDS}
             }) {
                 String page =

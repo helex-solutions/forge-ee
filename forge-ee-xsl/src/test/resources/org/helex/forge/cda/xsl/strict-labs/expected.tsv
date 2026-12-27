@@ -59,8 +59,8 @@ case__defect-inclusive-result	correct	result: <5 => <=5
 case__defect-attr-amp-brace	correct	base: case__twin-attr-amp-brace; name: amp & {x} => amp &{x}
 case__defect-several-ana	correct	base: case__twin-several-ana
 case__defect-two-values	part	several lab results where the script reads one	unshown: Hemoglobiin => result
-case__defect-two-ranges	part	several reference values where the script reads one	unshown: Hemoglobiin => result, reference
-case__defect-refusal-wins	part	several reference values where the script reads one	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014; unshown: Hemoglobiin => result, reference
+case__defect-two-ranges	part	several reference ranges where the script reads one	flag: 125 => normal; result: 125 => 125 [võrdlemata]; unshown: Hemoglobiin => reference
+case__defect-refusal-wins	part	several reference ranges where the script reads one	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014; flag: 125 => normal; result: 125 => 125 [võrdlemata]; unshown: Hemoglobiin => reference
 case__defect-end-without-value	correct	flag: 5 => normal; flag: 12 => normal; reference: - 9 => <=9; reference: 3 - => >=3
 case__defect-limit-unknown	correct	flag: 2 => normal; result: 2 => 2 [võrdlemata]; flag: 3 => normal; result: 3 => 3 [võrdlemata]; reference: - 5 => <5; reference: - 6 => <6; reference: - 7 => <7
 case__defect-interval-open	correct	flag: <5 => normal; result: <5 => <5 [võrdlemata]
@@ -79,7 +79,7 @@ case__defect-interval-not-number	part	an interval with a value that is not a num
 case__defect-time-supplementary	part	a time holds a supplementary character	unshown: astral digit in the time => time
 case__defect-time-nan	part	a time the script shows as NaN	unshown: time to the hour => time
 case__defect-value-markup	part	a lab text field holds markup	unshown: result with a break => result
-case__defect-two-reference-values	part	several reference values where the script reads one	unshown: Hemoglobiin => result, reference
+case__defect-two-reference-values	part	several reference values where the script reads one	flag: 125 => normal; result: 125 => 125 [võrdlemata]; unshown: Hemoglobiin => reference
 case__defect-two-results-level3	part	several lab results where the script reads one	unshown: antibiootikum => result
 # Namespaces bound to other prefixes (owner decision 2026-12-16, item 15; correction row 12). Under hl7: the page's
 # copy does not parse and it draws no rows; under ns: (which the script removes from element names only) or another
@@ -158,8 +158,8 @@ case__defect-8.0-nested	correct	flag: 147 => abnormal
 # What cannot be shown takes no more than its cell; only what forms the groups takes the table.
 case__defect-group-time	part	a time the script shows as NaN	unshown table
 case__defect-part-among-results	part	a lab text field holds markup	unshown: kaks => result
-case__defect-range-and-text	part	several reference ranges where the script reads one	unshown: Hemoglobiin => result, reference
-case__defect-reference-markup	part	a lab text field holds markup	unshown: viide => result, reference; unshown: tulemuseta => reference; unshown: kolmas => reference; unshown: mitu => reference
+case__defect-range-and-text	part	several reference ranges where the script reads one	flag: 125 => normal; result: 125 => 125 [võrdlemata]; unshown: Hemoglobiin => reference
+case__defect-reference-markup	part	a lab text field holds markup	flag: 7 => normal; result: 7 => 7 [võrdlemata]; unshown: viide => reference; unshown: tulemuseta => reference; unshown: kolmas => reference; unshown: mitu => reference
 case__part-nullified	part	several reference ranges where the script reads one	tühistatud normal; unshown: tühine => reference
 # The referral answers' own lab script and template (strict/labs-answer.xsl), corrections proposed 2026-12-22.
 # A group's date is the lines about its specimen there, and the box of a row is a remark under it.

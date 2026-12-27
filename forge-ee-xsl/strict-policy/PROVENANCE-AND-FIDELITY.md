@@ -268,7 +268,7 @@ A single result of a parameter that has another name itself shows both, `osa: su
 | Shape | Published page shows | Module reason | Case | Words in |
 |---|---|---|---|---|
 | several values in one observation (row 11b), unless their units differ and it has no reference (row 14) | the first value | `several lab results where the script reads one` | `defect-two-values` | result |
-| several reference ranges of one observation (row 11c) | the first range, and the flag against it | `several reference ranges where the script reads one` | `defect-range-and-text`, `part-nullified` | result and reference |
+| several reference ranges of one observation (row 11c) | the first range, and the flag against it | `several reference ranges where the script reads one` | `defect-range-and-text`, `defect-two-ranges`, `defect-refusal-wins`, `part-nullified` | reference; the result has `[võrdlemata]` |
 | a ratio bound result against a reference bound the other way, or a plain reference (row 8) | flagged | `a ratio bound result against a reference that is not a bound the same way` | `defect-ratio-opposite` | result |
 | a reference ratio with a number in one part alone, `<=17` in the numerator and an unknown limit or none in the denominator (HTML policy rule 24) | a sign and half a ratio, `<=17:`, and the result flagged | `a ratio without a limit that can be read` | `defect-ratio-half` | reference; the result stands with `[võrdlemata]` |
 | a result or bound in radix notation, where the script compares it as a JavaScript number (at an inclusive bound) | `0x10`, flagged | `a number in radix notation` | `defect-radix` | result |
@@ -282,7 +282,7 @@ A single result of a parameter that has another name itself shows both, `osa: su
 | a time whose day no calendar has, such as `20149999` or `20140229` | a rolled-over date | `a day that no calendar has` | `defect-month-overflow` | time; the date above the table when it is that of the sample |
 | a time other than a full time or a date alone (row 1), such as `2014051610` | `NaN.NaN.NaN NaN:NaN` | `a time the script shows as NaN` | `defect-time-nan`, `defect-group-time` | time; the table when it is the date of the sample |
 | a result or reference value holding markup (`5<br/>10`) | its text joined across the markup (`510`) | `a lab text field holds markup` | `defect-value-markup`, `defect-part-among-results`, `defect-reference-markup` | result, or result and reference |
-| several reference values, in one reference range or in several | the first | `several reference values where the script reads one` | `defect-two-reference-values`, `defect-two-ranges`, `defect-refusal-wins` | result and reference |
+| several reference values, in one reference range or in several | the first | `several reference values where the script reads one` | `defect-two-reference-values` | reference; the result has `[võrdlemata]` |
 | a result or a reference whose two bounds have different units (row 15) | the bare numbers compared | `bounds in two units` | `defect-units-two-bounds` | result; the reference has each bound with its unit |
 | a result whose day nobody can tell: its nearest place with a time has times of several days, or an interval over more than one day or without an end (row 16) | one date alone | `a result of an unknown day` | `defect-two-sample-days` | the date in the heading of its group |
 | a level-3 procedure with several results that need no row of their own (row 14) | the first | `several lab results where the script reads one` | `defect-two-results-level3` | result |
