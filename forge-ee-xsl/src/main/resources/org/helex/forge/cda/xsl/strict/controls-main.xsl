@@ -652,10 +652,20 @@
   <xsl:function name="fm:ranges-apart" as="xs:boolean">
     <xsl:param name="ranges" as="element()*"/>
     <xsl:variable name="values" select="$ranges/ns:value[fm:is-whole(.)]"/>
-    <xsl:variable name="texts" select="distinct-values(($ranges except $values/..)/ns:text ! lower-case(normalize-space(.))[. != ''])"/>
-    <!-- A range that has only a unit, and another one: it can be the unit that is missing there. -->
-    <xsl:variable name="units" select="$ranges[not(ns:value ! fm:is-whole(.) = true())]/ns:value[not(fm:is-half(.))]/@unit ! normalize-space(.)[not(. = ('', '1', $values//@unit ! normalize-space(.)))]"/>
-    <xsl:sequence select="count(distinct-values($values ! fm:range-key(.))) gt 1 or exists($values) and exists($units) or count($texts) gt 1 or exists($values) and exists($texts)"/>
+    <xsl:variable name="texts" select="distinct-values(($ranges except $values/..)/ns:text ! lower-case(fm:plain(.))[. != ''])"/>
+    <xsl:sequence select="count(distinct-values($values ! fm:range-key(.))) gt 1 or exists($values) and fm:lone-unit($ranges) or count($texts) gt 1 or exists($values) and exists($texts)"/>
+  </xsl:function>
+  <!-- Whether a range has only a unit, and none that another one has: it can be the unit that is missing there. -->
+  <xsl:function name="fm:lone-unit" as="xs:boolean">
+    <xsl:param name="ranges" as="element()*"/>
+    <xsl:variable name="whole" select="$ranges/ns:value[fm:is-whole(.)]"/>
+    <xsl:variable name="known" select="$whole//@unit ! fm:plain(.)"/>
+    <xsl:sequence select="exists(($ranges except $whole/..)/ns:value[not(fm:is-half(.))]//@unit ! fm:plain(.)[not(. = ('', '1', $known))])"/>
+  </xsl:function>
+  <!-- What the document says. The page is drawn with tags too, and has to be the same page then: values are compared without them. -->
+  <xsl:function name="fm:plain" as="xs:string">
+    <xsl:param name="said" as="node()"/>
+    <xsl:sequence select="normalize-space(fm:untagged(string($said)))"/>
   </xsl:function>
   <!-- Whether a value of a range says something, and not half a ratio. An empty one hides no other. -->
   <xsl:function name="fm:is-whole" as="xs:boolean">
@@ -663,10 +673,12 @@
     <xsl:sequence select="not(fm:is-half($value)) and (normalize-space($value) != ''
         or exists($value/descendant-or-self::*/(@value, @displayName, @code)[normalize-space(.)]))"/>
   </xsl:function>
+  <!-- The same bounds in the same unit are the same range, wherever the unit stands. -->
   <xsl:function name="fm:range-key" as="xs:string">
     <xsl:param name="value" as="element()"/>
     <xsl:sequence select="string-join(($value/descendant-or-self::*[(@value, @code, @displayName)[normalize-space(.)]]
-        ! string-join((ancestor-or-self::*[. >> $value]/local-name(), (@value, @code, @displayName, @unit, @inclusive) ! (local-name() || '=' || normalize-space(.))), ' '), normalize-space($value)), '|')"/>
+        ! string-join((ancestor-or-self::*[. >> $value]/local-name(), (@value, @code, @displayName, @inclusive) ! (local-name() || '=' || fm:plain(.))), ' '),
+        fm:plain($value), distinct-values($value//@unit ! fm:plain(.))[. != '']), '|')"/>
   </xsl:function>
 
   <!--

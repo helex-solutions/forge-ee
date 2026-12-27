@@ -187,13 +187,13 @@
   </xsl:function>
 
   <!--
-    Whether the page may not show this reference: there are several, or it is given in two ways at once, such as a text
-    beside bounds, or it is half a ratio. Then its unit is not on the page either, and stands after the result.
+    Whether the page may not show this reference: there are several, also when one of them has only another unit, or it is given
+    in two ways at once, such as a text beside bounds, or it is half a ratio. Then its unit is not on the page either, and stands after the result.
   -->
   <xsl:function name="fu:gives-way" as="xs:boolean">
     <xsl:param name="reference" as="element()*"/>
     <xsl:variable name="said" select="$reference[fu:says(.)]"/>
-    <xsl:sequence select="count($said) gt 1 or exists($said[fu:half-ratio(.)]) or exists($said[normalize-space(.) != ''][descendant-or-self::*/@value])
+    <xsl:sequence select="count($said) gt 1 or fu:several($reference) or exists($said[fu:half-ratio(.)]) or exists($said[normalize-space(.) != ''][descendant-or-self::*/@value])
         or count($said ! (urn:low/@value or urn:high/@value, exists(urn:numerator), exists(@displayName))[.]) gt 1"/>
   </xsl:function>
 
@@ -716,6 +716,8 @@
   <xsl:function name="fu:reference-unit" as="xs:string">
     <xsl:param name="ref" as="element()*"/>
     <xsl:param name="results" as="element()*"/>
+    <!-- The cell shows the range that says something: the unit of an empty one beside it is not on the page. -->
+    <xsl:variable name="ref" select="fu:telling($ref)"/>
     <xsl:variable name="published" select="string(($ref/@unit)[1])"/>
     <xsl:variable name="unit" select="fu:unit-of($ref[1])"/>
     <xsl:sequence select="if (fu:each-bound($ref[1])) then fu:ends($ref[1])[last()]
@@ -1164,7 +1166,9 @@
             else ((@displayName, @code) ! fu:trim(.))[. != ''][1]"/>
       </xsl:for-each>
     </xsl:variable>
-    <xsl:sequence select="if (empty($references[fu:says(.)])) then ''
+    <!-- A unit without a number has no form here, and can be the one that the bounds beside it lack. -->
+    <xsl:sequence select="if (fu:lone-unit($references) and (exists($references[fu:says(.)]) or empty($references/../urn:text[fu:trim(.) != '']))) then ()
+        else if (empty($references[fu:says(.)])) then ''
         else if (count($each) = count($references[fu:says(.)]) and count(distinct-values($each)) = 1) then $each[1] else ()"/>
   </xsl:function>
 
@@ -1242,9 +1246,16 @@
   <xsl:function name="fu:several" as="xs:boolean">
     <xsl:param name="references" as="element()*"/>
     <xsl:variable name="said" select="$references[fu:says(.)][not(fu:half-ratio(.))]"/>
-    <xsl:variable name="units" select="$said ! fu:trim((.//@unit)[1])"/>
     <xsl:sequence select="count(distinct-values($said ! (fu:reference-key(.) || fu:trim((.//@unit)[1])))) gt 1
-        or exists($said) and exists(($references except $said/../urn:value)[not(fu:says(.))][not(fu:trim((.//@unit)[1]) = ('', '1', $units))])"/>
+        or exists($said) and fu:lone-unit($references)
+        or count(distinct-values(($references except $said/../urn:value)[not(fu:says(.))]//@unit ! fu:trim(.)[not(. = ('', '1'))])) gt 1"/>
+  </xsl:function>
+  <!-- Whether a range has only a unit, and none that another one has. -->
+  <xsl:function name="fu:lone-unit" as="xs:boolean">
+    <xsl:param name="references" as="element()*"/>
+    <xsl:variable name="said" select="$references[fu:says(.)][not(fu:half-ratio(.))]"/>
+    <xsl:variable name="known" select="$said//@unit ! fu:trim(.)"/>
+    <xsl:sequence select="exists(($references except $said/../urn:value)[not(fu:says(.))]//@unit[not(fu:trim(.) = ('', '1', $known))])"/>
   </xsl:function>
 
   <!--

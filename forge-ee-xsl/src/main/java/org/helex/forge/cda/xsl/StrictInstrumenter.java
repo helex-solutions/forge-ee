@@ -778,7 +778,10 @@ final class StrictInstrumenter {
         sayNumbersAlone(cell);
         String apart = MAIN + "ranges-apart(" + GENERAL_RANGE + ")";
         replaceIn(cell, GENERAL_REFERENCE, GENERAL_REFERENCE + "[" + MAIN + "is-whole(.)]");
-        String half = "exists(" + GENERAL_REFERENCE + "[" + MAIN + "is-half(.)])",
+        String
+                half =
+                        "(exists(" + GENERAL_REFERENCE + "[" + MAIN + "is-half(.)]) or " + MAIN + "lone-unit("
+                                + GENERAL_RANGE + "))",
                 told = "exists(" + GENERAL_RANGE + "[" + MAIN + "is-told(.)])";
         writeWhen(value, half + " and not(" + told + ")", "$" + NONCE_PARAM);
         // Two that differ: the page wrote one limit made of both, or the first alone.
