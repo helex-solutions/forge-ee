@@ -253,6 +253,9 @@ class StrictReferenceTextTest {
         assertEquals("", String.join("\n", wrong));
     }
 
+    private static final java.util.regex.Pattern BOUNDS_AND_UNITS =
+            java.util.regex.Pattern.compile("\\b3((?: (?:g/L|mmol/L|mg/dL))?) - 9((?: (?:g/L|mmol/L|mg/dL))*)");
+
     /**
      * Every unit of the document stands on the page, or the words do: that of the result, that of a range, and that of another
      * parameter in the same table, whatever ranges stand beside each other.
@@ -263,6 +266,9 @@ class StrictReferenceTextTest {
         ranges.put("g/L on the value", RANGE.replace("<value>", "<value unit=\"g/L\">"));
         ranges.put("g/L on the bounds", RANGE.replace("/>", " unit=\"g/L\"/>"));
         ranges.put("mmol/L on the value", RANGE.replace("<value>", "<value unit=\"mmol/L\">"));
+        ranges.put(
+                "two units on the bounds",
+                RANGE.replaceFirst("/>", " unit=\"g/L\"/>").replace("\"true\"/>", "\"true\" unit=\"mg/dL\"/>"));
         ranges.put("no unit", RANGE);
         ranges.put("g/L alone", "<value xsi:type=\"PQ\" unit=\"g/L\"/>");
         ranges.put("mmol/L alone", "<value xsi:type=\"PQ\" unit=\"mmol/L\"/>");
@@ -273,56 +279,78 @@ class StrictReferenceTextTest {
         tables.keySet().removeIf(e -> e.endsWith("/main.xsl"));
         tables.putAll(StrictUncomparedTest.certificates("6.1", "7.0", "8.0", "9.0"));
         tables.putAll(StrictUncomparedTest.generalPages());
+        // Every pair, and the same bounds twice with a unit alone before, between and after them.
+        var together = new ArrayList<List<String>>();
+        for (String a : ranges.keySet()) for (String b : ranges.keySet()) together.add(List.of(a, b));
+        for (String bounds : List.of("g/L on the bounds", "g/L on the value", "no unit")) {
+            together.add(List.of("mmol/L alone", bounds, bounds));
+            together.add(List.of(bounds, "mmol/L alone", bounds));
+            together.add(List.of(bounds, bounds, "mmol/L alone"));
+        }
         var wrong = new ArrayList<String>();
         var seen = new TreeSet<String>();
         for (var one : tables.entrySet())
             for (int form : new int[] {0, 1, 5})
-                for (String a : ranges.keySet())
-                    for (String b : ranges.keySet()) {
-                        String inner = ranges.get(a) + "</observationRange></referenceRange>"
-                                + "<referenceRange typeCode=\"REFV\"><observationRange>" + ranges.get(b);
-                        var page = StrictUncomparedTest.page(
-                                one.getValue().clone(),
-                                one.getKey(),
-                                StrictUncomparedTest.parameter(
-                                                form, "Qpar", new StrictUncomparedTest.Pair(result, inner, ""))
-                                        + StrictUncomparedTest.parameter(
-                                                form,
-                                                "Qother",
-                                                new StrictUncomparedTest.Pair(
-                                                        result.replace("200", "70")
-                                                                .replace("g/L", "mg/dL"),
-                                                        "",
-                                                        "")),
-                                Math.max(form, 1));
-                        Element row = page.select("tr:contains(Qpar)").last(),
-                                other = page.select("tr:contains(Qother)").last();
-                        if (row == null || other == null) continue;
-                        String all = row.select("> td").eachText().toString(),
-                                where = one.getKey() + " " + form + " " + a + " | " + b + ": " + all;
-                        boolean said = all.contains("[ei saa töödelda]");
-                        if (!other.text().contains("70")) {
-                            // The table does not read this form of an old document. A line after it says so, or the
-                            // list has it.
-                            String body = page.body().text();
-                            if (!body.contains("Qpar: [ei saa töödelda]") && !body.matches(".*\\b200 g/L.*")
-                                    || !body.contains("Qother: [ei saa töödelda]") && !body.matches(".*\\b70 mg/dL.*"))
-                                wrong.add("lost " + where);
-                            continue;
-                        }
-                        seen.add(one.getKey() + " " + form);
-                        // A result that gives way too has no number that could be read without its unit.
-                        if (all.contains("200") && !all.contains("g/L")) wrong.add("result " + where);
-                        // The same bounds in two units, or in one that the other does not have, are not one range.
-                        boolean differ = a.contains("mmol/L on") && b.matches("g/L on.*|no unit")
-                                || b.contains("mmol/L on") && a.matches("g/L on.*|no unit");
-                        if (differ && !said && !one.getKey().matches("(6.1|7.0)/tsk.xsl"))
-                            wrong.add("one of two " + where);
-                        // These two pages leave out the unit of a reference, and compare nothing.
-                        if (one.getKey().matches("(6.1|7.0)/tsk.xsl")) said = true;
-                        if ((a + b).contains("mmol/L") && !said && !all.contains("mmol/L")) wrong.add("range " + where);
-                        if (!other.text().contains("mg/dL")) wrong.add("other " + where + " " + other.text());
+                for (List<String> kinds : together) {
+                    // These two refuse bounds in two units, also those of one range alone.
+                    boolean tsk = one.getKey().matches("(6.1|7.0)/tsk.xsl");
+                    if (tsk && kinds.contains("two units on the bounds")) continue;
+                    String inner = kinds.stream()
+                            .map(ranges::get)
+                            .collect(java.util.stream.Collectors.joining("</observationRange></referenceRange>"
+                                    + "<referenceRange typeCode=\"REFV\"><observationRange>"));
+                    var page = StrictUncomparedTest.page(
+                            one.getValue().clone(),
+                            one.getKey(),
+                            StrictUncomparedTest.parameter(
+                                            form, "Qpar", new StrictUncomparedTest.Pair(result, inner, ""))
+                                    + StrictUncomparedTest.parameter(
+                                            form,
+                                            "Qother",
+                                            new StrictUncomparedTest.Pair(
+                                                    result.replace("200", "70").replace("g/L", "mg/dL"), "", "")),
+                            Math.max(form, 1));
+                    Element row = page.select("tr:contains(Qpar)").last(),
+                            other = page.select("tr:contains(Qother)").last();
+                    if (row == null || other == null) continue;
+                    String all = row.select("> td").eachText().toString(),
+                            where = one.getKey() + " " + form + " " + String.join(" | ", kinds) + ": " + all;
+                    boolean said = all.contains("[ei saa töödelda]");
+                    if (!other.text().contains("70")) {
+                        // The table does not read this form of an old document. A line after it says so, or the
+                        // list has it.
+                        String body = page.body().text();
+                        if (!body.contains("Qpar: [ei saa töödelda]") && !body.matches(".*\\b200 g/L.*")
+                                || !body.contains("Qother: [ei saa töödelda]") && !body.matches(".*\\b70 mg/dL.*"))
+                            wrong.add("lost " + where);
+                        continue;
                     }
+                    seen.add(one.getKey() + " " + form);
+                    // A result that gives way too has no number that could be read without its unit.
+                    if (all.contains("200") && !all.contains("g/L")) wrong.add("result " + where);
+                    // The same bounds in two units, or in one that the other does not have, are not one range.
+                    var units = new TreeSet<String>();
+                    for (String kind : kinds)
+                        if (ranges.get(kind).contains("<low"))
+                            units.add(kind.startsWith("two") ? "g/L mg/dL" : kind.replaceAll(" .*", ""));
+                    if (units.size() > 1 && !said && !tsk) wrong.add("one of two " + where);
+                    // No bounds stand with the unit of another range, with one twice, or after a unit.
+                    for (var m = BOUNDS_AND_UNITS.matcher(all); m.find(); ) {
+                        var beside =
+                                List.of((m.group(1) + " " + m.group(2)).trim().split(" +"));
+                        boolean known = String.join(" ", units)
+                                .contains(String.join(" ", new java.util.LinkedHashSet<>(beside)));
+                        if (!beside.equals(List.of("")) && !known
+                                || m.group(2).trim().split(" +").length > 1) wrong.add("unit of another " + where);
+                    }
+                    if (all.matches(".*(g/L|mmol/L|mg/dL)\\d.*")) wrong.add("runs together " + where);
+                    if (all.matches(".*\\b200 (mmol/L|mg/dL).*")) wrong.add("result with another unit " + where);
+                    // These two pages leave out the unit of a reference, and compare nothing.
+                    if (tsk) said = true;
+                    if (kinds.toString().contains("mmol/L") && !said && !all.contains("mmol/L"))
+                        wrong.add("range " + where);
+                    if (!other.text().contains("mg/dL")) wrong.add("other " + where + " " + other.text());
+                }
         assertEquals("", String.join("\n", wrong));
         for (String entry :
                 List.of("4.0/epikriis.xsl 1", "9.0/paevaravi.xsl 0", "8.0/vastusSaatekirjale.xsl 0", "5.0/main.xsl 5"))

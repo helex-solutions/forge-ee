@@ -82,13 +82,14 @@
     <xsl:param name="shown" as="element()*"/>
     <xsl:param name="results" as="element()*"/>
     <xsl:variable name="v" select="fu:result($values)"/>
-    <xsl:variable name="own" select="fu:telling($v/../../../urn:referenceRange/urn:observationRange/urn:value)"/>
+    <xsl:variable name="ranges" select="$v/../../../urn:referenceRange/urn:observationRange/urn:value"/>
+    <xsl:variable name="own" select="fu:telling($ranges)"/>
     <xsl:variable name="unit" select="fu:counted-unit($v)"/>
     <xsl:variable name="read" select="fu:read-reference($own, $v)"/>
     <xsl:variable name="in-words" select="fu:in-words($read[1]) and fu:says($v) and not(fu:wordless($v))"/>
     <xsl:variable name="apart" select="fu:other-units($own[1], $v) or fu:own-apart($v)"/>
     <xsl:sequence select="string-join((
-        if ($unit != '' and ($apart or fu:gives-way(if (exists($results)) then $shown else $own)
+        if ($unit != '' and ($apart or fu:gives-way(if (exists($results)) then $shown else $own) or empty($results) and fu:several($ranges)
             or $unit != fu:trim(if (exists($results)) then fu:reference-unit($shown, $results) else fu:reference-unit($own, $v)))) then ' ' || $unit else (),
         if ($apart) then ' ' || fu:words($v, $fu:WORDS)
         else if ($in-words or fu:unread($v) and fu:measured($read[1]) or fu:other-reference($v) or fu:uncertain($own[1], $v) or fu:uncompared($own[1], $v)) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
@@ -928,7 +929,7 @@
   <xsl:function name="fu:repeats" as="xs:boolean">
     <xsl:param name="reference" as="element()"/>
     <xsl:variable name="key" select="function($one as element()) as xs:string {
-        string-join((fu:reference-key($one), fu:trim(($one//@unit)[1]), $one/../urn:text ! lower-case(fu:spaced(.))), '|')}"/>
+        string-join((fu:reference-key($one), fu:units-key($one), $one/../urn:text ! lower-case(fu:spaced(.))), '|')}"/>
     <xsl:sequence select="fu:says($reference) and $key($reference) = $reference/../../../urn:referenceRange/urn:observationRange/urn:value[. &lt;&lt; $reference][fu:says(.)] ! $key(.)"/>
   </xsl:function>
 
@@ -1246,9 +1247,15 @@
   <xsl:function name="fu:several" as="xs:boolean">
     <xsl:param name="references" as="element()*"/>
     <xsl:variable name="said" select="$references[fu:says(.)][not(fu:half-ratio(.))]"/>
-    <xsl:sequence select="count(distinct-values($said ! (fu:reference-key(.) || fu:trim((.//@unit)[1])))) gt 1
+    <xsl:sequence select="count(distinct-values($said ! (fu:reference-key(.) || fu:units-key(.)))) gt 1
         or exists($said) and fu:lone-unit($references)
         or count(distinct-values(($references except $said/../urn:value)[not(fu:says(.))]//@unit ! fu:trim(.)[not(. = ('', '1'))])) gt 1"/>
+  </xsl:function>
+  <!-- The units of a reference, wherever they stand in it. Bounds in two units are not the bounds in one of them. -->
+  <xsl:function name="fu:units-key" as="xs:string">
+    <xsl:param name="reference" as="element()"/>
+    <xsl:sequence select="string-join(distinct-values($reference//@unit[fu:trim(.) != '']
+        ! (string((ancestor::urn:numerator, ancestor::urn:denominator)/local-name()) || ' ' || fu:trim(.))), '|')"/>
   </xsl:function>
   <!-- Whether a range has only a unit, and none that another one has. -->
   <xsl:function name="fu:lone-unit" as="xs:boolean">

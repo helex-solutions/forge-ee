@@ -709,13 +709,21 @@ final class StrictInstrumenter {
         if (!"for-each".equals(loop.getLocalName()) || !each.endsWith("urn:value")) return;
         // The same reference a second time is written once.
         String whole = "[not(" + HALF + ")][not(" + UNITS + "repeats(.))]";
-        // A unit alone stands after the bounds of another range, never before their number.
-        String says = "[" + UNITS + "says(.)]", silent = "[not(" + UNITS + "says(.))]";
+        // A unit alone says nothing beside the bounds of another range; its text does, and never stands before them.
+        String says = "[" + UNITS + "says(.)]",
+                silent =
+                        "[not(" + UNITS + "says(.))][../urn:text or empty(../../../urn:referenceRange/"
+                                + "urn:observationRange/urn:value" + says + ")]";
         loop.setAttribute(
                 "select", each + whole + says + ", " + each + whole + silent + ", " + each + "[" + HALF + "]");
         if (loop.getPreviousSibling() instanceof Element guard
                 && guard.getAttribute("test").contains("(" + each + ")"))
-            guard.setAttribute("test", guard.getAttribute("test").replace("(" + each + ")", "(" + each + ")" + whole));
+            // Bounds and another unit alone are two references too: written one after the other they would be a limit
+            // of both.
+            guard.setAttribute(
+                    "test",
+                    guard.getAttribute("test").replace("(" + each + ")", "(" + each + ")" + whole) + " or " + UNITS
+                            + "several(" + each + ")");
         for (Element text : instructions(loop, "if"))
             if (text.getAttribute("test").equals("../urn:text"))
                 text.setAttribute("test", "../urn:text and . is (../urn:value[not(" + HALF + ")], ../urn:value)[1]");

@@ -678,7 +678,7 @@
     <xsl:param name="value" as="element()"/>
     <xsl:sequence select="string-join(($value/descendant-or-self::*[(@value, @code, @displayName)[normalize-space(.)]]
         ! string-join((ancestor-or-self::*[. >> $value]/local-name(), (@value, @code, @displayName, @inclusive) ! (local-name() || '=' || fm:plain(.))), ' '),
-        fm:plain($value), distinct-values($value//@unit ! fm:plain(.))[. != '']), '|')"/>
+        fm:plain($value), distinct-values($value//@unit[fm:has(.)] ! (string((ancestor::ns:numerator, ancestor::ns:denominator)/local-name()) || ' ' || fm:plain(.)))), '|')"/>
   </xsl:function>
 
   <!--
