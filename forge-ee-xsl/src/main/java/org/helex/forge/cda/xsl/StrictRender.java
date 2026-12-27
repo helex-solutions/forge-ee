@@ -298,9 +298,11 @@ final class StrictRender {
      * @param denied statements that the document denies or cancels, each with whether its date and source give way too
      * @param unanswered the questions whose answer is not known, by their place
      * @param verdicts the verdict that each statement with one gets as an attribute
-     * @param stopped the values of stopped laboratory results, each with whether the word stands in its place
+     * @param instead what stands in place of a value of the laboratory: the word for a stopped result, in the language of
+     *     the document, as {@code strict/units.xsl} looks for it; a reference that is one number, as a text; or nothing
+     * @param results the texts of the laboratory in a parameter without a value: whether each is the result, or a result
+     *     that cannot be read stands before it
      * @param named the words that follow a name, by the place of the element that gives it
-     * @param stoppedWord that word, in the language of the document, as {@code strict/units.xsl} looks for it
      * @param codes the codes that the stylesheet names, which stay in such a statement
      * @param lost where a text of a section loses a mark or a line when a page takes only its words
      * @param signs the characters that stand for these places
@@ -313,9 +315,9 @@ final class StrictRender {
             Map<Integer, Boolean> denied,
             Set<Integer> unanswered,
             Map<Integer, String> verdicts,
-            Map<Integer, Boolean> stopped,
+            Map<Integer, String> instead,
+            Map<Integer, Boolean> results,
             Map<Integer, String> named,
-            String stoppedWord,
             Set<String> codes,
             StrictLostMarks.Places lost,
             StrictLostMarks.Signs signs,

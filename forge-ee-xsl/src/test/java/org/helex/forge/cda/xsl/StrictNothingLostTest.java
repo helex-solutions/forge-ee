@@ -1,0 +1,332 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.concurrent.ConcurrentSkipListSet;
+import java.util.function.BiFunction;
+import org.jsoup.nodes.Document;
+import org.junit.jupiter.api.Test;
+
+/**
+ * Each number, text and unit of a laboratory result stands on the page in its own place, or the unprocessable words stand
+ * there (HTML policy rules 26 and 28): in every table of every version, for the newer documents and the oldest.
+ */
+class StrictNothingLostTest {
+    private static final String WORDS = "[ei saa töödelda]";
+    private static final String NONE = "[ei ole märgitud]";
+    private static final String UNCOMPARED = "[võrdlemata]";
+
+    private static final String TIME = "<effectiveTime value=\"202004010800\"/>";
+    private static final String TEXT = "<text>Ztekst</text>";
+    private static final String EMPTY = "<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>";
+    private static final String NUMBER = "<value xsi:type=\"PQ\" value=\"7497\" unit=\"g/L\"/>";
+
+    /** A parameter: what it says itself, what the observation below it says, its references and its time. */
+    private record Parameter(String own, String below, List<String> ranges, String time) {
+        Parameter(String own, String below, String... ranges) {
+            this(own, below, List.of(ranges), TIME);
+        }
+
+        /** The oldest documents name the parameter by its sample. */
+        String xml(boolean oldest) {
+            String start = "<entryRelationship typeCode=\"COMP\"><observation classCode=\"OBS\" moodCode=\"EVN\">",
+                    end = "</observation></entryRelationship>",
+                    code = "<code code=\"Qp\" displayName=\"Qpar\"/>";
+            var xml = new StringBuilder(start + code + time + own);
+            if (!below.isEmpty()) xml.append(start + "<code code=\"ANA\"/>" + TIME + below + end);
+            if (oldest)
+                xml.append("<specimen typeCode=\"SPC\"><specimenRole><specimenPlayingEntity>" + code
+                        + "</specimenPlayingEntity></specimenRole></specimen>");
+            for (String range : ranges)
+                xml.append("<referenceRange typeCode=\"REFV\"><observationRange>" + range
+                        + "</observationRange></referenceRange>");
+            return xml + end;
+        }
+    }
+
+    private static Map<String, Document> tables() throws Exception {
+        var tables = new TreeMap<>(StrictAttributeResultsTest.laboratories());
+        tables.keySet().removeIf(entry -> entry.endsWith("/main.xsl"));
+        tables.putAll(StrictUncomparedTest.certificates("6.1", "7.0", "8.0", "9.0"));
+        tables.putAll(StrictUncomparedTest.generalPages());
+        return tables;
+    }
+
+    /** Whether the table marks a result by its reference. The general page and those for the oldest documents do not. */
+    private static boolean compares(String entry, int version) {
+        return version == 5
+                && !entry.endsWith("/main.xsl")
+                && !entry.equals("9.0/saatekiri.xsl")
+                && entry.compareTo("6") < 0 | entry.compareTo("8") > 0;
+    }
+
+    /** The rows and lines that name this analysis or its parameter, each in one line. */
+    private static String lines(Document page) {
+        var lines = new java.util.LinkedHashSet<String>();
+        for (var e : page.body().select("tr, li, p, div"))
+            if (e.text().contains("Qp")
+                    && (e.nameIs("li")
+                            || e.nameIs("tr") && e.select("tr").size() == 1
+                            || e.closest("tr") == null
+                                    && e.select("tr, li, p, div").size() == 1)) lines.add(e.text());
+        return String.join(" | ", lines);
+    }
+
+    /** Draws these parameters in every table and collects what each page has wrong; "says" gives the fault, or "". */
+    private static void assertPages(Map<String, Parameter> parameters, BiFunction<String, String, String> says)
+            throws Exception {
+        var faults = new ConcurrentSkipListSet<String>();
+        var jobs = new java.util.ArrayList<Runnable>();
+        for (var table : tables().entrySet())
+            for (int version : new int[] {5, 1})
+                parameters.forEach((name, parameter) -> jobs.add(() -> {
+                    String where = name + " in " + table.getKey() + " for " + version + ": ";
+                    try {
+                        String page = lines(StrictUncomparedTest.page(
+                                table.getValue().clone(), table.getKey(), parameter.xml(version == 1), version));
+                        String fault = says.apply(
+                                table.getKey() + (compares(table.getKey(), version) ? " compares" : ""), page);
+                        if (!fault.isEmpty()) faults.add(where + fault);
+                    } catch (Exception refused) {
+                        faults.add(where + refused);
+                    }
+                }));
+        jobs.parallelStream().forEach(Runnable::run);
+        assertEquals("", String.join("\n", faults));
+    }
+
+    private static boolean newer(String table) {
+        return table.compareTo("8") > 0 && !table.contains("/main.xsl") && !table.contains("/saatekiri.xsl");
+    }
+
+    /** A result that is a text alone is one: it was recorded, on whatever level it stands. */
+    @Test
+    void aResultInATextAloneIsNotCalledNotRecorded() throws Exception {
+        assertPages(
+                Map.of(
+                        "text below", new Parameter("", TEXT),
+                        "text at the parameter", new Parameter(TEXT, ""),
+                        "text above an empty result", new Parameter(TEXT, EMPTY),
+                        "text below an empty result", new Parameter(EMPTY, TEXT),
+                        "text beside an empty result", new Parameter("", TEXT + EMPTY),
+                        "text in an element of its own", new Parameter("", "<text><content>Ztekst</content></text>")),
+                (table, page) -> page.contains(NONE)
+                        ? NONE
+                        : page.contains("Ztekst") || page.contains(WORDS) ? "" : "the text is lost");
+    }
+
+    /**
+     * A reason that says more than "unknown", and a result that was stopped, keep their own words: the text beside them
+     * is not taken for the result. The tables that a referral has as a text never had such a row.
+     */
+    @Test
+    void aTextBesideAnotherReasonOrAStoppedResultIsNoResult() throws Exception {
+        assertPages(
+                Map.of(
+                        "a trace", new Parameter("", TEXT + "<value xsi:type=\"PQ\" nullFlavor=\"TRC\"/>"),
+                        "stopped", new Parameter("", TEXT + "<statusCode code=\"aborted\"/>" + EMPTY)),
+                (table, page) -> page.contains(NONE)
+                        ? NONE
+                        : page.contains(WORDS) || page.contains("katkestatud") || table.contains("/saatekiri.xsl")
+                                ? ""
+                                : "neither the reason nor the words");
+    }
+
+    /** A reference that is one number has no place in any table; it stands there as a text, and nothing is compared. */
+    @Test
+    void aReferenceOfOneNumberIsShownAndNotCompared() throws Exception {
+        String reference = "<value xsi:type=\"PQ\" value=\"91\" unit=\"g/L\"/>";
+        assertPages(
+                Map.of(
+                        "below", new Parameter("", NUMBER, reference),
+                        "at the parameter", new Parameter(NUMBER, "", reference)),
+                (table, page) -> {
+                    if (page.contains("(!)")) return "marked";
+                    if (!page.contains("91 g/L")
+                            && !page.contains("Qpanel: " + WORDS)
+                            && !page.contains("Qpar: " + WORDS)) return "the reference is lost";
+                    if (!page.contains("7497")) return page.contains(WORDS) ? "" : "the result is lost";
+                    return table.contains("compares") && !page.contains(UNCOMPARED) ? "nothing says uncompared" : "";
+                });
+    }
+
+    /** A text that is shown as a result is compared with nothing: not with bounds, a text or the very same words. */
+    @Test
+    void aTextShownAsAResultIsNeverMarked() throws Exception {
+        String bounds = "<value><low value=\"3\" unit=\"g/L\"/><high value=\"9\" unit=\"g/L\"/></value>",
+                written = "<value xsi:type=\"ED\">%s</value>",
+                other = "<interpretationCode code=\"A\"/>";
+        assertPages(
+                Map.of(
+                        "a word beside bounds", new Parameter("", TEXT, bounds),
+                        "a number beside bounds", new Parameter("", "<text>Ztekst 7497</text>", bounds),
+                        "beside another word", new Parameter("", TEXT, written.formatted("negatiivne")),
+                        "beside the same word", new Parameter("", TEXT, written.formatted("Ztekst")),
+                        "beside a text alone", new Parameter("", TEXT, "<text>negatiivne</text>"),
+                        "beside a range that is not normal", new Parameter("", TEXT, bounds + other),
+                        "with a code of its own level", new Parameter("", TEXT + other, bounds),
+                        "with a code of the other level", new Parameter(other, TEXT, bounds)),
+                (table, page) -> page.contains("(!)")
+                        ? "marked"
+                        : table.contains("compares") && page.contains("Ztekst") && !page.contains(UNCOMPARED)
+                                ? "nothing says uncompared"
+                                : page.contains("Ztekst") || page.contains(WORDS) ? "" : "the text is lost");
+    }
+
+    /** Two texts, or a text and a value on another level, stand apart, or the words stand for the texts. */
+    @Test
+    void twoTextsAreNeverOneResult() throws Exception {
+        assertPages(
+                Map.of(
+                        "two texts", new Parameter("<text>Zyks</text>", TEXT),
+                        "text above a value", new Parameter(TEXT, NUMBER),
+                        "text below a value", new Parameter(NUMBER, TEXT),
+                        "text beside a unit", new Parameter("", TEXT + "<value xsi:type=\"PQ\" unit=\"g/L\"/>"),
+                        "text below a unit", new Parameter("<value xsi:type=\"PQ\" unit=\"g/L\"/>", TEXT)),
+                (table, page) -> page.matches(
+                                        ".*(Zyks\\W{0,3}Ztekst|Ztekst\\W{0,3}(Zyks|7497|g/L)|7497( g/L)?\\W{0,3}Ztekst).*")
+                                && !page.contains("Aeg:")
+                                && !newer(table)
+                        ? "joined"
+                        : page.contains(NONE)
+                                ? NONE
+                                : page.contains("7497") || page.contains(WORDS) || table.contains("/saatekiri.xsl")
+                                        ? ""
+                                        : "neither the result nor the words");
+    }
+
+    /** The document that the page is drawn from differs from the original in these places alone. */
+    @Test
+    void nothingElseOfTheDocumentChanges() throws Exception {
+        String told = "<value told=true>", number = "<value xsi:type=PQ value=91 unit=g/L>";
+        String reference = "<value xsi:type=\"PQ\" value=\"91\" unit=\"g/L\"/>";
+        assertEquals(List.of("- <text>", "+ " + told, "- </text>", "+ </value>"), changes(new Parameter("", TEXT)));
+        assertEquals(
+                List.of(
+                        "- <text>",
+                        "+ " + told,
+                        "- </text>",
+                        "+ </value>",
+                        "- <value xsi:type=PQ nullFlavor=UNK>",
+                        "- </value>"),
+                changes(new Parameter(TEXT, EMPTY)));
+        var unread = List.of("+ <value nullFlavor=OTH>", "+ </value>");
+        assertEquals(
+                List.of(unread.get(0), unread.get(1), unread.get(0), unread.get(1)),
+                changes(new Parameter("<text>Zyks</text>", TEXT)));
+        assertEquals(unread, changes(new Parameter("<value xsi:type=\"PQ\" nullFlavor=\"MSK\"/>", TEXT)));
+        assertEquals(List.of("- " + number, "+ " + told, "+ 91 g/L"), changes(new Parameter("", NUMBER, reference)));
+        for (var parameter : List.of(
+                new Parameter(TEXT, NUMBER),
+                new Parameter("", TEXT + NUMBER),
+                new Parameter("", EMPTY),
+                new Parameter("", TEXT + "<value xsi:type=\"PQ\" nullFlavor=\"TRC\"/>"),
+                new Parameter("", TEXT + NUMBER, "<text>mees</text><value><low value=\"3\"/></value>")))
+            assertEquals(List.of(), changes(parameter), parameter.toString());
+    }
+
+    /** No result and no reference of a published sample is written in another place. */
+    @Test
+    void thePublishedSamplesAreDrawnAsTheyAre() throws Exception {
+        var catalogue = StrictCatalogue.pinned();
+        for (StrictPages.Page page : StrictAttributeResultsTest.pages()) {
+            var marks = CdaStylesheets.marks(page.cda(), catalogue.entry(page.entry()));
+            if (marks == null) continue;
+            assertEquals(Map.of(), marks.results(), page.toString());
+            for (String text : marks.instead().values())
+                assertEquals(true, text.isEmpty() || text.equals("katkestatud"), page + text);
+        }
+    }
+
+    private static List<String> changes(Parameter parameter) throws Exception {
+        String entry = "7.0/epikriis.xsl";
+        byte[] cda = StrictUncomparedTest.cda(tables().get(entry), entry, parameter.xml(false), 5);
+        var marks = CdaStylesheets.marks(cda, StrictCatalogue.pinned().entry(entry));
+        List<String> before = events(StrictXml.reader(null), cda),
+                after =
+                        marks == null
+                                ? before
+                                : events(new StrictMarkedDocument(StrictXml.reader(null), marks, id -> false), cda);
+        // What stays is in the same order; of what does not, the old one stands before the new one.
+        var changes = new java.util.ArrayList<String>();
+        int a = 0, b = 0;
+        while (a < before.size() || b < after.size()) {
+            if (a < before.size() && b < after.size() && before.get(a).equals(after.get(b))) {
+                a++;
+                b++;
+            } else if (a < before.size()
+                    && !after.subList(b, Math.min(b + 4, after.size())).contains(before.get(a)))
+                changes.add("- " + before.get(a++));
+            else changes.add("+ " + after.get(b++));
+        }
+        return changes;
+    }
+
+    private static List<String> events(org.xml.sax.XMLReader reader, byte[] cda) throws Exception {
+        var events = new java.util.ArrayList<String>();
+        reader.setContentHandler(new org.xml.sax.helpers.DefaultHandler() {
+            private final StringBuilder text = new StringBuilder();
+
+            private void add(String event) {
+                // The signs and verdicts of the other rules are in both documents alike, and no part of this.
+                String said = text.toString().replaceAll("\\p{Co}", "");
+                if (!said.isBlank()) events.add(said);
+                text.setLength(0);
+                events.add(event);
+            }
+
+            @Override
+            public void startElement(String uri, String name, String qName, org.xml.sax.Attributes attributes) {
+                var tag = new StringBuilder("<" + name);
+                for (int i = 0; i < attributes.getLength(); i++)
+                    if (!attributes.getLocalName(i).equals("verdict"))
+                        tag.append(' ')
+                                .append(
+                                        attributes.getURI(i).equals(StrictDenied.NAMESPACE)
+                                                ? attributes.getLocalName(i)
+                                                : attributes.getQName(i))
+                                .append('=')
+                                .append(attributes.getValue(i));
+                add(tag + ">");
+            }
+
+            @Override
+            public void endElement(String uri, String name, String qName) {
+                add("</" + name + ">");
+            }
+
+            @Override
+            public void characters(char[] signs, int start, int length) {
+                text.append(signs, start, length);
+            }
+        });
+        reader.parse(new org.xml.sax.InputSource(new java.io.ByteArrayInputStream(cda)));
+        return events;
+    }
+
+    /** Beside references of which none can be shown the result itself stays (from 8.0 on). */
+    @Test
+    void aResultStaysBesideReferencesThatGiveWay() throws Exception {
+        String range = "<value><low value=\"3\" unit=\"g/L\"/><high value=\"9\" unit=\"g/L\"/></value>",
+                other = range.replace("\"9\"", "\"9000\"");
+        assertPages(
+                Map.of(
+                        "two ranges", new Parameter("", NUMBER, range, other),
+                        "a range and a text", new Parameter("", NUMBER, range, "<text>rasedatel</text>"),
+                        "the same twice", new Parameter("", NUMBER, range, range),
+                        "two texts",
+                                new Parameter("", NUMBER, "<text>mees</text>" + range, "<text>naine</text>" + range)),
+                (table, page) -> !newer(table)
+                        ? ""
+                        : page.contains("(!)")
+                                ? "marked"
+                                : page.contains("7497 " + UNCOMPARED)
+                                                || page.contains("7497 g/L") && !table.contains("compares")
+                                                || page.contains("Qpar: " + WORDS)
+                                        ? ""
+                                        : "the result is lost");
+    }
+}

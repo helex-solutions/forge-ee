@@ -781,7 +781,7 @@ class StrictAttributeResultsTest {
         assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
     }
 
-    private static List<StrictPages.Page> pages() throws Exception {
+    static List<StrictPages.Page> pages() throws Exception {
         Path root = Path.of(StrictAttributeResultsTest.class
                 .getResource("/org/helex/forge/cda/xsl/strict-pages")
                 .toURI());

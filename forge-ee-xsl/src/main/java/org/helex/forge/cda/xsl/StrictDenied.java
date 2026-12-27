@@ -190,6 +190,22 @@ final class StrictDenied {
         int substancesLost;
         /** How many of these were not given, and are neither denied nor unknown. */
         int substancesNotGiven;
+        /** The places of the texts that say something, in it and in the observations below it. */
+        final List<Integer> written = new ArrayList<>();
+        /** Those of its own. */
+        final List<Integer> texts = new ArrayList<>();
+        /** The values in it that say nothing, at any depth. */
+        final List<Integer> blank = new ArrayList<>();
+        /** Whether something in it was withdrawn or stopped. */
+        boolean ended;
+        /** Whether a value says what its text can be no result beside: a reason that says more than "unknown", or a unit. */
+        boolean apart;
+        /** Of a value: its unit, and the number that it has in an attribute, or null. */
+        String unit = "";
+
+        boolean united;
+
+        String number;
         /** Its values, those of the observations below it, and those that are the result of the analysis itself. */
         final List<Integer> values = new ArrayList<>();
 
@@ -244,7 +260,8 @@ final class StrictDenied {
     void start(int element, String uri, String name, Attributes attributes) {
         Open one = new Open(element, HL7.equals(uri) ? name : "");
         Open parent = open.peek();
-        if (attributes.getValue(NAMESPACE, "verdict") != null) verdicts.put(element, "");
+        for (int i = 0; i < attributes.getLength(); i++)
+            if (NAMESPACE.equals(attributes.getURI(i))) verdicts.put(element, "");
         if (parent != null && !one.name.isEmpty()) {
             if (one.name.equals("code") && parent.code.isEmpty()) parent.code = value(attributes, "code");
             if (one.name.equals("code") && parent.coded < 0) {
@@ -303,6 +320,9 @@ final class StrictDenied {
                 parent.values.add(element);
             }
             one.value = says(attributes);
+            one.unit = value(attributes, "unit").strip();
+            one.united = !one.unit.isEmpty();
+            one.number = value(attributes, "value").strip();
             if (parent != null
                     && parent.valued < 0
                     && !value(attributes, "displayName").isBlank()) {
@@ -316,7 +336,11 @@ final class StrictDenied {
         one.negation = attributes.getValue("", "negationInd");
         one.mood = value(attributes, "moodCode");
         one.unknown = value(attributes, "nullFlavor").strip();
-        if (parent != null && parent.name.equals("value")) parent.value = true;
+        if (parent != null && parent.name.equals("value")) {
+            parent.value = true;
+            parent.number = "";
+            parent.united |= !value(attributes, "unit").isBlank();
+        }
         if (name.equals("value")
                 && parent != null
                 && parent.name.isEmpty()
@@ -329,7 +353,10 @@ final class StrictDenied {
         Open one = open.peek();
         if (one == null || new String(text, start, length).isBlank()) return;
         for (Open round : open) if (round.name.equals("text")) round.said = true;
-        if (one.name.equals("value")) one.value = true;
+        if (one.name.equals("value")) {
+            one.value = true;
+            one.number = "";
+        }
         if (one.name.equals("originalText"))
             for (Open round : open) if (round.original == one.element) round.originalText.append(text, start, length);
         if (Set.of("text", "targetSiteCode", "originalText").contains(one.name)) one.told = true;
@@ -341,6 +368,7 @@ final class StrictDenied {
         if (one.name.equals("text") && one.said && parent != null && parent.name.equals("section") && parent.text < 0)
             parent.text = one.element;
         if (one.name.equals("value") && one.value && parent != null) parent.value = true;
+        read(one, parent);
         if (one.name.equals("originalText") && parent != null && parent.name.equals("targetSiteCode"))
             parent.told |= one.told;
         if (Set.of("text", "targetSiteCode").contains(one.name) && one.told && parent != null) parent.told = true;
@@ -546,6 +574,84 @@ final class StrictDenied {
     }
 
     /**
+     * What stands in place of a value of the laboratory: the number and the unit of a reference that is one number alone,
+     * or nothing at all; and the texts that are a result.
+     */
+    private final Map<Integer, String> numbers = new HashMap<>();
+
+    private final Map<Integer, Boolean> results = new HashMap<>();
+    /** The texts of an observation that has a place for a result itself. */
+    private final Set<Integer> beside = new HashSet<>();
+
+    /** The reasons for an empty value that say no more than that nothing is known; any other says something itself. */
+    private static final Set<String> NOTHING_KNOWN = Set.of("", "NI", "UNK", "NASK", "ASKU", "NAV", "NA");
+
+    /**
+     * Notes what no laboratory table reads as it is written (HTML policy rule 28): a reference that is one number and no
+     * range, and a result that a parameter has as a text alone. The tables show a text in the place of either, and
+     * compare nothing with it. A text beside a value is a remark, and so is one that another level of the parameter has a
+     * value for. Several texts, or one beside a reason or a unit, are not joined: none of them is the result.
+     */
+    private void read(Open one, Open parent) {
+        if (parent == null || open.stream().noneMatch(o -> o.name.equals("section") && LABORATORY.contains(o.code)))
+            return;
+        if (one.name.equals("value") && parent.name.equals("observationRange")) {
+            if (!one.number.isEmpty() && one.unknown.isEmpty())
+                numbers.put(one.element, (one.number + " " + (one.unit.equals("1") ? "" : one.unit)).strip());
+            return;
+        }
+        if (open.stream().anyMatch(o -> o.name.equals("referenceRange"))) return;
+        parent.apart |= one.apart
+                || (one.name.equals("value") || parent.name.equals("value"))
+                        && (!NOTHING_KNOWN.contains(one.unknown.toUpperCase(java.util.Locale.ROOT)) || one.united);
+        parent.ended |= one.ended || STATEMENTS.contains(one.name) && (!one.unknown.isEmpty() || denies(one.negation));
+        if (parent.name.equals("observation")) {
+            if (one.name.equals("text") && one.said) {
+                parent.written.add(one.element);
+                parent.texts.add(one.element);
+            }
+            if (one.name.equals("value")) parent.blank.add(one.element);
+        }
+        if (STATEMENTS.contains(one.name)) parent.ended |= ENDED.contains(one.status);
+        if (!one.name.equals("text") && !one.name.equals("value")) {
+            parent.written.addAll(one.written);
+            parent.blank.addAll(one.blank);
+        }
+        if (one.name.equals("observation") && !one.values.isEmpty()) beside.addAll(one.texts);
+        // Of the parameter as a whole: an observation that stands in no other one.
+        if (!one.name.equals("observation") || open.stream().anyMatch(o -> o.name.equals("observation"))) return;
+        boolean ended = one.ended
+                || ENDED.contains(one.status)
+                || !one.unknown.isEmpty()
+                || denies(one.negation)
+                || open.stream().anyMatch(o -> ENDED.contains(o.status));
+        if (one.result || ended || one.written.isEmpty()) return;
+        boolean alone = one.written.size() == 1 && !one.apart;
+        for (Integer text : one.written) if (alone || !beside.contains(text)) results.put(text, alone);
+        if (alone) for (Integer value : one.blank) numbers.put(value, "");
+    }
+
+    /**
+     * The texts of the laboratory in a parameter without a value, by their place in the document: each with whether it is
+     * the result; else a result stands before it that says no more than that it cannot be read.
+     */
+    Map<Integer, Boolean> results() {
+        return Map.copyOf(results);
+    }
+
+    /**
+     * What stands in place of a value of the laboratory on the page of this entry, or nothing for a value that is left
+     * out.
+     *
+     * @param word the word for a result that was stopped
+     */
+    Map<Integer, String> instead(StrictCatalogue.Entry entry, String word) {
+        Map<Integer, String> instead = new HashMap<>(numbers);
+        stopped(entry).forEach((value, first) -> instead.put(value, first ? word : ""));
+        return instead;
+    }
+
+    /**
      * The verdict on each statement that has one, by its place in the document; empty for an element on which the document
      * wrote one itself, and which has none.
      */
@@ -708,7 +814,7 @@ final class StrictDenied {
      * The values in whose place an older laboratory table says that the result was stopped. The table of
      * {@code strict/labs.xsl} reads the status itself, and that of a narrative reads no result.
      */
-    Map<Integer, Boolean> stopped(StrictCatalogue.Entry entry) {
+    private Map<Integer, Boolean> stopped(StrictCatalogue.Entry entry) {
         // The general page and the older descriptions of the state of health have their own table, which ignores the
         // status.
         if (entry.modules().contains("strict/controls-tsk-units.xsl")

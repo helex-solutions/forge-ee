@@ -711,6 +711,14 @@ class StrictUncomparedTest {
     /** The page with these parameters in one analysis, for a document of this version. */
     static org.jsoup.nodes.Document page(
             org.jsoup.nodes.Document document, String entry, String parameters, int version) throws Exception {
+        String html = CdaStylesheets.renderStrict(cda(document, entry, parameters, version), StrictEvidence.OPTIONS)
+                .html();
+        return Jsoup.parse(html);
+    }
+
+    /** The document with this analysis alone. */
+    static byte[] cda(org.jsoup.nodes.Document document, String entry, String parameters, int version)
+            throws Exception {
         String time = "<effectiveTime value=\"202004010800\"/>";
         document.selectFirst("ClinicalDocument").attr("xmlns:ext", "urn:hl7-EE-DL-Ext:v1");
         var sections = document.select("section:has(> code[code~=^[MB]?ANA$])");
@@ -722,9 +730,6 @@ class StrictUncomparedTest {
                         + "</ext:process></ext:productOf></ext:specimen>"
                         + parameters
                         + "</procedure></entry>");
-        String html = CdaStylesheets.renderStrict(
-                        StrictVisitsAndAnswersTest.versioned(document, entry, version), StrictEvidence.OPTIONS)
-                .html();
-        return Jsoup.parse(html);
+        return StrictVisitsAndAnswersTest.versioned(document, entry, version);
     }
 }

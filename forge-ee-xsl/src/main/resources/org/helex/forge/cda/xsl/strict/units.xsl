@@ -1028,11 +1028,22 @@
     <xsl:param name="values" as="element()*"/>
     <xsl:variable name="v" select="fu:result($values)"/>
     <xsl:sequence select="fu:says($v) and not(fu:says-stopped($v/..))
-        and (fu:number-beside-words($reference, $v) or fu:words-beside-number($reference, $v) or fu:place($reference, $v) = ''
+        and (fu:beside-told($v) or fu:number-beside-words($reference, $v) or fu:words-beside-number($reference, $v) or fu:place($reference, $v) = ''
           or fu:half-ratio($reference) and fu:measured($v)
           or fu:beside-text-alone($v)
           or fu:ranges-apart($v/../../../self::urn:observation/urn:referenceRange/urn:observationRange)
           or fu:other-range(($v/.., $v/../../..)/self::urn:observation/urn:referenceRange/urn:observationRange))"/>
+  </xsl:function>
+
+  <!--
+    Whether a result or its reference is a text that the renderer put in the place of a value (StrictDenied): a result that
+    the document has as a text alone, or a reference that is one number. Nothing is compared with either, not even the same words.
+  -->
+  <xsl:function name="fu:beside-told" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="ranges" select="($v/.., $v/../../..)/self::urn:observation/urn:referenceRange/urn:observationRange
+        [urn:value ! fu:says(.) = true() or urn:text ! normalize-space(.) != '']"/>
+    <xsl:sequence select="exists($ranges) and exists(($v, $ranges/urn:value)/@verdict:told)"/>
   </xsl:function>
 
   <!--

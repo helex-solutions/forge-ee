@@ -297,6 +297,11 @@ public final class CdaStylesheets {
                 page.parts());
     }
 
+    /** What the renderer changes in this document before the page is drawn, or null for nothing. */
+    static StrictRender.Marked marks(byte[] cda, StrictCatalogue.Entry entry) {
+        return marked(strictSelection(cda), entry);
+    }
+
     /** The elements of the narrative that give way because of an attribute the page acts on, or null for none. */
     private static StrictRender.Marked marked(StrictInput input, StrictCatalogue.Entry entry) {
         var elements = new java.util.HashMap<Integer, Boolean>();
@@ -311,13 +316,15 @@ public final class CdaStylesheets {
             if (place != null) elements.putIfAbsent(place, false);
         }
         var verdicts = input.denied().verdicts();
-        var stopped = input.denied().stopped(entry);
+        var instead = input.denied().instead(entry, StrictParts.Words.of(input.language()).stopped);
+        var results = input.denied().results();
         var named = input.denied().named(entry, StrictParts.Words.of(input.language()));
         var texts = input.denied().texts(entry);
         if (elements.isEmpty()
                 && verdicts.isEmpty()
                 && named.isEmpty()
-                && stopped.isEmpty()
+                && instead.isEmpty()
+                && results.isEmpty()
                 && input.lost().isEmpty()) return null;
         var mark = StrictMarkedDocument.Mark.notIn(input.privateUse());
         var signs = mark == null ? null : StrictLostMarks.Signs.notIn(input.privateUse(), mark, texts.size());
@@ -335,9 +342,9 @@ public final class CdaStylesheets {
                 denied,
                 input.denied().unanswered(entry),
                 verdicts,
-                stopped,
+                instead,
+                results,
                 named,
-                StrictParts.Words.of(input.language()).stopped,
                 denied.isEmpty() ? Set.of() : StrictDenied.literals(entry),
                 input.lost(),
                 signs,

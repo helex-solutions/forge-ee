@@ -113,6 +113,8 @@ class StrictDatedTest {
                     .select("> procedure")
                     .forEach(p -> p.parent().remove());
             first.select("referenceRange").remove();
+            // A remark would be the result of an analysis whose value a test takes away.
+            first.select("observation > text").remove();
             Element analysis = value.closest("observation").parent().parent();
             for (Element e : List.copyOf(analysis.parent().siblingElements()))
                 if (e.normalName().equals("entryrelationship")) e.remove();
