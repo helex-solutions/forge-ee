@@ -77,6 +77,7 @@
     <xsl:attribute name="unit" select="$unit"/>
     <xsl:if test="exists($reference)"><xsl:attribute name="reference" select="$reference"/></xsl:if>
     <xsl:if test="$half and exists($reference)"><xsl:attribute name="half" select="'true'"/></xsl:if>
+    <xsl:if test="fl:lost-text($a)"><xsl:attribute name="details-unshown" select="true()"/></xsl:if>
     <xsl:attribute name="procedure-text" select="(fl:first-text(fl:kids($a, 'text')), '')[1]"/>
     <!-- As in labs.xsl. -->
     <xsl:attribute name="text" select="if ($text != '' and fl:status($a) = 'nullified') then $fl:STATUS('nullified') else $text"/>
@@ -383,6 +384,7 @@
         </td>
       </xsl:if>
     </tr>
+    <xsl:if test="@details-unshown"><tr><td/><td colspan="3"><i><xsl:call-template name="fl:words"/></i></td></tr></xsl:if>
     <xsl:if test="@procedure-text != ''">
       <xsl:call-template name="fl:remark"><xsl:with-param name="text" select="$fl:procedure-label || @procedure-text"/></xsl:call-template>
     </xsl:if>

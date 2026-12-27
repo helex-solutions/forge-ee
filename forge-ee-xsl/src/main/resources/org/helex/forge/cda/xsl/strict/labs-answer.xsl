@@ -221,6 +221,7 @@
         <xsl:if test="$specimens ! fl:unnamed(.) = true()"><xsl:attribute name="details-unshown" select="true()"/></xsl:if>
       </xsl:otherwise>
     </xsl:choose>
+    <xsl:if test="fl:lost-text($a)"><xsl:attribute name="details-unshown" select="true()"/></xsl:if>
     <xsl:attribute name="procedure-text" select="(fl:first-text(fl:kids($a, 'text')), '')[1]"/>
     <xsl:attribute name="text" select="fl:notes((fl:path($a, 'entryRelationship/act/text') ! fl:text(.), if ($text != '' and fl:status($a) = 'nullified') then $fl:STATUS('nullified') else $text))"/>
     <xsl:attribute name="remark" select="$remark"/>

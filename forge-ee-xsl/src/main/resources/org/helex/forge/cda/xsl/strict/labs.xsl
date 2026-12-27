@@ -1190,10 +1190,21 @@
   </xsl:function>
 
   <!-- The texts of a shared row: as the page chooses; or all of them, when it would leave one out without a word. -->
+  <!-- These observations with those below them that have no result: no other row has the text of one. -->
+  <xsl:function name="fl:with-unread" as="element()*">
+    <xsl:param name="told" as="element()*"/>
+    <xsl:sequence select="$told, fl:below($told)[empty(fl:said(.))]"/>
+  </xsl:function>
+  <!-- Whether a text of the row refers to nothing the page could show. $a is what the row is of. -->
+  <xsl:function name="fl:lost-text" as="xs:boolean">
+    <xsl:param name="a" as="element()"/>
+    <xsl:variable name="top" select="$a, fl:ana($a)"/>
+    <xsl:sequence select="($top, fl:below($top[not(. is $a and fl:is(., 'procedure') and exists(fl:ana($a)))])) ! fl:kids(., 'text') ! fs:points-nowhere(.) = true()"/>
+  </xsl:function>
   <xsl:function name="fl:shared-notes" as="xs:string">
     <xsl:param name="published" as="xs:string"/>
     <xsl:param name="notes" as="xs:string*"/>
-    <xsl:sequence select="if (count(distinct-values($notes[normalize-space(.) != ''])) gt 1) then fl:notes($notes) else $published"/>
+    <xsl:sequence select="if (count(distinct-values($notes[normalize-space(.) != ''])) gt 1 or normalize-space($published) = '') then fl:notes($notes) else $published"/>
   </xsl:function>
 
   <!--
@@ -1248,6 +1259,7 @@
       </xsl:try>
     </xsl:variable>
     <xsl:if test="exists($time)"><xsl:attribute name="time" select="$time"/></xsl:if>
+    <xsl:if test="fl:lost-text($a)"><xsl:attribute name="details-unshown" select="true()"/></xsl:if>
     <xsl:attribute name="procedure-text" select="(fl:first-text(fl:kids($a, 'text')), '')[1]"/>
     <!-- "Anaemia" is a conclusion from the value that was withdrawn. A remark stays: it may say why it was. -->
     <xsl:attribute name="text" select="if ($text != '' and fl:status($a) = 'nullified') then $fl:STATUS('nullified') else $text"/>
@@ -1401,8 +1413,8 @@
             else fl:shared-notes((fl:note-text(fl:path($ana, 'interpretationCode/originalText')), fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1],
                 ($ana, $inner) ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
         <xsl:with-param name="remark" select="if (exists($part))
-            then fl:notes($told ! fl:first-text(fl:kids(., 'text')))
-            else fl:shared-notes((fl:first-text(fl:kids($ana, 'text')), fl:first-text(fl:kids($inner, 'text')), '')[1], ($ana, $inner) ! fl:first-text(fl:kids(., 'text')))"/>
+            then fl:notes(fl:with-unread($told) ! fl:first-text(fl:kids(., 'text')))
+            else fl:shared-notes((fl:first-text(fl:kids($ana, 'text')), fl:first-text(fl:kids($inner, 'text')), '')[1], ($ana, fl:below($ana)) ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
       <xsl:sequence select="$shown"/>
       <xsl:for-each select="if ($children) then fl:sub-analyses($p) else ()">
@@ -1501,8 +1513,8 @@
         <xsl:with-param name="half" select="$half"/>
         <xsl:with-param name="text" select="if (exists($part)) then fl:notes($told ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
             else fl:shared-notes((fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1], $inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
-        <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
-            else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], $inner ! fl:first-text(fl:kids(., 'text')))"/>
+        <xsl:with-param name="remark" select="if (exists($part)) then fl:notes(fl:with-unread($inner) ! fl:first-text(fl:kids(., 'text')))
+            else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], fl:below($a) ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
       <xsl:sequence select="$shown"/>
       <xsl:for-each select="if ($children) then fl:path($a, 'entryRelationship/procedure') else ()">
@@ -1607,8 +1619,8 @@
         <xsl:with-param name="half" select="$half"/>
         <xsl:with-param name="text" select="if (exists($part)) then fl:notes($inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
             else fl:shared-notes((fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1], $inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
-        <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
-            else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], $inner ! fl:first-text(fl:kids(., 'text')))"/>
+        <xsl:with-param name="remark" select="if (exists($part)) then fl:notes(fl:with-unread($inner) ! fl:first-text(fl:kids(., 'text')))
+            else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], fl:below($a) ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
       <xsl:sequence select="$shown"/>
     </fl:row>

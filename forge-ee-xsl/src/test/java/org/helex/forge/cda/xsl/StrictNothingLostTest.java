@@ -80,6 +80,24 @@ class StrictNothingLostTest {
         return String.join(" | ", lines);
     }
 
+    /** The document, with a part in the text of its laboratory section for a parameter that refers to one. */
+    private static Document narrated(Document document, Parameter parameter) {
+        if (parameter.xml(false).contains("#zpart"))
+            for (var code : document.select("section > code[code~=^(ANA|MANA|BANA)$]")) {
+                var section = code.parent();
+                var text = section.children().stream()
+                        .filter(child -> child.tagName().equals("text"))
+                        .findFirst()
+                        .orElseGet(() -> {
+                            var added = new org.jsoup.nodes.Element("text");
+                            code.after(added);
+                            return added;
+                        });
+                text.appendElement("content").attr("ID", "zpart").text("Ztekst");
+            }
+        return document;
+    }
+
     /** Draws these parameters in every table and collects what each page has wrong; "says" gives the fault, or "". */
     private static void assertPages(Map<String, Parameter> parameters, BiFunction<String, String, String> says)
             throws Exception {
@@ -91,7 +109,10 @@ class StrictNothingLostTest {
                     String where = name + " in " + table.getKey() + " for " + version + ": ";
                     try {
                         String page = lines(StrictUncomparedTest.page(
-                                table.getValue().clone(), table.getKey(), parameter.xml(version == 1), version));
+                                narrated(table.getValue().clone(), parameter),
+                                table.getKey(),
+                                parameter.xml(version == 1),
+                                version));
                         String fault = says.apply(
                                 table.getKey() + " for " + version
                                         + (compares(table.getKey(), version) ? " compares" : ""),
@@ -134,6 +155,49 @@ class StrictNothingLostTest {
         if (!page.contains(WORDS)) return "no words in place of the result";
         if (!page.contains("Ztekst")) return "the text is lost";
         return older(table) && !page.matches(".*(^|\\| )Qpanel: Qpar: Ztekst.*") ? "no line for the text" : "";
+    }
+
+    private static final String POINTER = "<text><reference value=\"#%s\"/></text>",
+            DEEPER =
+                    "<entryRelationship typeCode=\"COMP\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                            + "<code code=\"ANA\"/>" + TIME + TEXT + "</observation></entryRelationship>";
+
+    /** A text can be a reference to a part of the section's text, which is then what it says. */
+    @Test
+    void aTextThatRefersToTheNarrativeIsOne() throws Exception {
+        String pointer = POINTER.formatted("zpart");
+        assertPages(
+                Map.of(
+                        "reference below", new Parameter("", pointer),
+                        "reference at the parameter", new Parameter(pointer, ""),
+                        "reference beside an empty result", new Parameter("", pointer + EMPTY)),
+                (table, page) -> withoutAValue(table, page));
+        assertPages(
+                Map.of("beside a value", new Parameter("", pointer + NUMBER)),
+                (table, page) -> narrative(table) || page.contains("Ztekst") ? "" : "the text is lost");
+    }
+
+    /** One that refers to nothing has the words. The general page draws the text of the section, and no reference. */
+    @Test
+    void aTextThatRefersToNothingHasTheWords() throws Exception {
+        String pointer = POINTER.formatted("nowhere");
+        assertPages(
+                Map.of("alone", new Parameter("", pointer), "beside a value", new Parameter("", pointer + NUMBER)),
+                (table, page) ->
+                        narrative(table) || page.contains(WORDS) || table.contains("/main.xsl") && page.contains("7497")
+                                ? ""
+                                : "nothing says that the text is missing");
+    }
+
+    /** An observation below that of the result, which no table has a row for. */
+    @Test
+    void aTextOnTheThirdLevelIsShown() throws Exception {
+        assertPages(
+                Map.of("below an empty result", new Parameter("", EMPTY + DEEPER)),
+                (table, page) -> withoutAValue(table, page));
+        assertPages(
+                Map.of("below a value", new Parameter("", NUMBER + DEEPER)),
+                (table, page) -> narrative(table) || page.contains("Ztekst") ? "" : "the text is lost");
     }
 
     /**

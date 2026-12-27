@@ -5,7 +5,7 @@
 
   The 8.0 script reads and groups the document as the 8.1 script does, and differs from it in three ways:
   - its template shows an interpretation without a label, and labels a remark "Märkus: ". Followed here: a reader of the
-    8.0 page sees these rows. It has no row for a procedure's own text. Not followed: that text has a row without a label.
+    8.0 page sees these rows. It has no row for a procedure's own text. Not followed: that text has a row with the label of 8.1.
   - it compares a coded result with the truth value of the reference having a code, not with that code, and so flags
     every such result abnormal. 8.1 corrected its script; this module flags by the 8.1 rule. Correction, proposed
     2026-12-20.
@@ -20,7 +20,6 @@
 
   <xsl:import href="labs.xsl"/>
 
-  <xsl:variable name="fl:procedure-label" as="xs:string" select="''"/>
   <xsl:variable name="fl:text-label" as="xs:string" select="''"/>
   <xsl:variable name="fl:remark-label" as="xs:string" select="'Märkus: '"/>
 

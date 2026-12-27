@@ -621,7 +621,7 @@
   </xsl:function>
   <xsl:function name="fm:says-more" as="xs:boolean">
     <xsl:param name="value" as="element()"/>
-    <xsl:sequence select="not(fm:is-empty-result($value)) or not(fm:says-unknown($value)) or $value/../ns:text ! normalize-space(.) != ''"/>
+    <xsl:sequence select="not(fm:is-empty-result($value)) or not(fm:says-unknown($value)) or $value/../ns:text ! fs:has-text(.) = true()"/>
   </xsl:function>
   <xsl:function name="fm:says-unknown" as="xs:boolean">
     <xsl:param name="value" as="element()"/>

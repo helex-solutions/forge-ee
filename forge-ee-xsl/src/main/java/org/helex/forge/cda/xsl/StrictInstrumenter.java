@@ -1453,12 +1453,13 @@ final class StrictInstrumenter {
 
     /** After a lab table, a line for each result of these sections that has no place in it, and for what was stopped. */
     private static void writeLost(Element table, String sections, String lost) {
+        writeAfterTable(table, UNITS + "lost-texts(" + sections + ")", "title");
         writeLines(table, UNITS + "remark-lines(" + sections + ")");
         writeLines(table, UNITS + "stopped-lines(" + sections + ", " + lost + ")");
         writeAfterTable(table, "(" + lost + ")[not(" + UNITS + "says-stopped(.))]", "title");
     }
 
-    private static final String WITH_A_TEXT = "[normalize-space(string-join(urn:text))]";
+    private static final String WITH_A_TEXT = "[urn:text ! Q{urn:forge-strict:status}has-text(.) = true()]";
 
     /**
      * After a lab table, a line for each parameter whose place for a result is empty and has no cell in it (rule 22).

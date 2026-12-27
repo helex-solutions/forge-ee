@@ -74,12 +74,29 @@
   <!--
     A text of an element that has a table cell or a line for it: one with marks in it stands on one line, with a space where
     it breaks the line or begins an item, and with "^" before a raised number, so that 10<sup>9</sup> does not read as 109.
+    A reference in it stands for the part of the section's text that it points to.
   -->
   <xsl:function name="fs:line" as="xs:string">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="if (empty($e/*)) then string($e)
-        else normalize-space(string-join($e/descendant::node()[self::text() or local-name() = ('sup', 'br', 'item', 'paragraph', 'tr', 'td', 'th')]
-        ! (if (self::text()) then string(.) else if (local-name() = 'sup') then '^' else ' ')))"/>
+        else normalize-space(string-join($e/descendant::node()[self::text() or local-name() = ('sup', 'br', 'item', 'paragraph', 'tr', 'td', 'th', 'reference')]
+        ! (if (self::text()) then string(.) else if (local-name() = 'sup') then '^' else if (local-name() = 'reference') then ' ' || string-join(fs:target(.) ! fs:line(.)) || ' ' else ' ')))"/>
+  </xsl:function>
+  <!-- The part of the text of its section that a reference points to, if it says something and nothing in it was deleted. -->
+  <xsl:function name="fs:target" as="element()?">
+    <xsl:param name="reference" as="element()"/>
+    <xsl:variable name="id" select="substring-after(normalize-space($reference/@value), '#')"/>
+    <xsl:sequence select="$reference[$id != '']/ancestor::*[local-name() = 'section']/*[local-name() = 'text']/descendant::*[@ID = $id][1]
+        [normalize-space(.) != ''][empty(descendant-or-self::*[@revised = 'delete'] | descendant::*[local-name() = 'reference'])][1]"/>
+  </xsl:function>
+  <!-- Whether a text says something, if only by a reference; and whether it has a reference to nothing that can be shown. -->
+  <xsl:function name="fs:has-text" as="xs:boolean">
+    <xsl:param name="text" as="element()"/>
+    <xsl:sequence select="normalize-space($text) != '' or exists($text/descendant::*[local-name() = 'reference'][normalize-space(@value) != ''])"/>
+  </xsl:function>
+  <xsl:function name="fs:points-nowhere" as="xs:boolean">
+    <xsl:param name="text" as="element()"/>
+    <xsl:sequence select="exists($text/descendant::*[local-name() = 'reference'][normalize-space(@value) != ''][empty(fs:target(.))])"/>
   </xsl:function>
 
 </xsl:stylesheet>

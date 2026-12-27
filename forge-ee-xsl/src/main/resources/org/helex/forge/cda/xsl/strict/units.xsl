@@ -327,6 +327,11 @@
     <xsl:sequence select="distinct-values($sections/urn:entry//(urn:procedure | urn:observation)/urn:text[not(fu:no-fact(..))]
         ! (let $said := fu:spaced(.) return if ($said = '') then () else fu:title(..) || $said))"/>
   </xsl:function>
+  <!-- Those with a text that refers to nothing the page could show. -->
+  <xsl:function name="fu:lost-texts" as="element()*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:sequence select="$sections/urn:entry//(urn:procedure | urn:observation)[not(fu:no-fact(.))][urn:text ! fs:points-nowhere(.) = true()]"/>
+  </xsl:function>
 
   <!-- A remark on one line. A raised part keeps its place by a sign: 10 with a raised 9 is not 109. -->
 
@@ -806,7 +811,7 @@
   <xsl:function name="fu:not-recorded" as="xs:boolean">
     <xsl:param name="values" as="element()*"/>
     <xsl:variable name="levels" select="$values/.. ! count(ancestor::urn:observation)"/>
-    <xsl:sequence select="fu:says-unknown($values) and not($values/../urn:text ! normalize-space(.) != '')
+    <xsl:sequence select="fu:says-unknown($values) and not($values/../urn:text ! fs:has-text(.) = true())
         and empty($values/ancestor::urn:observation[not(ancestor::urn:observation)]/descendant-or-self::urn:observation
           [not(count(ancestor::urn:observation) = $levels)][fu:says-more(urn:value)])"/>
   </xsl:function>
@@ -814,7 +819,7 @@
   <!-- Whether these values of one observation, or the text beside them, say anything but that nothing is known. -->
   <xsl:function name="fu:says-more" as="xs:boolean">
     <xsl:param name="values" as="element()*"/>
-    <xsl:sequence select="$values ! fu:says(.) = true() or not(fu:says-unknown($values)) or $values/../urn:text ! normalize-space(.) != ''"/>
+    <xsl:sequence select="$values ! fu:says(.) = true() or not(fu:says-unknown($values)) or $values/../urn:text ! fs:has-text(.) = true()"/>
   </xsl:function>
 
   <!-- Whether the reasons why these are empty, if they have any, say no more than that nothing is known. -->
@@ -1079,7 +1084,7 @@
   <xsl:function name="fu:beside-told" as="xs:boolean">
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="ranges" select="($v/.., $v/../../..)/self::urn:observation/urn:referenceRange/urn:observationRange
-        [urn:value ! fu:says(.) = true() or urn:text ! normalize-space(.) != '']"/>
+        [urn:value ! fu:says(.) = true() or urn:text ! fs:has-text(.) = true()]"/>
     <xsl:sequence select="exists($ranges) and exists(($v, $ranges/urn:value)/@verdict:told)"/>
   </xsl:function>
 
@@ -1103,7 +1108,7 @@
   <xsl:function name="fu:other-range" as="xs:boolean">
     <xsl:param name="ranges" as="element()*"/>
     <xsl:sequence select="exists($ranges[urn:interpretationCode[not(upper-case(normalize-space(@code)) = 'N') or normalize-space(@nullFlavor) != '']]
-        [urn:value ! fu:says(.) = true() or urn:text ! normalize-space(.) != ''])"/>
+        [urn:value ! fu:says(.) = true() or urn:text ! fs:has-text(.) = true()])"/>
   </xsl:function>
 
   <!--

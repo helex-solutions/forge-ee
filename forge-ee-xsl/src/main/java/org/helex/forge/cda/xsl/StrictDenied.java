@@ -298,6 +298,11 @@ final class StrictDenied {
                 certificate |= CERTIFICATES.contains(type);
             }
         }
+        // A text that only points to a part of the section's text says that part.
+        if (one.name.equals("reference")
+                && parent != null
+                && parent.name.equals("text")
+                && !value(attributes, "value").isBlank()) parent.said = true;
         // The place of a finding says that there is one.
         if (one.name.equals("targetSiteCode") && parent != null) parent.told |= says(attributes);
         if (one.name.equals("code")
