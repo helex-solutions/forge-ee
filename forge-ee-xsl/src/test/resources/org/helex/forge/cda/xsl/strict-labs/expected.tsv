@@ -10,6 +10,7 @@
 #                                     (\n in TO is a line break)
 #              results: V => V normal|abnormal, ...   the row whose only result is V has these instead (- for none)
 #              added: ROW => TEXT     a remark after those of the row with that name
+#              noted: ROW => TEXT     (or ROW (2), the second of that name) a remark before those of that row: the text of an analysis, which 8.0 leaves out
 #              base: NAME             start from the page's drawing of another document (a twin) instead
 #   match    -, with a fourth column: reads the same but for the line breaks that column takes
 #   skip     why the document is not compared
@@ -25,7 +26,7 @@
 # never flagged. At level 3 the page flags one, captured in case__status-level3-flags; the module does not either
 # (owner decision 2026-12-24).
 case__status-level3-flags	correct	flag: katkestatud => normal; flag: tühistatud => normal; flag: tellitud => normal
-case__8.0-levels	correct	flag: tühistatud => normal
+case__8.0-levels	correct	flag: tühistatud => normal; noted: Gentamütsiin => level 3 note; noted: bold by translation => level 2 note
 case__9.0-levels	correct	flag: tühistatud => normal
 case__answer-8.0-levels	correct	flag: tühistatud => normal
 case__answer-8.1-levels	correct	flag: tühistatud => normal
@@ -96,7 +97,7 @@ case__defect-prefix-ext	correct	base: case__twin-prefix-ext
 case__defect-8.0-coded	correct	flag: negatiivne => normal
 # It draws no table for a document whose copy it cannot parse; the module reads the document (proposed correction).
 case__defect-8.0-attr-lt	correct	base: case__twin-8.0-attr-lt; name: lt 5 => lt <5
-case__answer-in-8.0	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal; result: 7.68 => 7.68 [võrdlemata]
+case__answer-in-8.0	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal; result: 7.68 => 7.68 [võrdlemata]; noted: SARS koroonaviirus 2 Ag (ribaanalüüs) => Märkus analüüsi kohta; noted: Hemogramm => Märkus analüüsi kohta; noted: Kaalium => Märkus analüüsi kohta; noted: Glükoos paastuseerumis/-plasmas => Märkus analüüsi kohta; noted: Mikroobide samastamine (2) => Märkus analüüsi kohta; noted: Mikroobide hulk külvis (2) => Märkus analüüsi kohta; noted: Erütromütsiin => Märkus analüüsi kohta; noted: Fosfomütsiin => Märkus analüüsi kohta; noted: Fosfomütsiin Grad => Märkus analüüsi kohta; noted: Klaritromütsiin => Märkus analüüsi kohta; noted: Oksatsilliin => Märkus analüüsi kohta; noted: Luuüdi aspiraadi tsütoloogiline uuring => Märkus analüüsi kohta
 # A result one level deeper than its analysis (owner decision 2026-12-22, row 14): compared with the reference of its
 # own observation, which stands beside it. Several of them get a row each, as the page draws them in analyses of their own.
 case__defect-nested-level1	correct	flag: 147 => abnormal; flag: 151 => abnormal
@@ -194,3 +195,4 @@ case__twin-text-results	correct	flag:  => normal; result:  => [ei ole märgitud]
 # A range whose code is not N is not compared: glucose, and in the discharge samples ALAT (2026-12-26, for the clinical owner's
 # approval). The lines above that name them have it too.
 case__twin-prefix-sample	correct	result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+case__8.0-values	correct	noted: remarks => analüüsi märkus teine rida

@@ -194,16 +194,10 @@ final class StrictDenied {
         final List<Integer> written = new ArrayList<>();
         /** Those of its own. */
         final List<Integer> texts = new ArrayList<>();
-        /** The values in it that say nothing, at any depth. */
-        final List<Integer> blank = new ArrayList<>();
         /** Whether something in it was withdrawn or stopped. */
         boolean ended;
-        /** Whether a value says what its text can be no result beside: a reason that says more than "unknown", or a unit. */
-        boolean apart;
         /** Of a value: its unit, and the number that it has in an attribute, or null. */
         String unit = "";
-
-        boolean united;
 
         String number;
         /** Its values, those of the observations below it, and those that are the result of the analysis itself. */
@@ -321,7 +315,6 @@ final class StrictDenied {
             }
             one.value = says(attributes);
             one.unit = value(attributes, "unit").strip();
-            one.united = !one.unit.isEmpty();
             one.number = value(attributes, "value").strip();
             if (parent != null
                     && parent.valued < 0
@@ -339,7 +332,6 @@ final class StrictDenied {
         if (parent != null && parent.name.equals("value")) {
             parent.value = true;
             parent.number = "";
-            parent.united |= !value(attributes, "unit").isBlank();
         }
         if (name.equals("value")
                 && parent != null
@@ -574,23 +566,19 @@ final class StrictDenied {
     }
 
     /**
-     * What stands in place of a value of the laboratory: the number and the unit of a reference that is one number alone,
-     * or nothing at all; and the texts that are a result.
+     * What stands in place of a value of the laboratory: the number and the unit of a reference that is one number alone;
+     * and the texts that a value stands before.
      */
     private final Map<Integer, String> numbers = new HashMap<>();
 
-    private final Map<Integer, Boolean> results = new HashMap<>();
+    private final Set<Integer> unread = new HashSet<>();
     /** The texts of an observation that has a place for a result itself. */
     private final Set<Integer> beside = new HashSet<>();
 
-    /** The reasons for an empty value that say no more than that nothing is known; any other says something itself. */
-    private static final Set<String> NOTHING_KNOWN = Set.of("", "NI", "UNK", "NASK", "ASKU", "NAV", "NA");
-
     /**
      * Notes what no laboratory table reads as it is written (HTML policy rule 28): a reference that is one number and no
-     * range, and a result that a parameter has as a text alone. The tables show a text in the place of either, and
-     * compare nothing with it. A text beside a value is a remark, and so is one that another level of the parameter has a
-     * value for. Several texts, or one beside a reason or a unit, are not joined: none of them is the result.
+     * range, which stands there as a text, and a parameter that has a text and no result. That text can be the result or
+     * a remark on one that is missing, and nothing in the document says which.
      */
     private void read(Open one, Open parent) {
         if (parent == null || open.stream().noneMatch(o -> o.name.equals("section") && LABORATORY.contains(o.code)))
@@ -601,22 +589,15 @@ final class StrictDenied {
             return;
         }
         if (open.stream().anyMatch(o -> o.name.equals("referenceRange"))) return;
-        parent.apart |= one.apart
-                || (one.name.equals("value") || parent.name.equals("value"))
-                        && (!NOTHING_KNOWN.contains(one.unknown.toUpperCase(java.util.Locale.ROOT)) || one.united);
         parent.ended |= one.ended || STATEMENTS.contains(one.name) && (!one.unknown.isEmpty() || denies(one.negation));
         if (parent.name.equals("observation")) {
             if (one.name.equals("text") && one.said) {
                 parent.written.add(one.element);
                 parent.texts.add(one.element);
             }
-            if (one.name.equals("value")) parent.blank.add(one.element);
         }
         if (STATEMENTS.contains(one.name)) parent.ended |= ENDED.contains(one.status);
-        if (!one.name.equals("text") && !one.name.equals("value")) {
-            parent.written.addAll(one.written);
-            parent.blank.addAll(one.blank);
-        }
+        if (!one.name.equals("text") && !one.name.equals("value")) parent.written.addAll(one.written);
         if (one.name.equals("observation") && !one.values.isEmpty()) beside.addAll(one.texts);
         // Of the parameter as a whole: an observation that stands in no other one.
         if (!one.name.equals("observation") || open.stream().anyMatch(o -> o.name.equals("observation"))) return;
@@ -626,22 +607,19 @@ final class StrictDenied {
                 || denies(one.negation)
                 || open.stream().anyMatch(o -> ENDED.contains(o.status));
         if (one.result || ended || one.written.isEmpty()) return;
-        boolean alone = one.written.size() == 1 && !one.apart;
-        for (Integer text : one.written) if (alone || !beside.contains(text)) results.put(text, alone);
-        if (alone) for (Integer value : one.blank) numbers.put(value, "");
+        for (Integer text : one.written) if (!beside.contains(text)) unread.add(text);
     }
 
     /**
-     * The texts of the laboratory in a parameter without a value, by their place in the document: each with whether it is
-     * the result; else a result stands before it that says no more than that it cannot be read.
+     * The texts of the laboratory in a parameter that has no result, by their place in the document, but for those with a
+     * value beside them that says so: the page gets a value before each that says no more than that it cannot be read.
      */
-    Map<Integer, Boolean> results() {
-        return Map.copyOf(results);
+    Set<Integer> unread() {
+        return Set.copyOf(unread);
     }
 
     /**
-     * What stands in place of a value of the laboratory on the page of this entry, or nothing for a value that is left
-     * out.
+     * What stands in place of a value of the laboratory on the page of this entry: "" for one that is left out.
      *
      * @param word the word for a result that was stopped
      */

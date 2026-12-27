@@ -4,8 +4,8 @@
   (common/templates/analysis-template.xsl, sha256 ad9b219e…), whose script is common/js/analysis.js.xsl, sha256 5fb618de….
 
   The 8.0 script reads and groups the document as the 8.1 script does, and differs from it in three ways:
-  - its template has no row for a procedure's own text, shows an interpretation without a label, and labels a remark
-    "Märkus: ". Followed here: a reader of the 8.0 page sees these rows.
+  - its template shows an interpretation without a label, and labels a remark "Märkus: ". Followed here: a reader of the
+    8.0 page sees these rows. It has no row for a procedure's own text. Not followed: that text has a row without a label.
   - it compares a coded result with the truth value of the reference having a code, not with that code, and so flags
     every such result abnormal. 8.1 corrected its script; this module flags by the 8.1 rule. Correction, proposed
     2026-12-20.

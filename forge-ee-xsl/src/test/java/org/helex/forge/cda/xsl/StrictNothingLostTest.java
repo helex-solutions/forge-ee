@@ -109,9 +109,13 @@ class StrictNothingLostTest {
         return table.compareTo("8") > 0 && !table.contains("/main.xsl") && !table.contains("/saatekiri.xsl");
     }
 
-    /** A result that is a text alone is one: it was recorded, on whatever level it stands. */
+    /**
+     * A text without a value can be the result or a remark on one that is missing, and nothing tells which. So the words
+     * stand in the place of the result, on whatever level the text stands, and the text itself beside the names of its
+     * analysis. The row stands too, also in the tables that leave out an analysis without a value.
+     */
     @Test
-    void aResultInATextAloneIsNotCalledNotRecorded() throws Exception {
+    void aTextWithoutAValueIsNoResultAndStandsApart() throws Exception {
         assertPages(
                 Map.of(
                         "text below", new Parameter("", TEXT),
@@ -120,9 +124,16 @@ class StrictNothingLostTest {
                         "text below an empty result", new Parameter(EMPTY, TEXT),
                         "text beside an empty result", new Parameter("", TEXT + EMPTY),
                         "text in an element of its own", new Parameter("", "<text><content>Ztekst</content></text>")),
-                (table, page) -> page.contains(NONE)
-                        ? NONE
-                        : page.contains("Ztekst") || page.contains(WORDS) ? "" : "the text is lost");
+                (table, page) -> withoutAValue(table, page));
+    }
+
+    private static String withoutAValue(String table, String page) {
+        if (narrative(table)) return "";
+        if (page.contains(NONE)) return NONE;
+        if (page.contains("(!)")) return "marked";
+        if (!page.contains(WORDS)) return "no words in place of the result";
+        if (!page.contains("Ztekst")) return "the text is lost";
+        return older(table) && !page.matches(".*(^|\\| )Qpanel: Qpar: Ztekst.*") ? "no line for the text" : "";
     }
 
     /**
@@ -184,14 +195,10 @@ class StrictNothingLostTest {
                                                                 ".*(^|\\| )Qpanel: Qpar: Ztekst( 10\\^9 Zyks)?( \\|.*|$)")
                                                 ? "no line for the text"
                                                 : "");
-        // Neither a text without a word nor one that is the result itself has such a line.
+        // A text without a word has no such line.
         assertPages(
-                Map.of(
-                        "empty",
-                        new Parameter("", "<text> <br/></text>" + NUMBER),
-                        "the result",
-                        new Parameter("", TEXT)),
-                (table, page) -> page.matches(".*(^|\\| )Qpanel: Qpar: *(Ztekst.*|\\|.*|$)") ? "a line" : "");
+                Map.of("empty", new Parameter("", "<text> <br/></text>" + NUMBER)),
+                (table, page) -> page.matches(".*(^|\\| )Qpanel: Qpar: *(\\|.*|$)") ? "a line" : "");
     }
 
     /** The tables that a stylesheet draws itself: 4.0 to 7.0, and those of the oldest documents in every version. */
@@ -274,9 +281,9 @@ class StrictNothingLostTest {
         assertEquals("", String.join("\n", faults));
     }
 
-    /** A text that is shown as a result is compared with nothing: not with bounds, a text or the very same words. */
+    /** The same beside any reference, also for a text that has the words of the reference, and with any code beside it. */
     @Test
-    void aTextShownAsAResultIsNeverMarked() throws Exception {
+    void aTextWithoutAValueIsComparedWithNothing() throws Exception {
         String bounds = "<value><low value=\"3\" unit=\"g/L\"/><high value=\"9\" unit=\"g/L\"/></value>",
                 written = "<value xsi:type=\"ED\">%s</value>",
                 other = "<interpretationCode code=\"A\"/>";
@@ -290,14 +297,10 @@ class StrictNothingLostTest {
                         "beside a range that is not normal", new Parameter("", TEXT, bounds + other),
                         "with a code of its own level", new Parameter("", TEXT + other, bounds),
                         "with a code of the other level", new Parameter(other, TEXT, bounds)),
-                (table, page) -> page.contains("(!)")
-                        ? "marked"
-                        : table.contains("compares") && page.contains("Ztekst") && !page.contains(UNCOMPARED)
-                                ? "nothing says uncompared"
-                                : page.contains("Ztekst") || page.contains(WORDS) ? "" : "the text is lost");
+                (table, page) -> withoutAValue(table, page));
     }
 
-    /** Two texts, or a text and a value on another level, stand apart, or the words stand for the texts. */
+    /** Two texts, or a text and a value on another level, stand apart. */
     @Test
     void twoTextsAreNeverOneResult() throws Exception {
         assertPages(
@@ -324,26 +327,20 @@ class StrictNothingLostTest {
     void nothingElseOfTheDocumentChanges() throws Exception {
         String told = "<value told=true>", number = "<value xsi:type=PQ value=91 unit=g/L>";
         String reference = "<value xsi:type=\"PQ\" value=\"91\" unit=\"g/L\"/>";
-        assertEquals(List.of("- <text>", "+ " + told, "- </text>", "+ </value>"), changes(new Parameter("", TEXT)));
-        assertEquals(
-                List.of(
-                        "- <text>",
-                        "+ " + told,
-                        "- </text>",
-                        "+ </value>",
-                        "- <value xsi:type=PQ nullFlavor=UNK>",
-                        "- </value>"),
-                changes(new Parameter(TEXT, EMPTY)));
         var unread = List.of("+ <value nullFlavor=OTH>", "+ </value>");
+        assertEquals(unread, changes(new Parameter("", TEXT)));
+        assertEquals(unread, changes(new Parameter(TEXT, EMPTY)));
+        assertEquals(unread, changes(new Parameter("<value xsi:type=\"PQ\" nullFlavor=\"MSK\"/>", TEXT)));
         assertEquals(
                 List.of(unread.get(0), unread.get(1), unread.get(0), unread.get(1)),
                 changes(new Parameter("<text>Zyks</text>", TEXT)));
-        assertEquals(unread, changes(new Parameter("<value xsi:type=\"PQ\" nullFlavor=\"MSK\"/>", TEXT)));
         assertEquals(List.of("- " + number, "+ " + told, "+ 91 g/L"), changes(new Parameter("", NUMBER, reference)));
         for (var parameter : List.of(
                 new Parameter(TEXT, NUMBER),
                 new Parameter("", TEXT + NUMBER),
                 new Parameter("", EMPTY),
+                // This value is in the place of the result already.
+                new Parameter("", TEXT + EMPTY),
                 new Parameter("", TEXT + "<value xsi:type=\"PQ\" nullFlavor=\"TRC\"/>"),
                 new Parameter("", TEXT + NUMBER, "<text>mees</text><value><low value=\"3\"/></value>")))
             assertEquals(List.of(), changes(parameter), parameter.toString());
@@ -356,7 +353,7 @@ class StrictNothingLostTest {
         for (StrictPages.Page page : StrictAttributeResultsTest.pages()) {
             var marks = CdaStylesheets.marks(page.cda(), catalogue.entry(page.entry()));
             if (marks == null) continue;
-            assertEquals(Map.of(), marks.results(), page.toString());
+            assertEquals(java.util.Set.of(), marks.unread(), page.toString());
             for (String text : marks.instead().values())
                 assertEquals(true, text.isEmpty() || text.equals("katkestatud"), page + text);
         }

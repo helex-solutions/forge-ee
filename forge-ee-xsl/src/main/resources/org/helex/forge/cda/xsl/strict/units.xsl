@@ -278,8 +278,12 @@
   <xsl:function name="fu:unplaced-empty" as="element()*">
     <xsl:param name="sections" as="element()*"/>
     <xsl:param name="by" as="xs:string"/>
-    <xsl:variable name="unread" select="fu:unread-by($sections, $by)[urn:value]"/>
-    <xsl:sequence select="$unread[empty((ancestor-or-self::urn:observation)[1]//urn:observation[urn:value] except $unread)]"/>
+    <xsl:sequence select="fu:without-a-cell(fu:unread-by($sections, $by)[urn:value])"/>
+  </xsl:function>
+  <!-- Of these observations, which their table does not read, those of a parameter in which it reads no other place for a result. -->
+  <xsl:function name="fu:without-a-cell" as="element()*">
+    <xsl:param name="unread" as="element()*"/>
+    <xsl:sequence select="$unread[empty((ancestor-or-self::urn:observation)[1]/descendant-or-self::urn:observation[urn:value] except $unread)]"/>
   </xsl:function>
 
   <!-- The observations of these sections that no row of such a table reads. -->

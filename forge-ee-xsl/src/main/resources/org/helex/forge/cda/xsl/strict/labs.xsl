@@ -84,7 +84,7 @@
   <!-- The indentation of one level below the first. -->
   <xsl:variable name="fl:indent" as="xs:string" select="'&#xA0;&#xA0;&#xA0;&#xA0;'"/>
 
-  <!-- The remark labels of the 8.1/8.2/9.0 template; labs-8.0.xsl overrides them. No procedure label: no such row. -->
+  <!-- The remark labels of the 8.1/8.2/9.0 template; labs-8.0.xsl overrides them. -->
   <xsl:variable name="fl:procedure-label" as="xs:string" select="'Analüüsi märkus: '"/>
   <xsl:variable name="fl:text-label" as="xs:string" select="'Tulemuse tõlgendus:'"/>
   <xsl:variable name="fl:remark-label" as="xs:string" select="'Tulemuse märkus: '"/>
@@ -1917,7 +1917,7 @@
     <xsl:if test="@details-unshown">
       <tr><td/><td colspan="{$fl:remark-columns}" class="analyse-remark"><i><xsl:call-template name="fl:words"/></i></td></tr>
     </xsl:if>
-    <xsl:if test="@procedure-text != '' and $fl:procedure-label != ''">
+    <xsl:if test="@procedure-text != ''">
       <xsl:call-template name="fl:remark"><xsl:with-param name="text" select="$fl:procedure-label || fl:out(@procedure-text)"/></xsl:call-template>
     </xsl:if>
     <xsl:if test="@text != ''">

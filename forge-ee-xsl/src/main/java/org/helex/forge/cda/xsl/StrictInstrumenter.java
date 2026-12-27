@@ -297,7 +297,7 @@ final class StrictInstrumenter {
                     && loop.getParentNode() instanceof Element table
                     && "table".equals(table.getLocalName())) {
                 writeUnplaced(table, ".", "");
-                if (!compares) writeEmpty(table, ".", "");
+                writeEmpty(table, ".", "", !compares);
             }
         // Last: this names the analyses in what the others have written.
         for (Element site : tables) rowForEachName(site);
@@ -1182,7 +1182,12 @@ final class StrictInstrumenter {
                 String unread = "(" + data + "urn:entry//urn:observation[urn:value] except (" + read + "))";
                 writeLines(table(site), UNITS + "empty-lines(" + unread + ")");
                 writeAfterTable(table(site), UNITS + "empty-parts(" + unread + ")", "title");
-            }
+            } else
+                writeAfterTable(
+                        table(site),
+                        UNITS + "empty-parts(" + UNITS + "without-a-cell(urn:entry//urn:observation[urn:value] except ("
+                                + read + ")))" + WITH_A_TEXT,
+                        "title");
             return false;
         }
         // Neither is allowed in a document: the page would write the results of one analysis below another, or twice.
@@ -1210,6 +1215,7 @@ final class StrictInstrumenter {
         Document doc = site.getOwnerDocument();
         if ("allTimeList".equals(site.getAttribute("name"))) {
             writeUnplaced(table(site), ".", "analysis");
+            writeEmpty(table(site), ".", "analysis", false);
             // A time without a value takes the column from the one after it: nothing is unequal to no value.
             for (Element times : instructions(site, "for-each"))
                 times.setAttribute(
@@ -1220,7 +1226,7 @@ final class StrictInstrumenter {
         }
         boolean samples = timeOfKey(site).contains("ext:");
         writeUnplaced(table(site), "$data", samples ? "sample" : "analysis");
-        if (!samples) writeEmpty(table(site), "$data", "analysis");
+        writeEmpty(table(site), "$data", samples ? "sample" : "analysis", !samples);
         if (!samples) noColumnForAnImpossibleDay(template);
         String of = "$data/urn:entry/urn:procedure", mine = of + "[" + UNITS + "named(urn:code) = $ThisAnalysis]";
         int loops = 0;
@@ -1438,11 +1444,18 @@ final class StrictInstrumenter {
         writeAfterTable(table, "(" + lost + ")[not(" + UNITS + "says-stopped(.))]", "title");
     }
 
-    /** After a lab table, a line for each parameter whose place for a result is empty and has no cell in it (rule 22). */
-    private static void writeEmpty(Element table, String sections, String by) {
+    private static final String WITH_A_TEXT = "[normalize-space(string-join(urn:text))]";
+
+    /**
+     * After a lab table, a line for each parameter whose place for a result is empty and has no cell in it (rule 22).
+     *
+     * @param decided whether the words for such a result in this table are decided; if not, only one with a text has any,
+     *     since that text can be the result
+     */
+    private static void writeEmpty(Element table, String sections, String by, boolean decided) {
         String empty = UNITS + "unplaced-empty(" + sections + ", '" + by + "')";
-        writeLines(table, UNITS + "empty-lines(" + empty + ")");
-        writeAfterTable(table, UNITS + "empty-parts(" + empty + ")", "title");
+        if (decided) writeLines(table, UNITS + "empty-lines(" + empty + ")");
+        writeAfterTable(table, UNITS + "empty-parts(" + empty + ")" + (decided ? "" : WITH_A_TEXT), "title");
     }
 
     /** After a table for the oldest documents, a line for each result that stands there under the date of the document. */

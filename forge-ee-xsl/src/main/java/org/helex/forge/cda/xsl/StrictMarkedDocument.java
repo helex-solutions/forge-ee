@@ -25,8 +25,8 @@ import org.xml.sax.helpers.XMLFilterImpl;
  * it whether it draws the statement at all; so do dates, authors and sources. An element of the header is never changed.
  *
  * <p>A laboratory result that was stopped has the word for it in place of its value, where the page has an older table,
- * which does not look at the status. A result that the document has as a text alone gets it as its value, and a reference
- * that is one number gets that number as a text, since no table reads either as it is written.
+ * which does not look at the status. A reference that is one number gets that number as a text, and a text of a parameter
+ * without a result an empty value before it, since no table reads either as it is written.
  *
  * <p>In a text of a section it also writes the signs of {@link StrictLostMarks}. A text that the document marks as deleted
  * is one of them alone, so no page can draw it, copy it or read it for an entry that refers to it. Above the text of a
@@ -89,10 +89,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private final Set<Integer> unanswered;
     private final Map<Integer, String> verdicts;
     private final Map<Integer, String> instead;
-    private final Map<Integer, Boolean> results;
-    /** Of these texts, those that are open or were written as a value. */
-    private final Set<Integer> asValue = new java.util.HashSet<>();
-
+    private final Set<Integer> unread;
     private final Map<Integer, String> named;
     private final Set<String> codes;
     private final Predicate<String> selected;
@@ -150,7 +147,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         this.unanswered = marked.unanswered();
         this.verdicts = marked.verdicts();
         this.instead = marked.instead();
-        this.results = marked.results();
+        this.unread = marked.unread();
         this.named = marked.named();
         this.codes = marked.codes();
         this.selected = selected;
@@ -169,15 +166,10 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         ordinals.push(ordinal);
         boolean asItStands =
                 halted + statement + inside == 0 && !denied.containsKey(ordinal) && !elements.containsKey(ordinal);
-        if (asItStands && results.getOrDefault(ordinal, false)) {
-            asValue.add(ordinal);
-            localName = "value";
-            qName = "value";
-            attributes = told();
-        } else if (asItStands && results.containsKey(ordinal)) {
-            AttributesImpl unread = new AttributesImpl();
-            unread.addAttribute("", "nullFlavor", "nullFlavor", "CDATA", "OTH");
-            super.startElement(uri, "value", "value", unread);
+        if (asItStands && unread.contains(ordinal)) {
+            AttributesImpl other = new AttributesImpl();
+            other.addAttribute("", "nullFlavor", "nullFlavor", "CDATA", "OTH");
+            super.startElement(uri, "value", "value", other);
             super.endElement(uri, "value", "value");
         }
         String verdict = verdicts.get(ordinal);
@@ -348,10 +340,6 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     @Override
     public void endElement(String uri, String localName, String qName) throws SAXException {
         int place = ordinals.pop();
-        if (asValue.contains(place)) {
-            localName = "value";
-            qName = "value";
-        }
         if (lost.after().contains(place)) sign(signs.line());
         if (place == written) written = -1;
         if (deleted > 0) deleted--;

@@ -312,10 +312,7 @@ class StrictAttributeResultsTest {
             seen++;
             for (String[] want : new String[][] {
                 {"<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>", NONE},
-                {
-                    "<text>hemolüüs</text><value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>",
-                    entry.compareTo("6") < 0 ? "hemolüüs" : WORDS
-                },
+                {"<text>hemolüüs</text><value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>", WORDS},
                 {"<value xsi:type=\"PQ\" nullFlavor=\"MSK\"/>", WORDS}
             }) {
                 String page =

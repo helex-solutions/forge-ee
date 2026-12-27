@@ -300,8 +300,7 @@ final class StrictRender {
      * @param verdicts the verdict that each statement with one gets as an attribute
      * @param instead what stands in place of a value of the laboratory: the word for a stopped result, in the language of
      *     the document, as {@code strict/units.xsl} looks for it; a reference that is one number, as a text; or nothing
-     * @param results the texts of the laboratory in a parameter without a value: whether each is the result, or a result
-     *     that cannot be read stands before it
+     * @param unread the texts of the laboratory before which a result stands that cannot be read
      * @param named the words that follow a name, by the place of the element that gives it
      * @param codes the codes that the stylesheet names, which stay in such a statement
      * @param lost where a text of a section loses a mark or a line when a page takes only its words
@@ -316,7 +315,7 @@ final class StrictRender {
             Set<Integer> unanswered,
             Map<Integer, String> verdicts,
             Map<Integer, String> instead,
-            Map<Integer, Boolean> results,
+            Set<Integer> unread,
             Map<Integer, String> named,
             Set<String> codes,
             StrictLostMarks.Places lost,

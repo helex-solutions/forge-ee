@@ -140,7 +140,7 @@ class StrictHalfRatioTest {
         assertWords(empties(), NONE);
     }
 
-    /** "A trace" or "withheld" is no result that was not recorded. For a text there: {@link StrictNothingLostTest}. */
+    /** "A trace" or "withheld" is no result that was not recorded, and neither is one with a text beside it. */
     @Test
     void aReasonThatSaysMoreIsNotCalledNotRecorded() throws Exception {
         var none = new ArrayList<String>();
@@ -151,6 +151,7 @@ class StrictHalfRatioTest {
         for (String reason : List.of("TRC", "QS", "MSK", "OTH", "NINF", "PINF", "DER", "UNC", "INV", "NP"))
             more.add("<value xsi:type=\"PQ\" nullFlavor=\"" + reason + "\"/>");
         more.add(value(part("low", "nullFlavor=\"NINF\"") + part("high", "nullFlavor=\"UNK\"")));
+        more.add("<text>jälg</text><value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>");
         assertWords(more, UNREADABLE);
     }
 
