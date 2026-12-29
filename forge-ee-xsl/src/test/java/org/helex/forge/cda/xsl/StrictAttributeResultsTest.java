@@ -812,12 +812,13 @@ class StrictAttributeResultsTest {
             below.append(observation(time.formatted("05") + value));
             // A unit alone is no result, but a line after the older tables names it, for it may be what is left of one.
             if (!form.getKey().contains("value=\"\""))
-                // Up to 5.2 the table has no place for a result in the parameter itself, and nobody misses an empty
-                // one.
+                // Up to 5.2 the table has no place for a result in the parameter itself: a line names an empty one too.
                 itself.append(parameter(
                         "Kaalium " + day,
                         time.formatted("06")
-                                + (twin && form.getValue().equals(NONE) && entry.matches("[45].*") ? "" : value)));
+                                + (twin && form.getValue().equals(NONE) && entry.matches("[45].*")
+                                        ? "<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>"
+                                        : value)));
         }
         return versioned(document, parameter("Naatrium", below.toString()) + itself, entry, version);
     }

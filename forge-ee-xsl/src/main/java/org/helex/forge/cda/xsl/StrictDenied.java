@@ -196,8 +196,8 @@ final class StrictDenied {
         final List<Integer> texts = new ArrayList<>();
         /** The first element directly in it that holds one of the others, or -1. */
         int holds = -1;
-        /** Whether something in it was withdrawn, or is denied or not known. */
-        boolean ended;
+        /** Whether it has a result that says something, not counting what is withdrawn in it. */
+        boolean answered;
         /** Of a value: its unit, and the number that it has in an attribute, or null. */
         String unit = "";
 
@@ -636,7 +636,9 @@ final class StrictDenied {
             return;
         }
         if (open.stream().anyMatch(o -> o.name.equals("referenceRange"))) return;
-        parent.ended |= one.ended || withdrawn(one);
+        // What is withdrawn gives way alone: it is no result, and its text is none beside the others.
+        if (withdrawn(one)) return;
+        parent.answered |= one.answered || one.name.equals("value") && one.value;
         if (parent.name.equals("observation")) {
             if (one.name.equals("text") && one.said) {
                 parent.written.add(one.element);
@@ -660,8 +662,7 @@ final class StrictDenied {
         if (one.name.equals("observation") && !one.values.isEmpty()) beside.addAll(one.texts);
         // Of the parameter as a whole: an observation that stands in no other one.
         if (!one.name.equals("observation") || open.stream().anyMatch(o -> o.name.equals("observation"))) return;
-        boolean ended = one.ended || withdrawn(one) || open.stream().anyMatch(StrictDenied::withdrawn);
-        if (one.result || ended || one.written.isEmpty()) return;
+        if (one.answered || one.written.isEmpty() || open.stream().anyMatch(StrictDenied::withdrawn)) return;
         for (Integer text : one.written) if (!beside.contains(text)) unread.add(text);
     }
 

@@ -2242,7 +2242,8 @@ final class StrictInstrumenter {
             + VISIBLE.formatted("$said") + ")";
 
     /** The reference as the title of a result, unless it has the words for a part, which stand in its own cell. */
-    private static final String TITLE = "{if (contains($spec, $" + NONCE_PARAM + ") or $spec/*) then '' else $spec}";
+    private static final String TITLE =
+            "{if (contains($spec, $" + NONCE_PARAM + ") or $spec/* or matches($spec, '\\p{Co}')) then '' else $spec}";
 
     /** The words for half a ratio, which this instruction leaves out of what it writes. */
     private static Element wordsForHalf(Element written, String shown) {

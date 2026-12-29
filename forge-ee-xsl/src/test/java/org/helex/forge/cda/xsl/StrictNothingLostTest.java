@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.function.BiFunction;
@@ -252,14 +253,32 @@ class StrictNothingLostTest {
         String reference = "<value xsi:type=\"PQ\" value=\"91\" unit=\"g/L\"/>",
                 translated = reference.replace("/>", "><translation value=\"910\" unit=\"mg/dL\"/></value>"),
                 unknown = reference.replace("/>", " nullFlavor=\"UNK\"/>");
+        // The tables that have a place for the result, whatever its reference is.
+        Set<String> below = new ConcurrentSkipListSet<>(), above = new ConcurrentSkipListSet<>();
+        String bounds = "<value><low value=\"3\"/><high value=\"9999\"/></value>";
+        assertPages(Map.of("below", new Parameter("", NUMBER, bounds)), (table, page) -> {
+            if (page.contains("7497")) below.add(table);
+            return "";
+        });
+        assertPages(Map.of("at the parameter", new Parameter(NUMBER, "", bounds)), (table, page) -> {
+            if (page.contains("7497")) above.add(table);
+            return "";
+        });
         // What else such a number says cannot be told in a line, so the words stand in its place.
+        assertPages(
+                Map.of(
+                        "with a translation, at the parameter", new Parameter(NUMBER, "", translated),
+                        "with a reason, at the parameter", new Parameter(NUMBER, "", unknown)),
+                (table, page) -> page.contains("(!)")
+                        ? "marked"
+                        : !narrative(table) && !page.contains(WORDS)
+                                ? "no words in place of the reference"
+                                : above.contains(table) && !page.contains("7497") ? "the result is lost" : "");
         assertPages(
                 Map.of(
                         "with a translation", new Parameter("", NUMBER, translated),
                         "with a reason why it is empty", new Parameter("", NUMBER, unknown),
                         "with a text in it", new Parameter("", NUMBER, reference.replace("/>", ">Zyks</value>")),
-                        "with a translation, at the parameter", new Parameter(NUMBER, "", translated),
-                        "with a reason, at the parameter", new Parameter(NUMBER, "", unknown),
                         "beside a text", new Parameter("", NUMBER, TEXT + translated)),
                 (table, page) -> narrative(table)
                         ? ""
@@ -267,7 +286,7 @@ class StrictNothingLostTest {
                                 ? "marked"
                                 : !page.contains(WORDS)
                                         ? "no words in place of the reference"
-                                        : !page.contains("7497")
+                                        : below.contains(table) && !page.contains("7497")
                                                 ? "the result is lost"
                                                 : table.contains("compares") && !page.contains(UNCOMPARED)
                                                         ? "nothing says uncompared"
@@ -467,6 +486,25 @@ class StrictNothingLostTest {
                 (table, page) -> page.matches(".*(109|95).*")
                         ? "a false number"
                         : narrative(table) || page.contains("10^9 5") ? "" : "the text is lost");
+        // The general page writes the unit beside each number, also when the text before them ends in a raised one.
+        assertPages(
+                Map.of(
+                        "of a reference with units",
+                        new Parameter(
+                                "",
+                                NUMBER,
+                                "<text>Ztekst x10<sup>9</sup></text><value xsi:type=\"IVL_PQ\"><low value=\"3\" unit=\"g/L\"/>"
+                                        + "<high value=\"9\" unit=\"g/L\"/></value>")),
+                (table, page) -> table.contains("/main.xsl") && !page.contains("x10^9 3 g/L - 9 g/L 7497 g/L")
+                        ? "a unit is lost"
+                        : "");
+        assertPages(
+                Map.of(
+                        "with a deleted part in it",
+                        new Parameter(
+                                "",
+                                "<text>Ztekst 10<sup>9<content revised=\"delete\">8</content></sup></text>" + NUMBER)),
+                (table, page) -> page.contains("109") ? "a false number" : "");
         // In the name of a parameter.
         assertEntries(
                 Map.of(
@@ -568,6 +606,80 @@ class StrictNothingLostTest {
                         oldest ->
                                 new Parameter("", NUMBER).xml(oldest) + nextDay(new Parameter(EMPTY, "").xml(oldest))),
                 (table, page) -> page.contains("Qpanel: Qpar: " + NONE) ? "no day" : "");
+        // Two of one day are told by the hour.
+        assertEntries(
+                Map.of(
+                        "an hour without minutes",
+                        oldest -> late.apply(TEXT)
+                                .apply(oldest)
+                                .replace("202004010800", "2020040108")
+                                .replace("202004020800", "2020040114")),
+                (table, page) ->
+                        older(table) && !page.contains("Qpanel: Qpar (01.04.2020 14): Ztekst") ? "no hour" : "");
+    }
+
+    /** The oldest documents get their own date in the column of a result without one; it is not the day of that result. */
+    @Test
+    void theDateOfTheDocumentIsNotTheDayOfAResult() throws Exception {
+        assertEntries(
+                Map.of(
+                        "an undated one beside a dated one",
+                        oldest -> new Parameter("", NUMBER).xml(oldest)
+                                + nextDay(new Parameter("", TEXT + OTHER).xml(oldest))
+                                        .replaceAll("<(ext:)?effectiveTime value=\"202004020800\"/>", "")),
+                (table, page) -> older(table) && !page.contains("Qpanel: Qpar (kuupäev " + NONE + "): Ztekst")
+                        ? "not said that it has no day"
+                        : "");
+    }
+
+    /** What is withdrawn gives way alone: a text beside it can still be the result. */
+    @Test
+    void aWithdrawnPartLeavesTheWordsForTheOthers() throws Exception {
+        String start = "<entryRelationship typeCode=\"COMP\"><observation classCode=\"OBS\" moodCode=\"EVN\"",
+                end = "</observation></entryRelationship>",
+                code = "><code code=\"ANA\"/>";
+        var entries = new TreeMap<String, Function<Boolean, String>>();
+        for (String gone : List.of(
+                code + "<statusCode code=\"cancelled\"/>",
+                code + "<statusCode code=\"nullified\"/>",
+                " negationInd=\"true\"" + code,
+                " nullFlavor=\"UNK\"" + code))
+            Map.of("", OTHER, EMPTY, "<text>Zygone</text>")
+                    .forEach((own, said) -> entries.put(gone + " with " + said, oldest -> {
+                        String parameter = new Parameter(own, TEXT).xml(oldest);
+                        return parameter.substring(0, parameter.length() - end.length())
+                                + start
+                                + gone
+                                + TIME
+                                + said
+                                + end
+                                + end;
+                    }));
+        assertEntries(
+                entries,
+                (table, page) -> narrative(table)
+                        ? ""
+                        : page.contains("6 g/L") || page.contains("Zygone")
+                                ? "what was withdrawn is shown"
+                                : page.contains(NONE)
+                                        ? NONE
+                                        : !page.contains("Ztekst")
+                                                ? "the text is lost"
+                                                : !page.contains(WORDS) ? "no words in place of the result" : "");
+        // So does its text beside a remark on a result that stands.
+        assertEntries(
+                Map.of("a remark on a result", oldest -> {
+                    String parameter = new Parameter("", TEXT + NUMBER).xml(oldest);
+                    return parameter.substring(0, parameter.length() - end.length()) + start + code
+                            + "<statusCode code=\"cancelled\"/>" + TIME + "<text>Zygone</text>" + end + end;
+                }),
+                (table, page) -> narrative(table)
+                        ? ""
+                        : page.contains("Zygone")
+                                ? "what was withdrawn is shown"
+                                : !page.contains("Ztekst")
+                                        ? "the text is lost"
+                                        : page.contains("7497") || page.contains(WORDS) ? "" : "the result is lost");
     }
 
     /** A parameter without a name has its code in such a line: without it the text would be one of the whole analysis. */
@@ -582,6 +694,21 @@ class StrictNothingLostTest {
                 (table, page) -> page.matches(".*Qpanel: Ztekst.*")
                         ? "a text of the whole analysis"
                         : older(table) && !page.contains("Qpanel: Qp: Ztekst") ? "no line for the text" : "");
+        // The oldest documents name a parameter by its sample; one without that is refused in some of them.
+        assertEntries(
+                Map.of("with no code either", oldest -> {
+                    var parameter = new Parameter("", TEXT + NUMBER);
+                    return oldest
+                            ? parameter.xml(true)
+                            : parameter.xml(false).replace("<code code=\"Qp\" displayName=\"Qpar\"/>", "");
+                }),
+                (table, page) -> page.matches(".*Qpanel: Ztekst.*")
+                        ? "a text of the whole analysis"
+                        : older(table)
+                                        && table.contains(" for 5")
+                                        && !page.contains("Qpanel: näitaja " + NONE + ": Ztekst")
+                                ? "no words for the name"
+                                : "");
     }
 
     /** What says that nothing is known of the parameter, or that it was stopped, leaves no empty cell beside a text. */

@@ -59,6 +59,12 @@
       'ENG': 'date [not recorded]',
       'RUS': 'дата [не указана]'}"/>
 
+  <!-- And for a parameter that has neither a name nor a code. -->
+  <xsl:variable name="fu:NAMELESS" as="map(xs:string, xs:string)" select="map{
+      'EST': 'näitaja [ei ole märgitud]',
+      'ENG': 'parameter [not recorded]',
+      'RUS': 'показатель [не указан]'}"/>
+
   <!-- That of the document itself: a table can be drawn from a copy of a part of it, which has none. -->
   <xsl:variable name="fu:language" as="xs:string" select="upper-case(normalize-space((/*/urn:languageCode/@code)[1]))"/>
 
@@ -368,7 +374,8 @@
 
   <!--
     The time of a result as the column of its table has it: that of the sample, or that of the analysis. In the other tables
-    that of the result itself, else the nearest there is.
+    that of the result itself, else the nearest there is. The date of the document, which the oldest documents get there, is not
+    the time of a result.
   -->
   <xsl:function name="fu:day" as="xs:string">
     <xsl:param name="holder" as="element()"/>
@@ -378,12 +385,12 @@
     <xsl:variable name="times" as="element()*" select="if ($by = 'sample') then ($samples, reverse($round) ! urn:effectiveTime)
         else if ($by = 'analysis') then ($round[self::urn:procedure][1]/urn:effectiveTime, reverse($round) ! urn:effectiveTime, $samples)
         else ($holder/urn:effectiveTime, $holder//urn:observation/urn:effectiveTime, reverse($round) ! urn:effectiveTime, $samples)"/>
-    <xsl:sequence select="($times[fu:has-time(.)][1] ! string-join((@value, *[local-name() = ('low', 'high')]/@value) ! fu:trim(.)[. != ''] ! fu:day-written(.), ' - '), fu:words($holder, $fu:UNDATED))[1]"/>
+    <xsl:sequence select="($times[fu:has-time(.)][not(@fu:of-the-document)][1] ! string-join((@value, *[local-name() = ('low', 'high')]/@value) ! fu:trim(.)[. != ''] ! fu:day-written(.), ' - '), fu:words($holder, $fu:UNDATED))[1]"/>
   </xsl:function>
   <xsl:function name="fu:day-written" as="xs:string">
     <xsl:param name="time" as="xs:string"/>
     <xsl:sequence select="if (not(matches($time, '^[0-9]{8}')) or fu:impossible($time)) then $time
-        else replace($time, '^(....)(..)(..).*$', '$3.$2.$1') || (if (matches($time, '^[0-9]{12}')) then replace($time, '^.{8}(..)(..).*$', ' $1:$2') else '')"/>
+        else replace($time, '^(....)(..)(..).*$', '$3.$2.$1') || string-join((for $at in (9, 11, 13[substring($time, 13, 2) != '00']) return substring($time, $at, 2)[matches(., '^[0-9]{2}$')]), ':') ! (if (. = '') then '' else ' ' || .)"/>
   </xsl:function>
   <!-- Those with a text that refers to nothing the page could show. -->
   <xsl:function name="fu:lost-texts" as="element()*">
@@ -779,13 +786,14 @@
 
   <!--
     What stands before the words for a result without a place: the names of its analysis and its parameter. One without a name
-    has its code, or the line would speak of the whole analysis.
+    has its code, or the words when it has none either: the line would speak of the whole analysis.
   -->
   <xsl:function name="fu:title" as="xs:string">
     <xsl:param name="result" as="element()"/>
     <xsl:variable name="names" select="$result/ancestor-or-self::*[ancestor::urn:entry]
         ! (let $own := urn:code[not(@code = 'ANA')]/@displayName[fu:trim(.) != '']
-           return if ($own) then $own else if (fu:sample-name(.)) then fu:sample-name(.) else urn:code[1][not(@code = 'ANA')]/@code)
+           return if ($own) then $own else if (fu:sample-name(.)) then fu:sample-name(.) else if (urn:code/@code[fu:trim(.) != '']) then urn:code[1][not(@code = 'ANA')]/@code
+             else if (self::urn:observation[empty(ancestor::urn:observation)]) then fu:words(., $fu:NAMELESS) else ())
         ! fu:trim(.)[. != '']"/>
     <xsl:sequence select="string-join(distinct-values($names) ! (. || ': '))"/>
   </xsl:function>

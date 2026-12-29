@@ -74,8 +74,9 @@
   <!--
     A text of an element that has a table cell or a line for it: one with marks in it stands on one line, with a space where
     it breaks the line or begins an item, and with "^" before a raised number, so that 10<sup>9</sup> does not read as 109.
-    In the text of a section the renderer has raised the number already. A reference in it stands for the part of that text
-    that it points to.
+    In the text of a section the renderer has raised a number already, so neither a letter nor a digit is left in it. Signs in it
+    are no reason: the general page has its tags there, and has to write the same with and without them. A reference in it stands
+    for the part of that text that it points to.
   -->
   <xsl:function name="fs:line" as="xs:string">
     <xsl:param name="e" as="element()"/>
@@ -87,7 +88,7 @@
     <xsl:param name="follow" as="xs:boolean"/>
     <xsl:sequence select="if (empty($e/*)) then string($e)
         else normalize-space(string-join($e/descendant::node()[self::text() or local-name() = ('sup', 'br', 'item', 'paragraph', 'tr', 'td', 'th', 'reference')]
-        ! (if (self::text()) then fs:apart(., $e) else if (local-name() = 'sup') then (if (matches(., '\p{Co}')) then '' else '^') else if (local-name() = 'reference') then ' ' || string-join(fs:target(.)[$follow] ! fs:line(.)) || ' ' else ' ')))"/>
+        ! (if (self::text()) then fs:apart(., $e) else if (local-name() = 'sup') then (if (ancestor::*[local-name() = 'entry'] or matches(., '[\p{L}\p{N}]')) then '^' else '') else if (local-name() = 'reference') then ' ' || string-join(fs:target(.)[$follow] ! fs:line(.)) || ' ' else ' ')))"/>
   </xsl:function>
   <!-- A text in such a line. A lowered number has its own signs, and one after a raised number a space before it. -->
   <xsl:function name="fs:apart" as="xs:string">
