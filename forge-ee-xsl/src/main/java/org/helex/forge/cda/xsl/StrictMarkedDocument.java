@@ -25,11 +25,13 @@ import org.xml.sax.helpers.XMLFilterImpl;
  * it whether it draws the statement at all; so do dates, authors and sources. An element of the header is never changed.
  *
  * <p>A laboratory result that was stopped has the word for it in place of its value, where the page has an older table,
- * which does not look at the status. A reference that is one number gets that number as a text, and a text of a parameter
- * without a result an empty value before it, since no table reads either as it is written.
+ * which does not look at the status. A reference that is one number gets that number as a text, or the sign for the words when
+ * the number alone does not say all of it, and a text of a parameter without a result an empty value before it, since no
+ * table reads any of these as it is written.
  *
  * <p>In a text of a section it also writes the signs of {@link StrictLostMarks}. A text that the document marks as deleted
- * is one of them alone, so no page can draw it, copy it or read it for an entry that refers to it. Above the text of a
+ * is one of them alone, so no page can draw it, copy it or read it for an entry that refers to it. So is such a part of the
+ * text of a laboratory entry. Above the text of a
  * section with an entry that gives way stands a sentence, so there it writes a sign for that section: at the start of the
  * text and of each of its paragraphs, items and cells, since a page can take one of them alone.
  */

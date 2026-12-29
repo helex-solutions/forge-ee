@@ -329,6 +329,9 @@ public final class CdaStylesheets {
         var mark = StrictMarkedDocument.Mark.notIn(input.privateUse());
         var signs = mark == null ? null : StrictLostMarks.Signs.notIn(input.privateUse(), mark, texts.size());
         if (signs == null) throw new CdaXmlException("UNSAFE_FIDELITY");
+        // The sign for a deleted text puts the words where it stands and leaves what is round it.
+        instead.replaceAll(
+                (value, text) -> text.equals(StrictDenied.UNREADABLE) ? String.valueOf(signs.deleted()) : text);
         var words = StrictParts.Words.of(input.language());
         var numbers = new java.util.HashMap<Integer, Integer>();
         var sentences = new java.util.ArrayList<String>();
@@ -510,6 +513,7 @@ public final class CdaStylesheets {
             reader.parse(new org.xml.sax.InputSource(new ByteArrayInputStream(cda)));
             // C7: a Base64 PDF body has no HTML view here; the host may route it to a PDF viewer.
             if (handler.nonXmlBody) throw new CdaXmlException("UNSUPPORTED_DOCUMENT");
+            handler.lost.places().deleted().addAll(handler.denied.deleted());
             StrictStylesheetSelector.Selection selection =
                     handler.stylesheetCount == 1 ? StrictStylesheetSelector.select(handler.stylesheet) : null;
             if (selection == null) throw new CdaXmlException("UNSUPPORTED_STYLESHEET");

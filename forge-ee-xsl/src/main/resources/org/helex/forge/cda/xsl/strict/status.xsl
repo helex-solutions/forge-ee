@@ -74,20 +74,35 @@
   <!--
     A text of an element that has a table cell or a line for it: one with marks in it stands on one line, with a space where
     it breaks the line or begins an item, and with "^" before a raised number, so that 10<sup>9</sup> does not read as 109.
-    A reference in it stands for the part of the section's text that it points to.
+    In the text of a section the renderer has raised the number already. A reference in it stands for the part of that text
+    that it points to.
   -->
   <xsl:function name="fs:line" as="xs:string">
     <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="fs:line($e, true())"/>
+  </xsl:function>
+  <!-- $follow: whether a reference stands for that part, or for nothing, where the page has the text of the section too. -->
+  <xsl:function name="fs:line" as="xs:string">
+    <xsl:param name="e" as="element()"/>
+    <xsl:param name="follow" as="xs:boolean"/>
     <xsl:sequence select="if (empty($e/*)) then string($e)
         else normalize-space(string-join($e/descendant::node()[self::text() or local-name() = ('sup', 'br', 'item', 'paragraph', 'tr', 'td', 'th', 'reference')]
-        ! (if (self::text()) then string(.) else if (local-name() = 'sup') then '^' else if (local-name() = 'reference') then ' ' || string-join(fs:target(.) ! fs:line(.)) || ' ' else ' ')))"/>
+        ! (if (self::text()) then fs:apart(., $e) else if (local-name() = 'sup') then (if (matches(., '\p{Co}')) then '' else '^') else if (local-name() = 'reference') then ' ' || string-join(fs:target(.)[$follow] ! fs:line(.)) || ' ' else ' ')))"/>
+  </xsl:function>
+  <!-- A text in such a line. A lowered number has its own signs, and one after a raised number a space before it. -->
+  <xsl:function name="fs:apart" as="xs:string">
+    <xsl:param name="text" as="text()"/>
+    <xsl:param name="in" as="element()"/>
+    <xsl:variable name="raised" select="$text/preceding::text()[normalize-space(.) != ''][1][. &gt;&gt; $in]/ancestor::*[local-name() = 'sup'][. &gt;&gt; $in] except $text/ancestor::*"/>
+    <xsl:sequence select="(if (exists($raised) and matches($text, '^\d')) then ' ' else '')
+        || (if ($text/ancestor::*[local-name() = 'sub'][. &gt;&gt; $in]) then translate($text, '0123456789+-&#x2212;', '&#x2080;&#x2081;&#x2082;&#x2083;&#x2084;&#x2085;&#x2086;&#x2087;&#x2088;&#x2089;&#x208A;&#x208B;&#x208B;') else $text)"/>
   </xsl:function>
   <!-- The part of the text of its section that a reference points to, if it says something and nothing in it was deleted. -->
   <xsl:function name="fs:target" as="element()?">
     <xsl:param name="reference" as="element()"/>
     <xsl:variable name="id" select="substring-after(normalize-space($reference/@value), '#')"/>
     <xsl:sequence select="$reference[$id != '']/ancestor::*[local-name() = 'section']/*[local-name() = 'text']/descendant::*[@ID = $id][1]
-        [normalize-space(.) != ''][empty(descendant-or-self::*[@revised = 'delete'] | descendant::*[local-name() = 'reference'])][1]"/>
+        [normalize-space(.) != ''][empty(descendant-or-self::*[lower-case(normalize-space(@revised)) = 'delete'] | descendant::*[local-name() = 'reference'])][1]"/>
   </xsl:function>
   <!-- Whether a text says something, if only by a reference; and whether it has a reference to nothing that can be shown. -->
   <xsl:function name="fs:has-text" as="xs:boolean">

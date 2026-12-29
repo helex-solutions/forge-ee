@@ -53,6 +53,12 @@
       'ENG': 'date [not recorded]; the table shows the date of the document.',
       'RUS': 'дата [не указана]; в таблице стоит дата документа.'}"/>
 
+  <!-- What stands in such a line for a day that the document does not give. -->
+  <xsl:variable name="fu:UNDATED" as="map(xs:string, xs:string)" select="map{
+      'EST': 'kuupäev [ei ole märgitud]',
+      'ENG': 'date [not recorded]',
+      'RUS': 'дата [не указана]'}"/>
+
   <!-- That of the document itself: a table can be drawn from a copy of a part of it, which has none. -->
   <xsl:variable name="fu:language" as="xs:string" select="upper-case(normalize-space((/*/urn:languageCode/@code)[1]))"/>
 
@@ -312,28 +318,78 @@
   </xsl:function>
   <xsl:function name="fu:empty-lines" as="xs:string*">
     <xsl:param name="observations" as="element()*"/>
-    <xsl:sequence select="distinct-values(fu:empty-lost($observations)[fu:not-recorded(urn:value)] ! (fu:title(.) || fu:none(.)))"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:sequence select="distinct-values(fu:empty-lost($observations)[fu:not-recorded(urn:value)] ! (fu:day-title(., $by) || fu:none(.)))"/>
   </xsl:function>
 
   <!-- ===== What is said of a result ===== -->
 
   <!--
     The lines after a table for each text of an analysis, a parameter or a result, which no such table shows: a remark such
-    as "hemolysed" can say that the result beside it is worth nothing. A text that is the result itself is a value by now
-    (StrictDenied). One of a statement that is denied stays with that.
+    as "hemolysed" can say that the result beside it is worth nothing. A text without a value stands here too: nobody can say
+    whether it is the result, so the cell has the words. One of a statement that is denied stays with that. "by" says what the
+    columns go by, as in fu:unplaced.
   -->
   <xsl:function name="fu:remark-lines" as="xs:string*">
     <xsl:param name="sections" as="element()*"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:variable name="several" select="fu:several-days($sections, $by)"/>
     <xsl:sequence select="distinct-values($sections/urn:entry//(urn:procedure | urn:observation)/urn:text[not(fu:no-fact(..))]
-        ! (let $said := fu:spaced(.) return if ($said = '') then () else fu:title(..) || $said))"/>
+        ! (let $said := fu:spaced(.) return if ($said = '') then () else fu:day-title(.., $by, $several) || $said))"/>
+  </xsl:function>
+
+  <!--
+    The names before such a line. When these sections have the same names more than once, the line also says of which day it
+    is, or it could be read of the other result: "Panel: Sodium (02.04.2020 08:00): ".
+  -->
+  <xsl:function name="fu:day-title" as="xs:string">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:sequence select="fu:day-title($holder, $by, fu:several-days(root($holder)//urn:section[urn:code/@code = $holder/ancestor::urn:section/urn:code/@code], $by))"/>
+  </xsl:function>
+  <xsl:function name="fu:day-title" as="xs:string">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:param name="several" as="xs:string*"/>
+    <xsl:variable name="title" select="fu:title($holder)"/>
+    <xsl:sequence select="if ($title = $several) then normalize-space(replace($title, ': $', '') || ' (' || fu:day($holder, $by) || ')') || ': ' else $title"/>
+  </xsl:function>
+
+  <!-- The names that stand more than once in these sections: in two analyses or parameters, or in one with two times. -->
+  <xsl:function name="fu:several-days" as="xs:string*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:for-each-group select="$sections/urn:entry//(urn:procedure | urn:observation)" group-by="fu:title(.)" collation="http://www.w3.org/2005/xpath-functions/collation/codepoint">
+      <xsl:if test="count(current-group()[empty(ancestor::* intersect current-group())]) gt 1 or count(distinct-values(current-group() ! fu:day(., $by))) gt 1">
+        <xsl:sequence select="current-grouping-key()"/>
+      </xsl:if>
+    </xsl:for-each-group>
+  </xsl:function>
+
+  <!--
+    The time of a result as the column of its table has it: that of the sample, or that of the analysis. In the other tables
+    that of the result itself, else the nearest there is.
+  -->
+  <xsl:function name="fu:day" as="xs:string">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:variable name="round" select="$holder/ancestor-or-self::*[ancestor::urn:entry]"/>
+    <xsl:variable name="samples" select="reverse($round) ! ext:specimen/ext:productOf/ext:process/ext:effectiveTime"/>
+    <xsl:variable name="times" as="element()*" select="if ($by = 'sample') then ($samples, reverse($round) ! urn:effectiveTime)
+        else if ($by = 'analysis') then ($round[self::urn:procedure][1]/urn:effectiveTime, reverse($round) ! urn:effectiveTime, $samples)
+        else ($holder/urn:effectiveTime, $holder//urn:observation/urn:effectiveTime, reverse($round) ! urn:effectiveTime, $samples)"/>
+    <xsl:sequence select="($times[fu:has-time(.)][1] ! string-join((@value, *[local-name() = ('low', 'high')]/@value) ! fu:trim(.)[. != ''] ! fu:day-written(.), ' - '), fu:words($holder, $fu:UNDATED))[1]"/>
+  </xsl:function>
+  <xsl:function name="fu:day-written" as="xs:string">
+    <xsl:param name="time" as="xs:string"/>
+    <xsl:sequence select="if (not(matches($time, '^[0-9]{8}')) or fu:impossible($time)) then $time
+        else replace($time, '^(....)(..)(..).*$', '$3.$2.$1') || (if (matches($time, '^[0-9]{12}')) then replace($time, '^.{8}(..)(..).*$', ' $1:$2') else '')"/>
   </xsl:function>
   <!-- Those with a text that refers to nothing the page could show. -->
   <xsl:function name="fu:lost-texts" as="element()*">
     <xsl:param name="sections" as="element()*"/>
     <xsl:sequence select="$sections/urn:entry//(urn:procedure | urn:observation)[not(fu:no-fact(.))][urn:text ! fs:points-nowhere(.) = true()]"/>
   </xsl:function>
-
-  <!-- A remark on one line. A raised part keeps its place by a sign: 10 with a raised 9 is not 109. -->
 
   <!-- ===== What was stopped ===== -->
 
@@ -721,12 +777,15 @@
         return count($times) gt 1 or ($parts ! fu:sampled(.))[not(. = $times)] != '' or ($analysis, $parts) ! fu:no-day(.) = true())"/>
   </xsl:function>
 
-  <!-- What stands before the words for a result without a place: the names of its analysis and its parameter. -->
+  <!--
+    What stands before the words for a result without a place: the names of its analysis and its parameter. One without a name
+    has its code, or the line would speak of the whole analysis.
+  -->
   <xsl:function name="fu:title" as="xs:string">
     <xsl:param name="result" as="element()"/>
     <xsl:variable name="names" select="$result/ancestor-or-self::*[ancestor::urn:entry]
         ! (let $own := urn:code[not(@code = 'ANA')]/@displayName[fu:trim(.) != '']
-           return if ($own) then $own else urn:specimen/urn:specimenRole/urn:specimenPlayingEntity/urn:code/@displayName)
+           return if ($own) then $own else if (fu:sample-name(.)) then fu:sample-name(.) else urn:code[1][not(@code = 'ANA')]/@code)
         ! fu:trim(.)[. != '']"/>
     <xsl:sequence select="string-join(distinct-values($names) ! (. || ': '))"/>
   </xsl:function>
@@ -977,13 +1036,14 @@
 
   <!--
     The reference as the title of a day. A title that cannot be shown takes the result with it, as no result beside such a
-    reference can be called normal. Beside a half ratio the result itself says that it was not compared, and it stands
-    without a title: that would have the other reference alone.
+    reference can be called normal. Beside a half ratio, or a number that has the words in its place, the result itself
+    says that it was not compared, and it stands without a title: that would have the other reference alone.
   -->
   <xsl:function name="fu:title" as="xs:string">
     <xsl:param name="title" as="item()*"/>
     <xsl:param name="references" as="element()*"/>
-    <xsl:sequence select="if (exists($references[fu:half-ratio(.)]) and count($references[fu:says(.)][not(fu:half-ratio(.))]) le 1) then '' else string-join($title ! string(.), ' ')"/>
+    <xsl:sequence select="if (exists($references[@verdict:told][matches(., '^\p{Co}$')])
+          or exists($references[fu:half-ratio(.)]) and count($references[fu:says(.)][not(fu:half-ratio(.))]) le 1) then '' else string-join($title ! string(.), ' ')"/>
   </xsl:function>
 
   <!--

@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.function.BiFunction;
+import java.util.function.Function;
 import org.jsoup.nodes.Document;
 import org.junit.jupiter.api.Test;
 
@@ -74,7 +75,7 @@ class StrictNothingLostTest {
         var lines = new java.util.LinkedHashSet<String>();
         for (var e : page.body().select("tr, li, p, div"))
             // The words in a row of their own, under the row of the result: not to be taken for words in its cell.
-            if (e.nameIs("tr") && e.text().equals(WORDS)) lines.add(ROW_OF_WORDS);
+            if (e.nameIs("tr") && e.text().matches("(.*[Mm]ärkus: )?\\Q" + WORDS + "\\E")) lines.add(ROW_OF_WORDS);
             else if (e.text().matches(".*(Qp|Zt|Zy).*")
                     && (e.nameIs("li")
                             || e.nameIs("tr") && e.select("tr").size() == 1
@@ -84,8 +85,8 @@ class StrictNothingLostTest {
     }
 
     /** The document, with a part in the text of its laboratory section for a parameter that refers to one. */
-    private static Document narrated(Document document, Parameter parameter) {
-        if (parameter.xml(false).contains("#zpart"))
+    private static Document narrated(Document document, String entry) {
+        if (entry.contains("#zpart"))
             for (var code : document.select("section > code[code~=^(ANA|MANA|BANA)$]")) {
                 var section = code.parent();
                 var text = section.children().stream()
@@ -104,29 +105,48 @@ class StrictNothingLostTest {
     /** Draws these parameters in every table and collects what each page has wrong; "says" gives the fault, or "". */
     private static void assertPages(Map<String, Parameter> parameters, BiFunction<String, String, String> says)
             throws Exception {
+        var entries = new TreeMap<String, Function<Boolean, String>>();
+        parameters.forEach((name, parameter) -> entries.put(name, parameter::xml));
+        assertEntries(entries, says);
+    }
+
+    /** What stands in the analysis, for the oldest documents and for the others. */
+    private static void assertEntries(
+            Map<String, Function<Boolean, String>> entries, BiFunction<String, String, String> says) throws Exception {
         var faults = new ConcurrentSkipListSet<String>();
         var jobs = new java.util.ArrayList<Runnable>();
         for (var table : tables().entrySet())
             for (int version : new int[] {5, 1})
-                parameters.forEach((name, parameter) -> jobs.add(() -> {
+                entries.forEach((name, entry) -> jobs.add(() -> {
                     String where = name + " in " + table.getKey() + " for " + version + ": ";
                     try {
                         String page = lines(StrictUncomparedTest.page(
-                                narrated(table.getValue().clone(), parameter),
+                                narrated(table.getValue().clone(), entry.apply(false)),
                                 table.getKey(),
-                                parameter.xml(version == 1),
+                                entry.apply(version == 1),
                                 version));
                         String fault = says.apply(
                                 table.getKey() + " for " + version
                                         + (compares(table.getKey(), version) ? " compares" : ""),
                                 page);
-                        if (!fault.isEmpty()) faults.add(where + fault);
+                        if (!fault.isEmpty()) faults.add(where + fault + " in " + page);
                     } catch (Exception refused) {
                         faults.add(where + refused);
                     }
                 }));
         jobs.parallelStream().forEach(Runnable::run);
         assertEquals("", String.join("\n", faults));
+    }
+
+    /** The same for the result of the analysis itself, which has no parameter. */
+    private static void assertAnalysis(String own, BiFunction<String, String, String> says) throws Exception {
+        assertEntries(
+                Map.of(
+                        "the analysis",
+                        oldest ->
+                                "<entryRelationship typeCode=\"COMP\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                                        + "<code code=\"ANA\"/>" + TIME + own + "</observation></entryRelationship>"),
+                says);
     }
 
     private static boolean newer(String table) {
@@ -198,7 +218,11 @@ class StrictNothingLostTest {
     @Test
     void aTextOnTheThirdLevelIsShown() throws Exception {
         assertPages(
-                Map.of("below an empty result", new Parameter("", EMPTY + DEEPER)),
+                Map.of(
+                        "below an empty result", new Parameter("", EMPTY + DEEPER),
+                        "below nothing", new Parameter("", DEEPER),
+                        "below nothing, beside an empty result", new Parameter("", DEEPER.replace(TEXT, TEXT + EMPTY)),
+                        "on the fourth level", new Parameter("", DEEPER.replace(TEXT, DEEPER))),
                 (table, page) -> withoutAValue(table, page));
         assertPages(
                 Map.of("below a value", new Parameter("", NUMBER + DEEPER)),
@@ -225,7 +249,29 @@ class StrictNothingLostTest {
     /** A reference that is one number has no place in any table; it stands there as a text, and nothing is compared. */
     @Test
     void aReferenceOfOneNumberIsShownAndNotCompared() throws Exception {
-        String reference = "<value xsi:type=\"PQ\" value=\"91\" unit=\"g/L\"/>";
+        String reference = "<value xsi:type=\"PQ\" value=\"91\" unit=\"g/L\"/>",
+                translated = reference.replace("/>", "><translation value=\"910\" unit=\"mg/dL\"/></value>"),
+                unknown = reference.replace("/>", " nullFlavor=\"UNK\"/>");
+        // What else such a number says cannot be told in a line, so the words stand in its place.
+        assertPages(
+                Map.of(
+                        "with a translation", new Parameter("", NUMBER, translated),
+                        "with a reason why it is empty", new Parameter("", NUMBER, unknown),
+                        "with a text in it", new Parameter("", NUMBER, reference.replace("/>", ">Zyks</value>")),
+                        "with a translation, at the parameter", new Parameter(NUMBER, "", translated),
+                        "with a reason, at the parameter", new Parameter(NUMBER, "", unknown),
+                        "beside a text", new Parameter("", NUMBER, TEXT + translated)),
+                (table, page) -> narrative(table)
+                        ? ""
+                        : page.contains("(!)")
+                                ? "marked"
+                                : !page.contains(WORDS)
+                                        ? "no words in place of the reference"
+                                        : !page.contains("7497")
+                                                ? "the result is lost"
+                                                : table.contains("compares") && !page.contains(UNCOMPARED)
+                                                        ? "nothing says uncompared"
+                                                        : "");
         assertPages(
                 Map.of(
                         "below", new Parameter("", NUMBER, reference),
@@ -279,19 +325,28 @@ class StrictNothingLostTest {
                                 && table.matches(".*/(vastusSaatekirjale|paevaravi|synniepikriis).*"));
     }
 
-    /**
-     * An empty result of the parameter itself says so from 6.0 on, after the table where the cell cannot. The words for
-     * 4.0 to 5.2 are not decided, so these tables stay as they were.
-     */
+    /** An empty result of the parameter or the analysis itself says so, after the table where the cell cannot. */
     @Test
     void anEmptyResultOfTheParameterSaysSo() throws Exception {
         assertPages(
                 Map.of("unknown", new Parameter(EMPTY, ""), "a trace", new Parameter(EMPTY.replace("UNK", "TRC"), "")),
                 (table, page) -> narrative(table)
                         ? ""
-                        : table.compareTo("6") < 0 && !table.contains("/main.xsl")
-                                ? page.contains(NONE) ? "words that nobody decided" : ""
+                        : page.contains("(!)") || page.contains(UNCOMPARED)
+                                ? "compared"
                                 : page.contains(NONE) || page.contains(WORDS) ? "" : "an empty cell");
+        // Only where nothing is known: any other reason has the other words.
+        assertPages(
+                Map.of("unknown", new Parameter(EMPTY, "")),
+                (table, page) -> narrative(table) || page.contains(NONE) && !page.contains(WORDS) ? "" : "other words");
+        assertPages(
+                Map.of(
+                        "a trace", new Parameter(EMPTY.replace("UNK", "TRC"), ""),
+                        "beside a text", new Parameter(TEXT + EMPTY, "")),
+                (table, page) -> page.contains(NONE) ? "nothing recorded" : "");
+        // The result of the analysis itself, without a parameter.
+        assertAnalysis(
+                EMPTY, (table, page) -> narrative(table) || page.contains(NONE) ? "" : "an empty cell of the analysis");
         // The cell says it already, or there is a result.
         assertPages(
                 Map.of("both empty", new Parameter(EMPTY, EMPTY), "a result below", new Parameter(EMPTY, NUMBER)),
@@ -376,6 +431,213 @@ class StrictNothingLostTest {
                         "beside bounds", new Parameter("", NUMBER, "<text>Ztekst<br/>10<sup>9</sup></text>" + bounds),
                         "alone", new Parameter("", NUMBER, "<text>Ztekst<br/>10<sup>9</sup></text>")),
                 (table, page) -> narrative(table) || page.matches(".*Ztekst 10\\^9(?!\\d).*") ? "" : "another text");
+    }
+
+    /**
+     * A raised or lowered number is never one with the number beside it, wherever the page writes the text: 10 with a raised
+     * 9 is not 109, also in the list after the general page.
+     */
+    @Test
+    void aRaisedNumberIsNoPartOfTheOneBeforeIt() throws Exception {
+        String raised = "<text>Ztekst alla 10<sup>9</sup></text>",
+                lowered = "<text>Ztekst alla 10<sub>9</sub></text>",
+                followed = "<text>Ztekst 10<sup>9</sup>5</text>",
+                bounds = "<value><low value=\"3\"/><high value=\"9\"/></value>";
+        assertPages(
+                Map.of(
+                        "of a result", new Parameter("", raised + NUMBER),
+                        "without a value", new Parameter("", raised),
+                        "of the parameter", new Parameter(raised, NUMBER),
+                        "of a reference", new Parameter("", NUMBER, raised),
+                        "of a reference with bounds", new Parameter("", NUMBER, raised + bounds)),
+                (table, page) -> page.contains("109")
+                        ? "a false number"
+                        : narrative(table) || page.contains("10^9") ? "" : "the text is lost");
+        assertPages(
+                Map.of(
+                        "lowered, of a result", new Parameter("", lowered + NUMBER),
+                        "lowered, of a reference", new Parameter("", NUMBER, lowered)),
+                (table, page) -> page.contains("109")
+                        ? "a false number"
+                        : narrative(table) || page.contains("10\u2089") ? "" : "the text is lost");
+        assertPages(
+                Map.of(
+                        "before a number, of a result", new Parameter("", followed + NUMBER),
+                        "before a number, of a reference", new Parameter("", NUMBER, followed)),
+                (table, page) -> page.matches(".*(109|95).*")
+                        ? "a false number"
+                        : narrative(table) || page.contains("10^9 5") ? "" : "the text is lost");
+        // In the name of a parameter.
+        assertEntries(
+                Map.of(
+                        "a name",
+                        oldest -> new Parameter("", NUMBER)
+                                .xml(oldest)
+                                .replace(
+                                        "<code code=\"Qp\" displayName=\"Qpar\"/>",
+                                        "<code code=\"Qp\"><originalText>Qpar 10<sup>9</sup></originalText></code>")),
+                (table, page) -> page.contains("109") ? "a false number" : "");
+        // The general page has the text of the section, so a name that refers to a part of it does not repeat that
+        // part.
+        assertEntries(
+                Map.of(
+                        "a name with a reference",
+                        oldest -> new Parameter("", NUMBER)
+                                .xml(oldest)
+                                .replace(
+                                        "<code code=\"Qp\" displayName=\"Qpar\"/>",
+                                        "<code code=\"Qp\"><originalText>Qpar<reference value=\"#zpart\"/>"
+                                                + "</originalText></code>")),
+                (table, page) -> table.contains("/main.xsl") && page.contains("Qpar Ztekst")
+                        ? "the reference is read twice"
+                        : "");
+    }
+
+    /**
+     * The general page lists a line of the section's text only when no entry says it. An entry with a raised number does not
+     * say the number that both would make in one, nor one without it the raised one.
+     */
+    @Test
+    void aRaisedNumberIsNotTheSameAsAnother() throws Exception {
+        var faults = new ConcurrentSkipListSet<String>();
+        for (var table : StrictUncomparedTest.generalPages().entrySet())
+            for (String[] one : new String[][] {
+                {"Qpar alla 109 Zuks", "alla 10<sup>9</sup> Zuks", "alla 109 Zuks"},
+                {"Qpar alla 10<sup>9</sup> Zuks", "alla 10 Zuks", "alla 10\u2079 Zuks"}
+            }) {
+                var document = table.getValue().clone();
+                for (var code : document.select("section > code[code~=^(ANA|MANA|BANA)$]")) {
+                    code.parent().select("> text").remove();
+                    code.after("<text><paragraph>" + one[0] + "</paragraph></text>");
+                }
+                String page = StrictUncomparedTest.page(
+                                document,
+                                table.getKey(),
+                                new Parameter("", "<text>" + one[1] + "</text>" + NUMBER).xml(false),
+                                5)
+                        .body()
+                        .text();
+                if (!page.contains(one[2])) faults.add(table.getKey() + ": " + one[0]);
+            }
+        assertEquals("", String.join("\n", faults));
+    }
+
+    /** The analysis once more, on the next day, with this in it. */
+    private static String nextDay(String parameter) {
+        return "</procedure></entry><entry><procedure classCode=\"PROC\" moodCode=\"EVN\">"
+                + "<code code=\"Qx\" displayName=\"Qpanel\"/>" + NEXT
+                + "<ext:specimen><ext:productOf><ext:process><ext:effectiveTime value=\"202004020800\"/></ext:process>"
+                + "</ext:productOf></ext:specimen>" + parameter.replace(TIME, NEXT);
+    }
+
+    private static final String NEXT = "<effectiveTime value=\"202004020800\"/>",
+            OTHER = "<value xsi:type=\"PQ\" value=\"6\" unit=\"g/L\"/>";
+
+    /** Where the same names have results of two days, a line after the table says of which day it is. */
+    @Test
+    void aLineAfterTheTableSaysOfWhichDayItIs() throws Exception {
+        String second = ".*(^|\\| )Qpanel: Qpar \\(02\\.04\\.2020 08:00\\): %s.*",
+                first = second.replace("02\\.04", "01\\.04");
+        Function<String, Function<Boolean, String>> late = text ->
+                oldest -> new Parameter("", NUMBER).xml(oldest) + nextDay(new Parameter("", text + OTHER).xml(oldest));
+        assertEntries(
+                Map.of(
+                        "a remark on the second",
+                        late.apply(TEXT),
+                        "a text without a value on the second",
+                        oldest -> new Parameter("", NUMBER).xml(oldest) + nextDay(new Parameter("", TEXT).xml(oldest))),
+                (table, page) -> older(table) && !page.matches(second.formatted("Ztekst")) ? "no day" : "");
+        assertEntries(
+                Map.of("a text that refers to nothing", late.apply(POINTER.formatted("nowhere"))),
+                (table, page) ->
+                        older(table) && !page.matches(second.formatted("\\[ei saa töödelda\\]")) ? "no day" : "");
+        assertEntries(
+                Map.of(
+                        "the same remark on both",
+                        oldest -> new Parameter("", TEXT + NUMBER).xml(oldest)
+                                + nextDay(new Parameter("", TEXT + OTHER).xml(oldest))),
+                (table, page) -> older(table)
+                                && !(page.matches(first.formatted("Ztekst"))
+                                        && page.matches(second.formatted("Ztekst")))
+                        ? "not a line for each"
+                        : "");
+        // The empty one is that of the second day.
+        assertEntries(
+                Map.of(
+                        "nothing in the second",
+                        oldest ->
+                                new Parameter("", NUMBER).xml(oldest) + nextDay(new Parameter(EMPTY, "").xml(oldest))),
+                (table, page) -> page.contains("Qpanel: Qpar: " + NONE) ? "no day" : "");
+    }
+
+    /** A parameter without a name has its code in such a line: without it the text would be one of the whole analysis. */
+    @Test
+    void aTextOfAParameterWithoutANameHasItsCode() throws Exception {
+        assertEntries(
+                Map.of(
+                        "beside a value",
+                        oldest -> new Parameter("", TEXT + NUMBER).xml(oldest).replace(" displayName=\"Qpar\"", ""),
+                        "alone",
+                        oldest -> new Parameter("", TEXT).xml(oldest).replace(" displayName=\"Qpar\"", "")),
+                (table, page) -> page.matches(".*Qpanel: Ztekst.*")
+                        ? "a text of the whole analysis"
+                        : older(table) && !page.contains("Qpanel: Qp: Ztekst") ? "no line for the text" : "");
+    }
+
+    /** What says that nothing is known of the parameter, or that it was stopped, leaves no empty cell beside a text. */
+    @Test
+    void aTextInAParameterThatIsUnknownOrStoppedHasTheWords() throws Exception {
+        String stopped = "<statusCode code=\"aborted\"/>";
+        assertEntries(
+                Map.of(
+                        "nothing is known of the parameter",
+                        oldest -> new Parameter("", TEXT)
+                                .xml(oldest)
+                                .replaceFirst("<observation ", "<observation nullFlavor=\"NI\" "),
+                        "nothing is known below it",
+                        oldest -> new Parameter("", TEXT)
+                                .xml(oldest)
+                                .replaceFirst("(<observation .*?)<observation ", "$1<observation nullFlavor=\"NI\" ")),
+                (table, page) -> withoutAValue(table, page));
+        assertPages(
+                Map.of(
+                        "stopped below", new Parameter("", stopped + TEXT),
+                        "stopped at the parameter", new Parameter(stopped, TEXT)),
+                (table, page) -> narrative(table)
+                        ? ""
+                        : !page.contains("Ztekst")
+                                ? "the text is lost"
+                                : page.contains(NONE)
+                                        ? NONE
+                                        : page.contains("(!)")
+                                                ? "marked"
+                                                : page.contains(WORDS) || page.contains("katkestatud")
+                                                        ? ""
+                                                        : "neither the word nor the words");
+    }
+
+    /** A text that the document marks as deleted is not shown as a live one: the words stand in its place. */
+    @Test
+    void aDeletedTextHasTheWords() throws Exception {
+        String deleted = "<text>Ztekst <content revised=\"%s\">Zygone</content></text>";
+        for (String as : List.of("delete", " Delete "))
+            assertPages(
+                    Map.of(
+                            "beside a value", new Parameter("", deleted.formatted(as) + NUMBER),
+                            "without a value", new Parameter("", deleted.formatted(as)),
+                            "of the parameter", new Parameter(deleted.formatted(as), NUMBER),
+                            "of a reference", new Parameter("", NUMBER, deleted.formatted(as)),
+                            "nothing else",
+                                    new Parameter("", deleted.formatted(as).replace("Ztekst ", "") + NUMBER)),
+                    (table, page) -> page.contains("Zygone")
+                            ? "shown"
+                            : narrative(table) || page.contains(WORDS) || page.contains(ROW_OF_WORDS)
+                                    ? ""
+                                    : "no words");
+        // One that was added is a text like any other.
+        assertPages(
+                Map.of("added", new Parameter("", deleted.formatted("insert") + NUMBER)),
+                (table, page) -> narrative(table) || page.contains("Ztekst Zygone") ? "" : "the text is lost");
     }
 
     /** The same beside any reference, also for a text that has the words of the reference, and with any code beside it. */

@@ -194,12 +194,18 @@ final class StrictDenied {
         final List<Integer> written = new ArrayList<>();
         /** Those of its own. */
         final List<Integer> texts = new ArrayList<>();
-        /** Whether something in it was withdrawn or stopped. */
+        /** The first element directly in it that holds one of the others, or -1. */
+        int holds = -1;
+        /** Whether something in it was withdrawn, or is denied or not known. */
         boolean ended;
         /** Of a value: its unit, and the number that it has in an attribute, or null. */
         String unit = "";
 
         String number;
+        /** Of a value: whether it has limits or the parts of a ratio in it, and whether it has anything else there. */
+        boolean range;
+
+        boolean more;
         /** Its values, those of the observations below it, and those that are the result of the analysis itself. */
         final List<Integer> values = new ArrayList<>();
 
@@ -256,6 +262,7 @@ final class StrictDenied {
         Open parent = open.peek();
         for (int i = 0; i < attributes.getLength(); i++)
             if (NAMESPACE.equals(attributes.getURI(i))) verdicts.put(element, "");
+        if (StrictLostMarks.isDeleted(one.name, attributes) && inTextOfALaboratoryEntry()) deleted.add(element);
         if (parent != null && !one.name.isEmpty()) {
             if (one.name.equals("code") && parent.code.isEmpty()) parent.code = value(attributes, "code");
             if (one.name.equals("code") && parent.coded < 0) {
@@ -336,7 +343,8 @@ final class StrictDenied {
         one.unknown = value(attributes, "nullFlavor").strip();
         if (parent != null && parent.name.equals("value")) {
             parent.value = true;
-            parent.number = "";
+            if (LIMITS.contains(one.name)) parent.range = true;
+            else parent.more = true;
         }
         if (name.equals("value")
                 && parent != null
@@ -352,7 +360,7 @@ final class StrictDenied {
         for (Open round : open) if (round.name.equals("text")) round.said = true;
         if (one.name.equals("value")) {
             one.value = true;
-            one.number = "";
+            one.more = true;
         }
         if (one.name.equals("originalText"))
             for (Open round : open) if (round.original == one.element) round.originalText.append(text, start, length);
@@ -576,6 +584,35 @@ final class StrictDenied {
      */
     private final Map<Integer, String> numbers = new HashMap<>();
 
+    /** What stands there for a number of which no line can say all that the document says: the words, in its place. */
+    static final String UNREADABLE = "\0";
+
+    /** The parts of a value that is a range or a ratio. */
+    private static final Set<String> LIMITS = Set.of("low", "high", "numerator", "denominator");
+
+    /** The parts of the texts of a laboratory entry that the document marks as deleted. */
+    private final Set<Integer> deleted = new HashSet<>();
+
+    /**
+     * These parts, by their place in the document. The page has the words there, as in the text of a section: without
+     * them a table would show such a text as a live one.
+     */
+    Set<Integer> deleted() {
+        return Set.copyOf(deleted);
+    }
+
+    private boolean inTextOfALaboratoryEntry() {
+        Open inside = null;
+        boolean text = false, entry = false;
+        for (Open round : open) {
+            text |= inside != null && inside.name.equals("text") && !round.name.equals("section");
+            entry |= round.name.equals("entry");
+            if (round.name.equals("section") && LABORATORY.contains(round.code)) return text && entry;
+            inside = round;
+        }
+        return false;
+    }
+
     private final Set<Integer> unread = new HashSet<>();
     /** The texts of an observation that has a place for a result itself. */
     private final Set<Integer> beside = new HashSet<>();
@@ -583,48 +620,76 @@ final class StrictDenied {
     /**
      * Notes what no laboratory table reads as it is written (HTML policy rule 28): a reference that is one number and no
      * range, which stands there as a text, and a parameter that has a text and no result. That text can be the result or
-     * a remark on one that is missing, and nothing in the document says which.
+     * a remark on one that is missing, and nothing in the document says which. A reference whose number has another one
+     * in it, as in another unit, or a reason why it is not known, is not shown by its number alone.
      */
     private void read(Open one, Open parent) {
         if (parent == null || open.stream().noneMatch(o -> o.name.equals("section") && LABORATORY.contains(o.code)))
             return;
         if (one.name.equals("value") && parent.name.equals("observationRange")) {
-            if (!one.number.isEmpty() && one.unknown.isEmpty())
-                numbers.put(one.element, (one.number + " " + (one.unit.equals("1") ? "" : one.unit)).strip());
+            if (!one.number.isEmpty() && !one.range)
+                numbers.put(
+                        one.element,
+                        one.more || !one.unknown.isEmpty()
+                                ? UNREADABLE
+                                : (one.number + " " + (one.unit.equals("1") ? "" : one.unit)).strip());
             return;
         }
         if (open.stream().anyMatch(o -> o.name.equals("referenceRange"))) return;
-        parent.ended |= one.ended || STATEMENTS.contains(one.name) && (!one.unknown.isEmpty() || denies(one.negation));
+        parent.ended |= one.ended || withdrawn(one);
         if (parent.name.equals("observation")) {
             if (one.name.equals("text") && one.said) {
                 parent.written.add(one.element);
                 parent.texts.add(one.element);
             }
         }
-        if (STATEMENTS.contains(one.name)) parent.ended |= ENDED.contains(one.status);
-        if (!one.name.equals("text") && !one.name.equals("value")) parent.written.addAll(one.written);
+        // No table has a cell for what stands deeper than below the parameter, so the value stands in the place that
+        // has one.
+        if (one.name.equals("observation")
+                && one.values.isEmpty()
+                && one.texts.isEmpty()
+                && one.holds >= 0
+                && open.stream().filter(o -> o.name.equals("observation")).count() == 1) {
+            one.written.clear();
+            one.written.add(one.holds);
+        }
+        if (!one.name.equals("text") && !one.name.equals("value")) {
+            parent.written.addAll(one.written);
+            if (!one.written.isEmpty() && parent.holds < 0) parent.holds = one.element;
+        }
         if (one.name.equals("observation") && !one.values.isEmpty()) beside.addAll(one.texts);
         // Of the parameter as a whole: an observation that stands in no other one.
         if (!one.name.equals("observation") || open.stream().anyMatch(o -> o.name.equals("observation"))) return;
-        boolean ended = one.ended
-                || ENDED.contains(one.status)
-                || !one.unknown.isEmpty()
-                || denies(one.negation)
-                || open.stream().anyMatch(o -> ENDED.contains(o.status));
+        boolean ended = one.ended || withdrawn(one) || open.stream().anyMatch(StrictDenied::withdrawn);
         if (one.result || ended || one.written.isEmpty()) return;
         for (Integer text : one.written) if (!beside.contains(text)) unread.add(text);
     }
 
     /**
+     * Whether this statement gives way as a whole, with what stands in it. One that was stopped does not, nor an observation
+     * of which only nothing is known: a text in it is shown, and its result needs the words.
+     */
+    private static boolean withdrawn(Open one) {
+        return STATEMENTS.contains(one.name)
+                && (denies(one.negation)
+                        || Set.of("cancelled", "nullified").contains(one.status)
+                        || !one.unknown.isEmpty()
+                                && !(one.name.equals("observation")
+                                        && Set.of("NA", "NI").contains(one.unknown)));
+    }
+
+    /**
      * The texts of the laboratory in a parameter that has no result, by their place in the document, but for those with a
-     * value beside them that says so: the page gets a value before each that says no more than that it cannot be read.
+     * value beside them that says so: the page gets a value before each that says no more than that it cannot be read. Of a
+     * text that stands deeper than below the parameter it is the element directly there that holds it.
      */
     Set<Integer> unread() {
         return Set.copyOf(unread);
     }
 
     /**
-     * What stands in place of a value of the laboratory on the page of this entry: "" for one that is left out.
+     * What stands in place of a value of the laboratory on the page of this entry: "" for one that is left out, and
+     * {@link #UNREADABLE} for one that has the words.
      *
      * @param word the word for a result that was stopped
      */

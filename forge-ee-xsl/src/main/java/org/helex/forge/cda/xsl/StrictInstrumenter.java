@@ -210,8 +210,6 @@ final class StrictInstrumenter {
         var tables = new java.util.ArrayList<Element>();
         Map<Element, String> oneTime = resultsOfOneTime(root);
         List<Element> texts = new java.util.ArrayList<>();
-        // The tables of 4.0 to 5.2 compare a result with its reference, the later ones do not.
-        boolean compares = false;
         // Whether the stylesheet draws a table of laboratory results itself.
         boolean ownTable = false;
         for (StrictCatalogue.Record record : records) {
@@ -244,7 +242,6 @@ final class StrictInstrumenter {
                 space(site, record);
             } else if (record.action() == StrictCatalogue.Action.COMPARED) {
                 compared(site, record);
-                compares = true;
             } else if (record.action() == StrictCatalogue.Action.DATED) {
                 if (dated(site, record)) tables.add(site);
                 ownTable = true;
@@ -301,7 +298,6 @@ final class StrictInstrumenter {
                     && loop.getParentNode() instanceof Element table
                     && "table".equals(table.getLocalName())) {
                 writeUnplaced(table, ".", "");
-                writeEmpty(table, ".", "", !compares);
             }
         // Last: this names the analyses in what the others have written.
         for (Element site : tables) rowForEachName(site);
@@ -1190,18 +1186,17 @@ final class StrictInstrumenter {
             writeLost(
                     table(site),
                     data.isEmpty() ? "." : "$data",
-                    data + "urn:entry//urn:observation[urn:value[" + SAYS + "]] except (" + read + ")");
+                    data + "urn:entry//urn:observation[urn:value[" + SAYS + "]] except (" + read + ")",
+                    "result");
             // The first answers have a row for a parameter and no place for a result below it, so the row stays empty.
             if (!data.isEmpty()) {
                 String unread = "(" + data + "urn:entry//urn:observation[urn:value] except (" + read + "))";
-                writeLines(table(site), UNITS + "empty-lines(" + unread + ")");
-                writeAfterTable(table(site), UNITS + "empty-parts(" + unread + ")", "title");
+                writeEmpty(table(site), unread, "result");
             } else
-                writeAfterTable(
+                writeEmpty(
                         table(site),
-                        UNITS + "empty-parts(" + UNITS + "without-a-cell(urn:entry//urn:observation[urn:value] except ("
-                                + read + ")))" + WITH_A_TEXT,
-                        "title");
+                        UNITS + "without-a-cell(urn:entry//urn:observation[urn:value] except (" + read + "))",
+                        "result");
             return false;
         }
         // Neither is allowed in a document: the page would write the results of one analysis below another, or twice.
@@ -1229,7 +1224,6 @@ final class StrictInstrumenter {
         Document doc = site.getOwnerDocument();
         if ("allTimeList".equals(site.getAttribute("name"))) {
             writeUnplaced(table(site), ".", "analysis");
-            writeEmpty(table(site), ".", "analysis", false);
             // A time without a value takes the column from the one after it: nothing is unequal to no value.
             for (Element times : instructions(site, "for-each"))
                 times.setAttribute(
@@ -1240,7 +1234,6 @@ final class StrictInstrumenter {
         }
         boolean samples = timeOfKey(site).contains("ext:");
         writeUnplaced(table(site), "$data", samples ? "sample" : "analysis");
-        writeEmpty(table(site), "$data", samples ? "sample" : "analysis", !samples);
         if (!samples) noColumnForAnImpossibleDay(template);
         String of = "$data/urn:entry/urn:procedure", mine = of + "[" + UNITS + "named(urn:code) = $ThisAnalysis]";
         int loops = 0;
@@ -1444,33 +1437,32 @@ final class StrictInstrumenter {
         table.getParentNode().insertBefore(more, table.getNextSibling());
         // That text can show a stopped result like a finished one.
         writeLines(table, UNITS + "stopped-lines($data, $data/urn:entry//urn:observation)");
-        writeAfterTable(table, UNITS + "narrative-lost($data)", "withdrawn-title");
+        writeAfterTable(table, UNITS + "narrative-lost($data)", "withdrawn-title(.)");
     }
 
+    /** After a lab table, a line for what no row of it reads: results, texts, and places for a result with nothing in them. */
     private static void writeUnplaced(Element table, String sections, String by) {
-        writeLost(table, sections, UNITS + "unplaced(" + sections + ", '" + by + "')");
+        writeLost(table, sections, UNITS + "unplaced(" + sections + ", '" + by + "')", by);
+        writeEmpty(table, UNITS + "unplaced-empty(" + sections + ", '" + by + "')", by);
     }
 
     /** After a lab table, a line for each result of these sections that has no place in it, and for what was stopped. */
-    private static void writeLost(Element table, String sections, String lost) {
-        writeAfterTable(table, UNITS + "lost-texts(" + sections + ")", "title");
-        writeLines(table, UNITS + "remark-lines(" + sections + ")");
+    private static void writeLost(Element table, String sections, String lost, String by) {
+        writeAfterTable(table, UNITS + "lost-texts(" + sections + ")", "day-title(., '" + by + "')");
+        writeLines(table, UNITS + "remark-lines(" + sections + ", '" + by + "')");
         writeLines(table, UNITS + "stopped-lines(" + sections + ", " + lost + ")");
-        writeAfterTable(table, "(" + lost + ")[not(" + UNITS + "says-stopped(.))]", "title");
+        writeAfterTable(table, "(" + lost + ")[not(" + UNITS + "says-stopped(.))]", "title(.)");
     }
 
-    private static final String WITH_A_TEXT = "[urn:text ! Q{urn:forge-strict:status}has-text(.) = true()]";
-
     /**
-     * After a lab table, a line for each parameter whose place for a result is empty and has no cell in it (rule 22).
+     * After a lab table, a line for each of these parameters whose place for a result is empty and has no cell in it
+     * (rule 22).
      *
-     * @param decided whether the words for such a result in this table are decided; if not, only one with a text has any,
-     *     since that text can be the result
+     * @param by what the columns of the table go by, for the day of the line
      */
-    private static void writeEmpty(Element table, String sections, String by, boolean decided) {
-        String empty = UNITS + "unplaced-empty(" + sections + ", '" + by + "')";
-        if (decided) writeLines(table, UNITS + "empty-lines(" + empty + ")");
-        writeAfterTable(table, UNITS + "empty-parts(" + empty + ")" + (decided ? "" : WITH_A_TEXT), "title");
+    private static void writeEmpty(Element table, String empty, String by) {
+        writeLines(table, UNITS + "empty-lines(" + empty + ", '" + by + "')");
+        writeAfterTable(table, UNITS + "empty-parts(" + empty + ")", "day-title(., '" + by + "')");
     }
 
     /** After a table for the oldest documents, a line for each result that stands there under the date of the document. */
@@ -1490,14 +1482,18 @@ final class StrictInstrumenter {
         table.getParentNode().insertBefore(each, table.getNextSibling());
     }
 
-    /** After a lab table, the words for each of these results, with the name of its analysis (rule 26). */
+    /**
+     * After a lab table, the words for each of these results, with the name of its analysis (rule 26).
+     *
+     * @param title the function for the name, with its arguments
+     */
     private static void writeAfterTable(Element table, String results, String title) {
         Document doc = table.getOwnerDocument();
         Element each = doc.createElementNS(XSL, "xsl:for-each");
         each.setAttribute("select", results);
         Element line = doc.createElementNS(null, "p");
         Element name = doc.createElementNS(XSL, "xsl:value-of");
-        name.setAttribute("select", UNITS + title + "(.)");
+        name.setAttribute("select", UNITS + title);
         line.appendChild(name);
         line.appendChild(place(doc));
         each.appendChild(line);

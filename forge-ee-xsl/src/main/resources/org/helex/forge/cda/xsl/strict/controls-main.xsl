@@ -1169,7 +1169,14 @@
 
   <xsl:function name="fm:name" as="xs:string">
     <xsl:param name="c" as="element()?"/>
-    <xsl:sequence select="normalize-space((string-join(($c/@displayName[not(lower-case(normalize-space(.)) = $c/ns:originalText/lower-case(normalize-space(.)))], $c/ns:originalText) ! normalize-space(.)[. != ''], ': ')[. != ''], $c/@code/string(), '')[1])"/>
+    <xsl:sequence select="normalize-space((string-join(($c/@displayName[not(lower-case(normalize-space(.)) = $c/ns:originalText/lower-case(normalize-space(.)))], $c/ns:originalText) ! fm:one-line(.)[. != ''], ': ')[. != ''], $c/@code/string(), '')[1])"/>
+  </xsl:function>
+
+  <!-- What a name or a text of an entry says, on one line: a raised number is told from the one before it.
+    A reference in it adds nothing, since this page draws the text of the section itself. -->
+  <xsl:function name="fm:one-line" as="xs:string">
+    <xsl:param name="said" as="node()"/>
+    <xsl:sequence select="normalize-space(if ($said/self::*) then fs:line($said, false()) else $said)"/>
   </xsl:function>
 
   <!--
@@ -1336,7 +1343,7 @@
               map{'text': fm:number($e), 'keys': fm:number-keys($e)}[fm:has($e/@value)]"/>
         </xsl:when>
         <xsl:when test="$name = 'id'"><xsl:sequence select="map{'text': string($e/@extension), 'keys': fm:id-key($e)}[fm:has($e/@extension)]"/></xsl:when>
-        <xsl:when test="fm:is-text($e)"><xsl:sequence select="map{'text': normalize-space($e), 'keys': $id || 't'}[normalize-space($e)]"/></xsl:when>
+        <xsl:when test="fm:is-text($e)"><xsl:sequence select="map{'text': fm:one-line($e), 'keys': $id || 't'}[normalize-space($e)]"/></xsl:when>
         <xsl:when test="fm:is-time($e) and (fm:has($e/@value) or $ends)">
           <xsl:variable name="moments" select="($e[fm:has(@value)], $ends)"/>
           <xsl:sequence select="map{'text': for $m in $moments return (' - '[not($m is $moments[1])], fm:time($m/@value)), 'keys': $moments ! (generate-id(.) || 'v')}"/>
@@ -1415,7 +1422,7 @@
     <xsl:variable name="all" as="map(*)*">
       <xsl:for-each select="$entry//*[fm:is-statement(.)][not(ancestor-or-self::*[fm:is-statement(.)][fm:withheld(.)][not(fm:is-no(.))])]">
         <xsl:variable name="name" select="fm:statement-name(.)"/>
-        <xsl:variable name="data" select="fm:facts(.)?text ! string(.), .//(@value | @unit | @displayName | ns:originalText)[ancestor::*[fm:is-statement(.)][1] is current()] ! string(.)"/>
+        <xsl:variable name="data" select="fm:facts(.)?text ! string(.), .//(@value | @unit | @displayName | ns:originalText)[ancestor::*[fm:is-statement(.)][1] is current()] ! fm:one-line(.)"/>
         <xsl:sequence select="map{'alone': ($name, $data) ! fm:words(.), 'pairs': ($data, fm:answer(.)) ! fm:words($name || ' ' || .)}"/>
       </xsl:for-each>
     </xsl:variable>
