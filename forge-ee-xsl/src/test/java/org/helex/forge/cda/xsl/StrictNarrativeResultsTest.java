@@ -159,9 +159,9 @@ class StrictNarrativeResultsTest {
                     "Vere gaasid: " + WORDS + " / Naatrium: " + WORDS,
                     below(entry, table(GASES) + whole + whole + whole.replace("Vere gaasid", "Naatrium")),
                     entry + whole);
-            // Without a name there is none to give.
+            // Without a name its code says which it is.
             assertEquals(
-                    WORDS,
+                    "X-11: " + WORDS,
                     below(entry, table(GASES) + whole.replace("displayName=\"Vere gaasid\"", "")),
                     entry + whole);
         }
