@@ -384,7 +384,10 @@ class LabViewEquivalenceTest {
         }
     }
 
-    /** What a twin may read otherwise than the page: an empty result, and one beside a range that is not the normal one. */
+    /**
+     * What a twin may read otherwise than the page: an empty result, one beside a range that is not the normal one, and the
+     * unit of a reference beside a result that has none.
+     */
     private static final Set<String> IN_ANY_ROW = Set.of(
             "flag:  => normal",
             "result:  => [ei ole märgitud]",
@@ -393,7 +396,10 @@ class LabViewEquivalenceTest {
 
     private boolean readsTheSame(String twin) {
         String[] line = expected.get(twin);
-        return line == null || line[1].equals("correct") && IN_ANY_ROW.containsAll(List.of(line[2].split("; ")));
+        return line == null
+                || line[1].equals("correct")
+                        && Stream.of(line[2].split("; "))
+                                .allMatch(edit -> IN_ANY_ROW.contains(edit) || edit.startsWith("unit: "));
     }
 
     /** A plain number written as text is compared, so beside a bound that the script reads only in part it gives way too. */

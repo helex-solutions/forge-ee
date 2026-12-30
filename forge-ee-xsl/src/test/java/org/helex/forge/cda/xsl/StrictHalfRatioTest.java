@@ -140,7 +140,7 @@ class StrictHalfRatioTest {
         assertWords(empties(), NONE);
     }
 
-    /** "A trace" or "withheld" is no result that was not recorded, and a text beside an empty value is one. */
+    /** "A trace" or "withheld" is no result that was not recorded, and neither is one with a text beside it. */
     @Test
     void aReasonThatSaysMoreIsNotCalledNotRecorded() throws Exception {
         var none = new ArrayList<String>();

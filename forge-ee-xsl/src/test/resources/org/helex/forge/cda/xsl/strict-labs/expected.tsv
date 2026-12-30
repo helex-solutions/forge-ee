@@ -10,6 +10,8 @@
 #                                     (\n in TO is a line break)
 #              results: V => V normal|abnormal, ...   the row whose only result is V has these instead (- for none)
 #              added: ROW => TEXT     a remark after those of the row with that name
+#              noted: ROW => TEXT     (or ROW (2), the second of that name) a remark before those of that row: the text of an analysis, which 8.0 leaves out
+#              unit: ROW => UNIT      the unit of its reference after the bounds of that row, whose result has none
 #              base: NAME             start from the page's drawing of another document (a twin) instead
 #   match    -, with a fourth column: reads the same but for the line breaks that column takes
 #   skip     why the document is not compared
@@ -25,7 +27,7 @@
 # never flagged. At level 3 the page flags one, captured in case__status-level3-flags; the module does not either
 # (owner decision 2026-12-24).
 case__status-level3-flags	correct	flag: katkestatud => normal; flag: tühistatud => normal; flag: tellitud => normal
-case__8.0-levels	correct	flag: tühistatud => normal
+case__8.0-levels	correct	flag: tühistatud => normal; noted: Gentamütsiin => Analüüsi märkus: level 3 note; noted: bold by translation => Analüüsi märkus: level 2 note
 case__9.0-levels	correct	flag: tühistatud => normal
 case__answer-8.0-levels	correct	flag: tühistatud => normal
 case__answer-8.1-levels	correct	flag: tühistatud => normal
@@ -47,9 +49,9 @@ case__defect-month-overflow	part	a day that no calendar has	unshown: month 13 =>
 case__defect-dollar	correct	remark: Tulemuse märkus: hind 5{analyse1.remark} ja $ => Tulemuse märkus: hind 5$& ja $$
 case__defect-markup-text	correct	remark: Tulemuse tõlgendus: => -
 case__defect-markup-indented	correct	remark: Tulemuse tõlgendus: => -
-case__defect-lowest-sort	correct	flag: <10 >9 => abnormal
+case__defect-lowest-sort	correct	flag: <10 >9 => abnormal; unit: interval vs low => mmol/L
 case__defect-string-equal	correct	flag: 3.50 => normal
-case__defect-interval-in-range	correct	flag: <10 >5 => normal
+case__defect-interval-in-range	correct	flag: <10 >5 => normal; unit: interval in 1-20 => mmol/L
 case__defect-ratio-bound-result	correct	flag: <=1:40 => normal
 # A ratio result whose denominator equals an inclusive bound's only as a plain decimal (owner decision 2026-12-16, row 13).
 case__defect-ratio-notation	correct	flag: 1:40.0 => normal
@@ -59,12 +61,12 @@ case__defect-inclusive-result	correct	result: <5 => <=5
 case__defect-attr-amp-brace	correct	base: case__twin-attr-amp-brace; name: amp & {x} => amp &{x}
 case__defect-several-ana	correct	base: case__twin-several-ana
 case__defect-two-values	part	several lab results where the script reads one	unshown: Hemoglobiin => result
-case__defect-two-ranges	part	several reference values where the script reads one	unshown: Hemoglobiin => result, reference
-case__defect-refusal-wins	part	several reference values where the script reads one	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014; unshown: Hemoglobiin => result, reference
+case__defect-two-ranges	part	several reference ranges where the script reads one	flag: 125 => normal; result: 125 => 125 [võrdlemata]; unshown: Hemoglobiin => reference
+case__defect-refusal-wins	part	several reference ranges where the script reads one	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014; flag: 125 => normal; result: 125 => 125 [võrdlemata]; unshown: Hemoglobiin => reference
 case__defect-end-without-value	correct	flag: 5 => normal; flag: 12 => normal; reference: - 9 => <=9; reference: 3 - => >=3
 case__defect-limit-unknown	correct	flag: 2 => normal; result: 2 => 2 [võrdlemata]; flag: 3 => normal; result: 3 => 3 [võrdlemata]; reference: - 5 => <5; reference: - 6 => <6; reference: - 7 => <7
-case__defect-interval-open	correct	flag: <5 => normal; result: <5 => <5 [võrdlemata]
-case__defect-interval-crossing	correct	flag: <25 >5 => normal; result: <25 >5 => <25 >5 [võrdlemata]
+case__defect-interval-open	correct	flag: <5 => normal; result: <5 => <5 [võrdlemata]; unit: open interval => mmol/L
+case__defect-interval-crossing	correct	flag: <25 >5 => normal; result: <25 >5 => <25 >5 [võrdlemata]; unit: crossing interval => mmol/L
 case__defect-ratio-half	part	a ratio without a limit that can be read	flag: 1:20 => normal; result: 1:20 => 1:20 [võrdlemata]; unshown: poolik => reference
 case__defect-ratio-opposite	part	a ratio bound result against a reference that is not a bound the same way	unshown: >=1:80 => result
 # The conservative refusals: one case per reason the module raises, each beside a twin both draw alike. Every reason
@@ -79,7 +81,7 @@ case__defect-interval-not-number	part	an interval with a value that is not a num
 case__defect-time-supplementary	part	a time holds a supplementary character	unshown: astral digit in the time => time
 case__defect-time-nan	part	a time the script shows as NaN	unshown: time to the hour => time
 case__defect-value-markup	part	a lab text field holds markup	unshown: result with a break => result
-case__defect-two-reference-values	part	several reference values where the script reads one	unshown: Hemoglobiin => result, reference
+case__defect-two-reference-values	part	several reference values where the script reads one	flag: 125 => normal; result: 125 => 125 [võrdlemata]; unshown: Hemoglobiin => reference
 case__defect-two-results-level3	part	several lab results where the script reads one	unshown: antibiootikum => result
 # Namespaces bound to other prefixes (owner decision 2026-12-16, item 15; correction row 12). Under hl7: the page's
 # copy does not parse and it draws no rows; under ns: (which the script removes from element names only) or another
@@ -87,16 +89,16 @@ case__defect-two-results-level3	part	several lab results where the script reads 
 # by namespace and draws what the page draws for the plain twin. case__prefix-ns-text and an extension namespace under
 # another prefix (in case__defect-prefix-ext) the page already reads like the plain document.
 case__defect-prefix-sample	correct	base: case__twin-prefix-sample; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
-case__defect-prefix-values	correct	base: case__twin-prefix-values
+case__defect-prefix-values	correct	base: case__twin-prefix-values; unit: interval-high-only => mmol/L
 case__defect-prefix-text	correct	base: case__twin-prefix-text
-case__defect-prefix-ns-values	correct	base: case__twin-prefix-ns-values
-case__defect-prefix-ext	correct	base: case__twin-prefix-ext
+case__defect-prefix-ns-values	correct	base: case__twin-prefix-ns-values; unit: interval-high-only => mmol/L
+case__defect-prefix-ext	correct	base: case__twin-prefix-ext; unit: interval-high-only => mmol/L
 # The 8.0 lab script and template (strict/labs-8.0.xsl). Its page flags a coded result equal to its coded reference,
 # since it compares it with a truth value (proposed correction, 2026-12-20).
 case__defect-8.0-coded	correct	flag: negatiivne => normal
 # It draws no table for a document whose copy it cannot parse; the module reads the document (proposed correction).
 case__defect-8.0-attr-lt	correct	base: case__twin-8.0-attr-lt; name: lt 5 => lt <5
-case__answer-in-8.0	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal; result: 7.68 => 7.68 [võrdlemata]
+case__answer-in-8.0	correct	tühistatud normal; tühistatud normal; tühistatud normal; katkestatud normal; result: 7.68 => 7.68 [võrdlemata]; noted: SARS koroonaviirus 2 Ag (ribaanalüüs) => Analüüsi märkus: Märkus analüüsi kohta; noted: Hemogramm => Analüüsi märkus: Märkus analüüsi kohta; noted: Kaalium => Analüüsi märkus: Märkus analüüsi kohta; noted: Glükoos paastuseerumis/-plasmas => Analüüsi märkus: Märkus analüüsi kohta; noted: Mikroobide samastamine (2) => Analüüsi märkus: Märkus analüüsi kohta; noted: Mikroobide hulk külvis (2) => Analüüsi märkus: Märkus analüüsi kohta; noted: Erütromütsiin => Analüüsi märkus: Märkus analüüsi kohta; noted: Fosfomütsiin => Analüüsi märkus: Märkus analüüsi kohta; noted: Fosfomütsiin Grad => Analüüsi märkus: Märkus analüüsi kohta; noted: Klaritromütsiin => Analüüsi märkus: Märkus analüüsi kohta; noted: Oksatsilliin => Analüüsi märkus: Märkus analüüsi kohta; noted: Luuüdi aspiraadi tsütoloogiline uuring => Analüüsi märkus: Märkus analüüsi kohta
 # A result one level deeper than its analysis (owner decision 2026-12-22, row 14): compared with the reference of its
 # own observation, which stands beside it. Several of them get a row each, as the page draws them in analyses of their own.
 case__defect-nested-level1	correct	flag: 147 => abnormal; flag: 151 => abnormal
@@ -133,9 +135,9 @@ sample__referral_Saatekiri_ambulatoorsele_vastuvotule	correct	reference: 4.0 - 1
 sample__referral_Saatekiri_e-konsultatsioonile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
 sample__referral_Saatekiri_haiglaravile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
 sample__referral_Saatekiri_oendusabiteenusele	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus; result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
-case__defect-units	correct	base: case__twin-units; flag:  => normal; result:  => [ei ole märgitud]
+case__defect-units	correct	base: case__twin-units; flag:  => normal; result:  => [ei ole märgitud]; unit: ja mmol/L => mmol/L; unit: kood => mmol/L
 case__defect-units-two-bounds	part	bounds in two units	reference: 136 - 145 => 136 mmol/L - 145 g/L; unshown: kaks => result
-case__defect-text-results	correct	base: case__twin-text-results; flag:  => normal; result:  => [ei ole märgitud]
+case__defect-text-results	correct	base: case__twin-text-results; flag:  => normal; result:  => [ei ole märgitud]; unit: ühikuta => %; unit: märgiga => %; unit: ST => mmol/L; unit: ülemine piir => mmol/L; unit: piiril => mmol/L; unit: koma => %; unit: koma nullist => %; unit: koma ja miinus => %; unit: tuhat => %; unit: tuhat plussiga => %; unit: üle piiri => %; unit: tühik => %; unit: kõva tühik => %; unit: kitsas tühik => %; unit: nähtamatu => %; unit: lõpmatus => %
 case__defect-dates	correct	base: case__twin-dates
 case__defect-two-sample-days	part	a result of an unknown day	unshown: 01.04.2014 => date
 case__defect-sub-sample-days	correct	base: case__twin-sub-sample-days
@@ -148,7 +150,7 @@ case__defect-nested-text-reference	correct	base: case__twin-nested-text-referenc
 case__defect-nested-units	correct	base: case__twin-nested-units
 case__defect-nested-remarks	correct	base: case__twin-nested-remarks
 case__defect-nested-coded-reference	correct	base: case__twin-nested-coded-reference
-case__defect-nested-own-text	correct	base: case__twin-nested-own-text
+case__defect-nested-own-text	correct	base: case__twin-nested-own-text; unit: tekst => mmol/L; unit: ühikuta => mmol/L; unit: kood => mmol/L
 case__defect-nested-one-remark	correct	base: case__twin-nested-one-remark
 case__defect-nested-own-null	correct	base: case__twin-nested-own-null
 case__matrix-1	skip	read entry by entry in LabViewMatrixTest
@@ -158,8 +160,8 @@ case__defect-8.0-nested	correct	flag: 147 => abnormal
 # What cannot be shown takes no more than its cell; only what forms the groups takes the table.
 case__defect-group-time	part	a time the script shows as NaN	unshown table
 case__defect-part-among-results	part	a lab text field holds markup	unshown: kaks => result
-case__defect-range-and-text	part	several reference ranges where the script reads one	unshown: Hemoglobiin => result, reference
-case__defect-reference-markup	part	a lab text field holds markup	unshown: viide => result, reference; unshown: tulemuseta => reference; unshown: kolmas => reference; unshown: mitu => reference
+case__defect-range-and-text	part	several reference ranges where the script reads one	flag: 125 => normal; result: 125 => 125 [võrdlemata]; unshown: Hemoglobiin => reference
+case__defect-reference-markup	part	a lab text field holds markup	flag: 7 => normal; result: 7 => 7 [võrdlemata]; unshown: viide => reference; unshown: tulemuseta => reference; unshown: kolmas => reference; unshown: mitu => reference
 case__part-nullified	part	several reference ranges where the script reads one	tühistatud normal; unshown: tühine => reference
 # The referral answers' own lab script and template (strict/labs-answer.xsl), corrections proposed 2026-12-22.
 # A group's date is the lines about its specimen there, and the box of a row is a remark under it.
@@ -194,3 +196,21 @@ case__twin-text-results	correct	flag:  => normal; result:  => [ei ole märgitud]
 # A range whose code is not N is not compared: glucose, and in the discharge samples ALAT (2026-12-26, for the clinical owner's
 # approval). The lines above that name them have it too.
 case__twin-prefix-sample	correct	result: 7.68 => 7.68 [võrdlemata]; result: <20 => <20 [võrdlemata]
+#
+# A result without a unit, or a word, does not say in which unit the limits beside it are: the reference has its unit
+# (2026-12-27). The lines above that name such a row have it too.
+case__9.0-values	correct	unit: interval-high-only => mmol/L
+case__answer-8.0-values	correct	unit: interval-high-only => mmol/L
+case__answer-8.1-values	correct	unit: interval-high-only => mmol/L
+case__answer-9.0-values	correct	unit: interval-high-only => mmol/L
+case__8.0-values	correct	unit: interval-high-only => mmol/L; noted: remarks => Analüüsi märkus: analüüsi märkus teine rida
+case__values	correct	unit: interval-high-only => mmol/L
+case__corrections-agree	correct	unit: below 1-20 => mmol/L; unit: above 1-20 => mmol/L
+case__twin-interval-crossing	correct	unit: crossing interval => mmol/L
+case__twin-interval-in-range	correct	unit: interval in 1-20 => mmol/L
+case__twin-interval-open	correct	unit: open interval => mmol/L
+case__twin-lowest-sort	correct	unit: interval vs low => mmol/L
+case__twin-nested-own-text	correct	unit: ühikuta => mmol/L
+case__twin-prefix-ext	correct	unit: interval-high-only => mmol/L
+case__twin-prefix-ns-values	correct	unit: interval-high-only => mmol/L
+case__twin-prefix-values	correct	unit: interval-high-only => mmol/L

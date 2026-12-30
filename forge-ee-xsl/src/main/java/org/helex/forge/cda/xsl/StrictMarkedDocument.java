@@ -25,10 +25,13 @@ import org.xml.sax.helpers.XMLFilterImpl;
  * it whether it draws the statement at all; so do dates, authors and sources. An element of the header is never changed.
  *
  * <p>A laboratory result that was stopped has the word for it in place of its value, where the page has an older table,
- * which does not look at the status.
+ * which does not look at the status. A reference that is one number gets that number as a text, or the sign for the words when
+ * the number alone does not say all of it, and a text of a parameter without a result an empty value before it, since no
+ * table reads any of these as it is written.
  *
  * <p>In a text of a section it also writes the signs of {@link StrictLostMarks}. A text that the document marks as deleted
- * is one of them alone, so no page can draw it, copy it or read it for an entry that refers to it. Above the text of a
+ * is one of them alone, so no page can draw it, copy it or read it for an entry that refers to it. So is such a part of the
+ * text of a laboratory entry. Above the text of a
  * section with an entry that gives way stands a sentence, so there it writes a sign for that section: at the start of the
  * text and of each of its paragraphs, items and cells, since a page can take one of them alone.
  */
@@ -87,9 +90,9 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private final Map<Integer, Boolean> denied;
     private final Set<Integer> unanswered;
     private final Map<Integer, String> verdicts;
-    private final Map<Integer, Boolean> stopped;
+    private final Map<Integer, String> instead;
+    private final Set<Integer> unread;
     private final Map<Integer, String> named;
-    private final char[] stoppedWord;
     private final Set<String> codes;
     private final Predicate<String> selected;
     private final StrictLostMarks.Places lost;
@@ -123,7 +126,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private int all;
     /** How many are open in it from one that says who, when or where from, itself included. */
     private int source;
-    /** How many are open from the value of a stopped result, itself included, and whether the word is in it. */
+    /** How many are open from a value that has another text in its place, itself included, and whether it has one. */
     private int halted;
 
     private boolean word;
@@ -145,9 +148,9 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         this.denied = marked.denied();
         this.unanswered = marked.unanswered();
         this.verdicts = marked.verdicts();
-        this.stopped = marked.stopped();
+        this.instead = marked.instead();
+        this.unread = marked.unread();
         this.named = marked.named();
-        this.stoppedWord = marked.stoppedWord().toCharArray();
         this.codes = marked.codes();
         this.selected = selected;
         this.lost = marked.lost();
@@ -163,6 +166,14 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         boolean marks = deleted == 0;
         if (marks && lost.joined().contains(ordinal)) sign(signs.goesOn());
         ordinals.push(ordinal);
+        boolean asItStands =
+                halted + statement + inside == 0 && !denied.containsKey(ordinal) && !elements.containsKey(ordinal);
+        if (asItStands && unread.contains(ordinal)) {
+            AttributesImpl other = new AttributesImpl();
+            other.addAttribute("", "nullFlavor", "nullFlavor", "CDATA", "OTH");
+            super.startElement(uri, "value", "value", other);
+            super.endElement(uri, "value", "value");
+        }
         String verdict = verdicts.get(ordinal);
         if (verdict != null) attributes = with(verdict, attributes);
         boolean question = unanswered.contains(ordinal);
@@ -176,11 +187,12 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         }
         open.push(localName);
         if (section >= 0 && CELLS.contains(localName)) cells++;
-        if (halted > 0 || statement == 0 && stopped.containsKey(ordinal)) {
+        if (halted > 0 || statement == 0 && instead.containsKey(ordinal)) {
             if (halted++ == 0) {
-                word = stopped.get(ordinal);
-                if (word) super.startElement(uri, localName, qName, new AttributesImpl());
-                if (word) super.characters(stoppedWord, 0, stoppedWord.length);
+                char[] text = instead.get(ordinal).toCharArray();
+                word = text.length > 0;
+                if (word) super.startElement(uri, localName, qName, told());
+                if (word) super.characters(text, 0, text.length);
             }
             return;
         }
@@ -235,6 +247,13 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         if (name < 0) with.addAttribute("", "displayName", "displayName", "CDATA", words.strip());
         else with.setValue(name, (with.getValue(name) + words).strip());
         return with;
+    }
+
+    /** The attributes of a value that has another text than the document: nothing is compared with it. */
+    private static AttributesImpl told() {
+        AttributesImpl told = new AttributesImpl();
+        told.addAttribute(StrictDenied.NAMESPACE, "told", "forge-strict:told", "CDATA", "true");
+        return told;
     }
 
     /** The attributes with this verdict in place of any that the document gives, or with none for an empty one. */

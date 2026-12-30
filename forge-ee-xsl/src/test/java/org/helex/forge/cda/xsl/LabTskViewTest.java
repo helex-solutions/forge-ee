@@ -110,11 +110,18 @@ class LabTskViewTest {
                     assertEquals(lines, strict(version, name));
                     continue;
                 }
-                assertNull(
-                        LabTable.difference(
-                                baseline("case__" + version + "_" + name),
-                                LabTskTable.strict(page(document(version, name)))),
-                        version + " " + name);
+                String difference = LabTable.difference(
+                        baseline("case__" + version + "_" + name), LabTskTable.strict(page(document(version, name))));
+                // The published page leaves out the unit of a reference whose result has none.
+                if (name.equals("values")) {
+                    String row = "Row[level=1, shape=2, name=interval-high-only, results=[Result[value=<0.5,"
+                            + " abnormal=false, bold=false]], unit=null, reference=<1%s, time=null]";
+                    assertEquals(
+                            "group 0 row 9\n expected " + row.formatted("") + "\n actual   " + row.formatted(" mmol/L"),
+                            difference);
+                    continue;
+                }
+                assertNull(difference, version + " " + name);
             }
         }
         assertNull(LabTable.difference(
@@ -856,10 +863,10 @@ class LabTskViewTest {
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
     void whatCannotBeReadGivesWayAlone(String version) throws Exception {
-        // Two references: nobody can say which one the result belongs to, so neither cell can be shown.
+        // Two references: nobody can say which one the result belongs to. It stays, compared with neither.
         String end = "</observationRange></referenceRange>";
-        List<String> lines = words(changed(version, "unit-first", end, end + range("<text>teine</text>")), 2);
-        assertEquals("1 unit first: " + WORDS + ", %, " + WORDS, lines.get(1), lines.toString());
+        List<String> lines = words(changed(version, "unit-first", end, end + range("<text>teine</text>")), 1);
+        assertEquals("1 unit first: 21.0 [võrdlemata], %, " + WORDS, lines.get(1), lines.toString());
         // A result that cannot be read leaves those of the other analyses, with their marks.
         String panel = new String(document(version, "several-results"), StandardCharsets.UTF_8);
         String other = panel.replaceFirst("(?s).*?(<entry\\b.*?</entry>).*", "$1");

@@ -13,7 +13,7 @@
   its analysis has samples of different times, nobody can say which one is its date, so the unprocessable words stand there.
   A result without any date says so: an empty cell below a date would read as that date.
 
-  What cannot be given a right row refuses the document: see the calls of ft:refuse.
+  What cannot be told has the unprocessable words in its cell, and a result that no row has a line after the table.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -36,10 +36,10 @@
   <!-- Stands for a date that cannot be told. No time in a document has this form. -->
   <xsl:variable name="ft:MANY" as="xs:string" select="'?'"/>
 
-  <xsl:function name="ft:refuse">
-    <xsl:param name="reason" as="xs:string"/>
-    <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), $reason)"/>
-  </xsl:function>
+  <!--
+    Stands for a text, a number or a unit that the table cannot show as the document has it.
+  -->
+  <xsl:variable name="ft:DOUBT" as="xs:string" select="'?forge-strict-doubt?'"/>
 
   <!-- Whether a value says something: a number, a name, a code or a text. One that holds a unit alone does not. -->
   <xsl:function name="ft:says" as="xs:boolean">
@@ -53,14 +53,14 @@
     <xsl:param name="value" as="element()"/>
     <xsl:param name="drawn" as="xs:string"/>
     <xsl:sequence select="if (ft:says($value) and translate(normalize-space($drawn), '&lt;&gt;= ', '') = '')
-        then ft:refuse('a value or reference that the table would leave out') else $drawn"/>
+        then $ft:DOUBT else $drawn"/>
   </xsl:function>
 
-  <!-- The results of a parameter: its own, then those one level deeper, in the order of the document. -->
+  <!-- The results of a parameter: its own, then those one level deeper that have no other name, in the order of the document. -->
   <xsl:function name="ft:results" as="element()*">
     <xsl:param name="parameter" as="element()?"/>
     <xsl:sequence select="$parameter/urn:value[ft:says(.)],
-        $parameter/urn:entryRelationship/urn:observation/urn:value[ft:says(.)]"/>
+        $parameter/urn:entryRelationship/urn:observation[not(urn:code/@code[not(. = ($parameter/urn:code/@code, 'ANA'))])]/urn:value[ft:says(.)]"/>
   </xsl:function>
 
   <!--
@@ -73,10 +73,10 @@
     <xsl:variable name="within" select="distinct-values($result/(urn:low, urn:high, urn:center)/@unit[. != ''])"/>
     <xsl:variable name="own" select="string(($result/@unit[. != ''], $within)[1])"/>
     <xsl:sequence select="if ($within != $own or $result/(urn:numerator, urn:denominator)/descendant-or-self::*/@unit[not(. = ('', '1'))])
-          then ft:refuse('a result of several units')
+          then $ft:DOUBT
         else if (empty($apart)) then $own
         else if (count($result/../urn:value[ft:says(.)]) gt 1 or count($apart) gt 1 or not($own = ('', $apart)))
-          then ft:refuse('a unit that may belong to several results')
+          then $ft:DOUBT
         else string($apart)"/>
   </xsl:function>
 
@@ -135,36 +135,36 @@
     <xsl:param name="reference" as="element()"/>
     <xsl:param name="unit" as="xs:string"/>
     <xsl:variable name="units" select="distinct-values($reference/descendant-or-self::*/@unit[not(normalize-space(.) = ('', '1'))] ! normalize-space(.))"/>
-    <xsl:sequence select="if (every $each in $units satisfies translate($each, '^', '*') = translate(normalize-space($unit), '^', '*')) then ''
-        else if (count(distinct-values($units ! translate(., '^', '*'))) gt 1) then ft:refuse('a reference of several units')
+    <xsl:sequence select="if (fu:part-units($reference)) then $ft:DOUBT else if (every $each in $units satisfies translate($each, '^', '*') = translate(normalize-space($unit), '^', '*')) then ''
+        else if (count(distinct-values($units ! translate(., '^', '*'))) gt 1) then $ft:DOUBT
         else $units[1]"/>
   </xsl:function>
 
-  <!-- A parameter whose results, references or names would be lost, or stand beside the wrong one. -->
-  <xsl:template name="ft:check">
-    <xsl:param name="parameter" as="element()"/>
+  <!-- The references of a row: those of its result; of a parameter without one, all that it has. -->
+  <xsl:function name="ft:beside" as="element()*">
+    <xsl:param name="result" as="element()?"/>
+    <xsl:param name="parameter" as="element()?"/>
+    <xsl:sequence select="if ($result) then ft:references($result, $parameter)
+        else $parameter/(. | urn:entryRelationship/urn:observation)/ft:ranges(.)"/>
+  </xsl:function>
+
+  <!-- Whether a parameter with results has a reference that stands beside none of them. -->
+  <xsl:function name="ft:orphaned" as="xs:boolean">
+    <xsl:param name="parameter" as="element()?"/>
     <xsl:variable name="results" select="ft:results($parameter)"/>
-    <xsl:variable name="deeper" select="$parameter/urn:entryRelationship/urn:observation"/>
-    <xsl:variable name="shown" select="$results ! ft:references(., $parameter)"/>
-    <xsl:variable name="names" select="$parameter/urn:code/@code, 'ANA'"/>
-    <xsl:choose>
-      <xsl:when test="count($parameter/urn:code) gt 1">
-        <xsl:sequence select="ft:refuse('a parameter with several names')"/>
-      </xsl:when>
-      <xsl:when test="$deeper[ft:says(.)]/urn:code/@code[not(. = $names)]">
-        <xsl:sequence select="ft:refuse('a result with a name of its own, which the table has no place for')"/>
-      </xsl:when>
-      <xsl:when test="exists($results) and exists((ft:ranges($parameter), $deeper/ft:ranges(.)) except $shown)">
-        <xsl:sequence select="ft:refuse('a reference that no result has')"/>
-      </xsl:when>
-      <xsl:when test="empty($results) and exists($deeper/ft:ranges(.))">
-        <xsl:sequence select="ft:refuse('a reference without a result')"/>
-      </xsl:when>
-      <xsl:when test="exists($results) and exists(($parameter, $deeper)[not(urn:value[ft:says(.)])]/urn:value/@unit[. != ''])">
-        <xsl:sequence select="ft:refuse('a unit apart from its result')"/>
-      </xsl:when>
-    </xsl:choose>
-  </xsl:template>
+    <xsl:sequence select="exists($results) and exists(ft:beside((), $parameter) except $results ! ft:references(., $parameter))"/>
+  </xsl:function>
+
+  <!-- Whether a parameter with results has a unit on a level without one: nobody can say to which of them it belongs. -->
+  <xsl:function name="ft:unit-apart" as="xs:boolean">
+    <xsl:param name="parameter" as="element()?"/>
+    <xsl:sequence select="exists(ft:results($parameter))
+        and exists($parameter/(. | urn:entryRelationship/urn:observation)[not(urn:value[ft:says(.)])]/urn:value/@unit[. != ''])"/>
+  </xsl:function>
+
+
+
+
 
   <xsl:template name="LaboratoorsedUuringud">
     <xsl:for-each select="urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code = 'ANA']">
@@ -184,15 +184,15 @@
           </tr>
           <xsl:for-each select="urn:entry/urn:procedure">
             <xsl:variable name="analysis" select="."/>
-            <xsl:for-each select="urn:entryRelationship/urn:observation">
-              <xsl:call-template name="ft:check"><xsl:with-param name="parameter" select="."/></xsl:call-template>
-            </xsl:for-each>
+            <!-- The results that no row has: deeper ones, those with a name of their own, and one of the analysis itself. -->
+            <xsl:variable name="unread" select=".//urn:value[not(ancestor::urn:observationRange)][ft:says(.)]
+                except urn:entryRelationship/urn:observation/ft:results(.)"/>
             <!-- What stands in a row: a result, a parameter without one, or an analysis without a parameter. -->
             <xsl:variable name="rows" select="for $e in urn:entryRelationship
                 return if (exists(ft:results($e/urn:observation))) then ft:results($e/urn:observation) else $e"/>
-            <xsl:if test="exists(.//urn:value[not(ancestor::urn:observationRange)][ft:says(.)] except $rows)">
-              <xsl:sequence select="ft:refuse('a result the table does not reach')"/>
-            </xsl:if>
+            <!--
+              Those have a line after the table. The cell of a parameter without another result says it too.
+            -->
             <!-- The date of each row: its own, else that of its sample, else that of the analysis. -->
             <xsl:variable name="dates" as="xs:string*" select="for $row in (if (exists($rows)) then $rows else $analysis)
                 return ((ft:time($row), ft:sampled($row), $analysis/urn:effectiveTime/ft:moment(.))[normalize-space(.)],
@@ -201,7 +201,7 @@
             <xsl:for-each select="if (exists($rows)) then $rows else $analysis">
               <xsl:variable name="result" select="self::urn:value"/>
               <xsl:variable name="parameter" select="$analysis/urn:entryRelationship[. intersect current()/ancestor-or-self::*]/urn:observation"/>
-              <xsl:variable name="unit" select="if ($result) then ft:unit($result)
+              <xsl:variable name="unit" select="if ($result) then (if (ft:unit-apart($parameter)) then $ft:DOUBT else ft:unit($result))
                   else string-join(distinct-values(($parameter/urn:value, $parameter/urn:entryRelationship/urn:observation/urn:value)/@unit[. != '']), ' ')"/>
               <tr>
                 <!-- Kuupäev -->
@@ -231,14 +231,14 @@
                 </xsl:if>
                 <!-- Parameeter -->
                 <td>
-                  <xsl:for-each select="$parameter/urn:code[not(@code = 'ANA')]">
+                  <xsl:if test="$parameter/count(urn:code) gt 1"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:if><xsl:for-each select="$parameter[count(urn:code) = 1]/urn:code[not(@code = 'ANA')]">
                     <span class="show-text-in-print"><xsl:value-of select="@code"/> - </span>
                     <xsl:value-of select="@displayName"/>
                   </xsl:for-each>
                 </td>
                 <!-- Referentsväärtus või otsustuspiir -->
                 <td>
-                  <xsl:for-each select="for $last in (false(), true()) return (if ($result) then ft:references($result, $parameter) else ft:ranges($parameter))[(every $said in urn:observationRange/(urn:text, urn:value)[ft:says(.)] satisfies fu:half-ratio($said)) = $last]">
+                  <xsl:for-each select="for $last in (false(), true()) return ft:beside($result, $parameter)[(every $said in urn:observationRange/(urn:text, urn:value)[ft:says(.)] satisfies fu:half-ratio($said)) = $last]">
                     <xsl:if test="position() gt 1"><br/></xsl:if>
                     <xsl:for-each select="urn:observationRange/(urn:text, urn:value[not(fu:half-ratio(.))])">
                       <xsl:variable name="drawn" as="xs:string">
@@ -248,13 +248,14 @@
                           </xsl:call-template>
                         </xsl:value-of>
                       </xsl:variable>
-                      <xsl:value-of select="ft:drawn(., $drawn)"/>
-                      <xsl:value-of select="ft:other-unit(., $unit)"/>
+                      <xsl:variable name="told" select="if (self::urn:text[*]) then fu:spaced(.) || ' ' else ft:drawn(., $drawn), ft:other-unit(., $unit)"/>
+                      <xsl:choose><xsl:when test="$told = $ft:DOUBT"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:when><xsl:otherwise><xsl:value-of select="$told" separator=""/></xsl:otherwise></xsl:choose>
                     </xsl:for-each><xsl:if test="urn:observationRange/urn:value[fu:half-ratio(.)]"><xsl:text> </xsl:text><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:if>
-                  </xsl:for-each>
+                  </xsl:for-each><xsl:if test="ft:orphaned($parameter)"><xsl:text> </xsl:text><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:if>
                 </td>
                 <!-- Tulemus -->
                 <td>
+                  <xsl:if test="not($result) and ($parameter, $analysis[empty($parameter)])//urn:value intersect $unread"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:if>
                   <!-- An empty result and half a ratio, as in the other tables of these versions. -->
                   <xsl:if test="not($result) and fu:empty-result(($parameter, $parameter/urn:entryRelationship/urn:observation)/urn:value)">
                     <xsl:choose>
@@ -272,12 +273,12 @@
                         </xsl:call-template>
                       </xsl:value-of>
                     </xsl:variable>
-                    <xsl:value-of select="ft:drawn($result, $drawn)"/>
+                    <xsl:choose><xsl:when test="ft:drawn($result, $drawn) = $ft:DOUBT"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:when><xsl:otherwise><xsl:value-of select="$drawn"/></xsl:otherwise></xsl:choose>
                   </xsl:if>
                 </td>
                 <!-- Ühik -->
                 <td>
-                  <xsl:value-of select="$unit"/>
+                  <xsl:choose><xsl:when test="$unit = $ft:DOUBT"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:when><xsl:otherwise><xsl:value-of select="$unit"/></xsl:otherwise></xsl:choose>
                 </td>
                 <!-- Viide (link tervikdokumendile) -->
                 <xsl:if test="position() = 1">
@@ -296,11 +297,13 @@
             </xsl:for-each>
           </xsl:for-each>
         </table>
-        <!-- The page looks for results in the analyses alone. Any other has its names and the unprocessable words, a line each. -->
+        <!-- A result that no row has, in an analysis or elsewhere, has its names and the unprocessable words, a line each. -->
         <!-- It does not look into a section inside this one either, not even for an analysis. -->
-        <xsl:variable name="lost" select="(urn:entry | urn:component//urn:section/urn:entry)//(urn:observation | urn:procedure)[urn:value[ft:says(.)]] except urn:entry/urn:procedure/descendant-or-self::*"/>
+        <xsl:variable name="lost" select="(urn:entry | urn:component//urn:section/urn:entry)//(urn:observation | urn:procedure)[urn:value[ft:says(.)]] except urn:entry/urn:procedure/urn:entryRelationship/urn:observation/ft:results(.)/.."/>
         <!-- What was stopped and does not say so in a row. -->
         <xsl:for-each select="fu:stopped-lines((., urn:component//urn:section), $lost)"><p><xsl:value-of select="."/></p></xsl:for-each>
+        <xsl:for-each select="fu:lost-texts((., urn:component//urn:section))"><p><xsl:value-of select="fu:day-title(., 'result')"/><span data-forge-strict="{$forge-strict-nonce}:part"/></p></xsl:for-each>
+        <xsl:for-each select="fu:remark-lines((., urn:component//urn:section), 'result')"><p><xsl:value-of select="."/></p></xsl:for-each>
         <xsl:for-each select="$lost[not(fu:says-stopped(.))]">
           <p>
             <xsl:value-of select="distinct-values(ancestor-or-self::*[ancestor::urn:entry]/urn:code[1][not(@code = 'ANA')]/@displayName[normalize-space(.)]) ! (. || ': ')" separator=""/>

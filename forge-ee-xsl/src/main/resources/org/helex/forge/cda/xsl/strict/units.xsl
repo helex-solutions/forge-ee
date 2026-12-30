@@ -53,6 +53,18 @@
       'ENG': 'date [not recorded]; the table shows the date of the document.',
       'RUS': 'дата [не указана]; в таблице стоит дата документа.'}"/>
 
+  <!-- What stands in such a line for a day that the document does not give. -->
+  <xsl:variable name="fu:UNDATED" as="map(xs:string, xs:string)" select="map{
+      'EST': 'kuupäev [ei ole märgitud]',
+      'ENG': 'date [not recorded]',
+      'RUS': 'дата [не указана]'}"/>
+
+  <!-- And for a parameter that has neither a name nor a code. -->
+  <xsl:variable name="fu:NAMELESS" as="map(xs:string, xs:string)" select="map{
+      'EST': 'näitaja [ei ole märgitud]',
+      'ENG': 'parameter [not recorded]',
+      'RUS': 'показатель [не указан]'}"/>
+
   <!-- That of the document itself: a table can be drawn from a copy of a part of it, which has none. -->
   <xsl:variable name="fu:language" as="xs:string" select="upper-case(normalize-space((/*/urn:languageCode/@code)[1]))"/>
 
@@ -268,9 +280,31 @@
   <xsl:function name="fu:unplaced" as="element()*">
     <xsl:param name="sections" as="element()*"/>
     <xsl:param name="by" as="xs:string"/>
+    <xsl:sequence select="fu:unread-by($sections, $by)[urn:value ! fu:says(.) = true()]"/>
+  </xsl:function>
+
+  <!--
+    The same for a parameter that has a place for a result and nothing in it. A place that the row does read has the words in
+    its cell.
+  -->
+  <xsl:function name="fu:unplaced-empty" as="element()*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:sequence select="fu:without-a-cell(fu:unread-by($sections, $by)[urn:value])"/>
+  </xsl:function>
+  <!-- Of these observations, which their table does not read, those of a parameter in which it reads no other place for a result. -->
+  <xsl:function name="fu:without-a-cell" as="element()*">
+    <xsl:param name="unread" as="element()*"/>
+    <xsl:sequence select="$unread[empty((ancestor-or-self::urn:observation)[1]/descendant-or-self::urn:observation[urn:value] except $unread)]"/>
+  </xsl:function>
+
+  <!-- The observations of these sections that no row of such a table reads. -->
+  <xsl:function name="fu:unread-by" as="element()*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:param name="by" as="xs:string"/>
     <xsl:variable name="analyses" select="$sections/urn:entry/urn:procedure[$by = '' or exists(fu:named(urn:code))
         and exists(if ($by = 'sample') then fu:sampled(.) else urn:effectiveTime/@value ! fu:trim(.)[. != ''][not(fu:impossible(.))])]"/>
-    <xsl:sequence select="$sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]
+    <xsl:sequence select="$sections/urn:entry//urn:observation
         except $analyses/urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation"/>
   </xsl:function>
 
@@ -290,7 +324,78 @@
   </xsl:function>
   <xsl:function name="fu:empty-lines" as="xs:string*">
     <xsl:param name="observations" as="element()*"/>
-    <xsl:sequence select="distinct-values(fu:empty-lost($observations)[fu:not-recorded(urn:value)] ! (fu:title(.) || fu:none(.)))"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:sequence select="distinct-values(fu:empty-lost($observations)[fu:not-recorded(urn:value)] ! (fu:day-title(., $by) || fu:none(.)))"/>
+  </xsl:function>
+
+  <!-- ===== What is said of a result ===== -->
+
+  <!--
+    The lines after a table for each text of an analysis, a parameter or a result, which no such table shows: a remark such
+    as "hemolysed" can say that the result beside it is worth nothing. A text without a value stands here too: nobody can say
+    whether it is the result, so the cell has the words. One of a statement that is denied stays with that. "by" says what the
+    columns go by, as in fu:unplaced.
+  -->
+  <xsl:function name="fu:remark-lines" as="xs:string*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:variable name="several" select="fu:several-days($sections, $by)"/>
+    <xsl:sequence select="distinct-values($sections/urn:entry//(urn:procedure | urn:observation)/urn:text[not(fu:no-fact(..))]
+        ! (let $said := fu:spaced(.) return if ($said = '') then () else fu:day-title(.., $by, $several) || $said))"/>
+  </xsl:function>
+
+  <!--
+    The names before such a line. When these sections have the same names more than once, the line also says of which day it
+    is, or it could be read of the other result: "Panel: Sodium (02.04.2020 08:00): ".
+  -->
+  <xsl:function name="fu:day-title" as="xs:string">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:sequence select="fu:day-title($holder, $by, fu:several-days(root($holder)//urn:section[urn:code/@code = $holder/ancestor::urn:section/urn:code/@code], $by))"/>
+  </xsl:function>
+  <xsl:function name="fu:day-title" as="xs:string">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:param name="several" as="xs:string*"/>
+    <xsl:variable name="title" select="fu:title($holder)"/>
+    <xsl:sequence select="if ($title = $several) then normalize-space(replace($title, ': $', '') || ' (' || fu:day($holder, $by) || ')') || ': ' else $title"/>
+  </xsl:function>
+
+  <!-- The names that stand more than once in these sections: in two analyses or parameters, or in one with two times. -->
+  <xsl:function name="fu:several-days" as="xs:string*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:for-each-group select="$sections/urn:entry//(urn:procedure | urn:observation)" group-by="fu:title(.)" collation="http://www.w3.org/2005/xpath-functions/collation/codepoint">
+      <xsl:if test="count(current-group()[empty(ancestor::* intersect current-group())]) gt 1 or count(distinct-values(current-group() ! fu:day(., $by))) gt 1">
+        <xsl:sequence select="current-grouping-key()"/>
+      </xsl:if>
+    </xsl:for-each-group>
+  </xsl:function>
+
+  <!--
+    The time of a result as the column of its table has it: that of the sample, or that of the analysis. In the other tables
+    that of the result itself, else the nearest there is. The date of the document, which the oldest documents get there, is not
+    the time of a result.
+  -->
+  <xsl:function name="fu:day" as="xs:string">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:param name="by" as="xs:string"/>
+    <xsl:variable name="round" select="$holder/ancestor-or-self::*[ancestor::urn:entry]"/>
+    <xsl:variable name="samples" select="reverse($round) ! ext:specimen/ext:productOf/ext:process/ext:effectiveTime"/>
+    <xsl:variable name="times" as="element()*" select="if ($by = 'sample') then ($samples, reverse($round) ! urn:effectiveTime)
+        else if ($by = 'analysis') then ($round[self::urn:procedure][1]/urn:effectiveTime, reverse($round) ! urn:effectiveTime, $samples)
+        else ($holder/urn:effectiveTime, $holder//urn:observation/urn:effectiveTime, reverse($round) ! urn:effectiveTime, $samples)"/>
+    <xsl:sequence select="($times[fu:has-time(.)][not(@fu:of-the-document)][1] ! string-join((@value, *[local-name() = ('low', 'high')]/@value) ! fu:trim(.)[. != ''] ! fu:day-written(.), ' - '), fu:words($holder, $fu:UNDATED))[1]"/>
+  </xsl:function>
+  <xsl:function name="fu:day-written" as="xs:string">
+    <xsl:param name="time" as="xs:string"/>
+    <xsl:sequence select="if (not(matches($time, '^[0-9]{8}')) or fu:impossible($time)) then $time
+        else replace($time, '^(....)(..)(..).*$', '$3.$2.$1') || string-join(let $clock := replace($time, '^[0-9]{8}([0-9]*).*$', '$1') return for $at in (1, 3, 5[substring($clock, 5, 2) != '00']) return substring($clock, $at, 2)[string-length(.) = 2], ':') ! (if (. = '') then '' else ' ' || .)"/>
+  </xsl:function>
+  <!-- Those with a text that refers to nothing the page could show. -->
+  <xsl:function name="fu:lost-texts" as="element()*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:sequence select="$sections/urn:entry//(urn:procedure | urn:observation)[not(fu:no-fact(.))][urn:text ! fs:points-nowhere(.) = true()]"/>
   </xsl:function>
 
   <!-- ===== What was stopped ===== -->
@@ -679,12 +784,16 @@
         return count($times) gt 1 or ($parts ! fu:sampled(.))[not(. = $times)] != '' or ($analysis, $parts) ! fu:no-day(.) = true())"/>
   </xsl:function>
 
-  <!-- What stands before the words for a result without a place: the names of its analysis and its parameter. -->
+  <!--
+    What stands before the words for a result without a place: the names of its analysis and its parameter. One without a name
+    has its code, or the words when it has none either: the line would speak of the whole analysis.
+  -->
   <xsl:function name="fu:title" as="xs:string">
     <xsl:param name="result" as="element()"/>
     <xsl:variable name="names" select="$result/ancestor-or-self::*[ancestor::urn:entry]
         ! (let $own := urn:code[not(@code = 'ANA')]/@displayName[fu:trim(.) != '']
-           return if ($own) then $own else urn:specimen/urn:specimenRole/urn:specimenPlayingEntity/urn:code/@displayName)
+           return if ($own) then $own else if (fu:sample-name(.)) then fu:sample-name(.) else if (urn:code/@code[fu:trim(.) != '']) then urn:code[1][not(@code = 'ANA')]/@code
+             else if (self::urn:observation[empty(ancestor::urn:observation)]) then fu:words(., $fu:NAMELESS) else ())
         ! fu:trim(.)[. != '']"/>
     <xsl:sequence select="string-join(distinct-values($names) ! (. || ': '))"/>
   </xsl:function>
@@ -722,7 +831,7 @@
     <xsl:variable name="published" select="string(($ref/@unit)[1])"/>
     <xsl:variable name="unit" select="fu:unit-of($ref[1])"/>
     <xsl:sequence select="if (fu:each-bound($ref[1])) then fu:ends($ref[1])[last()]
-        else if (not(fu:no-unit($published)) or $unit = '' or not($results ! fu:unit-of(.)[. != ''] != $unit)) then $published
+        else if (not(fu:no-unit($published)) or $unit = '' or (every $said in $results[fu:says(.)][not(fu:says-stopped(..))] satisfies fu:unit-of($said) = $unit)) then $published
         else $unit"/>
   </xsl:function>
 
@@ -769,7 +878,7 @@
   <xsl:function name="fu:not-recorded" as="xs:boolean">
     <xsl:param name="values" as="element()*"/>
     <xsl:variable name="levels" select="$values/.. ! count(ancestor::urn:observation)"/>
-    <xsl:sequence select="fu:says-unknown($values) and not($values/../urn:text ! normalize-space(.) != '')
+    <xsl:sequence select="fu:says-unknown($values) and not($values/../urn:text ! fs:has-text(.) = true())
         and empty($values/ancestor::urn:observation[not(ancestor::urn:observation)]/descendant-or-self::urn:observation
           [not(count(ancestor::urn:observation) = $levels)][fu:says-more(urn:value)])"/>
   </xsl:function>
@@ -777,7 +886,7 @@
   <!-- Whether these values of one observation, or the text beside them, say anything but that nothing is known. -->
   <xsl:function name="fu:says-more" as="xs:boolean">
     <xsl:param name="values" as="element()*"/>
-    <xsl:sequence select="$values ! fu:says(.) = true() or not(fu:says-unknown($values)) or $values/../urn:text ! normalize-space(.) != ''"/>
+    <xsl:sequence select="$values ! fu:says(.) = true() or not(fu:says-unknown($values)) or $values/../urn:text ! fs:has-text(.) = true()"/>
   </xsl:function>
 
   <!-- Whether the reasons why these are empty, if they have any, say no more than that nothing is known. -->
@@ -929,19 +1038,20 @@
   <xsl:function name="fu:repeats" as="xs:boolean">
     <xsl:param name="reference" as="element()"/>
     <xsl:variable name="key" select="function($one as element()) as xs:string {
-        string-join((fu:reference-key($one), fu:units-key($one), $one/../urn:text ! lower-case(fu:spaced(.))), '|')}"/>
+        string-join((fu:reference-key($one), $one/../urn:text ! lower-case(fu:spaced(.))), '|')}"/>
     <xsl:sequence select="fu:says($reference) and $key($reference) = $reference/../../../urn:referenceRange/urn:observationRange/urn:value[. &lt;&lt; $reference][fu:says(.)] ! $key(.)"/>
   </xsl:function>
 
   <!--
     The reference as the title of a day. A title that cannot be shown takes the result with it, as no result beside such a
-    reference can be called normal. Beside a half ratio the result itself says that it was not compared, and it stands
-    without a title: that would have the other reference alone.
+    reference can be called normal. Beside a half ratio, or a number that has the words in its place, the result itself
+    says that it was not compared, and it stands without a title: that would have the other reference alone.
   -->
   <xsl:function name="fu:title" as="xs:string">
     <xsl:param name="title" as="item()*"/>
     <xsl:param name="references" as="element()*"/>
-    <xsl:sequence select="if (exists($references[fu:half-ratio(.)]) and count($references[fu:says(.)][not(fu:half-ratio(.))]) le 1) then '' else string-join($title ! string(.), ' ')"/>
+    <xsl:sequence select="if (exists($references[@verdict:told][matches(., '^\p{Co}$')])
+          or exists($references[fu:half-ratio(.)]) and count($references[fu:says(.)][not(fu:half-ratio(.))]) le 1) then '' else string-join($title ! string(.), ' ')"/>
   </xsl:function>
 
   <!--
@@ -1028,11 +1138,22 @@
     <xsl:param name="values" as="element()*"/>
     <xsl:variable name="v" select="fu:result($values)"/>
     <xsl:sequence select="fu:says($v) and not(fu:says-stopped($v/..))
-        and (fu:number-beside-words($reference, $v) or fu:words-beside-number($reference, $v) or fu:place($reference, $v) = ''
+        and (fu:beside-told($v) or fu:number-beside-words($reference, $v) or fu:words-beside-number($reference, $v) or fu:place($reference, $v) = ''
           or fu:half-ratio($reference) and fu:measured($v)
           or fu:beside-text-alone($v)
           or fu:ranges-apart($v/../../../self::urn:observation/urn:referenceRange/urn:observationRange)
           or fu:other-range(($v/.., $v/../../..)/self::urn:observation/urn:referenceRange/urn:observationRange))"/>
+  </xsl:function>
+
+  <!--
+    Whether a result or its reference is a text that the renderer put in the place of a value (StrictDenied): a result that
+    the document has as a text alone, or a reference that is one number. Nothing is compared with either, not even the same words.
+  -->
+  <xsl:function name="fu:beside-told" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="ranges" select="($v/.., $v/../../..)/self::urn:observation/urn:referenceRange/urn:observationRange
+        [urn:value ! fu:says(.) = true() or urn:text ! fs:has-text(.) = true()]"/>
+    <xsl:sequence select="exists($ranges) and exists(($v, $ranges/urn:value)/@verdict:told)"/>
   </xsl:function>
 
   <!--
@@ -1055,7 +1176,7 @@
   <xsl:function name="fu:other-range" as="xs:boolean">
     <xsl:param name="ranges" as="element()*"/>
     <xsl:sequence select="exists($ranges[urn:interpretationCode[not(upper-case(normalize-space(@code)) = 'N') or normalize-space(@nullFlavor) != '']]
-        [urn:value ! fu:says(.) = true() or urn:text ! normalize-space(.) != ''])"/>
+        [urn:value ! fu:says(.) = true() or urn:text ! fs:has-text(.) = true()])"/>
   </xsl:function>
 
   <!--
@@ -1168,7 +1289,8 @@
       </xsl:for-each>
     </xsl:variable>
     <!-- A unit without a number has no form here, and can be the one that the bounds beside it lack. -->
-    <xsl:sequence select="if (fu:lone-unit($references) and (exists($references[fu:says(.)]) or empty($references/../urn:text[fu:trim(.) != '']))) then ()
+    <xsl:sequence select="if ($references ! fu:part-units(.) = true()) then ()
+        else if (fu:lone-unit($references) and (exists($references[fu:says(.)]) or empty($references/../urn:text[fu:trim(.) != '']))) then ()
         else if (empty($references[fu:says(.)])) then ''
         else if (count($each) = count($references[fu:says(.)]) and count(distinct-values($each)) = 1) then $each[1] else ()"/>
   </xsl:function>
@@ -1185,7 +1307,7 @@
   -->
   <xsl:function name="fu:bounds-beside" as="xs:string?">
     <xsl:param name="ranges" as="element()*"/>
-    <xsl:variable name="text" select="distinct-values($ranges/urn:text ! normalize-space(fu:trim(string(.)))[. != ''])"/>
+    <xsl:variable name="text" select="distinct-values($ranges/urn:text ! fu:spaced(.)[. != ''])"/>
     <xsl:variable name="bounds" select="fu:bounds-shown($ranges/urn:value)"/>
     <xsl:sequence select="if (empty($text)) then '' else if (fu:text-with-half($ranges)) then '; ' || $fu:HALF else if (count($text) gt 1 or empty($bounds) or fu:text-apart($ranges)) then ()
         else if ($bounds = '' or fu:written-alike($text) = fu:written-alike($bounds)) then '' else '; ' || $bounds"/>
@@ -1257,6 +1379,13 @@
     <xsl:sequence select="string-join(distinct-values($reference//@unit[fu:trim(.) != '']
         ! (string((ancestor::urn:numerator, ancestor::urn:denominator)/local-name()) || ' ' || fu:trim(.))), '|')"/>
   </xsl:function>
+  <!-- Whether the two parts of a ratio have different units, or only one has any: "1:40" would be another ratio. -->
+  <xsl:function name="fu:part-units" as="xs:boolean">
+    <xsl:param name="reference" as="element()"/>
+    <xsl:variable name="units" select="($reference/urn:numerator, $reference/urn:denominator)
+        ! string-join(sort(distinct-values(descendant-or-self::*/@unit[not(fu:no-unit(.))] ! fu:spelled(fu:trim(.)))), '|')"/>
+    <xsl:sequence select="count(distinct-values($units)) gt 1"/>
+  </xsl:function>
   <!-- Whether a range has only a unit, and none that another one has. -->
   <xsl:function name="fu:lone-unit" as="xs:boolean">
     <xsl:param name="references" as="element()*"/>
@@ -1282,8 +1411,7 @@
   <!-- The text of an element on one line, with a space where it breaks the line or begins an item. -->
   <xsl:function name="fu:spaced" as="xs:string">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="normalize-space(fu:trim(string-join($e/descendant::node()[self::text() or self::urn:br or self::urn:item or self::urn:paragraph or self::urn:td or self::urn:th]
-        ! (if (self::text()) then string(.) else ' '))))"/>
+    <xsl:sequence select="normalize-space(fu:trim(fs:line($e)))"/>
   </xsl:function>
 
   <!-- The words of a reference, after its bounds; a sign between two numbers, as in "3 - 9 g/L; 4 - 8". -->

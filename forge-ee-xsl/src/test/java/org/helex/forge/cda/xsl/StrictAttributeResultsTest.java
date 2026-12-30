@@ -298,7 +298,10 @@ class StrictAttributeResultsTest {
         assertTrue(seen.containsAll(OLDEST.keySet()), seen + "");
     }
 
-    /** A result that the first answers do not read, below its parameter, and that has nothing in it: a line says so. */
+    /**
+     * A result that the first answers do not read, below its parameter, and that has nothing in it: a line says so. One
+     * that is a text stands in the row of 5.0 to 5.2; the later tables have the words for it, as for any result there.
+     */
     @Test
     void anEmptyResultThatIsNotReadHasALine() throws Exception {
         var wrong = new ArrayList<String>();
@@ -781,7 +784,7 @@ class StrictAttributeResultsTest {
         assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
     }
 
-    private static List<StrictPages.Page> pages() throws Exception {
+    static List<StrictPages.Page> pages() throws Exception {
         Path root = Path.of(StrictAttributeResultsTest.class
                 .getResource("/org/helex/forge/cda/xsl/strict-pages")
                 .toURI());
@@ -809,12 +812,13 @@ class StrictAttributeResultsTest {
             below.append(observation(time.formatted("05") + value));
             // A unit alone is no result, but a line after the older tables names it, for it may be what is left of one.
             if (!form.getKey().contains("value=\"\""))
-                // Up to 5.2 the table has no place for a result in the parameter itself, and nobody misses an empty
-                // one.
+                // Up to 5.2 the table has no place for a result in the parameter itself: a line names an empty one too.
                 itself.append(parameter(
                         "Kaalium " + day,
                         time.formatted("06")
-                                + (twin && form.getValue().equals(NONE) && entry.matches("[45].*") ? "" : value)));
+                                + (twin && form.getValue().equals(NONE) && entry.matches("[45].*")
+                                        ? "<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>"
+                                        : value)));
         }
         return versioned(document, parameter("Naatrium", below.toString()) + itself, entry, version);
     }

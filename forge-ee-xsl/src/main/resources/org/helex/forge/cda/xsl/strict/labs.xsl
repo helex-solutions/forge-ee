@@ -84,7 +84,7 @@
   <!-- The indentation of one level below the first. -->
   <xsl:variable name="fl:indent" as="xs:string" select="'&#xA0;&#xA0;&#xA0;&#xA0;'"/>
 
-  <!-- The remark labels of the 8.1/8.2/9.0 template; labs-8.0.xsl overrides them. No procedure label: no such row. -->
+  <!-- The remark labels of the 8.1/8.2/9.0 template; labs-8.0.xsl overrides them. -->
   <xsl:variable name="fl:procedure-label" as="xs:string" select="'Analüüsi märkus: '"/>
   <xsl:variable name="fl:text-label" as="xs:string" select="'Tulemuse tõlgendus:'"/>
   <xsl:variable name="fl:remark-label" as="xs:string" select="'Tulemuse märkus: '"/>
@@ -212,7 +212,7 @@
   <xsl:function name="fl:text" as="xs:string">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="if (not(fl:is($e, 'text')) and $e/*) then fl:refuse('a lab text field holds markup')
-                          else translate(string($e), $fl:NBSP, if (fl:is($e, 'value')) then ' ' else '')"/>
+                          else translate(fs:line($e), $fl:NBSP, if (fl:is($e, 'value')) then ' ' else '')"/>
   </xsl:function>
 
   <!--
@@ -794,7 +794,7 @@
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="ref" as="element()?" select="fu:read-reference($reference, $v)"/>
     <xsl:sequence select="if (fl:other-units($ref, $v)) then $fl:other-unit
-        else if (fl:says($v) and fu:other-range(if (exists($reference)) then $reference/.. else fl:ranges(($v/.., $v/../../..)))
+        else if (fl:says($v) and fu:beside-told($v) or fl:says($v) and fu:other-range(if (exists($reference)) then $reference/.. else fl:ranges(($v/.., $v/../../..)))
           or exists(fl:own-texts($reference, $v)) or fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)
           or fu:number-beside-words($ref, $v) or fu:words-beside-number($ref, $v) or fl:place($ref, $v) = '') then $fl:uncompared else ''"/>
   </xsl:function>
@@ -1062,7 +1062,8 @@
     <!-- The unit in the same row. -->
     <xsl:param name="unit" as="xs:string"/>
     <xsl:variable name="holders" select="$results/.."/>
-    <xsl:variable name="shown" select="fl:reference($ranges, $unit)"/>
+    <!-- A result without a unit has not that of the reference, which then stands there. -->
+    <xsl:variable name="shown" select="fl:reference($ranges, if (normalize-space($unit) = '' and $results ! fl:says(.) = true()) then '-' else $unit)"/>
     <xsl:variable name="texts" select="fl:notes((fl:ranges($holders) except $ranges) ! (fl:kids(., 'value')[1] ! (fl:attr(., 'displayName'), if (normalize-space(.) = '') then () else fl:text(.))[1],
          fl:first-text(fl:kids(., 'text'))))"/>
     <xsl:variable name="read" select="fl:single(fu:readable(fl:kids(fl:single($ranges, 'reference ranges'), 'value')), 'reference values')"/>
@@ -1189,27 +1190,47 @@
   </xsl:function>
 
   <!-- The texts of a shared row: as the page chooses; or all of them, when it would leave one out without a word. -->
+  <!-- These observations with those below them that have no result: no other row has the text of one. -->
+  <xsl:function name="fl:with-unread" as="element()*">
+    <xsl:param name="told" as="element()*"/>
+    <xsl:sequence select="$told, fl:below($told)[empty(fl:said(.))]"/>
+  </xsl:function>
+  <!-- Those of them whose text stands: one that is withdrawn gives way alone, and would take the row with it. -->
+  <xsl:function name="fl:standing" as="element()*">
+    <xsl:param name="told" as="element()*"/>
+    <xsl:param name="path" as="xs:string"/>
+    <xsl:variable name="live" select="$told[not(fu:no-fact(.))][fl:path(., $path) ! string(.) ! normalize-space(.) != '']"/>
+    <xsl:sequence select="if (exists($live)) then $live else $told"/>
+  </xsl:function>
+  <!-- Whether a text of the row refers to nothing the page could show. $a is what the row is of. -->
+  <xsl:function name="fl:lost-text" as="xs:boolean">
+    <xsl:param name="a" as="element()"/>
+    <xsl:variable name="top" select="$a, fl:ana($a)"/>
+    <xsl:sequence select="($top, fl:below($top[not(. is $a and fl:is(., 'procedure') and exists(fl:ana($a)))])) ! fl:kids(., 'text') ! fs:points-nowhere(.) = true()"/>
+  </xsl:function>
   <xsl:function name="fl:shared-notes" as="xs:string">
     <xsl:param name="published" as="xs:string"/>
     <xsl:param name="notes" as="xs:string*"/>
-    <xsl:sequence select="if (count(distinct-values($notes[normalize-space(.) != ''])) gt 1) then fl:notes($notes) else $published"/>
+    <xsl:sequence select="if (count(distinct-values($notes[normalize-space(.) != ''])) gt 1 or normalize-space($published) = '') then fl:notes($notes) else $published"/>
   </xsl:function>
 
   <!--
-    The results of a row, or one that stands for the unprocessable words. Without a reference that can be shown nobody
-    can say that a result is normal, and one without a mark reads as normal. Beside the word for a cancelled one there is nothing to compare.
-    Beside a ratio without a limit that can be read every result says itself that it was not compared, and so it stands.
+    What stands after a result: as above; or, where its reference cannot be shown, that it was not compared. One without a
+    word would read as normal. A result that was broken off has its own word.
   -->
-  <xsl:function name="fl:judged" as="element(fl:result)*">
-    <xsl:param name="results" as="element(fl:result)*"/>
+  <xsl:function name="fl:beside-shown" as="xs:string">
     <xsl:param name="reference" as="xs:string?"/>
-    <xsl:param name="status" as="xs:string"/>
     <xsl:param name="refs" as="element()*"/>
-    <xsl:choose>
-      <xsl:when test="exists($results[normalize-space(@value) != ''][not(@none)]) and empty($reference) and $status != 'nullified'
-          and not(exists($refs[fu:half-ratio(.)]) and (every $r in $results satisfies normalize-space($r/@beside) != ''))"><fl:result unshown="true"/></xsl:when>
-      <xsl:otherwise><xsl:sequence select="$results"/></xsl:otherwise>
-    </xsl:choose>
+    <xsl:param name="v" as="element()"/>
+    <xsl:sequence select="if (fl:broken-off($v)) then '' else if (empty($reference) and fl:says($v)) then $fl:uncompared else fl:beside($refs, $v)"/>
+  </xsl:function>
+
+  <!-- Whether a result has no mark. Beside a reference that cannot be shown nobody could check one. -->
+  <xsl:function name="fl:unmarked" as="xs:boolean">
+    <xsl:param name="reference" as="xs:string?"/>
+    <xsl:param name="refs" as="element()*"/>
+    <xsl:param name="v" as="element()"/>
+    <xsl:sequence select="fl:broken-off($v) or empty($reference) or fl:normal($refs, $v)"/>
   </xsl:function>
 
   <!-- The fields every level shares. A reference or a time that cannot be shown is missing here. -->
@@ -1245,6 +1266,7 @@
       </xsl:try>
     </xsl:variable>
     <xsl:if test="exists($time)"><xsl:attribute name="time" select="$time"/></xsl:if>
+    <xsl:if test="fl:lost-text($a)"><xsl:attribute name="details-unshown" select="true()"/></xsl:if>
     <xsl:attribute name="procedure-text" select="(fl:first-text(fl:kids($a, 'text')), '')[1]"/>
     <!-- "Anaemia" is a conclusion from the value that was withdrawn. A remark stays: it may say why it was. -->
     <xsl:attribute name="text" select="if ($text != '' and fl:status($a) = 'nullified') then $fl:STATUS('nullified') else $text"/>
@@ -1376,7 +1398,7 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:for-each select="if (empty($part) and exists($values)) then fl:single($results, 'lab results') else $results">
-              <fl:result value="{fl:told-value(.)}" normal="{fl:broken-off(.) or fl:normal($refs, .)}" bold="false" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
+              <fl:result value="{fl:told-value(.)}" normal="{fl:unmarked($reference, $refs, .)}" bold="false" beside="{fl:beside-shown($reference, $refs, .)}"/>
             </xsl:for-each>
           </xsl:otherwise>
         </xsl:choose>
@@ -1394,14 +1416,14 @@
         <xsl:with-param name="reference" select="$reference"/>
         <xsl:with-param name="half" select="$half"/>
         <xsl:with-param name="text" select="if (exists($part))
-            then fl:notes($told ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
-            else fl:shared-notes((fl:note-text(fl:path($ana, 'interpretationCode/originalText')), fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1],
-                ($ana, $inner) ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
+            then fl:notes(fl:standing($told, 'interpretationCode/originalText') ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
+            else fl:shared-notes((fl:note-text(fl:path($ana[not(fu:no-fact(.))], 'interpretationCode/originalText')), fl:note-text(fl:path(fl:standing($inner, 'interpretationCode/originalText'), 'interpretationCode/originalText')), '')[1],
+                fl:standing(($ana, $inner), 'interpretationCode/originalText') ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
         <xsl:with-param name="remark" select="if (exists($part))
-            then fl:notes($told ! fl:first-text(fl:kids(., 'text')))
-            else fl:shared-notes((fl:first-text(fl:kids($ana, 'text')), fl:first-text(fl:kids($inner, 'text')), '')[1], ($ana, $inner) ! fl:first-text(fl:kids(., 'text')))"/>
+            then fl:notes(fl:standing(fl:with-unread($told), 'text') ! fl:first-text(fl:kids(., 'text')))
+            else fl:shared-notes((fl:first-text(fl:kids($ana[not(fu:no-fact(.))], 'text')), fl:first-text(fl:kids(fl:standing($inner, 'text'), 'text')), '')[1], fl:standing(($ana, fl:below($ana)), 'text') ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
-      <xsl:sequence select="fl:judged($shown, $reference, $status, $refs)"/>
+      <xsl:sequence select="$shown"/>
       <xsl:for-each select="if ($children) then fl:sub-analyses($p) else ()">
         <xsl:call-template name="fl:level2"><xsl:with-param name="a" select="."/></xsl:call-template>
       </xsl:for-each>
@@ -1480,7 +1502,7 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:for-each select="$results">
-              <fl:result value="{fl:told-value(.)}" normal="{fl:broken-off(.) or fl:normal($refs, .)}" bold="{fl:bold(.)}" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
+              <fl:result value="{fl:told-value(.)}" normal="{fl:unmarked($reference, $refs, .)}" bold="{fl:bold(.)}" beside="{fl:beside-shown($reference, $refs, .)}"/>
             </xsl:for-each>
           </xsl:otherwise>
         </xsl:choose>
@@ -1496,12 +1518,12 @@
         <xsl:with-param name="unit" select="$unit"/>
         <xsl:with-param name="reference" select="$reference"/>
         <xsl:with-param name="half" select="$half"/>
-        <xsl:with-param name="text" select="if (exists($part)) then fl:notes($told ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
-            else fl:shared-notes((fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1], $inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
-        <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
-            else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], $inner ! fl:first-text(fl:kids(., 'text')))"/>
+        <xsl:with-param name="text" select="if (exists($part)) then fl:notes(fl:standing($told, 'interpretationCode/originalText') ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
+            else fl:shared-notes((fl:note-text(fl:path(fl:standing($inner, 'interpretationCode/originalText'), 'interpretationCode/originalText')), '')[1], fl:standing($inner, 'interpretationCode/originalText') ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
+        <xsl:with-param name="remark" select="if (exists($part)) then fl:notes(fl:standing(fl:with-unread($inner), 'text') ! fl:first-text(fl:kids(., 'text')))
+            else fl:shared-notes((fl:first-text(fl:kids(fl:standing($inner, 'text'), 'text')), '')[1], fl:standing(fl:below($a), 'text') ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
-      <xsl:sequence select="fl:judged($shown, $reference, $status, $refs)"/>
+      <xsl:sequence select="$shown"/>
       <xsl:for-each select="if ($children) then fl:path($a, 'entryRelationship/procedure') else ()">
         <xsl:call-template name="fl:level3"><xsl:with-param name="a" select="."/></xsl:call-template>
       </xsl:for-each>
@@ -1586,8 +1608,8 @@
             <xsl:variable name="v" select="fl:single($results, 'lab results')"/>
             <!-- Without a result there is none to compare. The page flags the empty cell beside a reference; nobody sees it. -->
             <fl:result value="{if (map:contains($fl:STATUS, $status)) then $fl:STATUS($status) else fl:told-value($v)}"
-                normal="{map:contains($fl:STATUS, $status) or fl:broken-off($v) or (if (empty($v)) then empty($refs) else fl:normal($refs, $v))}" bold="false"
-                beside="{if (empty($v) or fl:broken-off($v) or map:contains($fl:STATUS, $status)) then '' else fl:beside($refs, $v)}"/>
+                normal="{map:contains($fl:STATUS, $status) or (if (empty($v)) then empty($refs) else fl:unmarked($reference, $refs, $v))}" bold="false"
+                beside="{if (empty($v) or map:contains($fl:STATUS, $status)) then '' else fl:beside-shown($reference, $refs, $v)}"/>
           </xsl:otherwise>
         </xsl:choose>
         <xsl:catch errors="forge:UNSAFE_FIDELITY"><fl:result unshown="true"/></xsl:catch>
@@ -1602,12 +1624,12 @@
         <xsl:with-param name="unit" select="$unit"/>
         <xsl:with-param name="reference" select="$reference"/>
         <xsl:with-param name="half" select="$half"/>
-        <xsl:with-param name="text" select="if (exists($part)) then fl:notes($inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
-            else fl:shared-notes((fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1], $inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
-        <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
-            else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], $inner ! fl:first-text(fl:kids(., 'text')))"/>
+        <xsl:with-param name="text" select="if (exists($part)) then fl:notes(fl:standing($inner, 'interpretationCode/originalText') ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
+            else fl:shared-notes((fl:note-text(fl:path(fl:standing($inner, 'interpretationCode/originalText'), 'interpretationCode/originalText')), '')[1], fl:standing($inner, 'interpretationCode/originalText') ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
+        <xsl:with-param name="remark" select="if (exists($part)) then fl:notes(fl:standing(fl:with-unread($inner), 'text') ! fl:first-text(fl:kids(., 'text')))
+            else fl:shared-notes((fl:first-text(fl:kids(fl:standing($inner, 'text'), 'text')), '')[1], fl:standing(fl:below($a), 'text') ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
-      <xsl:sequence select="fl:judged($shown, $reference, $status, $refs)"/>
+      <xsl:sequence select="$shown"/>
     </fl:row>
   </xsl:template>
 
@@ -1915,7 +1937,7 @@
     <xsl:if test="@details-unshown">
       <tr><td/><td colspan="{$fl:remark-columns}" class="analyse-remark"><i><xsl:call-template name="fl:words"/></i></td></tr>
     </xsl:if>
-    <xsl:if test="@procedure-text != '' and $fl:procedure-label != ''">
+    <xsl:if test="@procedure-text != ''">
       <xsl:call-template name="fl:remark"><xsl:with-param name="text" select="$fl:procedure-label || fl:out(@procedure-text)"/></xsl:call-template>
     </xsl:if>
     <xsl:if test="@text != ''">

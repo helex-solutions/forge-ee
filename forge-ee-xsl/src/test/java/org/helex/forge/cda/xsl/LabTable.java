@@ -1,7 +1,9 @@
 package org.helex.forge.cda.xsl;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import org.jsoup.nodes.Element;
 import org.jsoup.nodes.Node;
@@ -365,8 +367,19 @@ final class LabTable {
     }
 
     /** Field edits a correction may declare: {@code FIELD: FROM => TO}. */
-    static final List<String> FIELDS =
-            List.of("date", "time", "result", "results", "flag", "remark", "name", "reference", "unshown", "added");
+    static final List<String> FIELDS = List.of(
+            "date",
+            "time",
+            "result",
+            "results",
+            "flag",
+            "remark",
+            "name",
+            "reference",
+            "unit",
+            "unshown",
+            "added",
+            "noted");
 
     /** One declared edit of the published table. */
     record Edit(String field, String from, String to) {}
@@ -419,7 +432,9 @@ final class LabTable {
      * row) or a row name. An edit that matches nothing is an error, so a stale declaration cannot pass. {@code unshown:
      * ROW => result, reference, time} puts the words into those cells of the row with that name, without a mark;
      * {@code unshown: DATE => date} into the heading of a group; {@code unshown table} takes the tables away. {@code added: ROW => TEXT} puts a remark after those of the row with
-     * that name.
+     * that name. {@code unit: ROW => UNIT} puts the unit of its reference after the bounds of the row with that name, whose
+     * result has none. {@code noted: ROW => TEXT} puts a remark before those of that row, and with {@code ROW (2)}
+     * before those of the second row of that name.
      */
     static List<Block> edited(List<Block> blocks, List<Edit> edits) {
         List<Block> out = blocks;
@@ -429,6 +444,7 @@ final class LabTable {
                 continue;
             }
             int[] hits = {0};
+            Map<String, Integer> seen = new HashMap<>();
             List<Block> next = new ArrayList<>();
             for (Block block : out) {
                 List<Group> groups = new ArrayList<>();
@@ -469,6 +485,13 @@ final class LabTable {
                         String name = row.name(), time = row.time(), reference = row.reference();
                         if (edit.field().equals("reference") && edit.from().equals(reference)) {
                             reference = edit.to();
+                            hits[0]++;
+                        }
+                        if (edit.field().equals("unit")
+                                && edit.from().equals(name)
+                                && (row.unit() == null || row.unit().isEmpty())
+                                && !row.results().isEmpty()) {
+                            reference += " " + edit.to();
                             hits[0]++;
                         }
                         if (edit.field().equals("name") && edit.from().equals(name)) {
@@ -522,6 +545,12 @@ final class LabTable {
                             }
                         }
                         rows.add(new Row(row.level(), row.shape(), name, results, row.unit(), reference, time));
+                        if (edit.field().equals("noted")
+                                && (edit.from().equals(name)
+                                        || edit.from().equals(name + " (" + seen.merge(name, 1, Integer::sum) + ")"))) {
+                            rows.add(Row.remark(row.level(), edit.to()));
+                            hits[0]++;
+                        }
                     }
                     if (remarkLevel > 0) rows.add(Row.remark(remarkLevel, edit.to()));
                     groups.add(new Group(date, rows));
@@ -564,7 +593,7 @@ final class LabTable {
         return out.toString();
     }
 
-    /** The first difference, or null when the two read the same. */
+    /** The first difference, with all rows of its group that differ, or null when the two read the same. */
     static String difference(List<Block> expected, List<Block> actual) {
         if (expected.size() != actual.size()) return "blocks: " + expected.size() + " expected, " + actual.size();
         for (int b = 0; b < expected.size(); b++) {
@@ -583,12 +612,16 @@ final class LabTable {
                             + eg.rows().size() + " expected, " + ag.rows().size() + "\n expected " + eg.rows()
                             + "\n actual   " + ag.rows();
                 }
+                StringBuilder rows = new StringBuilder();
                 for (int r = 0; r < eg.rows().size(); r++) {
                     if (!eg.rows().get(r).equals(ag.rows().get(r))) {
-                        return "group " + g + " row " + r + "\n expected "
-                                + eg.rows().get(r) + "\n actual   " + ag.rows().get(r);
+                        rows.append(rows.isEmpty() ? "" : "\n")
+                                .append("group " + g + " row " + r + "\n expected "
+                                        + eg.rows().get(r) + "\n actual   "
+                                        + ag.rows().get(r));
                     }
                 }
+                if (!rows.isEmpty()) return rows.toString();
             }
         }
         return null;

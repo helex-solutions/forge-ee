@@ -210,6 +210,8 @@ final class StrictInstrumenter {
         var tables = new java.util.ArrayList<Element>();
         Map<Element, String> oneTime = resultsOfOneTime(root);
         List<Element> texts = new java.util.ArrayList<>();
+        // Whether the stylesheet draws a table of laboratory results itself.
+        boolean ownTable = false;
         for (StrictCatalogue.Record record : records) {
             Element site = byPath.get(record.path());
             if (site == null || !record.tag().equals(site.getLocalName())) {
@@ -233,6 +235,7 @@ final class StrictInstrumenter {
                 named.put(record, site);
             } else if (record.action() == StrictCatalogue.Action.UNITS) {
                 units.put(record, site);
+                ownTable = true;
             } else if (record.action() == StrictCatalogue.Action.ADEQUACY) {
                 addAdequacy(site, record);
             } else if (record.action() == StrictCatalogue.Action.SPACE) {
@@ -241,6 +244,7 @@ final class StrictInstrumenter {
                 compared(site, record);
             } else if (record.action() == StrictCatalogue.Action.DATED) {
                 if (dated(site, record)) tables.add(site);
+                ownTable = true;
             } else if (record.action() == StrictCatalogue.Action.REFERENCE
                     && "variable".equals(site.getLocalName())
                     && text(site)) {
@@ -292,14 +296,25 @@ final class StrictInstrumenter {
         for (Element loop : instructions(root, "for-each"))
             if (loop.getAttribute("select").startsWith("urn:entry/urn:procedure[urn:entryRelationship/urn:observation")
                     && loop.getParentNode() instanceof Element table
-                    && "table".equals(table.getLocalName())) writeUnplaced(table, ".", "");
+                    && "table".equals(table.getLocalName())) {
+                writeUnplaced(table, ".", "");
+            }
         // Last: this names the analyses in what the others have written.
         for (Element site : tables) rowForEachName(site);
+        if (ownTable)
+            for (Element value : instructions(root, "value-of"))
+                if (value.getAttribute("select").matches("\\.\\./urn:text|.*urn:observationRange/urn:text"))
+                    onOneLine(value);
         if (entryModule) {
             nameDoctypes(root);
             declareNonce(doc, root);
         }
         return doc;
+    }
+
+    /** A text of a reference with marks in it: lines do not run together, and a raised number is told from the others. */
+    private static void onOneLine(Element value) {
+        value.setAttribute("select", value.getAttribute("select") + "/Q{urn:forge-strict:status}line(.)");
     }
 
     /** Before an instruction that writes values of a document, the check that none is misread (rule 22). */
@@ -673,8 +688,24 @@ final class StrictInstrumenter {
                                         UNITS + "reference-words(" + ranges + "[empty(urn:value)]/urn:text, " + ranges
                                                 + "/urn:value)"),
                                 loop.getNextSibling());
+                textOfAKnownUnit(loop, call);
             }
         }
+    }
+
+    /** Of a range that has only the unit of the bounds beside it, this loop writes the text alone: the unit is there. */
+    private static void textOfAKnownUnit(Element loop, Element call) {
+        String known =
+                "not(" + UNITS + "says(.)) and exists(../../../urn:referenceRange/urn:observationRange/urn:value["
+                        + UNITS + "says(.)])";
+        Element sign = instruction(loop, "if", "test", known + " and ../urn:text"),
+                write = instruction(loop, "text", null, null),
+                unless = instruction(loop, "if", "test", "not(" + known + ")");
+        write.setTextContent("; ");
+        sign.appendChild(write);
+        loop.insertBefore(sign, loop.getFirstChild());
+        loop.replaceChild(unless, call);
+        unless.appendChild(call);
     }
 
     private static final String REFERENCE_TEXTS = "forge-texts";
@@ -763,6 +794,7 @@ final class StrictInstrumenter {
         Document doc = parse(module);
         boolean draws = false;
         for (Element value : instructions(doc.getDocumentElement(), "value-of")) {
+            if (value.getAttribute("select").equals(GENERAL_RANGE + "/urn:text")) onOneLine(value);
             boolean reference = value.getAttribute("select").equals(GENERAL_REFERENCE);
             if (!reference && !value.getAttribute("select").equals(GENERAL_RESULT)) continue;
             Element cell = (Element) value.getParentNode();
@@ -1115,7 +1147,7 @@ final class StrictInstrumenter {
      * After the variable that an older lab table is drawn from, what becomes of a result without the time it is placed by
      * (rule 26). Which time that is, the stylesheet says: in its {@code TimeKey}, or in the list of times it collects.
      * It stands after the table, as does one that no row reads. In the tables for the oldest documents and answers it would
-     * move the columns: a result without any time has the date of the document there, one with another time is refused. True for a table with a row for each analysis and parameter.
+     * move the columns: a result without any time has the date of the document there, one with another time stands after the table. True for a table with a row for each analysis and parameter.
      */
     private static boolean dated(Element site, StrictCatalogue.Record record) {
         Element next = XSL.equals(site.getNamespaceURI()) ? (Element) nextElement(site) : null;
@@ -1127,9 +1159,8 @@ final class StrictInstrumenter {
             time = timeOfKey(site);
             // The table of the first answers shows only a result of the analysis itself, the others only one below.
             if (time != null && !writes(site.getParentNode(), "urn:observation/" + RESULT)) {
-                undated =
-                        "$data/urn:entry/urn:procedure[" + notOnce(time) + "]" + RESULT_BELOW + " or " + ROWLESS_BY_KEY;
-                read = "$data/" + ANALYSIS;
+                undated = "$data/urn:entry/urn:procedure[" + twice(time) + "]" + RESULT_BELOW + " or " + ROWLESS_BY_KEY;
+                read = "$data/" + ANALYSIS.replace("urn:procedure", "urn:procedure" + at(time));
             }
         } else if (next != null && "allTimeList".equals(site.getAttribute("name"))) {
             var lists = instructions(site, "for-each").stream()
@@ -1140,27 +1171,32 @@ final class StrictInstrumenter {
             else {
                 undated = undatedInList(site);
                 // It shows a result of the analysis itself only when it has a column for the time of one.
-                read = ANALYSIS + "/urn:entryRelationship/urn:observation"
-                        + (lists.contains(ANALYSIS + "/urn:effectiveTime") ? " | " + ANALYSIS : "");
+                String at = at("urn:effectiveTime/@value");
+                read = ANALYSIS + "/urn:entryRelationship/urn:observation" + at
+                        + (lists.contains(ANALYSIS + "/urn:effectiveTime") ? " | " + ANALYSIS + at : "");
             }
         }
         if (time == null && undated == null)
             throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
         if (undated != null) {
             fromTheDatedDocument(site, data.isEmpty());
-            refuseWhen(next, undated, "a lab result without one time that its table is ordered by");
+            refuseWhen(next, undated, "a lab result with two times that its table is ordered by");
             if (!data.isEmpty()) undatedBesideAnother(site);
             writeDated(table(site), read);
             writeLost(
                     table(site),
                     data.isEmpty() ? "." : "$data",
-                    data + "urn:entry//urn:observation[urn:value[" + SAYS + "]] except (" + read + ")");
+                    data + "urn:entry//urn:observation[urn:value[" + SAYS + "]] except (" + read + ")",
+                    "result");
             // The first answers have a row for a parameter and no place for a result below it, so the row stays empty.
             if (!data.isEmpty()) {
                 String unread = "(" + data + "urn:entry//urn:observation[urn:value] except (" + read + "))";
-                writeLines(table(site), UNITS + "empty-lines(" + unread + ")");
-                writeAfterTable(table(site), UNITS + "empty-parts(" + unread + ")", "title");
-            }
+                writeEmpty(table(site), unread, "result");
+            } else
+                writeEmpty(
+                        table(site),
+                        UNITS + "without-a-cell(urn:entry//urn:observation[urn:value] except (" + read + "))",
+                        "result");
             return false;
         }
         // Neither is allowed in a document: the page would write the results of one analysis below another, or twice.
@@ -1401,17 +1437,32 @@ final class StrictInstrumenter {
         table.getParentNode().insertBefore(more, table.getNextSibling());
         // That text can show a stopped result like a finished one.
         writeLines(table, UNITS + "stopped-lines($data, $data/urn:entry//urn:observation)");
-        writeAfterTable(table, UNITS + "narrative-lost($data)", "withdrawn-title");
+        writeAfterTable(table, UNITS + "narrative-lost($data)", "withdrawn-title(.)");
     }
 
+    /** After a lab table, a line for what no row of it reads: results, texts, and places for a result with nothing in them. */
     private static void writeUnplaced(Element table, String sections, String by) {
-        writeLost(table, sections, UNITS + "unplaced(" + sections + ", '" + by + "')");
+        writeLost(table, sections, UNITS + "unplaced(" + sections + ", '" + by + "')", by);
+        writeEmpty(table, UNITS + "unplaced-empty(" + sections + ", '" + by + "')", by);
     }
 
     /** After a lab table, a line for each result of these sections that has no place in it, and for what was stopped. */
-    private static void writeLost(Element table, String sections, String lost) {
+    private static void writeLost(Element table, String sections, String lost, String by) {
+        writeAfterTable(table, UNITS + "lost-texts(" + sections + ")", "day-title(., '" + by + "')");
+        writeLines(table, UNITS + "remark-lines(" + sections + ", '" + by + "')");
         writeLines(table, UNITS + "stopped-lines(" + sections + ", " + lost + ")");
-        writeAfterTable(table, "(" + lost + ")[not(" + UNITS + "says-stopped(.))]", "title");
+        writeAfterTable(table, "(" + lost + ")[not(" + UNITS + "says-stopped(.))]", "title(.)");
+    }
+
+    /**
+     * After a lab table, a line for each of these parameters whose place for a result is empty and has no cell in it
+     * (rule 22).
+     *
+     * @param by what the columns of the table go by, for the day of the line
+     */
+    private static void writeEmpty(Element table, String empty, String by) {
+        writeLines(table, UNITS + "empty-lines(" + empty + ", '" + by + "')");
+        writeAfterTable(table, UNITS + "empty-parts(" + empty + ")", "day-title(., '" + by + "')");
     }
 
     /** After a table for the oldest documents, a line for each result that stands there under the date of the document. */
@@ -1431,14 +1482,18 @@ final class StrictInstrumenter {
         table.getParentNode().insertBefore(each, table.getNextSibling());
     }
 
-    /** After a lab table, the words for each of these results, with the name of its analysis (rule 26). */
+    /**
+     * After a lab table, the words for each of these results, with the name of its analysis (rule 26).
+     *
+     * @param title the function for the name, with its arguments
+     */
     private static void writeAfterTable(Element table, String results, String title) {
         Document doc = table.getOwnerDocument();
         Element each = doc.createElementNS(XSL, "xsl:for-each");
         each.setAttribute("select", results);
         Element line = doc.createElementNS(null, "p");
         Element name = doc.createElementNS(XSL, "xsl:value-of");
-        name.setAttribute("select", UNITS + title + "(.)");
+        name.setAttribute("select", UNITS + title);
         line.appendChild(name);
         line.appendChild(place(doc));
         each.appendChild(line);
@@ -1494,13 +1549,18 @@ final class StrictInstrumenter {
     }
 
     /** With two times a result would stand in the columns of both, one perhaps the date of another sample. */
-    private static String notOnce(String time) {
-        return "not(" + time + ") or count(distinct-values(" + time + ")) > 1";
+    private static String twice(String time) {
+        return "count(distinct-values(" + time + ")) > 1";
+    }
+
+    /** What has this time. A result without it is in no column, so it has a line after the table (rule 26). */
+    private static String at(String time) {
+        return "[" + time + "[normalize-space()]]";
     }
 
     /**
      * The tables for the oldest documents and answers read a document in which a result without any time has the date of
-     * the document (rule 26). What they still refuse is a result that has a time, but not the one they go by. In the
+     * the document (rule 26). One that has a time, but not the one they go by, has a line after them. In the
      * first answers a template of its own writes the headings of the days, and must read the same document.
      */
     private static void fromTheDatedDocument(Element variable, boolean byResult) {
@@ -1546,7 +1606,7 @@ final class StrictInstrumenter {
         if (cells != 2) throw new IllegalStateException("the table of the first answers has " + cells + " cells");
     }
 
-    /** Whether a result has no time in this list of times, from which a time without a value is taken out. */
+    /** Whether a result has two times in this list of times, from which a time without a value is taken out. */
     private static String undatedInList(Element list) {
         String analysis = "urn:entry/urn:procedure", time = "/urn:effectiveTime";
         var undated = new java.util.ArrayList<String>();
@@ -1555,9 +1615,9 @@ final class StrictInstrumenter {
             if (!"for-each".equals(e.getLocalName()) || !select.startsWith(analysis) || !select.endsWith(time))
                 return null;
             String holder = select.substring(0, select.length() - time.length());
-            String result = holder.equals(analysis) ? "//urn:observation/urn:value" : "/urn:value";
-            undated.add(holder + "[" + notOnce("urn:effectiveTime/@value[normalize-space()]") + "]" + result + "["
-                    + SAYS + "]");
+            if (holder.equals(analysis)) return null;
+            undated.add(
+                    holder + "[" + twice("urn:effectiveTime/@value[normalize-space()]") + "]/urn:value[" + SAYS + "]");
             // It would take the column from the time after it: nothing is unequal to no value.
             e.setAttribute("select", select + "[normalize-space(@value)]");
         }
@@ -2182,7 +2242,8 @@ final class StrictInstrumenter {
             + VISIBLE.formatted("$said") + ")";
 
     /** The reference as the title of a result, unless it has the words for a part, which stand in its own cell. */
-    private static final String TITLE = "{if (contains($spec, $" + NONCE_PARAM + ") or $spec/*) then '' else $spec}";
+    private static final String TITLE =
+            "{if (contains($spec, $" + NONCE_PARAM + ") or $spec/* or matches($spec, '\\p{Co}')) then '' else $spec}";
 
     /** The words for half a ratio, which this instruction leaves out of what it writes. */
     private static Element wordsForHalf(Element written, String shown) {

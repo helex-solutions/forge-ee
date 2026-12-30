@@ -113,6 +113,8 @@ class StrictDatedTest {
                     .select("> procedure")
                     .forEach(p -> p.parent().remove());
             first.select("referenceRange").remove();
+            // A remark would be the result of an analysis whose value a test takes away.
+            first.select("observation > text").remove();
             Element analysis = value.closest("observation").parent().parent();
             for (Element e : List.copyOf(analysis.parent().siblingElements()))
                 if (e.normalName().equals("entryrelationship")) e.remove();
@@ -170,11 +172,12 @@ class StrictDatedTest {
         }
     }
 
-    /** What becomes of the second result when it has no place: the tables of the oldest documents and answers refuse it. */
-    private static String unplaced(Table table) {
-        return table.time().equals(RESULT) || table.entry().contains("vastusSaatekirjale")
-                ? "UNSAFE_FIDELITY"
-                : "777 words";
+    /** What becomes of the second result when it has no place in the table. */
+    private static final String UNPLACED = "777 words";
+
+    /** Whether this is a table for the oldest documents or answers. */
+    private static boolean oldest(Table table) {
+        return table.time().equals(RESULT) || table.entry().contains("vastusSaatekirjale");
     }
 
     /** The one result of the entry. */
@@ -204,28 +207,27 @@ class StrictDatedTest {
     void theWordsStandForAResultWithoutTheTimeOfItsTable(Table table) throws Exception {
         assertEquals("777 888", outcome(table, second -> {}));
         assertEquals(
-                unplaced(table),
-                outcome(table, second -> time(second, table.time()).remove()));
+                UNPLACED, outcome(table, second -> time(second, table.time()).remove()));
         // A time that says it is not known is none.
         assertEquals(
-                unplaced(table),
+                UNPLACED,
                 outcome(
                         table,
                         second -> time(second, table.time()).removeAttr("value").attr("nullFlavor", "UNK")));
         if (table.time().equals(RESULT))
             assertEquals(
-                    unplaced(table),
+                    UNPLACED,
                     outcome(table, second -> time(second, table.time()).attr("value", "")));
         // Nor is a day that no calendar has. The tables for the oldest documents and answers show it as the page does.
-        if (!unplaced(table).equals("UNSAFE_FIDELITY")) {
+        if (!oldest(table)) {
             assertEquals(
-                    unplaced(table),
+                    UNPLACED,
                     outcome(table, second -> time(second, table.time()).attr("value", "20149999")));
             assertTrue(!page(table, second -> time(second, table.time()).attr("value", "20149999"))
                     .text()
                     .contains("99.99"));
         }
-        assertEquals(unplaced(table), outcome(table, second -> {
+        assertEquals(UNPLACED, outcome(table, second -> {
             time(second, table.time()).remove();
             Element value = result(second);
             value.after("<value code=\"POS\" displayName=\"positiivne\"/>");
@@ -241,8 +243,8 @@ class StrictDatedTest {
 
     /**
      * In the tables of the oldest documents and answers a result without any time stands under the date of the document
-     * (product owner, 2026-12-23), and the other result stays where it was. One that has another time is still refused,
-     * and so is one in a document whose own date is none.
+     * (product owner, 2026-12-23), and the other result stays where it was. One that has another time has the words after
+     * the table, and so has one in a document whose own date is none.
      */
     @ParameterizedTest
     @MethodSource("tables")
@@ -252,7 +254,7 @@ class StrictDatedTest {
                 unknown =
                         dated.andThen(second -> times(second)
                                 .forEach(time -> time.removeAttr("value").attr("nullFlavor", "UNK")));
-        boolean oldest = unplaced(table).equals("UNSAFE_FIDELITY");
+        boolean oldest = oldest(table);
         for (var change : List.of(without, unknown)) {
             if (!oldest) {
                 assertEquals("777 words", outcome(table, change));
@@ -290,11 +292,11 @@ class StrictDatedTest {
                 other.selectFirst("> procedure").append("<effectiveTime value=\"20200410\"/>");
             })));
         for (String none : List.of("", "20149999", "2020"))
-            assertEquals("UNSAFE_FIDELITY", outcome(table, without.andThen(second -> date(second, none))), none);
+            assertEquals(UNPLACED, outcome(table, without.andThen(second -> date(second, none))), none);
         for (String other : List.of(SAMPLE, ANALYSIS, RESULT))
             if (!other.equals(table.time()))
                 assertEquals(
-                        "UNSAFE_FIDELITY",
+                        UNPLACED,
                         outcome(table, second -> {
                             Element kept = time(second, other);
                             for (Element time : times(second)) if (time != kept) time.remove();
@@ -333,7 +335,7 @@ class StrictDatedTest {
     @ParameterizedTest
     @MethodSource("tables")
     void anUndatedResultStaysBesideThoseOfOthers(Table table) throws Exception {
-        if (table.time().equals(RESULT) || !unplaced(table).equals("UNSAFE_FIDELITY")) return;
+        if (table.time().equals(RESULT) || !oldest(table)) return;
         Consumer<Element> undated = second -> {
             date(second, "20200410");
             times(second).forEach(Element::remove);
@@ -419,7 +421,7 @@ class StrictDatedTest {
 
     /** False for a table without a column for each time. */
     private static boolean keepsItsColumns(Table table) throws Exception {
-        if (unplaced(table).equals("UNSAFE_FIDELITY")) return false;
+        if (oldest(table)) return false;
         for (String unknown : List.of("nullFlavor=\"UNK\"/>", "><low value=\"20200404\"/></effectiveTime>")) {
             var page = page(table, second -> {
                 // Into the document first: a detached copy would read the new time as HTML, in small letters.
@@ -480,8 +482,11 @@ class StrictDatedTest {
                     kinds++ == 1 && !table.entry().contains("vastusSaatekirjale") || oldest,
                     named,
                     table + " " + kinds);
+            // In an answer of the first versions nobody can say which row an analysis without a code has.
             if (!named)
-                assertEquals(unplaced(table), outcome(table, second -> none.accept(second.selectFirst(analysis))));
+                assertEquals(
+                        table.entry().contains("vastusSaatekirjale") ? "UNSAFE_FIDELITY" : UNPLACED,
+                        outcome(table, second -> none.accept(second.selectFirst(analysis))));
             // Without a result nothing is lost.
             assertEquals("777", outcome(table, second -> {
                 none.accept(second.selectFirst(analysis));
@@ -558,7 +563,7 @@ class StrictDatedTest {
             result(second).remove();
         };
         assertEquals("777", outcome(table, unknown));
-        if (unplaced(table).equals("UNSAFE_FIDELITY")) assertEquals("03.04.2020", dayOf(page(table, unknown), "777"));
+        if (oldest(table)) assertEquals("03.04.2020", dayOf(page(table, unknown), "777"));
     }
 
     /** From 6.0 on the table for the oldest documents also shows a result that the analysis has itself. */
@@ -574,7 +579,7 @@ class StrictDatedTest {
         };
         assertEquals("777 888", outcome(table, own));
         assertEquals(
-                "UNSAFE_FIDELITY",
+                UNPLACED,
                 outcome(table, own.andThen(second -> time(second, RESULT).remove())));
     }
 

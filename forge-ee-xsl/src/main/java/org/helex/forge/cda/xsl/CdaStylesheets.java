@@ -297,6 +297,11 @@ public final class CdaStylesheets {
                 page.parts());
     }
 
+    /** What the renderer changes in this document before the page is drawn, or null for nothing. */
+    static StrictRender.Marked marks(byte[] cda, StrictCatalogue.Entry entry) {
+        return marked(strictSelection(cda), entry);
+    }
+
     /** The elements of the narrative that give way because of an attribute the page acts on, or null for none. */
     private static StrictRender.Marked marked(StrictInput input, StrictCatalogue.Entry entry) {
         var elements = new java.util.HashMap<Integer, Boolean>();
@@ -311,17 +316,22 @@ public final class CdaStylesheets {
             if (place != null) elements.putIfAbsent(place, false);
         }
         var verdicts = input.denied().verdicts();
-        var stopped = input.denied().stopped(entry);
+        var instead = input.denied().instead(entry, StrictParts.Words.of(input.language()).stopped);
+        var unread = input.denied().unread();
         var named = input.denied().named(entry, StrictParts.Words.of(input.language()));
         var texts = input.denied().texts(entry);
         if (elements.isEmpty()
                 && verdicts.isEmpty()
                 && named.isEmpty()
-                && stopped.isEmpty()
+                && instead.isEmpty()
+                && unread.isEmpty()
                 && input.lost().isEmpty()) return null;
         var mark = StrictMarkedDocument.Mark.notIn(input.privateUse());
         var signs = mark == null ? null : StrictLostMarks.Signs.notIn(input.privateUse(), mark, texts.size());
         if (signs == null) throw new CdaXmlException("UNSAFE_FIDELITY");
+        // The sign for a deleted text puts the words where it stands and leaves what is round it.
+        instead.replaceAll(
+                (value, text) -> text.equals(StrictDenied.UNREADABLE) ? String.valueOf(signs.deleted()) : text);
         var words = StrictParts.Words.of(input.language());
         var numbers = new java.util.HashMap<Integer, Integer>();
         var sentences = new java.util.ArrayList<String>();
@@ -335,9 +345,9 @@ public final class CdaStylesheets {
                 denied,
                 input.denied().unanswered(entry),
                 verdicts,
-                stopped,
+                instead,
+                unread,
                 named,
-                StrictParts.Words.of(input.language()).stopped,
                 denied.isEmpty() ? Set.of() : StrictDenied.literals(entry),
                 input.lost(),
                 signs,
@@ -503,6 +513,7 @@ public final class CdaStylesheets {
             reader.parse(new org.xml.sax.InputSource(new ByteArrayInputStream(cda)));
             // C7: a Base64 PDF body has no HTML view here; the host may route it to a PDF viewer.
             if (handler.nonXmlBody) throw new CdaXmlException("UNSUPPORTED_DOCUMENT");
+            handler.lost.places().deleted().addAll(handler.denied.deleted());
             StrictStylesheetSelector.Selection selection =
                     handler.stylesheetCount == 1 ? StrictStylesheetSelector.select(handler.stylesheet) : null;
             if (selection == null) throw new CdaXmlException("UNSUPPORTED_STYLESHEET");
