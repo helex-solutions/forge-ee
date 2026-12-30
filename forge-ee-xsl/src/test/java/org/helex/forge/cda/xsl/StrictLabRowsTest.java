@@ -1006,10 +1006,8 @@ class StrictLabRowsTest {
                 + e;
         String whole = entry(panel, "", sample(TWO), "<text>märkus</text>", organism);
         List<String> lines = groups(entry, whole);
-        // The page of 8.0 leaves such a text out.
-        boolean noted = !entry.startsWith("8.0");
-        assertEquals(
-                noted ? 2 : 0, lines.stream().filter(l -> l.endsWith("märkus")).count(), entry + lines);
+        // The published page of 8.0 leaves such a text out.
+        assertEquals(2, lines.stream().filter(l -> l.endsWith("märkus")).count(), entry + lines);
         assertEquals(
                 List.of(THIRD, "Paneel", "organism 3", "teine 2", FIRST, "Paneel", "organism", "ravim 1"),
                 lines.stream().filter(l -> !l.endsWith("märkus")).toList(),
@@ -1040,7 +1038,8 @@ class StrictLabRowsTest {
                     groups(entry, ended),
                     entry + status);
         }
-        // What is said of the whole stands in both; a reference without a result stays on the page.
+        // What is said of the whole stands in both; a reference without a result stays on the page, and so do the words
+        // for the result that its text stands for.
         String held = entry(
                 panel,
                 "",
@@ -1049,7 +1048,10 @@ class StrictLabRowsTest {
                 part(code("P1", "üks"), null, r1, sample(ONE)),
                 part(code("P2", "kaks"), null, r2, sample(TWO)));
         lines = groups(entry, held);
-        assertEquals(2, lines.stream().filter(l -> l.equals("Paneel")).count(), entry + lines);
+        assertEquals(
+                List.of("Paneel", "Paneel " + WORDS),
+                lines.stream().filter(l -> l.startsWith("Paneel")).toList(),
+                entry + lines);
         assertEquals(2, lines.stream().filter(l -> l.contains("ühine")).count(), entry + lines);
         assertEquals(2, page(entry, held).text().split("1 - 5").length, entry);
     }
