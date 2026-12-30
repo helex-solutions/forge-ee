@@ -743,15 +743,15 @@
 
   <!--
     A number or a unit has no tag when the page compares it or counts with it: a yes or no, a date, a unit of time, a single one of
-    these, the parts of the body mass index, a contact, and the 1 of a strength. Nor has a reference to a part of the text, which would
-    not be found by it.
+    these, the parts of the body mass index, a contact, and the 1 of a strength. Nor has a reference to a part of the text, such as
+    "#a1", which would not be found by it; one to a file has a tag.
   -->
   <xsl:variable name="fm:time-units" as="xs:string*" select="'a', 'y', 'k', 'mo', 'p', 'd', 'n', 'wk'"/>
   <xsl:function name="fm:has-tag" as="xs:boolean">
     <xsl:param name="a" as="attribute()"/>
     <xsl:variable name="e" select="$a/.."/>
     <xsl:variable name="said" select="normalize-space($a)"/>
-    <xsl:sequence select="not($said = ('true', 'false') or fm:is-time($e) or $e/self::ns:telecom or $e/self::ns:reference
+    <xsl:sequence select="not($said = ('true', 'false') or fm:is-time($e) or $e/self::ns:telecom or $e/self::ns:reference[starts-with($said, '#')]
         or (if (name($a) = 'unit') then $said = $fm:time-units else $said = '1' and ($e/@unit = $fm:time-units or namespace-uri($e) != 'urn:hl7-org:v3'))
         or $e[self::ns:numerator or self::ns:denominator][parent::ns:value/parent::*[fm:is-index(.)]])"/>
   </xsl:function>
@@ -766,6 +766,15 @@
 
   <!-- Each such element once: whether the text of a section is one takes a look at all of it, and each of its parts asks. -->
   <xsl:key name="fm:text" match="*[fm:is-text(.)]" use="generate-id()"/>
+  <!--
+    A text as the white space before its words, the words, and the white space after them. In a text with a reference, and in
+    the part that one points to, the tags stand at the words: the two become one line there, with one space between them.
+  -->
+  <xsl:function name="fm:apart" as="xs:string+">
+    <xsl:param name="text" as="xs:string"/>
+    <xsl:sequence select="replace($text, '\S.*$', '', 's'), replace($text, '^\s+|\s+$', ''), replace($text, '^.*\S', '', 's')"/>
+  </xsl:function>
+  <xsl:key name="fm:pointed" match="ns:entry//ns:reference[starts-with(normalize-space(@value), '#')]" use="substring-after(normalize-space(@value), '#')"/>
   <!-- The page compares the words of an address, so those have no tag. -->
   <xsl:template match="ns:structuredBody//text()[normalize-space(.)][not(fm:address(.))]" mode="fm:copy">
     <xsl:param name="level" as="xs:integer" tunnel="yes"/>
@@ -773,11 +782,17 @@
     <xsl:choose>
       <xsl:when test="$level = 0 or not($unit)"><xsl:value-of select="."/></xsl:when>
       <!-- The text of a section, by its parts: the page takes parts of it. -->
-      <xsl:when test="$unit/parent::ns:section"><xsl:value-of select="fm:tagged(., fm:part-key(.))"/></xsl:when>
+      <xsl:when test="$unit/parent::ns:section">
+        <xsl:variable name="apart" select="if (key('fm:pointed', ancestor::*/@ID)) then fm:apart(.) else ('', string(.), '')"/>
+        <xsl:value-of select="$apart[1] || fm:tagged($apart[2], fm:part-key(.)) || $apart[3]"/>
+      </xsl:when>
       <xsl:otherwise>
+        <xsl:variable name="apart" select="if ($unit//ns:reference) then fm:apart(.) else ('', string(.), '')"/>
+        <xsl:value-of select="$apart[1]"/>
         <xsl:if test=". is ($unit//text()[normalize-space(.)])[1]"><xsl:value-of select="$fm:begin"/></xsl:if>
-        <xsl:value-of select="."/>
+        <xsl:value-of select="$apart[2]"/>
         <xsl:if test=". is ($unit//text()[normalize-space(.)])[last()]"><xsl:value-of select="fm:tag(fm:text-key($unit))"/></xsl:if>
+        <xsl:value-of select="$apart[3]"/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>

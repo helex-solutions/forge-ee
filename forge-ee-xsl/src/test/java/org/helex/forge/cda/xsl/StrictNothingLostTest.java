@@ -112,6 +112,7 @@ class StrictNothingLostTest {
                             return added;
                         });
                 text.appendElement("content").attr("ID", "zpart").text("Ztekst");
+                text.appendElement("content").attr("ID", "zpart-apart").text(" Zyks ");
             }
         return document;
     }
@@ -512,18 +513,24 @@ class StrictNothingLostTest {
                 (table, page) -> table.contains("/main.xsl") && !page.contains("x10^9 3 g/L - 9 g/L 7497 g/L")
                         ? "a unit is lost"
                         : "");
-        // So it does when that text is a reference to a part of the text of the section.
-        assertPages(
-                Map.of(
-                        "of a reference to the narrative with units",
-                        new Parameter(
-                                "",
-                                NUMBER,
-                                "<text><reference value=\"#zpart\"/></text><value xsi:type=\"IVL_PQ\">"
-                                        + "<low value=\"3\" unit=\"g/L\"/><high value=\"9\" unit=\"g/L\"/></value>")),
-                (table, page) -> table.contains("/main.xsl") && !page.contains("Ztekst 3 g/L - 9 g/L 7497 g/L")
-                        ? "a unit is lost"
-                        : "");
+        // So it does when that text has a reference to a part of the text of the section, alone or with words beside it.
+        String part = "<reference value=\"#zpart\"/>", units = "<value xsi:type=\"IVL_PQ\"><low value=\"3\" unit=\"g/L\"/>"
+                + "<high value=\"9\" unit=\"g/L\"/></value>";
+        for (String[] form : new String[][] {
+            {part, "Ztekst"},
+            {"Zpre " + part, "Zpre Ztekst"},
+            {part + " Zpost", "Ztekst Zpost"},
+            {"\n  Zpre\n  " + part + "\n", "Zpre Ztekst"},
+            {"<content> Zpre </content>" + part, "Zpre Ztekst"},
+            {"Zpre <reference value=\"#znone\"/>", "Zpre"},
+            {"Zpre " + part.replace("zpart", "zpart-apart"), "Zpre Zyks"}
+        })
+            assertPages(
+                    Map.of(form[0], new Parameter("", NUMBER, "<text>" + form[0] + "</text>" + units)),
+                    (table, page) -> table.contains("/main.xsl")
+                                    && !page.contains(form[1] + " 3 g/L - 9 g/L 7497 g/L")
+                            ? "a unit is lost"
+                            : "");
         assertPages(
                 Map.of(
                         "with a deleted part in it",
