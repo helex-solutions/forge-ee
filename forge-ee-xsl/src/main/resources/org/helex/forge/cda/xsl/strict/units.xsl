@@ -390,7 +390,7 @@
   <xsl:function name="fu:day-written" as="xs:string">
     <xsl:param name="time" as="xs:string"/>
     <xsl:sequence select="if (not(matches($time, '^[0-9]{8}')) or fu:impossible($time)) then $time
-        else replace($time, '^(....)(..)(..).*$', '$3.$2.$1') || string-join((for $at in (9, 11, 13[substring($time, 13, 2) != '00']) return substring($time, $at, 2)[matches(., '^[0-9]{2}$')]), ':') ! (if (. = '') then '' else ' ' || .)"/>
+        else replace($time, '^(....)(..)(..).*$', '$3.$2.$1') || string-join(let $clock := replace($time, '^[0-9]{8}([0-9]*).*$', '$1') return for $at in (1, 3, 5[substring($clock, 5, 2) != '00']) return substring($clock, $at, 2)[string-length(.) = 2], ':') ! (if (. = '') then '' else ' ' || .)"/>
   </xsl:function>
   <!-- Those with a text that refers to nothing the page could show. -->
   <xsl:function name="fu:lost-texts" as="element()*">

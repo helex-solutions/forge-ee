@@ -743,14 +743,15 @@
 
   <!--
     A number or a unit has no tag when the page compares it or counts with it: a yes or no, a date, a unit of time, a single one of
-    these, the parts of the body mass index, a contact, and the 1 of a strength.
+    these, the parts of the body mass index, a contact, and the 1 of a strength. Nor has a reference to a part of the text, which would
+    not be found by it.
   -->
   <xsl:variable name="fm:time-units" as="xs:string*" select="'a', 'y', 'k', 'mo', 'p', 'd', 'n', 'wk'"/>
   <xsl:function name="fm:has-tag" as="xs:boolean">
     <xsl:param name="a" as="attribute()"/>
     <xsl:variable name="e" select="$a/.."/>
     <xsl:variable name="said" select="normalize-space($a)"/>
-    <xsl:sequence select="not($said = ('true', 'false') or fm:is-time($e) or $e/self::ns:telecom
+    <xsl:sequence select="not($said = ('true', 'false') or fm:is-time($e) or $e/self::ns:telecom or $e/self::ns:reference
         or (if (name($a) = 'unit') then $said = $fm:time-units else $said = '1' and ($e/@unit = $fm:time-units or namespace-uri($e) != 'urn:hl7-org:v3'))
         or $e[self::ns:numerator or self::ns:denominator][parent::ns:value/parent::*[fm:is-index(.)]])"/>
   </xsl:function>

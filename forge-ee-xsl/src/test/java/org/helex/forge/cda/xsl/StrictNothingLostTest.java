@@ -71,6 +71,19 @@ class StrictNothingLostTest {
         return table.contains("/saatekiri.xsl") && (table.startsWith("9.0") || table.contains(" for 1"));
     }
 
+    /** Whether the table shows a result below a parameter; one that does not has the words. */
+    private static boolean placeBelow(String table) {
+        return !narrative(table)
+                && !(table.contains("/vastusSaatekirjale.xsl for 1") && table.compareTo("6") > 0);
+    }
+
+    /** Whether it shows the result of the parameter itself. */
+    private static boolean placeAbove(String table) {
+        return table.contains("/main.xsl")
+                || table.contains("/tsk.xsl")
+                || !narrative(table) && table.compareTo(table.contains(" for 1") ? "6" : "8") > 0;
+    }
+
     /** The rows and lines that name this analysis or its parameter, or have a remark on it, each in one line. */
     private static String lines(Document page) {
         var lines = new java.util.LinkedHashSet<String>();
@@ -253,17 +266,14 @@ class StrictNothingLostTest {
         String reference = "<value xsi:type=\"PQ\" value=\"91\" unit=\"g/L\"/>",
                 translated = reference.replace("/>", "><translation value=\"910\" unit=\"mg/dL\"/></value>"),
                 unknown = reference.replace("/>", " nullFlavor=\"UNK\"/>");
-        // The tables that have a place for the result, whatever its reference is.
-        Set<String> below = new ConcurrentSkipListSet<>(), above = new ConcurrentSkipListSet<>();
+        // Which tables have a place for the result does not depend on its reference: with two bounds it is the same.
         String bounds = "<value><low value=\"3\"/><high value=\"9999\"/></value>";
-        assertPages(Map.of("below", new Parameter("", NUMBER, bounds)), (table, page) -> {
-            if (page.contains("7497")) below.add(table);
-            return "";
-        });
-        assertPages(Map.of("at the parameter", new Parameter(NUMBER, "", bounds)), (table, page) -> {
-            if (page.contains("7497")) above.add(table);
-            return "";
-        });
+        assertPages(
+                Map.of("below", new Parameter("", NUMBER, bounds)),
+                (table, page) -> page.contains("7497") == placeBelow(table) ? "" : "another place");
+        assertPages(
+                Map.of("at the parameter", new Parameter(NUMBER, "", bounds)),
+                (table, page) -> page.contains("7497") == placeAbove(table) ? "" : "another place");
         // What else such a number says cannot be told in a line, so the words stand in its place.
         assertPages(
                 Map.of(
@@ -273,7 +283,11 @@ class StrictNothingLostTest {
                         ? "marked"
                         : !narrative(table) && !page.contains(WORDS)
                                 ? "no words in place of the reference"
-                                : above.contains(table) && !page.contains("7497") ? "the result is lost" : "");
+                                : placeAbove(table) && !page.contains("7497")
+                                        ? "the result is lost"
+                                        : placeAbove(table) && table.contains("compares") && !page.contains(UNCOMPARED)
+                                                ? "nothing says uncompared"
+                                                : "");
         assertPages(
                 Map.of(
                         "with a translation", new Parameter("", NUMBER, translated),
@@ -286,7 +300,7 @@ class StrictNothingLostTest {
                                 ? "marked"
                                 : !page.contains(WORDS)
                                         ? "no words in place of the reference"
-                                        : below.contains(table) && !page.contains("7497")
+                                        : placeBelow(table) && !page.contains("7497")
                                                 ? "the result is lost"
                                                 : table.contains("compares") && !page.contains(UNCOMPARED)
                                                         ? "nothing says uncompared"
@@ -498,6 +512,18 @@ class StrictNothingLostTest {
                 (table, page) -> table.contains("/main.xsl") && !page.contains("x10^9 3 g/L - 9 g/L 7497 g/L")
                         ? "a unit is lost"
                         : "");
+        // So it does when that text is a reference to a part of the text of the section.
+        assertPages(
+                Map.of(
+                        "of a reference to the narrative with units",
+                        new Parameter(
+                                "",
+                                NUMBER,
+                                "<text><reference value=\"#zpart\"/></text><value xsi:type=\"IVL_PQ\">"
+                                        + "<low value=\"3\" unit=\"g/L\"/><high value=\"9\" unit=\"g/L\"/></value>")),
+                (table, page) -> table.contains("/main.xsl") && !page.contains("Ztekst 3 g/L - 9 g/L 7497 g/L")
+                        ? "a unit is lost"
+                        : "");
         assertPages(
                 Map.of(
                         "with a deleted part in it",
@@ -606,6 +632,22 @@ class StrictNothingLostTest {
                         oldest ->
                                 new Parameter("", NUMBER).xml(oldest) + nextDay(new Parameter(EMPTY, "").xml(oldest))),
                 (table, page) -> page.contains("Qpanel: Qpar: " + NONE) ? "no day" : "");
+        // A time zone is no part of the hour, and seconds are.
+        for (String[] time : new String[][] {
+            {"20200402+0200", "02.04.2020"},
+            {"2020040214+0300", "02.04.2020 14"},
+            {"2020040214-0500", "02.04.2020 14"},
+            {"202004021405+0300", "02.04.2020 14:05"},
+            {"20200402140500+0300", "02.04.2020 14:05"},
+            {"20200402140507.123+0300", "02.04.2020 14:05:07"}
+        })
+            assertEntries(
+                    Map.of(
+                            "on " + time[0],
+                            oldest -> late.apply(TEXT).apply(oldest).replace("202004020800", time[0])),
+                    (table, page) -> older(table) && !page.contains("Qpanel: Qpar (" + time[1] + "): Ztekst")
+                            ? "another time"
+                            : "");
         // Two of one day are told by the hour.
         assertEntries(
                 Map.of(
