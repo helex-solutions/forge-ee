@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.function.BiFunction;
@@ -73,8 +72,7 @@ class StrictNothingLostTest {
 
     /** Whether the table shows a result below a parameter; one that does not has the words. */
     private static boolean placeBelow(String table) {
-        return !narrative(table)
-                && !(table.contains("/vastusSaatekirjale.xsl for 1") && table.compareTo("6") > 0);
+        return !narrative(table) && !(table.contains("/vastusSaatekirjale.xsl for 1") && table.compareTo("6") > 0);
     }
 
     /** Whether it shows the result of the parameter itself. */
@@ -513,9 +511,12 @@ class StrictNothingLostTest {
                 (table, page) -> table.contains("/main.xsl") && !page.contains("x10^9 3 g/L - 9 g/L 7497 g/L")
                         ? "a unit is lost"
                         : "");
-        // So it does when that text has a reference to a part of the text of the section, alone or with words beside it.
-        String part = "<reference value=\"#zpart\"/>", units = "<value xsi:type=\"IVL_PQ\"><low value=\"3\" unit=\"g/L\"/>"
-                + "<high value=\"9\" unit=\"g/L\"/></value>";
+        // So it does when that text has a reference to a part of the text of the section, alone or with words beside
+        // it.
+        String part = "<reference value=\"#zpart\"/>",
+                units =
+                        "<value xsi:type=\"IVL_PQ\"><low value=\"3\" unit=\"g/L\"/>"
+                                + "<high value=\"9\" unit=\"g/L\"/></value>";
         for (String[] form : new String[][] {
             {part, "Ztekst"},
             {"Zpre " + part, "Zpre Ztekst"},
@@ -527,8 +528,7 @@ class StrictNothingLostTest {
         })
             assertPages(
                     Map.of(form[0], new Parameter("", NUMBER, "<text>" + form[0] + "</text>" + units)),
-                    (table, page) -> table.contains("/main.xsl")
-                                    && !page.contains(form[1] + " 3 g/L - 9 g/L 7497 g/L")
+                    (table, page) -> table.contains("/main.xsl") && !page.contains(form[1] + " 3 g/L - 9 g/L 7497 g/L")
                             ? "a unit is lost"
                             : "");
         assertPages(
@@ -562,6 +562,63 @@ class StrictNothingLostTest {
                 (table, page) -> table.contains("/main.xsl") && page.contains("Qpar Ztekst")
                         ? "the reference is read twice"
                         : "");
+    }
+
+    /**
+     * The units stand beside the numbers whatever the text before them is made of. The general page is drawn with marks and
+     * without them, and once left the units out where the two differed in a white space; so the texts here are made at random.
+     */
+    @Test
+    void theUnitsStandBesideATextOfAnyShape() throws Exception {
+        var random = new java.util.Random(109);
+        var texts = java.util.stream.Stream.generate(() -> shape(random, 0))
+                .limit(150)
+                .toList();
+        var tables = tables();
+        var faults = new ConcurrentSkipListSet<String>();
+        for (String table : new String[] {"5.0/main.xsl", "9.0/main.xsl", "9.0/epikriis.xsl"})
+            texts.parallelStream().forEach(text -> {
+                String entry = new Parameter(
+                                "",
+                                NUMBER,
+                                "<text>" + text + "</text><value xsi:type=\"IVL_PQ\"><low value=\"3\" unit=\"g/L\"/>"
+                                        + "<high value=\"9\" unit=\"g/L\"/></value>")
+                        .xml(false);
+                try {
+                    String page = lines(
+                            StrictUncomparedTest.page(narrated(tables.get(table).clone(), entry), table, entry, 5));
+                    boolean whole = table.contains("/main.xsl")
+                            ? page.contains("3 g/L - 9 g/L 7497 g/L")
+                            : page.contains("7497") && page.contains("g/L 3 - 9");
+                    if (!whole) faults.add(table + ": " + text + " in " + page);
+                } catch (Exception refused) {
+                    faults.add(table + ": " + text + ": " + refused);
+                }
+            });
+        assertEquals("", String.join("\n", faults));
+    }
+
+    /** A text of words, elements in each other, references and white space, as this random row of numbers has it. */
+    private static String shape(java.util.Random random, int depth) {
+        String[] spaces = {"", " ", "\n    ", "\t", "\u00a0", "  "}, words = {"Za", "5", "4 - 10", "&lt;", "Zi/x"};
+        var text = new StringBuilder(spaces[random.nextInt(spaces.length)]);
+        for (int parts = 1 + random.nextInt(4); parts > 0; parts--) {
+            String inner = depth > 2 ? "Zo" : shape(random, depth + 1);
+            text.append(
+                    switch (random.nextInt(depth == 0 ? 11 : 9)) {
+                        case 0 -> "<br/>";
+                        case 1 -> "<sup>" + spaces[random.nextInt(2)] + "9 </sup>";
+                        case 2 -> "<sub> 2</sub>";
+                        case 3 -> "<content revised=\"delete\">" + inner + "</content>";
+                        case 4 -> "<reference value=\"#zpart-apart\"/>";
+                        case 5 -> "<content>" + inner + "</content>";
+                        case 9 -> "<paragraph>" + inner + "</paragraph>";
+                        case 10 -> "<list>\n <item>" + inner + "</item>\n <item> Zu </item></list>";
+                        default -> words[random.nextInt(words.length)];
+                    });
+            text.append(spaces[random.nextInt(spaces.length)]);
+        }
+        return text.toString();
     }
 
     /**

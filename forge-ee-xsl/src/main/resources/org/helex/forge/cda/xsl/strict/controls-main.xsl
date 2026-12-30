@@ -15,8 +15,11 @@
 
   How a left-out value is found: in the copy every name, text, number and unit has a tag of characters that the document does not
   have. The tags on the drawn page tell which values are on it; then they are taken away. The page is also drawn from a copy
-  without tags. When the two differ, a tag has changed the page: then fewer values get one, and what has none is listed. So a
-  tag can show a value twice, and never changes or hides one.
+  without tags. When the two differ in more than the length of a white space, a tag has changed the page: then only the numbers
+  and units get one, or only the names and texts, and what has none is listed. So a tag can show a value twice, and never
+  changes or hides one. A unit that the page leaves out is found by the tag of its number. When no page with those is the
+  same and the document has a unit, the document is refused: without them a number would stand without its unit, and nothing
+  would say so.
 
   The technique and the list are those of controls-resuscitation.xsl.
 -->
@@ -567,7 +570,7 @@
 
   <!-- ===== The copy for the page ===== -->
 
-  <!-- What gets a tag: 2 names, texts, numbers and units; 1 names and texts; 0 nothing. -->
+  <!-- What gets a tag: 3 numbers and units; 2 these and names and texts; 1 names and texts; 0 nothing. -->
   <xsl:template match="/ns:ClinicalDocument" mode="fm:copy">
     <xsl:copy>
       <xsl:copy-of select="@*"/>
@@ -719,7 +722,7 @@
   <!-- The page compares the name of a section, so that has no tag. -->
   <xsl:template match="ns:structuredBody//@displayName[normalize-space(.)][not(../parent::ns:section)] | ns:structuredBody//ns:id/@extension[normalize-space(.)]" mode="fm:copy">
     <xsl:param name="level" as="xs:integer" tunnel="yes"/>
-    <xsl:attribute name="{name()}" select="if ($level ge 1) then fm:tagged(., if (name() = 'displayName') then fm:name-key(..) else fm:id-key(..)) else ."/>
+    <xsl:attribute name="{name()}" select="if ($level = (1, 2)) then fm:tagged(., if (name() = 'displayName') then fm:name-key(..) else fm:id-key(..)) else ."/>
   </xsl:template>
 
   <xsl:template match="ns:structuredBody//@value[normalize-space(.)] | ns:structuredBody//@unit[normalize-space(.)]" mode="fm:copy">
@@ -767,8 +770,8 @@
   <!-- Each such element once: whether the text of a section is one takes a look at all of it, and each of its parts asks. -->
   <xsl:key name="fm:text" match="*[fm:is-text(.)]" use="generate-id()"/>
   <!--
-    A text as the white space before its words, the words, and the white space after them. In a text with a reference, and in
-    the part that one points to, the tags stand at the words: the two become one line there, with one space between them.
+    A text as the white space before its words, the words, and the white space after them. In a text with elements, and in the
+    part that a reference points to, the tags stand at the words: these become one line, with one space between them.
   -->
   <xsl:function name="fm:apart" as="xs:string+">
     <xsl:param name="text" as="xs:string"/>
@@ -780,14 +783,14 @@
     <xsl:param name="level" as="xs:integer" tunnel="yes"/>
     <xsl:variable name="unit" select="ancestor::*[key('fm:text', generate-id())][last()]"/>
     <xsl:choose>
-      <xsl:when test="$level = 0 or not($unit)"><xsl:value-of select="."/></xsl:when>
+      <xsl:when test="not($level = (1, 2)) or not($unit)"><xsl:value-of select="."/></xsl:when>
       <!-- The text of a section, by its parts: the page takes parts of it. -->
       <xsl:when test="$unit/parent::ns:section">
         <xsl:variable name="apart" select="if (key('fm:pointed', ancestor::*/@ID)) then fm:apart(.) else ('', string(.), '')"/>
         <xsl:value-of select="$apart[1] || fm:tagged($apart[2], fm:part-key(.)) || $apart[3]"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:variable name="apart" select="if ($unit//ns:reference) then fm:apart(.) else ('', string(.), '')"/>
+        <xsl:variable name="apart" select="if ($unit/*) then fm:apart(.) else ('', string(.), '')"/>
         <xsl:value-of select="$apart[1]"/>
         <xsl:if test=". is ($unit//text()[normalize-space(.)])[1]"><xsl:value-of select="$fm:begin"/></xsl:if>
         <xsl:value-of select="$apart[2]"/>
@@ -944,8 +947,12 @@
   <xsl:template match="/ns:ClinicalDocument[not(@fm-copy)]" priority="10">
     <xsl:variable name="plain"><xsl:call-template name="fm:draw"><xsl:with-param name="level" select="0" tunnel="yes"/></xsl:call-template></xsl:variable>
     <xsl:variable name="bare"><xsl:apply-templates select="$plain" mode="fm:bare"/></xsl:variable>
-    <xsl:variable name="page" as="document-node()" select="(fm:drawn(., 2, $bare), fm:drawn(., 1, $bare), $plain)[1]"/>
-    <xsl:variable name="found" select="map:put(fm:shown(string($page)), ' ', fm:words(string-join($page//text(), ' ')))"/>
+    <xsl:variable name="all" as="document-node()?" select="fm:drawn(., 2, $bare)"/>
+    <xsl:variable name="numbers" as="document-node()?" select="if ($all) then () else fm:drawn(., 3, $bare)"/>
+    <xsl:variable name="names" as="document-node()?" select="if ($all) then () else fm:drawn(., 1, $bare)"/>
+    <xsl:variable name="page" as="document-node()" select="if (empty(($all, $numbers)) and exists(ns:component/ns:structuredBody//*[fm:has-unit(.)]))
+        then error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'general page: a number without its unit') else ($all, $numbers, $names, $plain)[1]"/>
+    <xsl:variable name="found" select="map:put(map:merge((fm:shown(string($page)), $names[$numbers] ! fm:shown(string(.)))), ' ', fm:words(string-join($page//text(), ' ')))"/>
     <!-- The units that the page leaves out beside a number it shows, by the key of the number. The last step writes them there. -->
     <xsl:variable name="units" as="map(xs:string, xs:string)" select="fm:left-out-units(., $found, string($page))"/>
     <xsl:variable name="shown" select="map:merge(($found, map:keys($units) ! map{replace(., 'v$', 'u'): true()}))"/>
@@ -966,6 +973,12 @@
     </xsl:apply-templates>
   </xsl:template>
 
+  <!-- Whether it is a number with a unit that has to stand beside it. -->
+  <xsl:function name="fm:has-unit" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="fm:has($e/@value) and fm:has($e/@unit) and not(normalize-space($e/@unit) = ($fm:time-units, '1'))"/>
+  </xsl:function>
+
   <xsl:function name="fm:left-out-units" as="map(xs:string, xs:string)">
     <xsl:param name="document" as="element()"/>
     <xsl:param name="found" as="map(*)"/>
@@ -974,7 +987,7 @@
     <xsl:variable name="pieces" as="xs:string*" select="tokenize($page, $fm:end)"/>
     <xsl:variable name="places" as="map(xs:string, xs:integer)" select="map:merge(for $n in 1 to count($pieces) return $pieces[$n][contains(., $fm:key)] ! map:entry(translate(substring-after(., $fm:key), $fm:signs, $fm:letters), $n))"/>
     <xsl:map>
-      <xsl:for-each-group select="$document//ns:structuredBody//*[fm:has(@value) and fm:has(@unit)][not(normalize-space(@unit) = ($fm:time-units, '1'))]" group-by="fm:number-id(.)">
+      <xsl:for-each-group select="$document//ns:structuredBody//*[fm:has-unit(.)]" group-by="fm:number-id(.)">
         <xsl:variable name="unit" select="normalize-space(@unit)"/>
         <xsl:variable name="after" select="substring(replace(fm:untagged(substring(string-join($places(current-grouping-key() || 'v') ! subsequence($pieces, . + 1, 200), $fm:end), 1, 200)), '^[\s\p{Zs}]+', ''), 1, string-length($unit))"/>
         <xsl:if test="$found(current-grouping-key() || 'v') and not($found(current-grouping-key() || 'u')) and $after != $unit">
@@ -1002,7 +1015,13 @@
     <xsl:variable name="mine"><xsl:apply-templates select="$page" mode="fm:bare"/></xsl:variable>
     <xsl:sequence select="$page[deep-equal($mine, $bare)]"/>
   </xsl:function>
-  <xsl:template match="text()" mode="fm:bare"><xsl:value-of select="fm:untagged(.)"/></xsl:template>
+  <!-- One white space reads as another, and at the edge of a cell or paragraph as none. Between two words none is not one. -->
+  <xsl:template match="text()" mode="fm:bare">
+    <xsl:variable name="alone" select="parent::td or parent::th or parent::p or parent::li or parent::div"/>
+    <xsl:variable name="one" select="replace(fm:untagged(.), '[\s\p{Zs}]+', ' ')"/>
+    <xsl:variable name="begun" select="if ($alone and empty(preceding-sibling::node())) then replace($one, '^ ', '') else $one"/>
+    <xsl:value-of select="if ($alone and empty(following-sibling::node())) then replace($begun, ' $', '') else $begun"/>
+  </xsl:template>
   <xsl:template match="@*[contains(., $fm:key)]" mode="fm:bare"><xsl:attribute name="{name()}" select="fm:untagged(.)"/></xsl:template>
 
   <!-- ===== The last step ===== -->

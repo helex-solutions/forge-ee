@@ -95,7 +95,7 @@
     <xsl:param name="text" as="text()"/>
     <xsl:param name="in" as="element()"/>
     <xsl:variable name="raised" select="$text/preceding::text()[normalize-space(.) != ''][1][. &gt;&gt; $in]/ancestor::*[local-name() = 'sup'][. &gt;&gt; $in] except $text/ancestor::*"/>
-    <xsl:sequence select="(if (exists($raised) and matches($text, '^\d')) then ' ' else '')
+    <xsl:sequence select="(if (exists($raised) and matches($text, '^\p{Co}*\d')) then ' ' else '')
         || (if ($text/ancestor::*[local-name() = 'sub'][. &gt;&gt; $in]) then translate($text, '0123456789+-&#x2212;', '&#x2080;&#x2081;&#x2082;&#x2083;&#x2084;&#x2085;&#x2086;&#x2087;&#x2088;&#x2089;&#x208A;&#x208B;&#x208B;') else $text)"/>
   </xsl:function>
   <!-- The part of the text of its section that a reference points to, if it says something and nothing in it was deleted. -->
